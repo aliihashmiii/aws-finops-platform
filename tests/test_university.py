@@ -200,3 +200,26 @@ def test_posters_captions_and_chapters_are_private(client, tmp_path, monkeypatch
     assert lesson["chapters"] == [{"t": 0, "title": "Start"}]
     assert lesson["takeaways"] == ["One idea"]
     routes._content.cache_clear()
+
+
+def test_sign_in_with_a_code_once_a_password_exists(client):
+    code = _code(client)
+    r = client.post("/api/university/login-code", json={"email": OWNER, "code": code})
+    assert r.status_code == 400 and "password first" in r.json()["detail"]
+    assert client.post("/api/university/set-password", json={"email": OWNER, "code": code, "password": PASSWORD}).status_code == 200
+    client.post("/api/university/logout")
+    assert client.get("/api/university/status").json()["signed_in"] is False
+    auth._DEV_OUTBOX.clear()
+    store = auth.get_store()
+    record = store.get("codes") or {}
+    record["sent"] = []  # skip the one-a-minute limit for the test
+    store.put("codes", record)
+    code = _code(client)
+    assert client.post("/api/university/login-code", json={"email": "someone@else.com", "code": code}).status_code == 400
+    assert client.post("/api/university/login-code", json={"email": OWNER, "code": "000000"}).status_code == 400
+    r = client.post("/api/university/login-code", json={"email": OWNER, "code": code})
+    assert r.status_code == 200
+    assert client.get("/api/university/status").json()["signed_in"] is True
+    client.post("/api/university/logout")
+    assert client.post("/api/university/login-code", json={"email": OWNER, "code": code}).status_code == 400  # works once
+    assert client.post("/api/university/login", json={"email": OWNER, "password": PASSWORD}).status_code == 200  # password unchanged

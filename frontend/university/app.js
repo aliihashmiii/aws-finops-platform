@@ -33,12 +33,19 @@
       login: `<h1>Sign in</h1><p class="muted">Welcome back. Pick up where you left off.</p>`,
       first: `<h1>Set your password</h1><p class="muted">First visit. Enter your email and I'll send a 6 digit code to ${esc(status.code_goes_to || "your inbox")}. Then choose your own password.</p>`,
       reset: `<h1>Reset your password</h1><p class="muted">Enter your email and I'll send a 6 digit code to ${esc(status.code_goes_to || "your inbox")}.</p>`,
+      quick: `<h1>Sign in with a code</h1><p class="muted">No password needed. I'll email a 6 digit code to ${esc(status.code_goes_to || "your inbox")}.</p>`,
+      quickcode: `<h1>Check your email</h1><p class="muted">Enter the code sent to ${esc(status.code_goes_to || "your inbox")}. It works once, for 15 minutes.</p>`,
       code: `<h1>Check your email</h1><p class="muted">A code is on its way to ${esc(status.code_goes_to || "your inbox")}. It works for 15 minutes. Check spam if you don't see it.</p>`
     }[mode];
     let form = "";
     if (mode === "login") form = `<form id="f-login"><label>Email<input name="email" type="email" autocomplete="username" required></label>
 <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-<button class="btn wide">Sign in</button></form><p class="auth-links"><a href="#" data-mode="reset">Forgot your password?</a></p>`;
+<button class="btn wide">Sign in</button></form><p class="auth-links"><a href="#" data-mode="quick">Email me a sign-in code instead</a> · <a href="#" data-mode="reset">Forgot your password?</a></p>`;
+    if (mode === "quick") form = `<form id="f-code" data-next="quickcode"><label>Email<input name="email" type="email" autocomplete="username" required value="${esc(sessionStorage.getItem("apu-email") || "")}"></label>
+<button class="btn wide">Email me a sign-in code</button></form><p class="auth-links"><a href="#" data-mode="login">Back to sign in</a></p>`;
+    if (mode === "quickcode") form = `<form id="f-quick"><input type="hidden" name="email" value="${esc(sessionStorage.getItem("apu-email") || "")}">
+<label>6 digit code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+<button class="btn wide">Sign in</button></form><p class="auth-links"><a href="#" data-mode="quick">Send a new code</a> · <a href="#" data-mode="login">Use my password</a></p>`;
     if (mode === "first" || mode === "reset") form = `<form id="f-code"><label>Email<input name="email" type="email" autocomplete="username" required value="${esc(sessionStorage.getItem("apu-email") || "")}"></label>
 <button class="btn wide">Email me a code</button></form>${status.has_password ? `<p class="auth-links"><a href="#" data-mode="login">Back to sign in</a></p>` : ""}`;
     if (mode === "code") form = `<form id="f-set"><input type="hidden" name="email" value="${esc(sessionStorage.getItem("apu-email") || "")}">
@@ -59,8 +66,14 @@
     const fc = $("#f-code");
     if (fc) fc.addEventListener("submit", async (e) => {
       e.preventDefault(); busy(fc, true); msg("Sending…");
-      try { sessionStorage.setItem("apu-email", fc.elements.email.value.trim()); await api("/request-code", { method: "POST", body: JSON.stringify({ email: fc.elements.email.value }) }); renderAuth(status, "code"); }
+      try { sessionStorage.setItem("apu-email", fc.elements.email.value.trim()); await api("/request-code", { method: "POST", body: JSON.stringify({ email: fc.elements.email.value }) }); renderAuth(status, fc.dataset.next || "code"); }
       catch (err) { msg(err.message, true); busy(fc, false); }
+    });
+    const fq = $("#f-quick");
+    if (fq) fq.addEventListener("submit", async (e) => {
+      e.preventDefault(); busy(fq, true); msg("Signing in…");
+      try { await api("/login-code", { method: "POST", body: JSON.stringify({ email: fq.elements.email.value, code: fq.elements.code.value }) }); boot(); }
+      catch (err) { msg(err.message, true); busy(fq, false); }
     });
     const fs = $("#f-set");
     if (fs) fs.addEventListener("submit", async (e) => {

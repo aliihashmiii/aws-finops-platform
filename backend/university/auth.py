@@ -250,11 +250,8 @@ def request_code(email: str) -> dict[str, Any]:
     return generic
 
 
-def set_password(email: str, code: str, password: str) -> str:
-    if not is_allowed(email):
-        raise AuthError(400, "That code isn't right, or it has expired.")
-    if len(password or "") < MIN_PASSWORD:
-        raise AuthError(400, f"Use at least {MIN_PASSWORD} characters.")
+def _use_code(code: str) -> None:
+    """Check an emailed code. A right code works once; wrong tries are counted."""
     store = get_store()
     record = store.get("codes") or {}
     now = time.time()
@@ -266,6 +263,31 @@ def set_password(email: str, code: str, password: str) -> str:
         left = CODE_TRIES - record["tries"]
         raise AuthError(400, "That code isn't right." + (f" {left} tries left." if left > 0 else " Ask for a new one."))
     store.put("codes", {"sent": record.get("sent", [])})  # a code works once
+
+
+def login_with_code(email: str, code: str) -> str:
+    """Sign in with an emailed code instead of the password, once a password exists.
+
+    This gives no more than the reset flow already does (a code holder can set a
+    new password), but keeps the password and other devices as they are.
+    """
+    if not is_allowed(email):
+        raise AuthError(400, "That code isn't right, or it has expired.")
+    account = get_store().get("account")
+    if not account or not account.get("password"):
+        raise AuthError(400, "Set your password first.")
+    _use_code(code)
+    return make_session(_norm(email), int(account.get("version", 0)))
+
+
+def set_password(email: str, code: str, password: str) -> str:
+    if not is_allowed(email):
+        raise AuthError(400, "That code isn't right, or it has expired.")
+    if len(password or "") < MIN_PASSWORD:
+        raise AuthError(400, f"Use at least {MIN_PASSWORD} characters.")
+    store = get_store()
+    now = time.time()
+    _use_code(code)
     account = store.get("account") or {}
     version = int(account.get("version", 0)) + 1
     store.put("account", {"password": hash_password(password), "version": version, "changed": int(now), "failed": 0, "locked_until": 0})

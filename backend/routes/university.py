@@ -95,6 +95,19 @@ async def set_password(body: SetPasswordIn, request: Request, response: Response
     return {"ok": True}
 
 
+class CodeLoginIn(BaseModel):
+    email: str = Field(max_length=320)
+    code: str = Field(max_length=12)
+
+
+@router.post("/login-code")
+async def login_code(body: CodeLoginIn, request: Request, response: Response) -> dict[str, Any]:
+    _same_origin(request)
+    token = auth.login_with_code(body.email, body.code)
+    _set_cookie(request, response, token)
+    return {"ok": True}
+
+
 @router.post("/login")
 async def login(body: LoginIn, request: Request, response: Response) -> dict[str, Any]:
     _same_origin(request)
