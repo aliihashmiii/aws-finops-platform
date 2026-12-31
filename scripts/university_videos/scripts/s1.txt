@@ -1,0 +1,34 @@
+# title | Exam domain one: AI fundamentals for decision makers
+> Welcome to A I S six oh one, lesson one. This course follows the AWS Certified AI Business Strategist exam, A I B C zero one. Domain one is worth twenty four percent.
+> You don't need to build an engine to choose the right car. But you need to know the difference between electric, hybrid and diesel. That's what this domain asks of a business leader.
+# flow | The layers of AI
+- AI / tasks that need human like intelligence :: AI is the broad field of systems that do tasks needing human like intelligence.
+- Machine learning / learns patterns from data :: Machine learning learns patterns from data instead of hand written rules.
+- Deep learning / multi layer neural networks :: Deep learning uses neural networks with many layers.
+- Generative AI / creates new content :: Generative AI creates new content, and usually runs on foundation models trained on huge data and adapted to many tasks.
+# flow | Adapting a foundation model, cheapest first
+- Prompt engineering / better instructions and examples :: Prompt engineering. Better instructions and examples. No training cost and fast to change.
+- RAG / fetch your documents at question time :: Retrieval augmented generation. Fetch the right company documents when the question arrives. Best when answers depend on private or changing knowledge. Amazon Bedrock Knowledge Bases is the managed AWS option.
+- Fine tuning / train further on your examples :: Fine tuning. Train the model further on your examples to change its style or behavior. More cost and effort. Use it when prompting and RAG aren't enough.
+# points | Know the solution types
+- Recommendations and natural language processing :: The exam names recommendation engines and natural language processing,
+- Computer vision and document extraction :: computer vision and document extraction,
+- AI for customer operations :: and AI for customer operations.
+> And remember, many problems don't need generative AI at all. A forecast or a simple classifier can be cheaper and more reliable.
+# points | Limits every leader must design for
+- Hallucination: confident, wrong answers :: Hallucination. Confident, wrong answers.
+- Bias from training data :: Bias carried in from training data.
+- Drift as the world changes :: Drift, as the world changes and the model doesn't.
+> You handle these with human review, grounding and monitoring.
+# check | Answers depend on company documents that change weekly. Which approach fits best?
+o Fine tuning every week
+* Retrieval augmented generation
+o A bigger model
+o No AI at all
+> Quick check. Answers depend on company documents that change every week. What fits best?
+! Retrieval augmented generation. It fetches the latest documents at question time, without retraining.
+# recap
+- AI, ML, deep learning, generative AI :: To recap. Know the layers: AI, machine learning, deep learning, generative AI.
+- Prompting, then RAG, then fine tuning :: Adapt models with prompting first, then RAG, then fine tuning.
+- Not every problem needs generative AI :: Not every problem needs generative AI.
+- Design for hallucination, bias and drift :: Design for hallucination, bias and drift.

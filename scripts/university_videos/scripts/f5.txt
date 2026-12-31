@@ -1,0 +1,34 @@
+# title | One product, many kinds of technology spend
+> Welcome to FIN 101, lesson five.
+> A family budget isn't just groceries. It's rent, phone plans, streaming, and the car, all serving one household. Modern products are the same. Their cost comes from many kinds of technology at once. That's why the Framework has scopes.
+# big | A Scope is a slice of spending tied to something the business cares about | like a product, a cost center or an environment
+> A FinOps scope is a defined segment of spending, across technology categories, lined up with a business construct like a product, a cost center or an environment. It guides how you apply FinOps to get the most value.
+# points | The technology categories
+- AI :: The technology categories today are AI,
+- Public Cloud and Private Cloud :: public cloud and private cloud,
+- SaaS and Licenses :: SaaS and licenses,
+- Data Platform and Data Center :: data platforms and the data center.
+> Each one has its own cost model, data sources, owners and KPIs.
+# flow | One support product, four bills
+- Cloud compute / servers that run the app :: Take a customer support product. It runs on cloud compute,
+- SaaS tool / the ticketing system :: uses a SaaS ticketing tool,
+- AI calls / tokens to an LLM :: calls an LLM for answers,
+- Data warehouse / reporting :: and stores data in a warehouse.
+> Without a scope, that's four reports owned by four teams. With a scope, it's one product, one total cost, one value story.
+# points | How to apply a scope
+- Pick the business construct :: First, pick the business construct, such as the product.
+- List every category that feeds it :: Second, list every technology category that feeds it.
+- Choose capabilities and maturity per category :: Third, choose the capabilities and maturity each category needs. AI might need anomaly alerts on day one, because token spend can spike in hours.
+- Agree one unit metric for the whole scope :: Fourth, agree on one unit metric for the whole scope.
+# check | Why do scopes exist?
+o To replace cost allocation tags
+* To manage a product's total technology cost and value across categories
+o To make cloud bills smaller
+o To avoid using FOCUS
+> Quick check. Why does the Framework have scopes?
+! To manage a product's total technology cost and value together, across every category that feeds it.
+# recap
+- A scope ties spending to a business construct :: To recap. A scope ties spending to a business construct.
+- Seven technology categories, each with its own model :: There are seven technology categories, each with its own cost model.
+- Scopes bring AI and SaaS into FinOps :: Scopes are how AI and SaaS join a FinOps practice.
+- One unit metric per scope :: And each scope gets one unit metric.

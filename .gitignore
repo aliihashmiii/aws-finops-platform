@@ -65,3 +65,6 @@ frontend/.next/
 frontend/dist/
 ai_usage*.json
 validation_browser_notes.md
+
+# Local data for the personal university (password hash, progress)
+.university-data/

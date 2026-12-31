@@ -1,0 +1,30 @@
+# title | AI spend can jump in hours, so watch it differently
+> Welcome to A I F four oh one, lesson three.
+> A dripping tap wastes water slowly. A burst pipe floods the kitchen in an hour. Classic cloud waste is the drip. AI cost spikes are the burst pipe, and monthly reviews find them far too late.
+# points | What makes AI cost spike
+- A prompt change doubles the context :: A prompt change doubles the context length on every call.
+- A retry loop goes wild :: A retry loop goes wild overnight.
+- A new feature ships to every user :: A new feature ships to every user at once.
+# points | Anomaly management for AI
+- Watch daily or hourly cost per application :: Watch daily or even hourly cost per application, not only the total.
+- Alert on rates, not just amounts :: Alert on rates: tokens per request, calls per task, cost per user.
+- Hard limits for non production :: Set hard spend caps or quotas per key for sandbox and development work.
+# big | Monthly cost = users × tasks per user × calls per task × tokens per call × price per token | forecast with drivers, not trend lines
+> A trend line on last year's AI bill is almost useless, because the business keeps changing the drivers. Forecast as a product of drivers instead. Users, times tasks per user, times calls per task, times tokens per call, times price per token.
+# points | Then build scenarios
+- What if adoption doubles? :: What if adoption doubles?
+- What if 60 percent of traffic moves to a cheaper model? :: What if sixty percent of traffic moves to a cheaper model?
+- What if the provider halves prices? :: What if the provider cuts prices in half?
+> Careful with that last one. Price cuts often increase total spend, because cheaper calls make new use cases worth building. Plan for it.
+# check | Why is a trend line a poor AI forecast?
+o AI costs never change
+* The business keeps changing the drivers, like users, calls and models
+o Trend lines are too expensive to build
+o Finance doesn't accept trend lines
+> Quick check. Why is a simple trend line a poor forecast for AI?
+! Because the drivers keep changing. More users, more calls per task, new models. Forecast from the drivers.
+# recap
+- AI cost can spike in hours :: To recap. AI cost can spike in hours.
+- Alert on rates per application :: Alert on rates per application, not just totals.
+- Forecast from drivers :: Forecast from drivers, then build scenarios.
+- Price cuts can raise total spend :: And remember, price cuts can raise total spend.

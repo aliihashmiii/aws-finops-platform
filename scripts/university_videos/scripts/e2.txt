@@ -1,0 +1,30 @@
+# title | The price tag is never the whole cost
+> Welcome to Eco five oh one, lesson two.
+> A cheap printer with expensive ink costs more over a year than a pricier printer with cheap ink. That's total cost of ownership, and AI hides a lot of ink.
+# points | AI total cost of ownership
+- Model costs: tokens or GPU hours, tuning, evaluation :: Model costs. API tokens, or GPU hours for self hosted models, plus fine tuning and evaluation runs.
+- Data: preparation, labeling, vector databases :: Data. Preparation, labeling, storage, vector databases and pipelines.
+- Platform: gateways, observability, guardrails, security :: Platform. Gateways, observability, guardrails and security reviews.
+- People and change :: People and change. Engineers, product owners, human reviewers, staff training and process redesign.
+- Exit: the cost of switching later :: And exit. The cost of moving to another model or platform later.
+# compare | Build, buy or partner | When it fits | Hidden cost
+- L: Buy: common use case, speed matters :: Buy, as SaaS or embedded AI, when the use case is common and speed matters.
+- R: Seat costs grow with headcount, lock in :: The hidden cost: seat prices that grow with headcount, lock in, and less control of your data.
+- L: Build: core to your product, needs your data :: Build on a managed platform when it's core to your product and needs your data and control.
+- R: Ongoing maintenance, evaluation, talent :: The hidden cost: ongoing maintenance, evaluation and talent.
+- L: Partner: you need expertise you lack :: Partner when you need expertise you don't have yet, or a joint offering.
+- R: Dependency, revenue share :: The hidden cost: dependency, revenue share and coordination.
+# big | Compare options on cost per successful outcome | over the same time horizon, people included
+> The AI Business Strategist exam frames this as weighing budget, timelines, capabilities and vendor factors. In FinOps terms, compare the options on cost per successful outcome, over the same horizon, including people.
+# check | Which hidden cost is typical of buying a SaaS AI tool?
+* Per seat costs that grow with headcount
+o GPU maintenance
+o Training your own model
+o Revenue share
+> Quick check. Which hidden cost comes with buying a SaaS AI tool?
+! Per seat costs that grow as headcount grows, plus lock in.
+# recap
+- TCO is far more than tokens :: To recap. TCO is far more than tokens.
+- Data, platform, people, change and exit all count :: Data, platform, people, change and exit all count.
+- Each option hides a different cost :: Build, buy and partner each hide a different cost.
+- Compare on cost per successful outcome :: Compare them on cost per successful outcome.

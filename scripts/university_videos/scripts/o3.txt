@@ -1,0 +1,29 @@
+# title | Most of the cost is decided before anything runs
+> Welcome to Fin three oh one, lesson three.
+> When you build a house, the floor plan decides most of your heating bill for the next thirty years. Insulation later helps, but the big choices were made on paper. Cloud architecture is the same.
+# big | Architecture sets most of a workload's lifetime cost | region, data flow, storage class, managed or self run
+> The region, the data flow, the storage class, managed versus self run. These choices lock in most of the cost before the workload ever runs.
+> That's why the Framework puts Architecting and Workload Placement inside Optimize, and why the ownership principle says cost is a first class metric from day one.
+# points | Design questions that change the bill
+- Where does data cross regions or zones? :: Where does data cross a region or availability zone boundary, and how much? Data transfer is often the surprise line.
+- Always on, or event driven? :: Does it need to be always on, or can it run only when events arrive?
+- Which storage tier fits the access pattern? :: Which storage tier matches how often data is read? Lifecycle policies move cold data automatically.
+- For AI: frontier model, small model, or no model? :: And for AI. Does this task need a frontier model, a small model, or no model at all?
+# compare | Workload placement | Steady and predictable | Spiky and uncertain
+- L: Reserved capacity or owned hardware :: A steady, predictable GPU workload might be cheaper on reserved capacity or owned hardware.
+- R: Consumption pricing :: A spiky one belongs on pay as you go pricing.
+- L: Commit for the term :: Steady work can safely commit for the term.
+- R: Pay only for what runs :: Spiky work should pay only for what runs.
+> Placement now spans public cloud, private cloud, data center, SaaS and AI APIs. Decide by cost model, not by habit.
+# check | Why does the Framework put architecture inside Optimize?
+o Because architects own the budget
+* Because design choices set most of the lifetime cost
+o Because it only matters after launch
+o Because it replaces rate optimization
+> Quick check. Why is architecture part of Optimize?
+! Because the design choices set most of a workload's lifetime cost, long before any savings work starts.
+# recap
+- Design decides most of the cost :: To recap. Design decides most of the cost.
+- Watch data transfer, uptime and storage tiers :: Watch data transfer, always on versus event driven, and storage tiers.
+- Ask if AI tasks need a big model at all :: Ask whether an AI task needs a big model at all.
+- Place by cost model, not habit :: And place workloads by cost model, not habit.

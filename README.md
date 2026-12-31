@@ -121,6 +121,35 @@ Vercel deploys the FastAPI app through the root `main:app` entrypoint in `pyproj
 
 In live mode the settings endpoint is read-only by default, because thresholds change every number on screen and a public URL should not let anyone change them. Set `FINOPS_SETTINGS_WRITABLE=true` only on a private deployment. Vercel's file system is read-only, so changes there last for the running instance only.
 
+## Personal university
+
+`/university/` is a private learning campus for one person: Ali Hashmi Personal University. It has 8 courses and 28 lessons on FinOps, FOCUS, optimization, AI FinOps, AI economics, AI strategy (mapped to the AWS AIB-C01 exam domains) and GreenOps. Every lesson has a narrated explainer video with captions and a transcript, a reading, key terms, a practice task, sources and a graded quiz. There are also labs (commitment break even, AI cost, shared cost allocation, ROI), a case room, a glossary and spaced review flashcards.
+
+**What is private and what is not.** This repository is public, so the lesson text, the video files and the code can be read by anyone on GitHub. All of it is written from public sources (the FinOps Foundation Framework and FOCUS under CC BY 4.0, provider documentation and the AWS exam guide) and contains no employer or client material. On the website, nothing loads until you sign in: the page itself is an empty shell, and the lessons, videos, captions and your progress all come from `/api/university`, which refuses every request without a valid session. Your password hash, your progress, notes and quiz scores live only in a private Vercel Blob store and never touch the repository.
+
+**Sign-in.**
+
+- Only the address in `UNIVERSITY_EMAIL` (plus spellings in `UNIVERSITY_EMAIL_ALIASES`) can sign in. Nothing about the owner is in the code.
+- There is no default password. On the first visit, ask for a code, which is emailed through Resend to `UNIVERSITY_CODE_TO` (or the sign-in email), and use it to set your own password. "Forgot your password?" uses the same flow and signs out every other device.
+- Codes are 6 digits, stored only as a hash, expire in 15 minutes, allow 5 tries and can be requested once a minute and 6 times an hour. Passwords are at least 12 characters and hashed with scrypt. Five wrong passwords pause sign-in for 15 minutes.
+- Sessions are HttpOnly, SameSite=Lax cookies signed with HMAC-SHA256 and last 30 days. Writes from another origin are refused.
+
+**Environment variables** (Vercel project settings):
+
+| Variable | Purpose |
+|---|---|
+| `UNIVERSITY_EMAIL` | The only email that can sign in |
+| `UNIVERSITY_EMAIL_ALIASES` | Optional other spellings of the same email, comma separated |
+| `UNIVERSITY_CODE_TO` | Optional inbox for codes, if different from the sign-in email |
+| `RESEND_API_KEY` | A send-only Resend key for the codes |
+| `UNIVERSITY_EMAIL_FROM` | Optional sender. Without a verified domain, Resend only delivers from `onboarding@resend.dev` to the Resend account's own email |
+| `BLOB_READ_WRITE_TOKEN` | Set by Vercel when a private Blob store is connected. Without it, data is kept in `.university-data/` (local runs only) |
+| `UNIVERSITY_SESSION_SECRET` | Optional. Without it, a random secret is created once and kept in the private store |
+
+Run it locally with `UNIVERSITY_EMAIL=you@example.com UNIVERSITY_DEV_CODES=1 python3 -m uvicorn backend.main:app` and open http://127.0.0.1:8000/university/. With `UNIVERSITY_DEV_CODES=1` and no Resend key, codes are printed in the server log instead of emailed.
+
+**Videos.** `scripts/university_videos/render.py` turns each script in `scripts/university_videos/scripts/` into an AWS training style video: a title card with objectives, slides that build as the narrator reaches each point, simple diagrams, a knowledge check with a pause to think, a recap and captions. The voice is Kokoro, an open source text to speech model that runs offline, so no paid service is involved. Edit a script and run `python scripts/university_videos/render.py --models <folder with the Kokoro files> <lesson id>`.
+
 ## Configuration
 
 `config.yaml` drives the engine and the Settings page, and every key in it is used:
@@ -231,6 +260,8 @@ backend/
   services/finops_service.py The engine: findings, allocation, forecast, governance, FOCUS
   services/config_service.py config.yaml loading and comment-preserving saves
   schemas/models.py          Typed request and response models
+  routes/university.py       Personal university API: sign-in, content, progress, videos
+  university/                Single-owner auth (scrypt, emailed codes, signed cookies) and storage
 finops/
   demo_data.py               Deterministic, reconciling three-domain dataset
   aws/collector.py           Read-only AWS collector (paginated, priced, partial-aware)
@@ -240,6 +271,10 @@ finops/
   analyzers/forecast.py      Log-linear forecast with upper band and optimized scenario
   models/findings.py         Finding identity, savings basis and overlap-aware totals
 frontend/                    React 18 client with no build step, plus generated fixtures
+frontend/university/         Personal university page (an empty shell until you sign in)
+university/content/          Lesson content for the personal university
+university/videos/           Narrated lesson videos, captions and transcripts
+scripts/university_videos/   Video scripts and the renderer
 docs/                        GitHub Pages copy of the client and fixtures
 scripts/generate_static_demo.py
 finops.py                    CLI on top of the same engine

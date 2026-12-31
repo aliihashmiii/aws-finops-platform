@@ -1,0 +1,34 @@
+# title | Pay less for the same usage
+> Welcome to Fin three oh one, lesson two. This one has the most useful formula in FinOps.
+> A gym membership is cheaper per visit than paying at the door, but only if you actually go. Cloud commitments work exactly like that.
+# points | The tools on AWS
+- Compute Savings Plans: up to 66 percent off :: AWS says Compute Savings Plans save up to sixty six percent versus on demand.
+- EC2 Instance Savings Plans and Reserved Instances: up to 72 percent :: EC2 Instance Savings Plans and Reserved Instances save up to seventy two percent.
+- Spot: up to 90 percent :: And Spot saves up to ninety percent, for work that can be interrupted.
+> Azure and Google Cloud have their own versions: reservations, savings plans, committed use discounts and spot machines.
+# compare | Two numbers, never one | Coverage | Utilization
+- L: Share of eligible usage on a discount :: Coverage is the share of eligible usage that ran at a discount.
+- R: Share of the commitment actually used :: Utilization is the share of what you bought that you actually used.
+- L: Low coverage means money left on the table :: Low coverage means you're leaving savings on the table.
+- R: Low utilization means you over bought :: Low utilization means you bought too much.
+> Always report both.
+# big | Break even utilization = 1 minus the discount | 30% off breaks even at 70% used. 60% off breaks even at 40% used.
+> Here's the rule. With a discount d, you pay one minus d of the on demand price for every committed hour, used or not. So the commitment wins when you use more than one minus d of it.
+> A thirty percent discount breaks even at seventy percent utilization. A sixty percent discount breaks even at only forty percent. That's why deep discounts are attractive, and why the term length matters so much.
+# flow | Layer your coverage
+- Commitment / the steady floor :: Mature teams layer it. A flexible commitment covers the steady floor.
+- Spot / interruption tolerant work :: Spot takes work that can be interrupted.
+- On demand / the spiky top :: And on demand handles the spiky top.
+> Commit to the floor, not the average.
+# check | A commitment gives a 40 percent discount. What utilization do you need to break even?
+o 40 percent
+* 60 percent
+o 80 percent
+o 100 percent
+> Quick check. A commitment gives a forty percent discount. What utilization do you need to break even?
+! Sixty percent. One minus point four is point six.
+# recap
+- Savings Plans, Reserved Instances and Spot :: To recap. On AWS you have Savings Plans, Reserved Instances and Spot.
+- Report coverage and utilization together :: Report coverage and utilization together.
+- Break even = 1 minus the discount :: Break even utilization is one minus the discount.
+- Commit to the floor, not the average :: And commit to the floor, not the average.
