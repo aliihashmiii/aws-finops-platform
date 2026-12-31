@@ -1,5 +1,6 @@
 {
-  "last_updated": "2026-11-12T03:59:56.479649+00:00",
+  "billing_period": "2026-11",
+  "last_updated": "2026-12-01T00:00:00+00:00",
   "mode": "demo",
   "settings": {
     "alert_threshold": 80,

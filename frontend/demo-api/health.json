@@ -1,15 +1,17 @@
 {
+  "billing_period": "2026-11",
   "capabilities": {
     "ai_finops": true,
     "aws": true,
     "demo_mode": true,
+    "focus_export": true,
     "kubernetes": true,
     "live_mode": false
   },
-  "last_updated": "2026-11-12T03:59:56.477339+00:00",
+  "last_updated": "2026-12-01T00:00:00+00:00",
   "mode": "demo",
   "service": "cloud-finops-control-plane",
   "status": "ok",
-  "version": "2.0.0",
+  "version": "2.2.0",
   "warnings": []
 }

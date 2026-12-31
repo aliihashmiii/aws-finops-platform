@@ -1,33 +1,44 @@
 {
-  "last_updated": "2026-11-12T03:59:56.481050+00:00",
+  "billing_period": "2026-11",
+  "last_updated": "2026-12-01T00:00:00+00:00",
   "metrics": [
     {
       "denominator_count": 469000,
       "metric": "Cost per AI request",
-      "numerator_cost": 5510.0,
+      "numerator_cost": 4176.26,
       "unit": "USD/request",
-      "value": 0.0117
+      "value": 0.0089
     },
     {
-      "denominator_count": 54118,
-      "metric": "Cost per support ticket",
-      "numerator_cost": 1840,
-      "unit": "USD/ticket",
-      "value": 0.034
+      "application": "Customer Support",
+      "denominator_count": 41000,
+      "metric": "Cost per ticket resolved",
+      "numerator_cost": 1787.0,
+      "unit": "USD/ticket resolved",
+      "value": 0.0436
     },
     {
-      "denominator_count": 83889,
+      "application": "Search",
+      "denominator_count": 52000,
+      "metric": "Cost per search session",
+      "numerator_cost": 884.64,
+      "unit": "USD/search session",
+      "value": 0.017
+    },
+    {
+      "application": "Document Processing",
+      "denominator_count": 62000,
       "metric": "Cost per document processed",
-      "numerator_cost": 1510,
-      "unit": "USD/document",
-      "value": 0.018
+      "numerator_cost": 1142.19,
+      "unit": "USD/document processed",
+      "value": 0.0184
     },
     {
       "denominator_count": 469000,
       "metric": "Cost per 1,000 API requests",
-      "numerator_cost": 5510.0,
+      "numerator_cost": 4176.26,
       "unit": "USD/1K requests",
-      "value": 11.75
+      "value": 8.9
     }
   ],
   "mode": "demo",

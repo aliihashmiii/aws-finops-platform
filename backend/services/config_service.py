@@ -8,6 +8,7 @@ from threading import Lock
 from typing import Any, Dict
 
 import os
+import re
 
 import yaml
 
@@ -16,17 +17,20 @@ ROOT = Path(__file__).resolve().parents[2]
 CONFIG_PATH = ROOT / "config.yaml"
 
 DEFAULTS: Dict[str, Any] = {
-    "analysis": {"idle_cpu_threshold": 5.0, "idle_days": 7, "old_snapshot_days": 90},
+    "application": {"mode": "demo", "region": "us-east-1"},
+    "analysis": {"idle_cpu_threshold": 5.0, "idle_days": 7, "old_snapshot_days": 90, "schedule_hours_per_week": 60},
     "governance": {"required_tags": ["Environment", "Team", "CostCenter"]},
-    "forecast": {"horizon_months": 6, "growth_rate": 0.05},
+    "forecast": {"horizon_months": 6, "growth_rate": 0.05, "savings_adoption": 0.6, "ramp_months": 3},
     "kubernetes": {
         "cpu_efficiency_threshold": 0.40,
         "memory_efficiency_threshold": 0.50,
         "node_utilization_threshold": 0.30,
         "safety_margin": 0.20,
+        "consolidation_headroom": 0.25,
     },
-    "ai_finops": {"monthly_budget": 5000.0, "alert_threshold": 80.0, "high_cost_request": 0.10},
-    "application": {"mode": "demo", "region": "us-east-1"},
+    "ai_finops": {"monthly_budget": 5000.0, "alert_threshold": 80.0, "high_cost_request": 0.10, "target_cache_hit_rate": 0.35, "max_input_tokens_per_request": 8000, "anomaly_threshold": 25.0},
+    "optimization": {"savings_plan_discount": 0.27, "target_baseline_coverage": 0.90},
+    "budgets": {"total": 70000.0},
 }
 
 
@@ -44,6 +48,7 @@ class ConfigService:
     def __init__(self, path: Path = CONFIG_PATH) -> None:
         self.path = path
         self._lock = Lock()
+        self._dirty: set[tuple[str, str]] = set()
         self._values = self._load()
 
     def _load(self) -> Dict[str, Any]:
@@ -76,12 +81,44 @@ class ConfigService:
             for section, values in patch.items():
                 if isinstance(values, dict):
                     self._values.setdefault(section, {}).update(values)
+                    self._dirty.update((section, key) for key in values)
             return deepcopy(self._values)
 
     def save(self) -> None:
+        """Write only the changed scalar settings back to config.yaml.
+
+        Editing lines in place keeps the file's comments and ordering, and keeps runtime
+        overrides such as FINOPS_MODE out of the file.
+        """
         with self._lock:
-            serializable = {k: v for k, v in self._values.items() if not k.startswith("_")}
-            self.path.write_text(yaml.safe_dump(serializable, sort_keys=False))
+            lines = self.path.read_text().splitlines()
+            for section, key in sorted(self._dirty):
+                value = self._values.get(section, {}).get(key)
+                if not self._replace_line(lines, section, key, value):
+                    lines = self._append_key(lines, section, key, value)
+            self.path.write_text("\n".join(lines) + "\n")
+            self._dirty.clear()
+
+    @staticmethod
+    def _replace_line(lines: list[str], section: str, key: str, value: Any) -> bool:
+        in_section = False
+        for i, line in enumerate(lines):
+            if re.match(r"^[A-Za-z_][\w-]*:", line):
+                in_section = line.split(":", 1)[0] == section
+                continue
+            match = re.match(rf"^(\s+{re.escape(key)}:\s*)([^#]*?)(\s*#.*)?$", line)
+            if in_section and match:
+                lines[i] = f"{match.group(1)}{yaml.safe_dump(value, default_flow_style=True).strip().removesuffix('...').strip()}{match.group(3) or ''}"
+                return True
+        return False
+
+    @staticmethod
+    def _append_key(lines: list[str], section: str, key: str, value: Any) -> list[str]:
+        rendered = yaml.safe_dump(value, default_flow_style=True).strip().removesuffix("...").strip()
+        for i, line in enumerate(lines):
+            if line.split(":", 1)[0] == section and re.match(r"^[A-Za-z_][\w-]*:", line):
+                return [*lines[: i + 1], f"  {key}: {rendered}", *lines[i + 1 :]]
+        return [*lines, f"{section}:", f"  {key}: {rendered}"]
 
     @property
     def load_error(self) -> str | None:

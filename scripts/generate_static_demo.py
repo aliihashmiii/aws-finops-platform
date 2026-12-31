@@ -12,8 +12,23 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from backend.services.finops_service import FinOpsService
+from finops.models.findings import total_savings
 
 OUTS = [ROOT / "frontend" / "demo-api", ROOT / "docs" / "demo-api"]
+
+
+def _period_close(period: str | None) -> str:
+    year, month = (int(x) for x in (period or "2000-01").split("-"))
+    year, month = (year + 1, 1) if month == 12 else (year, month + 1)
+    return f"{year:04d}-{month:02d}-01T00:00:00+00:00"
+
+
+def _freeze(value, stamp: str):
+    if isinstance(value, dict):
+        return {k: (stamp if k == "last_updated" else _freeze(v, stamp)) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_freeze(v, stamp) for v in value]
+    return value
 
 
 def main() -> None:
@@ -28,7 +43,7 @@ def main() -> None:
         "cost-history": service.cost_history(),
         "waste": service.waste(),
         "recommendations": service.recommendations(),
-        "recommendations-aws": {**service._envelope(), "total_potential_savings": sum(x["estimated_monthly_savings"] for x in service._aws_findings()), "recommendations": service._aws_findings()},
+        "recommendations-aws": {**service._envelope(), "total_potential_savings": total_savings(service._aws_findings()), "recommendations": service._aws_findings()},
         "forecast": service.forecast(),
         "governance": service.governance(),
         "settings": service.settings(),
@@ -47,7 +62,11 @@ def main() -> None:
         "ai-recommendations": service.ai_recommendations(),
         "ai-anomalies": service.ai_anomalies(),
         "ai-unit-economics": service.ai_unit_economics(),
+        "focus": service.focus(),
     }
+    # Fixtures must be byte-for-byte reproducible so CI can check they are current.
+    stamp = _period_close(service.data.get("billing_period"))
+    payloads = {name: _freeze(payload, stamp) for name, payload in payloads.items()}
     for output in OUTS:
         for name, payload in payloads.items():
             (output / f"{name}.json").write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
