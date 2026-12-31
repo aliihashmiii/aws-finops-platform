@@ -1,0 +1,12 @@
+{
+ "transcript": [
+  "Welcome to A I S six oh one, lesson four, the last exam domain, worth twenty four percent. You don't run a marathon after one good jog. You check your fitness, train, and add distance step by step. Scaling AI works the same way.",
+  "The exam asks you to assess readiness across people, process, technology and governance. AWS's Cloud Adoption Framework organizes this into six perspectives. Business and People, Governance and Platform, Security and Operations. AWS also publishes a version of the framework specifically for AI, machine learning and generative AI.",
+  "Before you promise an AI outcome, check the data foundations. Quality, availability, access and governance. Most failed pilots fail on data, not on the model.",
+  "Build an AI center of excellence, with members from across the business. Train people for the new way of working. Communicate what changes for each role. Adoption is a people problem first.",
+  "Prove value in one process. Harden it, with security, cost controls and monitoring. Then expand, step by step. Track the unit metric at every step. If cost per outcome rises as you scale, stop and fix it before you go further.",
+  "Here's a quick check. Pause the video if you need more time. Marketing. The six are Business, People, Governance, Platform, Security and Operations.",
+  "To recap. Assess readiness with the six CAF perspectives. Data foundations decide most pilots. A center of excellence and training lead the change. Prove, harden, expand, and watch unit cost all the way."
+ ],
+ "seconds": 111.2
+}

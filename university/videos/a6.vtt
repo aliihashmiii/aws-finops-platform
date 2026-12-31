@@ -1,0 +1,113 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.731
+Welcome to A I F four oh one, lesson six.
+
+2
+00:00:03.011 --> 00:00:08.237
+Good parents give a teenager a prepaid card, not a blank check and not a locked
+
+3
+00:00:08.237 --> 00:00:13.529
+wallet. AI governance in FinOps works the same way. Keep experimenting cheap and
+
+4
+00:00:13.529 --> 00:00:16.109
+fast, and stop runaway production cost.
+
+5
+00:00:16.939 --> 00:00:20.331
+Spend caps or quotas per key in sandbox and development.
+
+6
+00:00:20.611 --> 00:00:25.504
+An approved model list, with a small model as the default, and a light review to use
+
+7
+00:00:25.504 --> 00:00:27.310
+a frontier model in production.
+
+8
+00:00:27.590 --> 00:00:32.902
+Required metadata on every request, like application, team and environment, through
+
+9
+00:00:32.902 --> 00:00:33.670
+the gateway.
+
+10
+00:00:33.950 --> 00:00:38.847
+A cost estimate in the design review for any feature that calls a model on every
+
+11
+00:00:38.847 --> 00:00:39.582
+user action.
+
+12
+00:00:40.412 --> 00:00:45.196
+Following the central enablement principle, the central team owns provider contracts
+
+13
+00:00:45.196 --> 00:00:46.961
+and committed spend agreements,
+
+14
+00:00:47.241 --> 00:00:50.399
+provisioned capacity purchases, and the gateway itself.
+
+15
+00:00:50.679 --> 00:00:53.964
+Product teams own prompt design and caching decisions,
+
+16
+00:00:54.244 --> 00:00:58.476
+and model choice within the approved list, with their unit metric on a dashboard
+
+17
+00:00:58.476 --> 00:00:59.428
+they check weekly.
+
+18
+00:01:00.258 --> 00:01:04.887
+Run a weekly AI cost review per product for the first months after launch.
+
+19
+00:01:05.167 --> 00:01:08.773
+Once unit cost is stable, move to the normal monthly rhythm.
+
+20
+00:01:09.603 --> 00:01:12.504
+Here's a quick check. Pause the video if you need more time.
+
+21
+00:01:15.784 --> 00:01:20.758
+The central team. Commitments are a rate decision, and rate is best centralized for
+
+22
+00:01:20.758 --> 00:01:21.117
+scale.
+
+23
+00:01:21.947 --> 00:01:26.022
+To recap. Use caps in dev and an approved model list in production.
+
+24
+00:01:26.302 --> 00:01:28.606
+Require metadata on every request.
+
+25
+00:01:28.886 --> 00:01:33.601
+Centralize contracts and capacity, leave prompts and model choice to teams.
+
+26
+00:01:33.881 --> 00:01:36.334
+Review weekly after launch, then monthly.
+
+27
+00:01:37.164 --> 00:01:41.775
+That's the video. Next, read the lesson and take the quiz. You've reached the end of
+
+28
+00:01:41.775 --> 00:01:42.433
+this course.

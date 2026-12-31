@@ -1,0 +1,29 @@
+# title | One line of usage, four different prices
+> Welcome to Fin two oh one, lesson one. This is where reports go right or wrong.
+> Think of a flight. There's the price on the website, the price after your company's travel deal, what hit your card today, and the true cost per trip once you spread a yearly pass across all your flights. Four numbers for one seat. Cloud billing works exactly like that.
+# points | The four cost columns in FOCUS
+- ListCost: the public price :: List cost is the public price times the quantity, before any discount. Use it to show how much your discounts are worth.
+- ContractedCost: after negotiated rates :: Contracted cost is the price after negotiated rates, before commitment discounts. Use it to measure a contract.
+- BilledCost: what the invoice says :: Billed cost is what's invoiced in that period. Use it to reconcile and pay the bill.
+- EffectiveCost: the true, spread out cost :: Effective cost is the amortized cost after every discount, with upfront fees spread across the usage they cover. Use it for showback, chargeback, unit economics and trends.
+# compare | The amortization trap | Billed cost | Effective cost
+> Here's the classic mistake. A team buys a one year commitment, all paid upfront, for one hundred and twenty thousand dollars in January.
+- L: January shows a huge spike :: In billed cost, January shows a giant spike.
+- L: The rest of the year looks free :: And the covered usage looks free for the rest of the year.
+- R: About ten thousand dollars every month :: In effective cost, each month carries about ten thousand dollars.
+- R: Charged to the resources that used it :: And it lands on the resources that actually used the commitment.
+> If you charge teams on billed cost, the team that happened to own the purchase looks reckless, and everyone else looks efficient. Charge on effective cost.
+# big | Unused commitment is real waste | and it belongs to the central rate team
+> Commitment hours that nothing used still cost money. FOCUS marks used and unused commitment, and the unused part belongs to the central rate owner, not to a random product team.
+# check | Which column should you use to charge teams for their usage?
+o ListCost
+o BilledCost
+* EffectiveCost
+o ContractedCost
+> Quick check. Which column should you use for chargeback?
+! Effective cost. It spreads upfront fees fairly over the usage they cover.
+# recap
+- Four costs: list, contracted, billed, effective :: To recap. There are four costs: list, contracted, billed and effective.
+- Billed for the invoice, effective for analysis :: Billed cost is for the invoice. Effective cost is for analysis and chargeback.
+- Upfront purchases distort billed cost :: Upfront purchases distort billed cost.
+- Unused commitment is central waste :: And unused commitment is waste that belongs to the central team.

@@ -1,0 +1,12 @@
+{
+ "transcript": [
+  "Welcome to Eco five oh one, lesson one. Before a diet, you step on the scale. Without that first number, you can never prove the diet worked. AI business cases fail for the same reason: nobody measured the before.",
+  "Before launch, record the current cost per unit, like handling cost per ticket, plus volume, quality and cycle time. The AWS AI Business Strategist exam guide says this directly: establish baseline metrics before you implement AI.",
+  "Return on investment is total benefit minus total cost, divided by total cost. Payback period is the upfront investment divided by the monthly net benefit. Use the same time horizon for benefit and cost, usually twelve to thirty six months. And include the running costs: inference, infrastructure, evaluation, monitoring, and the people who maintain it.",
+  "A support assistant costs sixty thousand dollars to build, and eight thousand dollars a month to run. It cuts handling cost from four dollars to three ten per ticket, on twenty thousand tickets a month. That saves eighteen thousand dollars a month. Net benefit is ten thousand a month, so payback is six months. Over twenty four months, benefit is four hundred and thirty two thousand, cost is two hundred and fifty two thousand, and ROI is about seventy one percent.",
+  "Tangible benefits are measurable in money, like lower handling cost, revenue from better conversion, or hiring you avoided. Intangible benefits are real but hard to price, like customer satisfaction, employee experience and faster decisions. Put tangible benefits in the ROI. List intangible ones next to it with the KPI you'll track, instead of inventing a dollar value.",
+  "Here's a quick check. Pause the video if you need more time. Five months. A hundred thousand divided by twenty thousand.",
+  "To recap. Measure the baseline before launch. Compute ROI and payback over the same horizon. Include running costs and people. Tangible benefits go in the ROI, intangible ones beside it with a KPI."
+ ],
+ "seconds": 143.0
+}

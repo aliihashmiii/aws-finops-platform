@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.645
+Welcome to Green three five one, lesson two.
+
+2
+00:00:02.925 --> 00:00:08.542
+You can cut a car's emissions three ways: drive less, drive a cleaner car, and avoid
+
+3
+00:00:08.542 --> 00:00:12.888
+rush hour traffic. Cloud and AI carbon has the same three levers.
+
+4
+00:00:13.718 --> 00:00:19.153
+Use less. Every usage lever from Fin three oh one, removing waste, scheduling and
+
+5
+00:00:19.153 --> 00:00:21.099
+rightsizing, cuts carbon too.
+
+6
+00:00:21.379 --> 00:00:27.146
+Choose where. Grid carbon intensity varies widely by region. If data residency and
+
+7
+00:00:27.146 --> 00:00:31.577
+latency allow, a lower carbon region can cut emissions sharply.
+
+8
+00:00:31.857 --> 00:00:36.922
+Choose when. The grid gets cleaner and dirtier through the day. Batch jobs that can
+
+9
+00:00:36.922 --> 00:00:41.073
+wait can run in cleaner hours. That's called carbon aware computing.
+
+10
+00:00:41.353 --> 00:00:46.874
+Choose efficient hardware. Newer chips and ARM processors often do more work per
+
+11
+00:00:46.874 --> 00:00:47.219
+watt.
+
+12
+00:00:48.049 --> 00:00:53.403
+To measure software, not just servers, the Green Software Foundation created the
+
+13
+00:00:53.403 --> 00:00:57.820
+Software Carbon Intensity specification. It's now an ISO standard.
+
+14
+00:00:58.100 --> 00:01:03.772
+E is the energy used. I is the carbon intensity of that energy. M is the embodied
+
+15
+00:01:03.772 --> 00:01:09.654
+emissions of the hardware you used. And R is a functional unit, like per user or per
+
+16
+00:01:09.654 --> 00:01:10.495
+transaction.
+
+17
+00:01:10.775 --> 00:01:15.937
+Just like a FinOps unit metric, it rewards efficiency instead of punishing growth.
+
+18
+00:01:16.767 --> 00:01:22.426
+AI is energy hungry, and inference runs every time a user asks something. The cost
+
+19
+00:01:22.426 --> 00:01:27.050
+levers are carbon levers too. Route simple tasks to smaller models.
+
+20
+00:01:27.330 --> 00:01:30.530
+Trim context, and cache repeated prompt prefixes.
+
+21
+00:01:30.810 --> 00:01:32.282
+Batch work that can wait.
+
+22
+00:01:32.562 --> 00:01:34.439
+And stop runaway agent loops.
+
+23
+00:01:34.719 --> 00:01:39.754
+Training is a one off burst. Inference is a running emission that grows with users.
+
+24
+00:01:40.584 --> 00:01:45.559
+Here's a line for leadership. Our AI emissions per resolved ticket fell forty
+
+25
+00:01:45.559 --> 00:01:50.470
+percent while volume doubled. A carbon rate per outcome, beside the cost per
+
+26
+00:01:50.470 --> 00:01:54.088
+outcome, is the honest way to report sustainable growth.
+
+27
+00:01:54.918 --> 00:01:57.819
+Here's a quick check. Pause the video if you need more time.
+
+28
+00:02:01.099 --> 00:02:05.625
+Shift it to cleaner grid hours. That's time shifting, the heart of carbon aware
+
+29
+00:02:05.625 --> 00:02:06.198
+computing.
+
+30
+00:02:07.028 --> 00:02:11.295
+To recap. Use less, choose where, choose when, and choose efficient hardware.
+
+31
+00:02:11.575 --> 00:02:14.049
+SCI is a carbon rate per functional unit.
+
+32
+00:02:14.329 --> 00:02:16.697
+AI cost levers are carbon levers too.
+
+33
+00:02:16.977 --> 00:02:20.177
+Report carbon per outcome next to cost per outcome.
+
+34
+00:02:21.007 --> 00:02:25.618
+That's the video. Next, read the lesson and take the quiz. You've reached the end of
+
+35
+00:02:25.618 --> 00:02:26.277
+this course.

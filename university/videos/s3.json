@@ -1,0 +1,12 @@
+{
+ "transcript": [
+  "Welcome to A I S six oh one, lesson three. Domain three is worth twenty four percent. Cars have brakes so they can go fast safely. Governance is the brakes for AI. Done well, it lets a company move faster, not slower.",
+  "AWS describes responsible AI through core dimensions. Fairness and explainability, privacy and security, and safety, controllability, and veracity and robustness, governance and transparency. The exam asks you to apply these when they trade off. For example, choosing a slightly less accurate but more explainable model for credit decisions.",
+  "A clear owner for every AI system, and an approval path before production. Risk classification. Higher risk uses like hiring, lending and health get stricter review. Regulatory awareness. Laws like the EU AI Act classify systems by risk and set obligations by class. Human oversight. Know when a person must review or approve an AI output.",
+  "The shared responsibility model applies to AI too. AWS secures the underlying infrastructure and services. You're responsible for your data, access, configuration, and how you use the outputs. Amazon Bedrock Guardrails can filter harmful content, block denied topics, redact sensitive information and check answers against sources. You configure them.",
+  "Data leakage and prompt injection. Inaccurate outputs and bias. Intellectual property exposure and vendor concentration. And runaway cost. As a FinOps practitioner, you add this one to every risk register.",
+  "Here's a quick check. Pause the video if you need more time. The customer. AWS secures the infrastructure. You own your data, access, configuration and use of outputs.",
+  "To recap. Know the responsible AI dimensions and apply them when they trade off. Govern with owners, risk classes, regulatory awareness and human oversight. Shared responsibility applies to AI. And runaway cost belongs on every AI risk register."
+ ],
+ "seconds": 140.7
+}

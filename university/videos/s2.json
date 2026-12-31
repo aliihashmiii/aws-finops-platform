@@ -1,0 +1,13 @@
+{
+ "transcript": [
+  "Welcome to A I S six oh one, lesson two. Domain two is the biggest on the exam, at twenty eight percent. A smart investor doesn't buy every stock. They pick a few, track them, and sell the losers early. AI use cases deserve the same discipline.",
+  "Align AI with business objectives. Measure the value. Use AI for competitive advantage.",
+  "Score each candidate on business value, feasibility, meaning data, skills and integration, risk, and strategic fit. The exam guide also names sustainability. Start with high value, high feasibility cases. Later, use the same scores to decide whether to scale, pause or stop. The exam expects you to make that call.",
+  "Track tangible KPIs, like cost reduction, and revenue growth. And intangible ones, like customer satisfaction, and employee experience. Set a baseline before launch, and calculate ROI with every cost included, as you learned in Eco five oh one.",
+  "Efficiency gains are valuable, but competitors can copy them. Unique data, a better customer experience or a new business model are hard to copy. That's real advantage.",
+  "Know the pricing shapes. Consumption based, per token or request. Capacity based, like provisioned throughput or instances. And seat based. Also know that AWS Pricing Calculator and Cost Explorer support planning, Savings Plans reduce rates, and AWS Marketplace supports buy and partner choices.",
+  "Here's a quick check. Pause the video if you need more time. Pause scaling and fix the unit cost first. Scale, pause or stop is a decision the exam expects you to make with data.",
+  "To recap. Prioritize on value, feasibility, risk and fit. Set a baseline, track KPIs and compute a full ROI. Hard to copy advantage beats easy efficiency. Know consumption, capacity and seat pricing."
+ ],
+ "seconds": 135.3
+}

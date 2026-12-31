@@ -1,0 +1,12 @@
+{
+ "transcript": [
+  "Welcome to Eco five oh one, lesson three. When cars got more fuel efficient, people didn't use less fuel. They drove more and moved further from work. AI is doing the same thing right now.",
+  "The price per unit of model capability has fallen fast, thanks to better models, better hardware and competition. But total AI spend keeps rising, because cheaper calls make new uses worth building, reasoning models use far more tokens per task, and agents chain many calls together. Economists call this the Jevons paradox. Efficiency gains increase total consumption.",
+  "Don't promise that next year's AI budget will shrink. Promise that cost per outcome will fall. Expect inference to dominate. Training is a project. Inference is a running cost that grows with users. Re evaluate model choice every quarter. Today's cheapest good model may be beaten next quarter. Commit to spend with a provider or platform, and keep the model choice flexible.",
+  "The FinOps Foundation draws a line here. AI FinOps manages AI cost and usage. AI Economics asks the wider question of what AI is worth. The Foundation calls it a shared executive job, and the Tokenomics Foundation, a sister project under the Linux Foundation, builds open methods for it. FinOps supplies the cost side of that answer.",
+  "Here's a line for leadership. Our AI bill will grow as the product grows. What we control is the cost of each resolved ticket, and that's down thirty five percent since March.",
+  "Here's a quick check. Pause the video if you need more time. It often rises. Cheaper calls make new uses worth building. That's the Jevons paradox.",
+  "To recap. Unit prices fall while total spend rises. Promise a lower cost per outcome, not a smaller budget. Inference is the running cost to plan for. FinOps supplies the cost side of AI Economics."
+ ],
+ "seconds": 128.0
+}

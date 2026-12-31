@@ -1,0 +1,28 @@
+# title | A five step method for any cost problem
+> Welcome to the Master Studio, M S T seven oh one, lesson one.
+> A good doctor doesn't jump to a prescription. They ask questions, run tests, find the cause, weigh treatments, then recommend one. You'll work every FinOps case the same way.
+# flow | The five steps
+- Frame / what decision, who, by when :: Frame. What decision is needed, by whom, and by when.
+- Measure / spend, unit metric, trend :: Measure. Current spend, the unit metric and the trend, using the right cost column.
+- Diagnose / volume, mix, rate or efficiency :: Diagnose. Which driver moved: volume, mix, rate or efficiency.
+- Options / two or three, combined correctly :: Options. Two or three choices, with savings combined correctly, risk and effort.
+- Recommend / one choice, owner, date, proof :: Recommend. One choice, the owner, the date, and the metric that will prove it worked.
+# points | The four drivers to diagnose
+- Volume: more of the same :: Volume means more of the same thing, like more users.
+- Mix: a different blend :: Mix means a different blend, like more traffic on an expensive model.
+- Rate: a different price :: Rate means a different price, like a discount that expired.
+- Efficiency: more or less resource per unit :: Efficiency means more or less resource per unit, like a prompt that doubled in length.
+# big | One page, one chart | if it doesn't fit, you haven't finished diagnosing
+> Here's the rule. If your recommendation doesn't fit on one page with one chart, you haven't finished diagnosing.
+# check | Your AI bill rose because traffic moved to a more expensive model. Which driver moved?
+o Volume
+* Mix
+o Rate
+o Efficiency
+> Quick check. Your AI bill rose because traffic shifted to a more expensive model. Which driver moved?
+! Mix. The volume can be the same, but the blend got pricier.
+# recap
+- Frame, measure, diagnose, options, recommend :: To recap. Frame, measure, diagnose, options, recommend.
+- Diagnose volume, mix, rate or efficiency :: Diagnose volume, mix, rate or efficiency.
+- Recommend one choice with an owner and a date :: Recommend one choice with an owner, a date and a proof metric.
+- One page, one chart :: One page, one chart.

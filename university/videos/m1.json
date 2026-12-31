@@ -1,0 +1,11 @@
+{
+ "transcript": [
+  "Welcome to the Master Studio, M S T seven oh one, lesson one. A good doctor doesn't jump to a prescription. They ask questions, run tests, find the cause, weigh treatments, then recommend one. You'll work every FinOps case the same way.",
+  "Frame. What decision is needed, by whom, and by when. Measure. Current spend, the unit metric and the trend, using the right cost column. Diagnose. Which driver moved: volume, mix, rate or efficiency. Options. Two or three choices, with savings combined correctly, risk and effort. Recommend. One choice, the owner, the date, and the metric that will prove it worked.",
+  "Volume means more of the same thing, like more users. Mix means a different blend, like more traffic on an expensive model. Rate means a different price, like a discount that expired. Efficiency means more or less resource per unit, like a prompt that doubled in length.",
+  "Here's the rule. If your recommendation doesn't fit on one page with one chart, you haven't finished diagnosing.",
+  "Here's a quick check. Pause the video if you need more time. Mix. The volume can be the same, but the blend got pricier.",
+  "To recap. Frame, measure, diagnose, options, recommend. Diagnose volume, mix, rate or efficiency. Recommend one choice with an owner, a date and a proof metric. One page, one chart."
+ ],
+ "seconds": 96.3
+}

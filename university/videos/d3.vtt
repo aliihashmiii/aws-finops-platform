@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.432
+Welcome to Fin two oh one, lesson three.
+
+2
+00:00:02.712 --> 00:00:07.469
+Splitting a restaurant bill sounds easy until someone ordered the lobster and
+
+3
+00:00:07.469 --> 00:00:12.659
+someone else only had water. Allocation is how you split the cloud bill fairly, in a
+
+4
+00:00:12.659 --> 00:00:14.019
+way finance will sign.
+
+5
+00:00:14.849 --> 00:00:20.141
+First, hierarchy. Accounts, subscriptions or projects map to owners. Simple and
+
+6
+00:00:20.141 --> 00:00:21.547
+complete, but coarse.
+
+7
+00:00:21.827 --> 00:00:26.717
+Second, tags or labels on each resource. Precise, but you'll never reach a hundred
+
+8
+00:00:26.717 --> 00:00:29.102
+percent, and some costs can't be tagged.
+
+9
+00:00:29.382 --> 00:00:34.828
+Third, rules for shared costs, like support plans, platform clusters, data transfer
+
+10
+00:00:34.828 --> 00:00:36.337
+or a shared AI gateway.
+
+11
+00:00:37.167 --> 00:00:38.660
+An even split is easy,
+
+12
+00:00:38.940 --> 00:00:40.540
+but it punishes small teams.
+
+13
+00:00:40.820 --> 00:00:42.527
+Fixed percentages are simple,
+
+14
+00:00:42.807 --> 00:00:44.257
+but they drift out of date.
+
+15
+00:00:44.537 --> 00:00:49.679
+A proportional split follows a driver, like CPU hours, requests or tokens.
+
+16
+00:00:49.959 --> 00:00:53.329
+That's usually the fairest, because it moves when behavior moves.
+
+17
+00:00:54.159 --> 00:00:59.059
+Unallocated cost is a number, not a failure. Report it as its own line, with a
+
+18
+00:00:59.059 --> 00:01:03.205
+target to shrink it. Never hide it by quietly spreading it around.
+
+19
+00:01:04.035 --> 00:01:05.997
+Showback reports cost to the owners.
+
+20
+00:01:06.277 --> 00:01:08.880
+Then you fix the data until people trust it.
+
+21
+00:01:09.160 --> 00:01:13.064
+Only then do you charge back, moving money between internal budgets.
+
+22
+00:01:13.344 --> 00:01:18.016
+Charging back on data people don't trust creates arguments, not accountability.
+
+23
+00:01:18.846 --> 00:01:21.747
+Here's a quick check. Pause the video if you need more time.
+
+24
+00:01:25.027 --> 00:01:30.793
+Proportional to a driver, like tokens or CPU hours, because it changes when behavior
+
+25
+00:01:30.793 --> 00:01:31.342
+changes.
+
+26
+00:01:32.172 --> 00:01:36.631
+To recap. Allocation uses hierarchy, tags and shared cost rules.
+
+27
+00:01:36.911 --> 00:01:39.343
+A proportional split is usually fairest.
+
+28
+00:01:39.623 --> 00:01:41.671
+Show unallocated cost honestly.
+
+29
+00:01:41.951 --> 00:01:43.935
+And do showback before chargeback.
+
+30
+00:01:44.765 --> 00:01:49.375
+That's the video. Next, read the lesson and take the quiz. You've reached the end of
+
+31
+00:01:49.375 --> 00:01:50.034
+this course.

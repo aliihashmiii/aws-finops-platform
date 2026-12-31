@@ -1,0 +1,31 @@
+# title | A loop you run forever, not a ladder you climb once
+> Welcome to FIN 101, lesson three.
+> Getting fit isn't one workout. You check your weight, change your habits, and keep the routine going, again and again. FinOps has the same shape, and it has a maturity model that people often misread.
+# flow | Inform, Optimize, Operate
+- Inform / see what you spend, on what, and who owns it :: Inform is visibility and allocation. You learn what you spend, on what, and who owns it.
+- Optimize / act on usage and rate :: Optimize is finding savings and acting on them, in usage and in rate.
+- Operate / processes, governance and culture :: Operate builds the processes, governance and culture that keep it all running.
+> These phases are a loop, not a one time sequence. You go round and round.
+# big | Different scopes can sit in different phases | at the same time
+> Here's the subtle part. Your public cloud practice might be in Operate, while your AI spending is still in Inform. That's normal.
+# flow | Crawl, Walk, Run
+- Crawl / manual, partial, reactive :: The maturity model has three levels. Crawl is usually manual, partial and reactive.
+- Walk / repeatable, clear owners, some automation :: Walk is repeatable, with defined owners and some automation.
+- Run / automated, widely used, measured by KPIs :: Run is automated, widely adopted and measured against KPIs.
+# points | The trap
+- Maturity is rated per capability :: Maturity is rated per capability, not for the whole company.
+- You can be Run on allocation and Crawl on forecasting :: So a team can be Run on allocation and Crawl on forecasting at the same time.
+- Mature only where the value is :: And you only grow a capability as far as business value justifies.
+> Saying we should be Run everywhere is wrong. Run on a capability that barely matters is waste.
+# check | Which statement about Crawl, Walk, Run is true?
+o The whole organization gets one maturity level
+o Every capability should reach Run
+* Each capability is rated separately, and you mature where the value is
+o Crawl means you are failing
+> Quick check. Which statement about Crawl, Walk and Run is true?
+! Each capability is rated on its own, and you mature it only where the business value is.
+# recap
+- Inform, Optimize, Operate is a loop :: To recap. Inform, Optimize and Operate is a loop.
+- Scopes can be in different phases :: Different scopes can be in different phases.
+- Maturity is per capability :: Maturity is rated per capability.
+- Run everywhere is waste :: And Run everywhere is waste.

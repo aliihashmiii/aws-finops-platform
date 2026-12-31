@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.883
+Welcome to FIN 101, lesson two. Today is about people.
+
+2
+00:00:04.163 --> 00:00:09.371
+Think of a hospital. The surgeon, the nurse, the pharmacist and the billing office
+
+3
+00:00:09.371 --> 00:00:14.705
+all touch the same patient, and each one owns a different decision. FinOps works the
+
+4
+00:00:14.705 --> 00:00:18.008
+same way. The Framework calls these people personas.
+
+5
+00:00:18.838 --> 00:00:23.211
+Core personas are always involved in a FinOps practice. There are six.
+
+6
+00:00:23.491 --> 00:00:28.310
+The FinOps practitioner runs the practice. They build the reports, keep the rhythm
+
+7
+00:00:28.310 --> 00:00:30.190
+going and connect everyone else.
+
+8
+00:00:30.470 --> 00:00:35.419
+Engineering designs, builds and runs the workloads. They own the usage decisions.
+
+9
+00:00:35.699 --> 00:00:40.137
+Finance handles budgets, forecasts, the accounting treatment and chargeback.
+
+10
+00:00:40.417 --> 00:00:45.255
+Leadership sets strategy and targets, sponsors the practice and settles the hard
+
+11
+00:00:45.255 --> 00:00:45.921
+trade offs.
+
+12
+00:00:46.201 --> 00:00:49.977
+Procurement manages vendors, contracts and negotiated rates.
+
+13
+00:00:50.257 --> 00:00:55.020
+And product owns the product's value, its roadmap and the unit metrics customers
+
+14
+00:00:55.020 --> 00:00:55.675
+care about.
+
+15
+00:00:56.505 --> 00:01:00.239
+Allied personas support FinOps. Their work overlaps with it.
+
+16
+00:01:00.519 --> 00:01:03.804
+IT asset management tracks what you own and license.
+
+17
+00:01:04.084 --> 00:01:08.244
+IT financial management looks after the whole technology budget.
+
+18
+00:01:08.524 --> 00:01:12.343
+IT service management runs the service desk and processes.
+
+19
+00:01:12.623 --> 00:01:17.145
+And security and sustainability teams bring their own goals to every decision.
+
+20
+00:01:17.425 --> 00:01:22.289
+The Framework covers this overlap in a capability called Intersecting Disciplines.
+
+21
+00:01:23.119 --> 00:01:26.767
+A savings recommendation goes to someone who can't act on it.
+
+22
+00:01:27.047 --> 00:01:30.866
+A discount commitment is bought without checking engineering's roadmap.
+
+23
+00:01:31.146 --> 00:01:33.813
+A forecast is built without product's launch plan.
+
+24
+00:01:34.093 --> 00:01:37.762
+In each case the math was fine. The wrong person was in the room.
+
+25
+00:01:38.592 --> 00:01:43.245
+Here's the habit that fixes it. Whenever you design a process, write the owning
+
+26
+00:01:43.245 --> 00:01:45.248
+persona next to every single step.
+
+27
+00:01:46.078 --> 00:01:48.979
+Here's a quick check. Pause the video if you need more time.
+
+28
+00:01:52.259 --> 00:01:57.036
+Engineering. A commitment only pays off if the workload will still be there for the
+
+29
+00:01:57.036 --> 00:01:59.683
+whole term, and engineering knows the roadmap.
+
+30
+00:02:00.513 --> 00:02:03.756
+To recap. Six core personas are always involved.
+
+31
+00:02:04.036 --> 00:02:08.175
+Allied personas overlap with FinOps through Intersecting Disciplines.
+
+32
+00:02:08.455 --> 00:02:11.569
+Most failures come from the wrong owner, not the wrong math.
+
+33
+00:02:11.849 --> 00:02:13.812
+So name the persona for every step.
+
+34
+00:02:14.642 --> 00:02:19.764
+That's the video. Next, read the lesson and take the quiz. Up next: Phases and the
+
+35
+00:02:19.764 --> 00:02:20.701
+maturity model.

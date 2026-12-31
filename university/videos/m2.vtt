@@ -1,0 +1,101 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.627
+Welcome to the capstone, M S T seven oh one, lesson two.
+
+2
+00:00:03.907 --> 00:00:08.773
+A chef proves skill with a dish people can taste, not a list of recipes they've
+
+3
+00:00:08.773 --> 00:00:12.653
+read. Your capstone is a method other people can use and check.
+
+4
+00:00:13.483 --> 00:00:18.646
+One rule before anything else. Nothing in this capstone comes from any employer's
+
+5
+00:00:18.646 --> 00:00:23.745
+confidential material. Use public pricing, public frameworks and synthetic data.
+
+6
+00:00:24.575 --> 00:00:30.271
+Define three AI unit metrics for support, document processing and coding assistance,
+
+7
+00:00:30.271 --> 00:00:34.068
+with formulas that include fallback and non token costs.
+
+8
+00:00:34.348 --> 00:00:38.849
+Build a small, synthetic dataset in FOCUS shape that shows how to compute them.
+
+9
+00:00:39.129 --> 00:00:43.749
+Add the method to your aws finops platform repo as a new view or notebook, with
+
+10
+00:00:43.749 --> 00:00:44.100
+tests.
+
+11
+00:00:44.380 --> 00:00:49.642
+Write a fifteen hundred word article that explains the method and cites the FinOps
+
+12
+00:00:49.642 --> 00:00:52.529
+Foundation, FOCUS and provider pricing pages.
+
+13
+00:00:53.359 --> 00:00:55.983
+Every number can be recomputed from the dataset.
+
+14
+00:00:56.263 --> 00:00:59.570
+Stacked savings are combined by multiplying, not adding.
+
+15
+00:00:59.850 --> 00:01:04.031
+And someone who never met you can follow the README and get the same result.
+
+16
+00:01:04.861 --> 00:01:09.537
+When you finish, you'll have something few practitioners have. Public, checkable
+
+17
+00:01:09.537 --> 00:01:13.395
+proof that you can build an AI unit economics method from scratch.
+
+18
+00:01:14.225 --> 00:01:17.126
+Here's a quick check. Pause the video if you need more time.
+
+19
+00:01:20.406 --> 00:01:24.907
+Multiply what remains after each lever. Adding them overstates the saving.
+
+20
+00:01:25.737 --> 00:01:29.279
+To recap. Use public sources and synthetic data only.
+
+21
+00:01:29.559 --> 00:01:34.231
+Ship three unit metrics, a FOCUS dataset, code with tests, and an article.
+
+22
+00:01:34.511 --> 00:01:36.239
+Make everything recomputable.
+
+23
+00:01:36.519 --> 00:01:38.865
+And turn it into proof of mastery you can show.
+
+24
+00:01:39.695 --> 00:01:44.306
+That's the video. Next, read the lesson and take the quiz. You've reached the end of
+
+25
+00:01:44.306 --> 00:01:44.965
+this course.

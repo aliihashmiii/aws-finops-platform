@@ -1,0 +1,28 @@
+# title | Where the money in an AI product really goes
+> Welcome to A I F four oh one, lesson one. This is the course that makes you dangerous in AI cost conversations.
+> A taxi meter charges for distance and waiting time. An AI bill has its own meter, and it ticks in ways that surprise people.
+# big | 98 percent of FinOps teams now manage AI spend | up from 31 percent two years earlier, State of FinOps 2026
+> The FinOps Foundation cites the State of FinOps 2026. Ninety eight percent of respondents now manage AI spend, up from thirty one percent two years before. AI is core FinOps work now.
+# points | What drives the bill
+- Input tokens: prompt, history, retrieved documents :: Input tokens. The prompt, system instructions, conversation history and retrieved documents. Long contexts multiply this on every call.
+- Output tokens: usually priced several times higher :: Output tokens. What the model writes back. Most providers charge several times more for output, because the model generates it one token at a time.
+- Model choice: more than 10x price gaps :: Model choice. Price per million tokens can differ by more than ten times between a small model and a frontier model from the same provider.
+- Calls per task: agents make many calls :: Calls per task. Agents and chains make many calls to finish one job. Each call looks cheap, the task isn't.
+- Everything around the model :: And everything around the model. Embeddings, vector databases, guardrails, logging, evaluation, GPUs, and the people who run it.
+# flow | Three ways AI shows up on the bill
+- Direct API / billed by token :: Direct from a model provider, billed by the token.
+- Cloud platform / Bedrock, Azure OpenAI, Vertex AI :: Through a cloud platform like Amazon Bedrock, Azure OpenAI or Vertex AI, on your cloud invoice.
+- SaaS seats / AI built into tools :: And as seats or add ons inside SaaS tools.
+> You need all three for a complete picture. Token cost alone usually understates the real cost of an AI product, sometimes by a lot.
+# check | Which number tells the business the most?
+o Cost per token
+o Cost per call
+* Cost per completed task
+o Total monthly AI bill
+> Quick check. When someone shows you an AI cost slide, which number tells the business the most?
+! Cost per completed task. Tokens and calls are steps. The business pays for finished work.
+# recap
+- Input, output, model, calls, and everything around it :: To recap. AI cost is driven by input and output tokens, model choice, calls per task, and everything around the model.
+- Output tokens usually cost more :: Output tokens usually cost more than input.
+- Three billing routes: API, cloud platform, SaaS :: AI arrives through APIs, cloud platforms and SaaS seats.
+- Ask for cost per completed task :: Always ask for cost per completed task.

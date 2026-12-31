@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.309
+Welcome to A I F four oh one, lesson one. This is the course that makes you
+
+2
+00:00:05.309 --> 00:00:07.787
+dangerous in AI cost conversations.
+
+3
+00:00:08.067 --> 00:00:13.293
+A taxi meter charges for distance and waiting time. An AI bill has its own meter,
+
+4
+00:00:13.293 --> 00:00:16.003
+and it ticks in ways that surprise people.
+
+5
+00:00:16.833 --> 00:00:22.714
+The FinOps Foundation cites the State of FinOps 2026. Ninety eight percent of
+
+6
+00:00:22.714 --> 00:00:29.053
+respondents now manage AI spend, up from thirty one percent two years before. AI is
+
+7
+00:00:29.053 --> 00:00:30.657
+core FinOps work now.
+
+8
+00:00:31.487 --> 00:00:37.070
+Input tokens. The prompt, system instructions, conversation history and retrieved
+
+9
+00:00:37.070 --> 00:00:40.724
+documents. Long contexts multiply this on every call.
+
+10
+00:00:41.004 --> 00:00:46.255
+Output tokens. What the model writes back. Most providers charge several times more
+
+11
+00:00:46.255 --> 00:00:50.241
+for output, because the model generates it one token at a time.
+
+12
+00:00:50.521 --> 00:00:55.516
+Model choice. Price per million tokens can differ by more than ten times between a
+
+13
+00:00:55.516 --> 00:00:58.927
+small model and a frontier model from the same provider.
+
+14
+00:00:59.207 --> 00:01:04.853
+Calls per task. Agents and chains make many calls to finish one job. Each call looks
+
+15
+00:01:04.853 --> 00:01:06.332
+cheap, the task isn't.
+
+16
+00:01:06.612 --> 00:01:12.314
+And everything around the model. Embeddings, vector databases, guardrails, logging,
+
+17
+00:01:12.314 --> 00:01:15.337
+evaluation, GPUs, and the people who run it.
+
+18
+00:01:16.167 --> 00:01:19.026
+Direct from a model provider, billed by the token.
+
+19
+00:01:19.306 --> 00:01:25.152
+Through a cloud platform like Amazon Bedrock, Azure OpenAI or Vertex AI, on your
+
+20
+00:01:25.152 --> 00:01:26.175
+cloud invoice.
+
+21
+00:01:26.455 --> 00:01:29.165
+And as seats or add ons inside SaaS tools.
+
+22
+00:01:29.445 --> 00:01:35.070
+You need all three for a complete picture. Token cost alone usually understates the
+
+23
+00:01:35.070 --> 00:01:38.255
+real cost of an AI product, sometimes by a lot.
+
+24
+00:01:39.085 --> 00:01:41.987
+Here's a quick check. Pause the video if you need more time.
+
+25
+00:01:45.267 --> 00:01:50.619
+Cost per completed task. Tokens and calls are steps. The business pays for finished
+
+26
+00:01:50.619 --> 00:01:50.941
+work.
+
+27
+00:01:51.771 --> 00:01:57.259
+To recap. AI cost is driven by input and output tokens, model choice, calls per
+
+28
+00:01:57.259 --> 00:01:59.899
+task, and everything around the model.
+
+29
+00:02:00.179 --> 00:02:02.910
+Output tokens usually cost more than input.
+
+30
+00:02:03.190 --> 00:02:06.902
+AI arrives through APIs, cloud platforms and SaaS seats.
+
+31
+00:02:07.182 --> 00:02:09.529
+Always ask for cost per completed task.
+
+32
+00:02:10.359 --> 00:02:15.492
+That's the video. Next, read the lesson and take the quiz. Up next: Allocating
+
+33
+00:02:15.492 --> 00:02:16.545
+shared AI costs.

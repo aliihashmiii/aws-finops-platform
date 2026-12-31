@@ -1,0 +1,1953 @@
+{
+ "tracks": [
+  {
+   "id": "foundations",
+   "code": "FIN 101",
+   "title": "FinOps Foundations Refresh",
+   "level": "Foundation",
+   "color": "#2f6fed",
+   "maps": [
+    "FinOps Certified Practitioner"
+   ],
+   "summary": "A fast, exact refresh of the FinOps Framework as it stands in 2026: principles, personas, phases, domains, capabilities, scopes and maturity. You already passed FCP, so this is about sharp recall and using the language precisely.",
+   "lessons": [
+    {
+     "id": "f1",
+     "title": "What FinOps is, and what it is not",
+     "minutes": 12,
+     "objectives": [
+      "Define FinOps in the Foundation's own terms",
+      "Explain why FinOps is about value, not only cost cutting",
+      "Name the six principles from memory"
+     ],
+     "body": "\n<p>The FinOps Foundation describes FinOps as an operational framework and cultural practice that maximizes the business value of technology, enables timely data driven decision making, and creates financial accountability through collaboration between engineering, finance and business teams.</p>\n<p>Notice what is missing from that definition: the word \"savings\". FinOps is not a cost cutting program. A team that doubles its cloud bill while tripling revenue per customer is doing good FinOps. A team that cuts its bill by 30% and breaks a product launch is not.</p>\n<h3>The six principles</h3>\n<p>The principles are listed in no particular order and are meant to be practiced together:</p>\n<ol>\n<li><b>Teams need to collaborate.</b> Finance, technology, product and leaders work together at the speed and granularity each technology category needs.</li>\n<li><b>Business value drives technology decisions.</b> Unit economics and value based metrics show impact better than aggregate spend. Make conscious trade offs among cost, quality and speed.</li>\n<li><b>Everyone takes ownership for their technology usage.</b> Accountability is pushed to the edge. Engineers own cost from design through operations, and cost is a first class metric in the software lifecycle.</li>\n<li><b>FinOps data should be accessible, timely, and accurate.</b> Share cost data as soon as it exists, use fast feedback loops, and use FOCUS to normalize data across categories.</li>\n<li><b>FinOps should be enabled centrally.</b> A central function enables best practices in a shared accountability model. Rate, commitment and discount optimization are best centralized for economies of scale.</li>\n<li><b>Take advantage of the variable cost model of the cloud</b> and other technologies with similar consumption models. Prefer just in time planning and purchasing, and agile iterative planning over static long term plans.</li>\n</ol>\n<h3>The central versus edge split</h3>\n<p>Principles 3 and 5 look like they conflict, but they describe a deliberate split. Engineers own <i>usage</i> (how much, what size, how long). The central team owns <i>rate</i> (what price you pay through commitments, negotiation and discounts). Keep this split in your head: it explains most of how mature practices are organized, and exam questions love it.</p>\n<div class=\"callout\"><b>Practitioner lens.</b> When someone says \"FinOps saved us $2M\", ask two questions: compared to what baseline, and what did it do to the unit cost of the product? A savings number without a baseline or a unit metric is a receipt, not a result.</div>",
+     "terms": [
+      "FinOps",
+      "Unit economics",
+      "Shared accountability"
+     ],
+     "practice": "Write one sentence that explains FinOps to a CFO without using the word savings. Then write one for a platform engineer. Save both in your notes.",
+     "sources": [
+      [
+       "FinOps Principles, FinOps Foundation",
+       "https://www.finops.org/framework/principles/"
+      ],
+      [
+       "What is FinOps, FinOps Foundation",
+       "https://www.finops.org/introduction/what-is-finops/"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which principle says rate and commitment optimization should be handled by a central team?",
+       "options": [
+        "Everyone takes ownership for their technology usage",
+        "FinOps should be enabled centrally",
+        "Teams need to collaborate",
+        "Business value drives technology decisions"
+       ],
+       "answer": 1,
+       "why": "The central enablement principle states that rate, commitment and discount optimization are best centralized to use economies of scale, so engineers can focus on usage."
+      },
+      {
+       "q": "A team's cloud bill grew 40% while cost per active customer fell 20%. Under FinOps principles this is best described as:",
+       "options": [
+        "A FinOps failure, because spend grew",
+        "Neutral, because FinOps only tracks the total bill",
+        "A likely success, because value per unit improved",
+        "Impossible to judge without a budget"
+       ],
+       "answer": 2,
+       "why": "Business value drives technology decisions. Unit economics show impact better than aggregate spend."
+      },
+      {
+       "q": "Which standard do the principles name for normalizing data across technology categories?",
+       "options": [
+        "CUR 2.0",
+        "FOCUS",
+        "ISO 27001",
+        "TBM taxonomy"
+       ],
+       "answer": 1,
+       "why": "The data principle explicitly says to use FOCUS and other methods to improve normalization, accuracy and consistency across categories."
+      }
+     ]
+    },
+    {
+     "id": "f2",
+     "title": "Personas: who does FinOps",
+     "minutes": 10,
+     "objectives": [
+      "List the six core personas",
+      "List the allied personas",
+      "Match a decision to the persona who owns it"
+     ],
+     "body": "\n<p>The Framework separates people into <b>core personas</b>, who are always engaged in a FinOps practice, and <b>allied personas</b>, who support it.</p>\n<h3>Core personas</h3>\n<ul>\n<li><b>FinOps Practitioner:</b> runs the practice, builds reporting, drives cadence, connects the other personas.</li>\n<li><b>Engineering:</b> designs, builds and runs workloads. Owns usage decisions.</li>\n<li><b>Finance:</b> budgeting, forecasting, accounting treatment, chargeback.</li>\n<li><b>Leadership:</b> sets strategy and targets, sponsors the practice, resolves trade offs.</li>\n<li><b>Procurement:</b> vendor relationships, contracts, negotiated rates.</li>\n<li><b>Product:</b> owns the product's value, roadmap and the unit metrics that matter to customers.</li>\n</ul>\n<h3>Allied personas</h3>\n<p>ITAM (IT asset management), ITFM (IT financial management), ITSM (IT service management), Security and Sustainability. These disciplines overlap with FinOps. The Framework treats the overlap in the capability called <i>Intersecting Disciplines</i>.</p>\n<h3>Why it matters</h3>\n<p>Almost every FinOps failure is a persona failure: a recommendation that went to the wrong owner, a commitment bought without engineering's roadmap, a forecast built without product's launch plan. When you design any process, write the persona next to every step.</p>",
+     "terms": [
+      "Core persona",
+      "Allied persona",
+      "Intersecting Disciplines"
+     ],
+     "practice": "Take one decision you saw at work this month (for example, a commitment purchase or a rightsizing ticket). Write which persona owned it, which personas should have been consulted, and who actually was.",
+     "sources": [
+      [
+       "FinOps Personas, FinOps Foundation",
+       "https://www.finops.org/framework/personas/"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which of these is an allied persona, not a core persona?",
+       "options": [
+        "Procurement",
+        "Product",
+        "ITAM",
+        "Leadership"
+       ],
+       "answer": 2,
+       "why": "ITAM, ITFM, ITSM, Security and Sustainability are allied personas. Procurement, Product and Leadership are core."
+      },
+      {
+       "q": "A team wants to buy a three year commitment. Which two personas must be involved for it to be a sound decision?",
+       "options": [
+        "Security and ITSM",
+        "Engineering and the central FinOps or Procurement function",
+        "Product and Sustainability",
+        "Leadership only"
+       ],
+       "answer": 1,
+       "why": "Rate decisions are centralized, but the central team needs Engineering's usage roadmap to avoid committing to capacity that will not exist."
+      }
+     ]
+    },
+    {
+     "id": "f3",
+     "title": "Phases and the maturity model",
+     "minutes": 11,
+     "objectives": [
+      "Explain Inform, Optimize and Operate as a loop",
+      "Describe Crawl, Walk and Run",
+      "Avoid the common misreading of maturity"
+     ],
+     "body": "\n<h3>The phases</h3>\n<p><b>Inform</b> is visibility and allocation: knowing what you spend, on what, and who owns it. <b>Optimize</b> is finding and acting on opportunities in usage and rate. <b>Operate</b> is building the processes, governance and culture that keep it running.</p>\n<p>The phases are not a one time sequence. Organizations move through them continuously, and different scopes can sit in different phases at the same time. Your public cloud practice can be in Operate while your AI spend is still in Inform.</p>\n<h3>Crawl, Walk, Run</h3>\n<p>The maturity model rates each <i>capability</i>, not the whole organization. A team can be Run on allocation and Crawl on forecasting. The model encourages starting small and growing a capability only as far as business value justifies.</p>\n<div class=\"callout\"><b>Common trap.</b> \"We should be Run everywhere\" is wrong. Run maturity on a capability that barely matters to your business is waste. The Framework is explicit that you mature where the value is.</div>\n<h3>A quick self check</h3>\n<p>A Crawl capability is usually manual, partial and reactive. Walk is repeatable with defined owners and some automation. Run is automated, broadly adopted and measured against KPIs. Use that as a rough rule, and use the official capability pages for the specific measures.</p>",
+     "terms": [
+      "Inform",
+      "Optimize",
+      "Operate",
+      "Crawl, Walk, Run"
+     ],
+     "practice": "Rate yourself Crawl, Walk or Run on five capabilities for a workload you know well. Pick the single capability where moving up one level would create the most value, and write why.",
+     "sources": [
+      [
+       "FinOps Phases",
+       "https://www.finops.org/framework/phases/"
+      ],
+      [
+       "FinOps Maturity Model",
+       "https://www.finops.org/framework/maturity-model/"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does the FinOps maturity model rate?",
+       "options": [
+        "The whole organization with one score",
+        "Each capability separately",
+        "Only the central FinOps team",
+        "Each cloud provider"
+       ],
+       "answer": 1,
+       "why": "Maturity is assessed per capability, and organizations grow each one as far as value warrants."
+      },
+      {
+       "q": "Which statement about the phases is correct?",
+       "options": [
+        "They run once, in order",
+        "Each scope or capability can be in a different phase at the same time",
+        "Operate must finish before Inform starts again",
+        "Optimize is only for engineers"
+       ],
+       "answer": 1,
+       "why": "The phases are a continuous loop and different parts of the estate sit in different phases."
+      }
+     ]
+    },
+    {
+     "id": "f4",
+     "title": "Domains and capabilities, the 2026 map",
+     "minutes": 15,
+     "objectives": [
+      "Name the four domains",
+      "Place each capability in its domain",
+      "Know the capabilities that changed names recently"
+     ],
+     "body": "\n<p>Domains are the outcomes of a FinOps practice. Capabilities describe how to achieve them. Here is the current map from finops.org:</p>\n<table class=\"t\">\n<tr><th>Domain</th><th>Capabilities</th></tr>\n<tr><td><b>Understand Usage &amp; Cost</b></td><td>Data Ingestion, Allocation, Reporting &amp; Analytics, Anomaly Management</td></tr>\n<tr><td><b>Quantify Business Value</b></td><td>Planning &amp; Estimating, Forecasting, Budgeting, KPIs &amp; Benchmarking, Unit Economics</td></tr>\n<tr><td><b>Optimize Usage &amp; Cost</b></td><td>Architecting &amp; Workload Placement, Usage Optimization, Rate Optimization, Licensing &amp; SaaS, Sustainability</td></tr>\n<tr><td><b>Manage the FinOps Practice</b></td><td>Executive Strategy Alignment, FinOps Practice Operations, Governance, Policy &amp; Risk, FinOps Education &amp; Enablement, Invoicing &amp; Chargeback, FinOps Assessment, Automation, Tools &amp; Services, Intersecting Disciplines</td></tr>\n</table>\n<h3>How to remember it</h3>\n<p>Read the domains as a sentence: you <b>understand</b> spend, so you can <b>quantify</b> its value, so you can <b>optimize</b> it, inside a practice you <b>manage</b>. Capabilities that involve money moving between internal teams (Invoicing &amp; Chargeback) sit in Manage the Practice, not in Understand. That surprises people.</p>\n<h3>Watch the naming</h3>\n<p>The Framework is updated often. Older material uses names such as \"Cloud Policy &amp; Governance\", \"FinOps Tools &amp; Services\" or \"Workload Optimization\". Current pages use the names in the table. When you write or teach, use the current names and link the page, because the Framework is licensed CC BY 4.0 and requires attribution.</p>",
+     "terms": [
+      "Domain",
+      "Capability",
+      "Invoicing & Chargeback"
+     ],
+     "practice": "Without looking, write the four domains and as many capabilities as you can. Then check the table and count your misses. Repeat in three days.",
+     "sources": [
+      [
+       "FinOps Framework overview",
+       "https://www.finops.org/framework/"
+      ],
+      [
+       "FinOps Capabilities",
+       "https://www.finops.org/framework/capabilities/"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "In which domain does Unit Economics sit?",
+       "options": [
+        "Understand Usage & Cost",
+        "Quantify Business Value",
+        "Optimize Usage & Cost",
+        "Manage the FinOps Practice"
+       ],
+       "answer": 1,
+       "why": "Unit Economics is a Quantify Business Value capability, with Forecasting, Budgeting, Planning & Estimating and KPIs & Benchmarking."
+      },
+      {
+       "q": "Invoicing & Chargeback belongs to which domain?",
+       "options": [
+        "Understand Usage & Cost",
+        "Optimize Usage & Cost",
+        "Manage the FinOps Practice",
+        "Quantify Business Value"
+       ],
+       "answer": 2,
+       "why": "It sits in Manage the FinOps Practice in the current Framework."
+      },
+      {
+       "q": "Which capability is part of Optimize Usage & Cost?",
+       "options": [
+        "Anomaly Management",
+        "Licensing & SaaS",
+        "Data Ingestion",
+        "FinOps Assessment"
+       ],
+       "answer": 1,
+       "why": "Optimize Usage & Cost holds Architecting & Workload Placement, Usage Optimization, Rate Optimization, Licensing & SaaS and Sustainability."
+      }
+     ]
+    },
+    {
+     "id": "f5",
+     "title": "Scopes and technology categories",
+     "minutes": 12,
+     "objectives": [
+      "Define a FinOps Scope",
+      "List the technology categories",
+      "Use scopes to bring AI and SaaS into a practice"
+     ],
+     "body": "\n<p>A <b>FinOps Scope</b> is a defined segment of spending across technology categories, aligned to business constructs such as products, cost centers or environments, that guides how FinOps is applied to maximize value.</p>\n<p><b>Technology categories</b> currently include AI, Public Cloud, SaaS, Data Platform, Private Cloud, Licenses and Data Center. Each category has its own cost model, data sources, personas and KPIs.</p>\n<h3>Why scopes exist</h3>\n<p>Early FinOps was \"cloud FinOps\". Real products now spend across categories at once. A customer support product might combine public cloud compute, a SaaS ticketing tool, LLM API calls and a data warehouse. A scope lets you manage that product's total technology cost and value together, instead of four separate reports owned by four teams.</p>\n<h3>Applying it</h3>\n<ol>\n<li>Pick the business construct (product, cost center, environment, or a custom one).</li>\n<li>List every technology category that feeds it.</li>\n<li>For each category, decide the capabilities and maturity you need. AI might need Anomaly Management at Walk on day one, because token spend can spike in hours.</li>\n<li>Agree one unit metric for the whole scope.</li>\n</ol>",
+     "terms": [
+      "FinOps Scope",
+      "Technology category"
+     ],
+     "practice": "Define one scope for a product you know. List its technology categories, an owner for each, and one unit metric for the whole scope.",
+     "sources": [
+      [
+       "FinOps Scopes",
+       "https://www.finops.org/framework/scopes/"
+      ],
+      [
+       "Technology Categories",
+       "https://www.finops.org/framework/technology-categories/"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "A FinOps Scope is best described as:",
+       "options": [
+        "A list of cloud accounts",
+        "A segment of spend across technology categories aligned to a business construct",
+        "A maturity level",
+        "A FOCUS dataset"
+       ],
+       "answer": 1,
+       "why": "That is the Framework's definition of a scope."
+      },
+      {
+       "q": "Which is a technology category in the current Framework?",
+       "options": [
+        "Kubernetes",
+        "AI",
+        "Serverless",
+        "Spot"
+       ],
+       "answer": 1,
+       "why": "AI is listed as a technology category alongside Public Cloud, SaaS, Data Platform, Private Cloud, Licenses and Data Center."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "focus",
+   "code": "FIN 201",
+   "title": "Billing Data, Allocation and FOCUS",
+   "level": "Practitioner",
+   "color": "#0f9d8a",
+   "maps": [
+    "FinOps Certified Practitioner",
+    "FinOps Certified FOCUS Analyst",
+    "FinOps Certified: AI Value"
+   ],
+   "summary": "How cost data is actually shaped: cost types, the FOCUS datasets and columns, and how to allocate shared cost in a way finance will sign off on.",
+   "lessons": [
+    {
+     "id": "d1",
+     "title": "Four ways to say what something cost",
+     "minutes": 14,
+     "objectives": [
+      "Explain list, contracted, billed and effective cost",
+      "Pick the right cost type for a question",
+      "Spot amortization errors"
+     ],
+     "body": "\n<p>One line of usage can have four different costs. FOCUS gives each a column, and using the wrong one is the most common reporting mistake in FinOps.</p>\n<table class=\"t\">\n<tr><th>FOCUS column</th><th>Meaning</th><th>Use it for</th></tr>\n<tr><td><b>ListCost</b></td><td>Public price times quantity, before any discount</td><td>Showing the value of discounts you negotiated</td></tr>\n<tr><td><b>ContractedCost</b></td><td>Price after negotiated rates, before commitment discounts are applied</td><td>Measuring the effect of a contract</td></tr>\n<tr><td><b>BilledCost</b></td><td>What is invoiced for the charge in that period. Upfront commitment fees land here when they are billed</td><td>Reconciling with the invoice and paying the bill</td></tr>\n<tr><td><b>EffectiveCost</b></td><td>Amortized cost after all discounts, with upfront and recurring commitment fees spread across the usage they cover</td><td>Showback, chargeback, unit economics and trend analysis</td></tr>\n</table>\n<h3>The amortization trap</h3>\n<p>Suppose a team buys a one year, all upfront commitment for $120,000 in January. In BilledCost, January shows a $120,000 spike and the covered usage looks free for the rest of the year. In EffectiveCost, each month carries roughly $10,000 against the resources that used the commitment. If you charge teams on BilledCost, the team that happened to own the purchase in January looks reckless and everyone else looks efficient. Charge on EffectiveCost.</p>\n<h3>Unused commitments</h3>\n<p>Commitment hours that nothing used still cost money. FOCUS represents this with the commitment discount columns (for example a status that marks used versus unused). Unused commitment cost is real waste and belongs to the central rate optimization owner, not to a random product team.</p>",
+     "terms": [
+      "ListCost",
+      "ContractedCost",
+      "BilledCost",
+      "EffectiveCost",
+      "Amortization"
+     ],
+     "practice": "Take last month's cost export for any account you can access. Compute total BilledCost and total EffectiveCost. Explain the difference in two sentences.",
+     "sources": [
+      [
+       "FOCUS Column Library",
+       "https://focus.finops.org/docs/column-library/"
+      ],
+      [
+       "FOCUS specification",
+       "https://focus.finops.org/docs/specification/v1-5/"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which FOCUS cost column should drive monthly chargeback to product teams?",
+       "options": [
+        "ListCost",
+        "BilledCost",
+        "EffectiveCost",
+        "ContractedCost"
+       ],
+       "answer": 2,
+       "why": "EffectiveCost amortizes commitment fees across the usage they cover, so each team carries its fair share in the month it used it."
+      },
+      {
+       "q": "A dashboard shows a huge cost spike in one month and near zero compute cost for the next eleven. The most likely cause is:",
+       "options": [
+        "An anomaly",
+        "Reporting on BilledCost with an all upfront commitment",
+        "Missing tags",
+        "Spot interruptions"
+       ],
+       "answer": 1,
+       "why": "All upfront fees are billed once. Reporting on BilledCost puts the whole fee in one month."
+      },
+      {
+       "q": "Which column shows the value of your negotiated and commitment discounts when compared with EffectiveCost?",
+       "options": [
+        "ListCost",
+        "BilledCost",
+        "PricingQuantity",
+        "ChargeCategory"
+       ],
+       "answer": 0,
+       "why": "ListCost minus EffectiveCost is the total value of discounts received."
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "title": "The FOCUS datasets and the columns you use daily",
+     "minutes": 15,
+     "objectives": [
+      "Name the FOCUS datasets",
+      "Use ChargeCategory and ServiceCategory correctly",
+      "Know the provider name columns"
+     ],
+     "body": "\n<p>FOCUS (FinOps Open Cost and Usage Specification) is an open specification, run under the FinOps Foundation as a Linux Foundation project, that normalizes billing data across AI, cloud, SaaS, data center and other vendors. The current specification is v1.5. Provider support varies: at the end of 2026 the FOCUS site lists AWS and Microsoft exports at v1.2, and Snowflake, Databricks, MongoDB, Vercel and OVHcloud at v1.3, with Pinecone at v1.4.</p>\n<h3>Datasets</h3>\n<p>FOCUS now describes several datasets, with <b>Cost and Usage</b> as the primary one. Others on the FOCUS site include Billing Period, Invoice Detail, Contract Commitment and SKU Price (marked preview). Most of your daily analysis still runs on Cost and Usage.</p>\n<h3>Columns that answer most questions</h3>\n<ul>\n<li><b>ChargeCategory:</b> the kind of charge. Values are Usage, Purchase, Tax, Credit and Adjustment. Filter to Usage when you analyze consumption, or you will mix in tax and credits.</li>\n<li><b>ChargeFrequency:</b> one time, recurring or usage based.</li>\n<li><b>ServiceCategory</b> and <b>ServiceName:</b> a normalized category (for example Compute, Storage, AI and Machine Learning) plus the provider's service name.</li>\n<li><b>ConsumedQuantity</b> and <b>ConsumedUnit</b> versus <b>PricingQuantity</b> and <b>PricingUnit:</b> what you used versus what you were billed for. They differ when pricing is in blocks or tiers.</li>\n<li><b>ResourceId, Tags, SubAccountId:</b> the hooks for allocation.</li>\n<li><b>Provider columns:</b> FOCUS 1.3 replaced the single provider name with separate columns for who provides the service, who hosts it and who issues the invoice (ServiceProviderName, HostProviderName and InvoiceIssuerName). This matters for marketplace purchases and resold services, where those can be three different companies.</li>\n</ul>\n<div class=\"callout\"><b>Why it matters for AI.</b> AI spend often arrives through a cloud marketplace, a reseller or a direct API contract. The provider, host and invoice issuer columns let you see one model's cost across all three routes.</div>",
+     "terms": [
+      "FOCUS",
+      "ChargeCategory",
+      "ServiceCategory",
+      "PricingQuantity",
+      "ConsumedQuantity"
+     ],
+     "practice": "Open the FOCUS sandbox on the FOCUS site and run any sample query. Write down which columns it used and why.",
+     "sources": [
+      [
+       "FOCUS home and datasets",
+       "https://focus.finops.org/"
+      ],
+      [
+       "FOCUS Column Library",
+       "https://focus.finops.org/docs/column-library/"
+      ],
+      [
+       "FOCUS query sandbox",
+       "https://focus.finops.org/docs/tools-assets/tools/query-sandbox/"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "To analyze pure consumption trends, you should filter ChargeCategory to:",
+       "options": [
+        "Purchase",
+        "Usage",
+        "Credit",
+        "Adjustment"
+       ],
+       "answer": 1,
+       "why": "Usage isolates consumption. Purchase, Tax, Credit and Adjustment rows would distort a consumption trend."
+      },
+      {
+       "q": "ConsumedQuantity and PricingQuantity differ most often because:",
+       "options": [
+        "One is in a different currency",
+        "Pricing is applied in blocks or tiers",
+        "One includes tax",
+        "One is amortized"
+       ],
+       "answer": 1,
+       "why": "Consumed is what you used, pricing quantity is what the price was applied to."
+      },
+      {
+       "q": "Which dataset is primary in FOCUS?",
+       "options": [
+        "SKU Price",
+        "Invoice Detail",
+        "Cost and Usage",
+        "Contract Commitment"
+       ],
+       "answer": 2,
+       "why": "Cost and Usage is marked as the primary dataset."
+      }
+     ]
+    },
+    {
+     "id": "d3",
+     "title": "Allocation that finance will sign",
+     "minutes": 14,
+     "objectives": [
+      "Compare tag, account and proportional allocation",
+      "Split shared cost fairly",
+      "Report unallocated cost honestly"
+     ],
+     "body": "\n<p>Allocation answers one question: who owns this dollar? There are three building blocks.</p>\n<ol>\n<li><b>Hierarchy based:</b> accounts, subscriptions or projects map to owners. Simple and complete, but coarse.</li>\n<li><b>Tag or label based:</b> resources carry owner, environment and cost center tags. Precise, but coverage is never 100%, and some costs cannot be tagged at all.</li>\n<li><b>Shared cost splits:</b> rules for costs that serve many teams: support plans, platform clusters, data transfer, a shared LLM gateway.</li>\n</ol>\n<h3>Splitting shared cost</h3>\n<p>The three common methods are even split, fixed percentage and proportional split. Proportional split (by each team's share of a driver such as CPU hours, requests or tokens) is usually the fairest, because it moves when behavior moves. Even split is easy but punishes small teams. Fixed percentages drift out of date.</p>\n<h3>Unallocated is a number, not a failure</h3>\n<p>Report unallocated cost as its own line, with a target to shrink it. Never hide it by spreading it silently. A practice that shows \"92% allocated, 8% unallocated and falling\" earns more trust than one that claims 100%.</p>\n<div class=\"callout\"><b>Showback versus chargeback.</b> Showback reports cost to owners. Chargeback moves the money in internal accounts. Start with showback, fix the data, then charge back. Charging back on data people do not trust creates arguments, not accountability.</div>",
+     "terms": [
+      "Allocation",
+      "Shared cost",
+      "Proportional split",
+      "Showback",
+      "Chargeback"
+     ],
+     "practice": "Use the Allocation Lab on this site to split a $9,000 shared cost three ways using all three methods, then write which one you would defend to a CFO.",
+     "sources": [
+      [
+       "Allocation capability",
+       "https://www.finops.org/framework/capabilities/allocation/"
+      ],
+      [
+       "Invoicing & Chargeback capability",
+       "https://www.finops.org/framework/capabilities/invoicing-chargeback/"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which shared cost split moves automatically when a team's usage changes?",
+       "options": [
+        "Even split",
+        "Fixed percentage",
+        "Proportional split",
+        "Manual journal"
+       ],
+       "answer": 2,
+       "why": "Proportional splits follow a usage driver, so they reflect behavior."
+      },
+      {
+       "q": "The best way to handle cost you cannot attribute yet is to:",
+       "options": [
+        "Spread it evenly without saying so",
+        "Show it as an unallocated line with a target to reduce it",
+        "Delete it from reports",
+        "Assign it to the largest team"
+       ],
+       "answer": 1,
+       "why": "Transparent unallocated cost builds trust and gives the practice a clear improvement target."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "optimize",
+   "code": "FIN 301",
+   "title": "Optimization Mastery: Usage and Rate",
+   "level": "Advanced",
+   "color": "#e07a1f",
+   "maps": [
+    "FinOps Certified Practitioner",
+    "FinOps Certified Engineer"
+   ],
+   "summary": "The two levers of every bill: how much you use and what you pay for it. Includes the commitment math that most people get wrong.",
+   "lessons": [
+    {
+     "id": "o1",
+     "title": "Usage optimization: zombie resources to rightsizing",
+     "minutes": 13,
+     "objectives": [
+      "Rank usage actions by effort and risk",
+      "Explain why rightsizing needs a safety margin",
+      "Know when not to optimize"
+     ],
+     "body": "\n<p>Usage optimization reduces how much you consume. The classic order, from easiest to hardest:</p>\n<ol>\n<li><b>Remove waste:</b> unattached volumes, idle load balancers, old snapshots outside retention, unused public IPv4 addresses. AWS charges for every public IPv4 address, attached or not, since February 2024.</li>\n<li><b>Schedule:</b> turn off non production environments outside working hours. A dev environment running 50 of 168 weekly hours cuts its compute cost by about 70%.</li>\n<li><b>Rightsize:</b> match instance or container requests to observed use, plus a safety margin for peaks.</li>\n<li><b>Modernize:</b> newer instance generations, managed services, serverless, Graviton or other ARM chips. Bigger savings, more engineering work.</li>\n</ol>\n<h3>The safety margin</h3>\n<p>Rightsizing to the average is a classic incident cause. Use a sustained window (for example p95 over at least two weeks, longer for monthly cycles), add headroom, and check memory as well as CPU. Low CPU alone does not prove a database is oversized.</p>\n<h3>When not to optimize</h3>\n<p>If the engineering time to save $200 a month costs more than a year of that saving, skip it, or batch it into a broader change. FinOps is about value, and engineering time is part of cost.</p>",
+     "terms": [
+      "Usage optimization",
+      "Rightsizing",
+      "Scheduling"
+     ],
+     "practice": "List the five largest idle or oversized resources you can find in any environment you have access to, with monthly cost and the risk of acting on each.",
+     "sources": [
+      [
+       "Usage Optimization capability",
+       "https://www.finops.org/framework/capabilities/usage-optimization/"
+      ],
+      [
+       "AWS public IPv4 address charge announcement",
+       "https://aws.amazon.com/blogs/aws/new-aws-public-ipv4-address-charge-public-ip-insights/"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "A dev environment runs 50 hours a week instead of 168. Its compute cost falls by roughly:",
+       "options": [
+        "30%",
+        "50%",
+        "70%",
+        "90%"
+       ],
+       "answer": 2,
+       "why": "50 / 168 is about 30% of the hours, so about 70% less compute cost."
+      },
+      {
+       "q": "The safest basis for rightsizing is:",
+       "options": [
+        "Average CPU for one day",
+        "A sustained high percentile over a representative window, plus headroom",
+        "The smallest instance that boots",
+        "Vendor defaults"
+       ],
+       "answer": 1,
+       "why": "Percentiles over a representative window protect peaks. Averages hide them."
+      }
+     ]
+    },
+    {
+     "id": "o2",
+     "title": "Rate optimization and the commitment math",
+     "minutes": 16,
+     "objectives": [
+      "Distinguish coverage and utilization",
+      "Compute the break even utilization for a commitment",
+      "Explain why rate is centralized"
+     ],
+     "body": "\n<p>Rate optimization lowers the price you pay for the same usage. On AWS the main tools are Savings Plans, Reserved Instances and Spot. AWS states Compute Savings Plans save up to 66% versus On Demand, EC2 Instance Savings Plans and Reserved Instances up to 72%, and Spot up to 90%. Azure and Google Cloud have equivalents (reservations, savings plans, committed use discounts and spot VMs).</p>\n<h3>Two metrics, never one</h3>\n<ul>\n<li><b>Coverage:</b> what share of eligible usage ran at a discounted rate.</li>\n<li><b>Utilization:</b> what share of the commitment you bought was actually used.</li>\n</ul>\n<p>High coverage with low utilization means you over bought. High utilization with low coverage means you are leaving savings on the table. Report both.</p>\n<h3>The break even rule</h3>\n<p>If a commitment gives a discount <i>d</i> off On Demand, you pay (1 minus d) of the On Demand price for every committed hour, used or not. The commitment beats On Demand when the share of committed hours you actually use is greater than (1 minus d).</p>\n<p>Example: a 30% discount breaks even at 70% utilization. A 60% discount breaks even at only 40%. That is why deep discounts are attractive even for uncertain usage, and why the term length matters so much: you must be confident the usage exists for the whole term.</p>\n<div class=\"callout\"><b>Layering.</b> A common pattern is a flexible commitment (such as a Compute Savings Plan) for the stable base, Spot for interruption tolerant work, and On Demand for the spiky top. Commit to the floor, not the average.</div>",
+     "terms": [
+      "Coverage",
+      "Utilization",
+      "Savings Plans",
+      "Reserved Instances",
+      "Break even"
+     ],
+     "practice": "Open the Commitment Lab and find the break even utilization for discounts of 20%, 40% and 66%. Then model a workload that runs 80% of the hours.",
+     "sources": [
+      [
+       "Rate Optimization capability",
+       "https://www.finops.org/framework/capabilities/rate-optimization/"
+      ],
+      [
+       "AWS Savings Plans",
+       "https://aws.amazon.com/savingsplans/"
+      ],
+      [
+       "Amazon EC2 Spot Instances",
+       "https://aws.amazon.com/ec2/spot/"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "A commitment gives 40% off On Demand. Above what utilization does it beat On Demand?",
+       "options": [
+        "40%",
+        "50%",
+        "60%",
+        "70%"
+       ],
+       "answer": 2,
+       "why": "Break even utilization is 1 minus the discount: 1 minus 0.40 is 0.60."
+      },
+      {
+       "q": "Coverage is 95% and utilization is 60%. What happened?",
+       "options": [
+        "You under bought commitments",
+        "You over bought commitments",
+        "Everything is optimal",
+        "Spot was interrupted"
+       ],
+       "answer": 1,
+       "why": "Most usage is covered, but 40% of what you paid for went unused."
+      },
+      {
+       "q": "Why does the Framework recommend centralizing rate optimization?",
+       "options": [
+        "Engineers are not allowed to see prices",
+        "Economies of scale and portfolio level commitment decisions",
+        "Cloud providers require it",
+        "It removes the need for tagging"
+       ],
+       "answer": 1,
+       "why": "Central teams can pool demand across the organization and let engineers focus on usage."
+      }
+     ]
+    },
+    {
+     "id": "o3",
+     "title": "Architecting and workload placement",
+     "minutes": 11,
+     "objectives": [
+      "Explain why architecture sets most of the cost",
+      "Use cost as a design input",
+      "Compare placement options"
+     ],
+     "body": "\n<p>Most of a workload's lifetime cost is decided before it runs: the region, the data flow, the storage class, the managed versus self run choice. That is why the Framework places Architecting &amp; Workload Placement inside Optimize, and why the ownership principle says cost is a first class metric from the start of the lifecycle.</p>\n<h3>Design questions that change the bill</h3>\n<ul>\n<li>Where does data cross a region or availability zone boundary, and how much? Data transfer is often the surprise line.</li>\n<li>Does the workload need to be always on, or can it be event driven?</li>\n<li>Which storage tier matches the access pattern? Lifecycle policies move cold data automatically.</li>\n<li>For AI: does this task need a frontier model, a small model, or no model at all?</li>\n</ul>\n<h3>Placement across categories</h3>\n<p>Workload placement now spans public cloud, private cloud, data center, SaaS and AI APIs. A steady, predictable GPU workload might be cheaper on reserved capacity or owned hardware. A spiky one belongs on consumption pricing. The variable cost principle says decide by cost model, not habit.</p>",
+     "terms": [
+      "Workload placement",
+      "Data transfer",
+      "Storage lifecycle"
+     ],
+     "practice": "Pick one architecture diagram you know. Mark every arrow that crosses a region or AZ, and estimate monthly gigabytes for the largest one.",
+     "sources": [
+      [
+       "Architecting & Workload Placement capability",
+       "https://www.finops.org/framework/capabilities/architecting-workload-placement/"
+      ],
+      [
+       "AWS Well-Architected Cost Optimization Pillar",
+       "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Why is architecture the strongest cost lever?",
+       "options": [
+        "Because it is the cheapest to change later",
+        "Because most lifetime cost is decided by design choices before the workload runs",
+        "Because providers discount new architectures",
+        "It is not; rate is always stronger"
+       ],
+       "answer": 1,
+       "why": "Region, data flow, storage class and service choices lock in the cost shape."
+      },
+      {
+       "q": "A steady GPU workload that runs 24 hours a day for three years is a candidate for:",
+       "options": [
+        "Pure On Demand",
+        "Reserved or committed capacity, or owned hardware after a TCO comparison",
+        "Spot only",
+        "Turning off at night"
+       ],
+       "answer": 1,
+       "why": "Predictable, steady usage is exactly where commitments or ownership win, subject to a TCO check."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aifinops",
+   "code": "AIF 401",
+   "title": "AI FinOps: Visibility to Optimization",
+   "level": "Advanced",
+   "color": "#7b4ee0",
+   "maps": [
+    "FinOps Certified: AI Value"
+   ],
+   "summary": "Applying the Framework to AI spend: cost drivers, allocation of shared models, forecasting volatile usage, and the rate and workload levers unique to AI. Ordered to match the three AI Value levels: visibility and allocation, strategy and governance, then optimization and unit economics.",
+   "lessons": [
+    {
+     "id": "a1",
+     "title": "What actually drives an AI bill",
+     "minutes": 15,
+     "objectives": [
+      "List the cost drivers of AI workloads",
+      "Explain why output tokens cost more",
+      "Separate token cost from total AI cost"
+     ],
+     "body": "\n<p>AI is now core FinOps work. The FinOps Foundation's AI FinOps overview cites the State of FinOps 2026: 98% of respondents manage AI spend, up from 31% two years earlier. It behaves differently from classic cloud compute. Prices are per token, per request, per hour of reserved capacity, or per seat, and usage can change by an order of magnitude when a prompt changes.</p>\n<h3>The drivers</h3>\n<ul>\n<li><b>Input tokens:</b> the prompt, system instructions, conversation history and retrieved documents. Long contexts and verbose system prompts multiply this on every call.</li>\n<li><b>Output tokens:</b> what the model generates. Most API providers price output several times higher than input, because generation is computed one token at a time.</li>\n<li><b>Model choice:</b> price per million tokens can differ by more than 10x between a small and a frontier model from the same provider.</li>\n<li><b>Calls per task:</b> agents and chains make many model calls to finish one user task. Cost per call can look small while cost per task is large.</li>\n<li><b>Everything around the model:</b> embeddings, vector databases, retrieval infrastructure, guardrails, logging, evaluation runs, GPUs for self hosted or fine tuned models, and the people who run it.</li>\n</ul>\n<h3>Three ways AI arrives on the bill</h3>\n<ol>\n<li><b>Direct API</b> from a model provider, billed by token.</li>\n<li><b>Cloud platform</b> services such as Amazon Bedrock, Azure OpenAI or Vertex AI, billed through your cloud invoice, sometimes through the marketplace.</li>\n<li><b>Seats and embedded AI</b> in SaaS tools, billed per user or as add ons.</li>\n</ol>\n<p>A complete picture needs all three. Token cost alone usually understates the true cost of an AI product, sometimes by a lot.</p>\n<div class=\"callout\"><b>Ali's lens.</b> When you review someone's AI cost slide, check whether it is cost per token, cost per call, or cost per completed task. Only the last one tells the business anything.</div>",
+     "terms": [
+      "Input tokens",
+      "Output tokens",
+      "Context window",
+      "Cost per task"
+     ],
+     "practice": "Pick one AI feature you know. List every cost component around it, not only tokens, and guess what share tokens are of the total.",
+     "sources": [
+      [
+       "FinOps for AI overview, FinOps Foundation",
+       "https://www.finops.org/wg/finops-for-ai-overview/"
+      ],
+      [
+       "AI technology category",
+       "https://www.finops.org/framework/technology-categories/ai/"
+      ],
+      [
+       "Amazon Bedrock pricing",
+       "https://aws.amazon.com/bedrock/pricing/"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Why do agentic workflows often cost much more than their per call price suggests?",
+       "options": [
+        "Agents use a special premium rate",
+        "One user task triggers many model calls",
+        "Agents cannot use caching",
+        "Agents are billed per seat"
+       ],
+       "answer": 1,
+       "why": "Cost per task equals calls per task times cost per call, and agents make many calls."
+      },
+      {
+       "q": "Which is usually priced higher per token by API providers?",
+       "options": [
+        "Input tokens",
+        "Output tokens",
+        "They are always equal",
+        "Cached tokens"
+       ],
+       "answer": 1,
+       "why": "Output generation is sequential and more expensive to serve, so output tokens typically cost several times more."
+      },
+      {
+       "q": "Which cost is most often missed in AI cost reports?",
+       "options": [
+        "Output tokens",
+        "Embeddings, vector storage, evaluation, logging and people",
+        "Input tokens",
+        "Provider list prices"
+       ],
+       "answer": 1,
+       "why": "Token cost is visible on the invoice; the surrounding infrastructure and labor are often in other budgets."
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "title": "Allocating shared AI costs",
+     "minutes": 14,
+     "objectives": [
+      "Design allocation for a shared model gateway",
+      "Use keys, projects and inference profiles as allocation hooks",
+      "Handle reserved capacity shared by many teams"
+     ],
+     "body": "\n<p>Most companies route AI calls through shared infrastructure: one API account, one gateway, one provisioned capacity pool. Without design, the whole bill lands on the platform team.</p>\n<h3>Allocation hooks</h3>\n<ul>\n<li><b>Separate API keys or projects</b> per application or team, where the provider reports usage per key or project.</li>\n<li><b>Cloud native tagging:</b> on Amazon Bedrock, application inference profiles can carry cost allocation tags, so model usage shows up per application in billing data.</li>\n<li><b>Gateway telemetry:</b> a model gateway or proxy logs tokens per request with application, team and environment metadata. This is often the most precise source, and you join it to invoice totals.</li>\n</ul>\n<h3>Reserved and provisioned capacity</h3>\n<p>Provisioned throughput (for example Azure OpenAI provisioned throughput units or Bedrock Provisioned Throughput) is a fixed hourly cost shared by everyone who uses it. Treat it like a commitment: allocate by each team's share of tokens or requests served, and show the unused share separately as central cost.</p>\n<h3>Reconcile</h3>\n<p>Telemetry gives the split, the invoice gives the truth. Scale telemetry based shares to the invoiced total each month and show the reconciliation gap. A gap above a few percent means your telemetry misses traffic.</p>",
+     "terms": [
+      "Model gateway",
+      "Inference profile",
+      "Provisioned throughput",
+      "Reconciliation"
+     ],
+     "practice": "Sketch the allocation for a company with three apps sharing one LLM account and one provisioned capacity pool. Name the hook, the driver and the owner of unused capacity.",
+     "sources": [
+      [
+       "Amazon Bedrock application inference profiles",
+       "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles.html"
+      ],
+      [
+       "Azure OpenAI provisioned throughput",
+       "https://learn.microsoft.com/azure/ai-services/openai/concepts/provisioned-throughput"
+      ],
+      [
+       "Allocation capability",
+       "https://www.finops.org/framework/capabilities/allocation/"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Three apps share one provisioned capacity pool that is 70% used. How should the unused 30% be handled?",
+       "options": [
+        "Spread it evenly with no label",
+        "Show it as a separate central cost owned by whoever buys the capacity",
+        "Ignore it",
+        "Charge it to the largest app"
+       ],
+       "answer": 1,
+       "why": "Unused committed capacity is a rate decision owned centrally, so make it visible as its own line."
+      },
+      {
+       "q": "Gateway logs show $9,400 of usage, the invoice says $10,000. What should you do?",
+       "options": [
+        "Report $9,400",
+        "Scale shares to $10,000 and show the $600 gap",
+        "Report $10,000 to the platform team",
+        "Wait for next month"
+       ],
+       "answer": 1,
+       "why": "The invoice is the truth and telemetry gives the split. The gap tells you how much traffic telemetry misses."
+      }
+     ]
+    },
+    {
+     "id": "a3",
+     "title": "Anomalies and forecasting for AI",
+     "minutes": 13,
+     "objectives": [
+      "Set anomaly detection that fits AI's speed",
+      "Forecast with drivers, not trend lines",
+      "Build scenarios for model price changes"
+     ],
+     "body": "\n<p>AI spend can jump in hours: a prompt change doubles context length, a retry loop goes wild, a new feature ships to every user. Monthly reviews are too slow.</p>\n<h3>Anomaly management</h3>\n<ul>\n<li>Watch daily or hourly cost per application, not only the total.</li>\n<li>Alert on rates, not just amounts: tokens per request, calls per task, cost per user.</li>\n<li>Set hard limits where the platform supports them, such as spend caps or quotas per key, for non production work.</li>\n</ul>\n<h3>Driver based forecasting</h3>\n<p>A trend line on last year's AI bill is almost useless, because the business is changing the drivers. Forecast as a product of drivers:</p>\n<p class=\"formula\">monthly cost = users x tasks per user x calls per task x tokens per call x price per token</p>\n<p>Then build scenarios. What if adoption doubles? What if you move 60% of traffic to a cheaper model? What if the provider cuts prices by half? Price cuts often increase total spend, because cheaper calls make new use cases worth building. Plan for that.</p>",
+     "terms": [
+      "Anomaly",
+      "Driver based forecast",
+      "Scenario"
+     ],
+     "practice": "Write a driver based forecast for one AI feature with three scenarios: base, double adoption, and 50% traffic on a cheaper model.",
+     "sources": [
+      [
+       "Anomaly Management capability",
+       "https://www.finops.org/framework/capabilities/anomaly-management/"
+      ],
+      [
+       "Forecasting capability",
+       "https://www.finops.org/framework/capabilities/forecasting/"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which signal catches a prompt change that doubled context length fastest?",
+       "options": [
+        "Monthly total spend",
+        "Tokens per request per application",
+        "Annual budget variance",
+        "Number of API keys"
+       ],
+       "answer": 1,
+       "why": "A rate metric moves immediately, while totals hide it among other traffic."
+      },
+      {
+       "q": "A provider halves its token price. The most realistic planning assumption is:",
+       "options": [
+        "Spend halves",
+        "Spend may stay flat or rise as cheaper calls unlock more usage",
+        "Spend doubles for sure",
+        "Nothing changes"
+       ],
+       "answer": 1,
+       "why": "Lower unit prices often expand usage. Model it as a scenario rather than assuming a clean saving."
+      }
+     ]
+    },
+    {
+     "id": "a4",
+     "title": "AI rate and workload optimization",
+     "minutes": 17,
+     "objectives": [
+      "Rank the main AI cost levers",
+      "Use batch, caching and routing correctly",
+      "Know when provisioned capacity pays off"
+     ],
+     "body": "\n<h3>Workload levers (use less)</h3>\n<ol>\n<li><b>Model routing:</b> send simple tasks such as classification or extraction to a small model, and hard ones to a frontier model. Validate quality on a test set first.</li>\n<li><b>Context discipline:</b> trim system prompts, summarize history, retrieve fewer and better documents.</li>\n<li><b>Output control:</b> structured output and length limits.</li>\n<li><b>Fewer calls:</b> combine steps, stop agent loops early, cache whole responses for repeated deterministic questions.</li>\n</ol>\n<h3>Rate levers (pay less for the same work)</h3>\n<ul>\n<li><b>Batch processing:</b> OpenAI's Batch API and Anthropic's Message Batches API are priced at 50% of standard rates for work that can wait. Amazon Bedrock batch inference is priced lower than on demand for supported models.</li>\n<li><b>Prompt caching:</b> repeated prompt prefixes are billed at a steep discount when read from cache. Anthropic prices cache reads at 10% of the base input price and charges a premium to write the cache. Bedrock states caching can cut costs by up to 90% for supported models. Caching pays when a long, identical prefix is reused often.</li>\n<li><b>Provisioned or reserved capacity:</b> pays off when traffic is steady and high enough to keep the capacity busy. Apply the commitment break even rule from FIN 301.</li>\n<li><b>Negotiated discounts:</b> committed spend agreements with providers, handled centrally.</li>\n</ul>\n<div class=\"callout\"><b>Overlap warning.</b> Levers stack, they do not add. If routing cuts a $1,000 workload by 40% and caching cuts it by 30%, the combined saving is 1,000 x (1 minus 0.6 x 0.7) = $580, not $700. Your own aws-finops-platform now applies exactly this rule to AI findings.</div>\n<p>Always check the provider's current pricing page before you quote a number. AI prices change often.</p>",
+     "terms": [
+      "Model routing",
+      "Prompt caching",
+      "Batch inference",
+      "Provisioned throughput",
+      "Overlap"
+     ],
+     "practice": "Use the AI Cost Lab to model a support bot. Find which single lever saves the most, then stack two levers and compare with the naive sum.",
+     "sources": [
+      [
+       "OpenAI Batch API",
+       "https://platform.openai.com/docs/guides/batch"
+      ],
+      [
+       "Anthropic prompt caching",
+       "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+      ],
+      [
+       "Anthropic Message Batches",
+       "https://docs.anthropic.com/en/docs/build-with-claude/batch-processing"
+      ],
+      [
+       "Amazon Bedrock prompt caching",
+       "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html"
+      ],
+      [
+       "Amazon Bedrock pricing",
+       "https://aws.amazon.com/bedrock/pricing/"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Routing saves 40% and caching saves 30% on the same $1,000 workload. Combined saving?",
+       "options": [
+        "$700",
+        "$580",
+        "$420",
+        "$1,000"
+       ],
+       "answer": 1,
+       "why": "Levers multiply: 1,000 x (1 minus 0.6 x 0.7) = $580."
+      },
+      {
+       "q": "Prompt caching pays off most when:",
+       "options": [
+        "Every prompt is unique",
+        "A long, identical prefix is reused many times",
+        "Outputs are long",
+        "You use batch mode"
+       ],
+       "answer": 1,
+       "why": "Cache reads are cheap but writes cost extra, so value comes from many reads of the same prefix."
+      },
+      {
+       "q": "Which workload suits batch pricing best?",
+       "options": [
+        "A live chat reply",
+        "Nightly classification of yesterday's tickets",
+        "Voice assistants",
+        "Fraud checks at checkout"
+       ],
+       "answer": 1,
+       "why": "Batch trades latency for a lower price, so it fits work that can wait."
+      }
+     ]
+    },
+    {
+     "id": "a5",
+     "title": "Unit economics for AI workloads",
+     "minutes": 15,
+     "objectives": [
+      "Choose a unit that the business recognizes",
+      "Adjust cost per outcome for failure rates",
+      "Compare models on quality adjusted cost"
+     ],
+     "body": "\n<p>Cost per token is a billing unit. The business does not buy tokens. It buys resolved tickets, processed documents, qualified leads, minutes saved.</p>\n<h3>Pick the unit</h3>\n<p>A good AI unit metric is something the product owner already reports, happens often, and changes when the AI changes. Examples: cost per resolved support conversation, cost per document extracted, cost per code review completed.</p>\n<h3>Count only successes</h3>\n<p class=\"formula\">cost per successful outcome = total cost / (attempts x success rate)</p>\n<p>A cheap model that succeeds 60% of the time can cost more per outcome than an expensive one that succeeds 95% of the time, once you include retries and human fallback. Put the cost of the human fallback in the numerator.</p>\n<h3>Quality adjusted comparison</h3>\n<p>When comparing models, hold quality constant. Run both on the same evaluation set, compute cost per successful outcome for each, and include latency if users feel it. This is the only fair basis for a routing decision.</p>\n<div class=\"callout\"><b>Example.</b> Model A: $0.004 per attempt, 62% success, human fallback $1.20. Model B: $0.020 per attempt, 94% success. Per 1,000 attempts, A costs $4 plus 380 fallbacks at $1.20 ($456) for $460 total. B costs $20 plus 60 fallbacks ($72) for $92. B is five times cheaper per outcome.</div>",
+     "terms": [
+      "Unit metric",
+      "Cost per successful outcome",
+      "Quality adjusted cost"
+     ],
+     "practice": "Redo the example with a fallback cost of $0.20 instead of $1.20. Which model wins now, and what does that teach you?",
+     "sources": [
+      [
+       "Unit Economics capability",
+       "https://www.finops.org/framework/capabilities/unit-economics/"
+      ],
+      [
+       "FinOps for AI working group papers",
+       "https://www.finops.org/wg/finops-for-ai-overview/"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which is the strongest AI unit metric for a support bot?",
+       "options": [
+        "Cost per million tokens",
+        "Cost per API call",
+        "Cost per resolved conversation, including human fallback",
+        "Monthly provider invoice"
+       ],
+       "answer": 2,
+       "why": "It is a business outcome, it is reported already, and it moves when the AI changes."
+      },
+      {
+       "q": "1,000 attempts cost $50 total with an 80% success rate and no fallback cost. Cost per successful outcome?",
+       "options": [
+        "$0.050",
+        "$0.0625",
+        "$0.040",
+        "$0.080"
+       ],
+       "answer": 1,
+       "why": "$50 / (1,000 x 0.8) = $0.0625."
+      }
+     ]
+    },
+    {
+     "id": "a6",
+     "title": "AI policy, governance and the practice",
+     "minutes": 12,
+     "objectives": [
+      "Write guardrails that do not block innovation",
+      "Decide what to centralize for AI",
+      "Adapt the FinOps cadence for AI"
+     ],
+     "body": "\n<p>AI governance in a FinOps sense is about spending decisions, not model ethics alone (that is covered in AIS 601). The goal is to keep experimentation cheap and fast while stopping runaway production cost.</p>\n<h3>Guardrails that work</h3>\n<ul>\n<li>Spend caps or quotas per key in sandbox and development.</li>\n<li>An approved model list with a default small model, and a light review to use a frontier model in production.</li>\n<li>Required metadata on every request (application, team, environment) through the gateway.</li>\n<li>A cost estimate in the design review for any feature that calls a model on every user action.</li>\n</ul>\n<h3>What to centralize</h3>\n<p>Following the central enablement principle: provider contracts, committed spend agreements, provisioned capacity purchases and the gateway itself. Leave prompt design, model choice within the approved list, and caching decisions to product teams, with their unit metric on a dashboard they look at weekly.</p>\n<h3>Cadence</h3>\n<p>Weekly AI cost review per product for the first months after launch, then move to the normal monthly cadence once unit cost is stable.</p>",
+     "terms": [
+      "Guardrail",
+      "Approved model list",
+      "Gateway"
+     ],
+     "practice": "Draft a one page AI spend policy for a 500 person company. Keep it under 300 words.",
+     "sources": [
+      [
+       "Governance, Policy & Risk capability",
+       "https://www.finops.org/framework/capabilities/governance-policy-risk/"
+      ],
+      [
+       "FinOps for AI overview",
+       "https://www.finops.org/wg/finops-for-ai-overview/"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which decision should usually stay with the product team?",
+       "options": [
+        "Committed spend agreement with the model provider",
+        "Buying provisioned capacity",
+        "Prompt design and model choice within the approved list",
+        "Choosing the company gateway"
+       ],
+       "answer": 2,
+       "why": "Usage decisions sit at the edge; rate and platform decisions sit centrally."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aiecon",
+   "code": "ECO 501",
+   "title": "AI Economics: ROI, TCO and Value",
+   "level": "Master",
+   "color": "#d1376b",
+   "maps": [
+    "FinOps Certified: AI Value",
+    "AWS Certified AI Business Strategist"
+   ],
+   "summary": "The economics behind AI decisions: how to build a business case, compare build, buy and partner, measure value against a baseline, and think about where AI unit costs are heading.",
+   "lessons": [
+    {
+     "id": "e1",
+     "title": "Building an AI business case",
+     "minutes": 16,
+     "objectives": [
+      "Set a baseline before launch",
+      "Compute ROI and payback",
+      "Separate tangible and intangible benefits"
+     ],
+     "body": "\n<h3>Baseline first</h3>\n<p>You cannot prove AI changed anything without a measured before state. Before launch, record the current cost per unit (for example handling cost per ticket), volume, quality and cycle time. AWS's AIB-C01 exam guide lists this explicitly: establish baseline metrics before implementing AI solutions.</p>\n<h3>The core formulas</h3>\n<p class=\"formula\">ROI = (total benefit minus total cost) / total cost</p>\n<p class=\"formula\">payback period = upfront investment / monthly net benefit</p>\n<p>Use the same time horizon for benefit and cost, usually 12 to 36 months, and include running costs: inference, infrastructure, evaluation, monitoring, and the people who maintain prompts, data and integrations.</p>\n<h3>Tangible and intangible benefits</h3>\n<p>Tangible benefits are measurable in money: lower handling cost, revenue from conversion lift, avoided hiring. Intangible ones are real but harder to price: customer satisfaction, employee experience, faster decisions. Put tangible benefits in the ROI. List intangible ones beside it with the KPI you will track, rather than inventing a dollar value.</p>\n<div class=\"callout\"><b>Worked example.</b> A support assistant costs $60,000 to build and $8,000 a month to run. It cuts average handling cost from $4.00 to $3.10 on 20,000 tickets a month, saving $18,000. Net monthly benefit is $10,000, so payback is 6 months. Over 24 months: benefit $432,000, cost $252,000, ROI = 180,000 / 252,000, about 71%.</div>",
+     "terms": [
+      "Baseline",
+      "ROI",
+      "Payback period",
+      "Tangible benefit",
+      "Intangible benefit"
+     ],
+     "practice": "Rebuild the worked example with run cost rising 20% every six months as usage grows. What happens to ROI?",
+     "sources": [
+      [
+       "AIB-C01 Domain 2: AI Strategy and Business Value Creation",
+       "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain2.html"
+      ],
+      [
+       "Unit Economics capability",
+       "https://www.finops.org/framework/capabilities/unit-economics/"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Build cost $60k, net monthly benefit $10k. Payback period?",
+       "options": [
+        "3 months",
+        "6 months",
+        "10 months",
+        "12 months"
+       ],
+       "answer": 1,
+       "why": "Payback = 60,000 / 10,000 = 6 months."
+      },
+      {
+       "q": "How should intangible benefits such as customer satisfaction be treated in a business case?",
+       "options": [
+        "Invent a dollar figure",
+        "Ignore them",
+        "List them with a KPI to track, outside the hard ROI number",
+        "Double the tangible benefits"
+       ],
+       "answer": 2,
+       "why": "Keep the ROI defensible and track intangibles with their own KPIs."
+      },
+      {
+       "q": "What must exist before launch to prove AI's effect later?",
+       "options": [
+        "A vendor contract",
+        "A measured baseline",
+        "A frontier model",
+        "A chargeback model"
+       ],
+       "answer": 1,
+       "why": "Without a baseline there is nothing to compare against."
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "title": "Total cost of ownership and build, buy, partner",
+     "minutes": 14,
+     "objectives": [
+      "List AI TCO components",
+      "Choose between build, buy and partner",
+      "Spot hidden costs in each option"
+     ],
+     "body": "\n<h3>TCO components</h3>\n<ul>\n<li><b>Model costs:</b> API tokens, or GPU hours for self hosted models, plus fine tuning and evaluation runs.</li>\n<li><b>Data:</b> preparation, labeling, storage, vector databases, pipelines.</li>\n<li><b>Platform:</b> gateways, observability, guardrails, security reviews.</li>\n<li><b>People:</b> engineers, product owners, reviewers for human in the loop work.</li>\n<li><b>Change:</b> training staff, process redesign, support during rollout.</li>\n<li><b>Exit:</b> the cost of moving to another model or platform later.</li>\n</ul>\n<h3>Build, buy or partner</h3>\n<table class=\"t\">\n<tr><th>Option</th><th>When it fits</th><th>Hidden cost</th></tr>\n<tr><td><b>Buy</b> (SaaS or embedded AI)</td><td>Common use case, speed matters, no differentiation</td><td>Per seat costs that grow with headcount, lock in, limited control of data</td></tr>\n<tr><td><b>Build</b> on a managed platform</td><td>Core to your product, needs your data, needs control</td><td>Ongoing maintenance, evaluation, talent</td></tr>\n<tr><td><b>Partner</b></td><td>You need expertise you do not have yet, or a joint offering</td><td>Dependency, revenue share, coordination</td></tr>\n</table>\n<p>AIB-C01 frames this as weighing budget, timelines, capabilities and vendor factors. In FinOps terms: compare the options on cost per successful outcome over the same horizon, including people.</p>",
+     "terms": [
+      "TCO",
+      "Build",
+      "Buy",
+      "Partner",
+      "Exit cost"
+     ],
+     "practice": "For a contract review assistant, estimate 24 month TCO for buy versus build. Which line item is most uncertain?",
+     "sources": [
+      [
+       "AIB-C01 Domain 2",
+       "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain2.html"
+      ],
+      [
+       "AWS Marketplace",
+       "https://aws.amazon.com/marketplace/"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which cost is most often left out of a 'buy' option's TCO?",
+       "options": [
+        "The license price",
+        "Seat growth as headcount grows, and exit cost",
+        "Taxes",
+        "Nothing is left out"
+       ],
+       "answer": 1,
+       "why": "Seat based costs scale with people, and switching later has a real cost."
+      },
+      {
+       "q": "When does 'build' usually make most sense?",
+       "options": [
+        "For a generic use case with no data advantage",
+        "When the capability is core to your product and needs your data and control",
+        "When you have no engineers",
+        "When you need it next week"
+       ],
+       "answer": 1,
+       "why": "Build pays off for differentiated, data dependent capabilities."
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "title": "Where AI unit costs are heading",
+     "minutes": 12,
+     "objectives": [
+      "Explain falling price per token and rising total spend",
+      "Plan for inference heavy workloads",
+      "Use this to advise leadership"
+     ],
+     "body": "\n<p>Two trends run at the same time. Price per unit of model capability has fallen fast as models and hardware improve and providers compete. Total AI spend keeps rising, because cheaper calls make new uses worth building, reasoning models use far more tokens per task, and agents chain many calls together. Economists call this pattern the Jevons paradox: efficiency gains increase total consumption.</p>\n<h3>What it means for planning</h3>\n<ul>\n<li>Do not promise that next year's AI budget will shrink because prices fall. Promise that cost per outcome will fall.</li>\n<li>Expect inference to dominate. Training is a project, inference is a running cost that scales with users.</li>\n<li>Re evaluate model choice every quarter. The cheapest model that meets quality today may be beaten next quarter.</li>\n<li>Avoid long commitments to a single model where you can. Commit to spend with a provider or platform, keep the model choice flexible.</li>\n</ul>\n<h3>FinOps for AI versus AI economics</h3>\n<p>The FinOps Foundation draws a line here. AI FinOps manages AI cost and usage. AI Economics asks the wider question of what AI is worth to the business, and the Foundation calls it a shared executive responsibility that the Tokenomics Foundation, a sister project under the Linux Foundation, develops open methods for. FinOps supplies the cost side of that answer.</p>\n<div class=\"callout\"><b>A line for leadership.</b> \"Our AI bill will grow as the product grows. What we control is the cost of each resolved ticket, and that is down 35% since March.\" That is the sentence that keeps an AI program funded.</div>",
+     "terms": [
+      "Jevons paradox",
+      "Inference",
+      "Reasoning tokens"
+     ],
+     "practice": "Write a three sentence note to a CFO who asks why AI spend rose when token prices fell.",
+     "sources": [
+      [
+       "AI FinOps Overview, FinOps Foundation",
+       "https://www.finops.org/wg/finops-for-ai-overview/"
+      ],
+      [
+       "Stanford AI Index Report",
+       "https://hai.stanford.edu/ai-index"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Token prices fall 50% and total AI spend rises. The best explanation is:",
+       "options": [
+        "Billing error",
+        "Cheaper calls expand usage and new use cases (Jevons paradox)",
+        "Providers raised prices secretly",
+        "Commitments expired"
+       ],
+       "answer": 1,
+       "why": "Lower unit prices often grow total consumption."
+      },
+      {
+       "q": "What should you commit to leadership?",
+       "options": [
+        "Total AI spend will fall",
+        "Cost per business outcome will fall",
+        "Token usage will fall",
+        "No commitments"
+       ],
+       "answer": 1,
+       "why": "Unit cost is what you control and what shows value."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aistrategy",
+   "code": "AIS 601",
+   "title": "AI Strategy and Governance (AWS AIB-C01)",
+   "level": "Master",
+   "color": "#1d8f4e",
+   "maps": [
+    "AWS Certified AI Business Strategist"
+   ],
+   "summary": "A study track built on the official AIB-C01 exam guide: 130 minutes, scaled score 100 to 1,000, pass at 700. Four domains: AI Fundamentals and Literacy (24%), AI Strategy and Business Value Creation (28%), AI Governance and Responsible AI Leadership (24%), Business Readiness, Leadership and AI Transformation (24%).",
+   "lessons": [
+    {
+     "id": "s1",
+     "title": "Domain 1: AI fundamentals for decision makers",
+     "minutes": 16,
+     "objectives": [
+      "Separate AI, ML, deep learning and generative AI",
+      "Choose between prompting, RAG and fine tuning",
+      "Match solution types to business problems"
+     ],
+     "body": "\n<h3>The layers</h3>\n<p><b>AI</b> is the broad field of systems that perform tasks needing human like intelligence. <b>Machine learning</b> learns patterns from data instead of following hand written rules. <b>Deep learning</b> uses multi layer neural networks. <b>Generative AI</b> creates new content (text, images, code) and is usually built on <b>foundation models</b> trained on very large data and adapted to many tasks.</p>\n<h3>Adapting a foundation model, cheapest first</h3>\n<ol>\n<li><b>Prompt engineering:</b> better instructions and examples. No training cost, fast to change.</li>\n<li><b>Retrieval augmented generation (RAG):</b> fetch relevant company documents at query time and give them to the model. Best when answers depend on private or changing knowledge. Amazon Bedrock Knowledge Bases is the managed AWS option.</li>\n<li><b>Fine tuning:</b> further train a model on your examples to change its style or behavior. Higher cost and effort, use when prompting and RAG are not enough.</li>\n</ol>\n<h3>Data types</h3>\n<p>Structured data lives in rows and columns. Unstructured data is text, images, audio and video. Generative AI made unstructured data, which is most company data, far easier to use. The exam expects you to explain why data type matters for the solution you choose.</p>\n<h3>Solution types</h3>\n<p>Recommendation engines, natural language processing, computer vision, document extraction and AI for customer operations are the categories the exam guide names. Many problems do not need generative AI at all: a forecast or a classifier can be cheaper and more reliable.</p>\n<h3>Limits to know</h3>\n<p>Models can hallucinate (produce confident, wrong output), reflect bias in training data, and drift as the world changes. Business leaders must design for these with human review, grounding and monitoring.</p>",
+     "terms": [
+      "Foundation model",
+      "RAG",
+      "Fine tuning",
+      "Prompt engineering",
+      "Hallucination"
+     ],
+     "practice": "For three business problems at a company you know, write which approach fits: no AI, classic ML, prompting, RAG or fine tuning, and one reason each.",
+     "sources": [
+      [
+       "AIB-C01 Domain 1: AI Fundamentals and Literacy",
+       "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain1.html"
+      ],
+      [
+       "Amazon Bedrock Knowledge Bases",
+       "https://aws.amazon.com/bedrock/knowledge-bases/"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Answers must come from internal policy documents that change monthly. Best first approach?",
+       "options": [
+        "Fine tuning every month",
+        "RAG over the documents",
+        "Train a new model",
+        "Prompting with no data"
+       ],
+       "answer": 1,
+       "why": "RAG grounds answers in current private documents without retraining."
+      },
+      {
+       "q": "Which is the cheapest way to adapt a foundation model?",
+       "options": [
+        "Fine tuning",
+        "Pre training",
+        "Prompt engineering",
+        "Distillation"
+       ],
+       "answer": 2,
+       "why": "Prompt engineering has no training cost and changes instantly."
+      },
+      {
+       "q": "What is a hallucination?",
+       "options": [
+        "A slow response",
+        "Confident output that is not true",
+        "A security breach",
+        "A billing anomaly"
+       ],
+       "answer": 1,
+       "why": "It is plausible sounding but incorrect output."
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "title": "Domain 2: Strategy and business value",
+     "minutes": 15,
+     "objectives": [
+      "Prioritize AI use cases",
+      "Define KPIs and baselines",
+      "Decide to scale, pause or stop an initiative"
+     ],
+     "body": "\n<p>Domain 2 is the largest at 28%. It asks three things: align AI with business objectives, measure value, and use AI for competitive advantage.</p>\n<h3>Prioritizing use cases</h3>\n<p>Score each candidate on business value, feasibility (data, skills, integration), risk and strategic fit. The exam guide also names sustainability. Start with high value, high feasibility cases. Use the scores later to decide whether to scale, pause or terminate, which the guide explicitly expects.</p>\n<h3>KPIs and ROI</h3>\n<p>Define KPIs that cover tangible benefits such as cost reduction and revenue growth, and intangible ones such as customer satisfaction. Establish a baseline before launch. Calculate ROI with a comprehensive framework that includes all costs (see ECO 501).</p>\n<h3>Competitive advantage</h3>\n<p>Ask whether AI improves something competitors can copy easily (efficiency) or creates something hard to copy (unique data, a better customer experience, a new business model). Investment level should fit the industry's maturity and competitive pressure.</p>\n<h3>Pricing knowledge the exam expects</h3>\n<p>Know the pricing shapes at a business level: consumption based (per token or request), instance or capacity based (provisioned throughput, instances), and seat based. Know that AWS Pricing Calculator and AWS Cost Explorer support planning, Savings Plans reduce rates, and AWS Marketplace supports buy and partner choices.</p>",
+     "terms": [
+      "Use case prioritization",
+      "KPI",
+      "Competitive advantage",
+      "Consumption based pricing"
+     ],
+     "practice": "Score five AI ideas for one company on value, feasibility, risk and fit from 1 to 5. Which two go first?",
+     "sources": [
+      [
+       "AIB-C01 Domain 2",
+       "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain2.html"
+      ],
+      [
+       "AWS Pricing Calculator",
+       "https://calculator.aws/"
+      ],
+      [
+       "AIB-C01 exam guide overview",
+       "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which domain carries the most weight on AIB-C01?",
+       "options": [
+        "AI Fundamentals and Literacy",
+        "AI Strategy and Business Value Creation",
+        "AI Governance and Responsible AI Leadership",
+        "Business Readiness, Leadership and AI Transformation"
+       ],
+       "answer": 1,
+       "why": "Domain 2 is 28% of scored content. The other three are 24% each."
+      },
+      {
+       "q": "A pilot shows low value and low feasibility after three months. The exam's expected decision is to:",
+       "options": [
+        "Scale it anyway",
+        "Pause or terminate it",
+        "Double the budget",
+        "Rename it"
+       ],
+       "answer": 1,
+       "why": "The guide expects prioritization that includes scaling, pausing or terminating initiatives."
+      },
+      {
+       "q": "Provisioned throughput is an example of which pricing shape?",
+       "options": [
+        "Seat based",
+        "Consumption based",
+        "Capacity or instance based",
+        "Free tier"
+       ],
+       "answer": 2,
+       "why": "You pay for reserved capacity per hour regardless of exact usage."
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "title": "Domain 3: Governance and responsible AI",
+     "minutes": 15,
+     "objectives": [
+      "Name AWS's responsible AI dimensions",
+      "Apply trade offs in business decisions",
+      "Use guardrails and human oversight"
+     ],
+     "body": "\n<h3>Responsible AI dimensions</h3>\n<p>AWS describes responsible AI through core dimensions: <b>fairness, explainability, privacy and security, safety, controllability, veracity and robustness, governance, and transparency</b>. The exam asks you to apply these when decisions involve trade offs, for example accepting a slightly less accurate but more explainable model for credit decisions.</p>\n<h3>Governance structures</h3>\n<ul>\n<li>A clear owner for each AI system and an approval path before production.</li>\n<li>Risk classification of AI systems: higher risk uses (hiring, lending, health) get stricter review.</li>\n<li>Regulatory awareness: laws such as the EU AI Act classify systems by risk and set obligations by class.</li>\n<li>Human oversight: know when a human must review or approve an AI output.</li>\n</ul>\n<h3>Controls on AWS</h3>\n<p><b>Amazon Bedrock Guardrails</b> can filter harmful content, block denied topics, redact sensitive information and check responses against source material. The <b>AWS shared responsibility model</b> applies to AI too: AWS secures the underlying infrastructure and services, and you are responsible for your data, access, configuration and how you use outputs. The <b>Well-Architected Responsible AI Lens</b> collects governance best practices.</p>\n<h3>Enterprise AI risks</h3>\n<p>Data leakage, prompt injection, inaccurate outputs, bias, intellectual property exposure, vendor concentration and runaway cost. A FinOps practitioner adds the last one to every risk register.</p>",
+     "terms": [
+      "Responsible AI",
+      "Guardrails",
+      "Shared responsibility model",
+      "Risk classification",
+      "Human oversight"
+     ],
+     "practice": "Write a risk register with five rows for an AI hiring screener: risk, dimension affected, control, owner.",
+     "sources": [
+      [
+       "AIB-C01 Domain 3",
+       "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain3.html"
+      ],
+      [
+       "AWS Responsible AI",
+       "https://aws.amazon.com/ai/responsible-ai/"
+      ],
+      [
+       "Amazon Bedrock Guardrails",
+       "https://aws.amazon.com/bedrock/guardrails/"
+      ],
+      [
+       "EU AI Act, European Commission",
+       "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Under the shared responsibility model for AI on AWS, who is responsible for how model outputs are used in your business process?",
+       "options": [
+        "AWS",
+        "The customer",
+        "The model provider only",
+        "Nobody"
+       ],
+       "answer": 1,
+       "why": "AWS secures the infrastructure and services; the customer owns data, access, configuration and use of outputs."
+      },
+      {
+       "q": "Which is one of AWS's responsible AI dimensions?",
+       "options": [
+        "Profitability",
+        "Controllability",
+        "Scalability",
+        "Latency"
+       ],
+       "answer": 1,
+       "why": "Controllability is one of the dimensions, along with fairness, explainability, privacy and security, safety, veracity and robustness, governance and transparency."
+      },
+      {
+       "q": "Bedrock Guardrails can:",
+       "options": [
+        "Lower token prices",
+        "Filter content, block denied topics and redact sensitive information",
+        "Train models",
+        "Replace IAM"
+       ],
+       "answer": 1,
+       "why": "Those are the main Guardrails functions."
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "title": "Domain 4: Readiness, leadership and scaling",
+     "minutes": 14,
+     "objectives": [
+      "Assess readiness with AWS CAF perspectives",
+      "Lead change and build skills",
+      "Move from pilot to enterprise scale"
+     ],
+     "body": "\n<h3>Readiness and maturity</h3>\n<p>The exam asks you to assess readiness across people, process, technology and governance. The AWS Cloud Adoption Framework (CAF) organizes this into six perspectives: <b>Business, People, Governance, Platform, Security and Operations</b>. AWS publishes a version of CAF specifically for AI, ML and generative AI.</p>\n<h3>Data and infrastructure foundations</h3>\n<p>Evaluate data quality, availability, access and governance before you promise an AI outcome. Most failed pilots fail on data, not on the model.</p>\n<h3>Change management</h3>\n<p>Build an AI center of excellence (CoE) with cross functional members, train people for the new way of working, and communicate what changes for each role. Adoption is a people problem first.</p>\n<h3>From pilot to scale</h3>\n<p>Scale iteratively: prove value in one process, harden it (security, cost controls, monitoring), then expand. Track the unit metric at each step. If cost per outcome rises as you scale, stop and fix it before expanding further.</p>",
+     "terms": [
+      "AWS CAF",
+      "Center of excellence",
+      "Change management",
+      "Pilot to production"
+     ],
+     "practice": "Assess one organization you know against the six CAF perspectives with a 1 to 5 score each. Which perspective blocks AI the most?",
+     "sources": [
+      [
+       "AIB-C01 Domain 4",
+       "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain4.html"
+      ],
+      [
+       "AWS Cloud Adoption Framework",
+       "https://aws.amazon.com/cloud-adoption-framework/"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which is NOT one of the six AWS CAF perspectives?",
+       "options": [
+        "People",
+        "Platform",
+        "Marketing",
+        "Operations"
+       ],
+       "answer": 2,
+       "why": "The six are Business, People, Governance, Platform, Security and Operations."
+      },
+      {
+       "q": "Cost per outcome rises as a pilot expands to more teams. Best move?",
+       "options": [
+        "Keep expanding",
+        "Pause expansion and fix the cost driver first",
+        "Cancel the program",
+        "Hide the metric"
+       ],
+       "answer": 1,
+       "why": "Iterative scaling means fixing problems before the next step."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "greenops",
+   "code": "GRN 351",
+   "title": "GreenOps: Cloud Carbon and Sustainable AI",
+   "level": "Intermediate",
+   "color": "#2e8b57",
+   "maps": [
+    "Cloud GreenOps",
+    "Cloud GreenOps for AI",
+    "FinOps Certified Practitioner"
+   ],
+   "summary": "Apply the FinOps way of working to carbon: where cloud emissions sit in reporting, how they are counted, and the levers that cut carbon and cost together, including for AI.",
+   "lessons": [
+    {
+     "id": "g1",
+     "title": "Cloud carbon: scopes, methods and data",
+     "minutes": 12,
+     "objectives": [
+      "Place cloud emissions in the right GHG Protocol scope",
+      "Tell location based from market based accounting",
+      "Know the provider carbon tools and their limits"
+     ],
+     "body": "<p>Every cloud bill has a shadow: the carbon emitted to power and build the machines behind it. GreenOps applies the FinOps way of working (visibility, ownership, optimization, a steady cadence) to that carbon. The FinOps Framework already includes <b>Sustainability</b> as a capability in the Optimize Usage &amp; Cost domain, and lists Sustainability among the allied personas.</p>\n<h3>Where cloud carbon sits in your reporting</h3>\n<p>The Greenhouse Gas Protocol sorts emissions into three scopes. <b>Scope 1</b> is direct emissions you own (your boilers, your vehicles). <b>Scope 2</b> is purchased electricity for your own buildings and data centers. <b>Scope 3</b> is everything else in your value chain. When you run on a public cloud, those emissions are the provider's Scope 1 and 2 but your <b>Scope 3</b>. Moving a workload from your own data center to the cloud moves its emissions from your Scope 2 to your Scope 3. It does not make them disappear.</p>\n<h3>Two ways to count electricity</h3>\n<ul><li><b>Location based</b>: the average carbon intensity of the grid where the electricity is used.</li>\n<li><b>Market based</b>: reflects the energy contracts and certificates the buyer holds, such as renewable energy purchases.</li></ul>\n<p>The same workload can show very different numbers under each method. Always ask which method a report uses before you compare figures.</p>\n<h3>The data you can get</h3>\n<p>Each major provider offers a carbon footprint tool: the AWS Customer Carbon Footprint Tool, the Microsoft Emissions Impact Dashboard and Google Cloud Carbon Footprint. They differ in scopes covered, method, granularity and delay. Treat them like early billing data: useful for trends and ownership, not yet precise per resource.</p>\n<div class=\"callout\"><b>Practitioner lens.</b> Cost and carbon usually move together, because both follow usage. Deleting a zombie resource saves both. They split on location: a cheap region can have a dirty grid, and a clean region can cost more. That trade off is where GreenOps judgment matters.</div>",
+     "terms": [
+      "GreenOps",
+      "Scope 1, 2 and 3",
+      "Location based",
+      "Market based",
+      "Carbon intensity",
+      "Sustainability capability"
+     ],
+     "practice": "Pick one workload you know. Write down which scope its emissions fall in for you and for the provider, and which accounting method your report uses.",
+     "sources": [
+      [
+       "FinOps Framework: Sustainability capability",
+       "https://www.finops.org/framework/capabilities/sustainability/"
+      ],
+      [
+       "Greenhouse Gas Protocol: Scope 2 Guidance",
+       "https://ghgprotocol.org/scope-2-guidance"
+      ],
+      [
+       "AWS Customer Carbon Footprint Tool",
+       "https://aws.amazon.com/aws-cost-management/aws-customer-carbon-footprint-tool/"
+      ],
+      [
+       "Google Cloud Carbon Footprint",
+       "https://cloud.google.com/carbon-footprint"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Your company runs a workload on a public cloud. Which scope are its emissions in for your company?",
+       "options": [
+        "Scope 1",
+        "Scope 2",
+        "Scope 3",
+        "They are not counted"
+       ],
+       "answer": 2,
+       "why": "They are the provider's Scope 1 and 2 and your Scope 3, part of your value chain."
+      },
+      {
+       "q": "A report shows very low emissions because the buyer holds renewable energy certificates. Which method is it most likely using?",
+       "options": [
+        "Location based",
+        "Market based",
+        "Embodied",
+        "Spend based"
+       ],
+       "answer": 1,
+       "why": "Market based accounting reflects contracts and certificates the buyer holds."
+      },
+      {
+       "q": "Where does Sustainability sit in the FinOps Framework?",
+       "options": [
+        "Understand Usage & Cost",
+        "Quantify Business Value",
+        "Optimize Usage & Cost",
+        "Manage the FinOps Practice"
+       ],
+       "answer": 2,
+       "why": "Sustainability is a capability in the Optimize Usage & Cost domain."
+      }
+     ]
+    },
+    {
+     "id": "g2",
+     "title": "Cutting carbon and cost together, including AI",
+     "minutes": 13,
+     "objectives": [
+      "Use where, when and how much as carbon levers",
+      "Compute and explain the SCI rate",
+      "Apply GreenOps to AI inference"
+     ],
+     "body": "<h3>Levers that cut carbon</h3>\n<ul><li><b>Use less</b>: every usage lever from FIN 301 (remove waste, schedule, rightsize) cuts carbon too.</li>\n<li><b>Choose where</b>: grid carbon intensity varies widely by region. For workloads without data residency or latency limits, a lower carbon region can cut emissions sharply.</li>\n<li><b>Choose when</b>: grid intensity changes through the day. Batch jobs that can wait can be shifted to cleaner hours. This is called carbon aware or time shifted computing.</li>\n<li><b>Choose efficient hardware</b>: newer chip generations and ARM based processors often do more work per watt.</li></ul>\n<h3>Measure software, not just servers</h3>\n<p>The Green Software Foundation's <b>Software Carbon Intensity (SCI)</b> specification, published as ISO/IEC 21031:2024, gives a rate rather than a total:</p>\n<p class=\"formula\">SCI = ((E &times; I) + M) per R</p>\n<p>E is the energy used, I is the carbon intensity of that energy (location based), M is the embodied emissions of the hardware share you used, and R is a functional unit such as per user, per API call or per transaction. Like a FinOps unit metric, it rewards efficiency instead of punishing growth.</p>\n<h3>GreenOps for AI</h3>\n<p>AI is energy hungry, and inference runs every time a user asks something. The cost levers you learned in AIF 401 are also carbon levers: route simple tasks to a smaller model, trim context, cache repeated prefixes, batch work that can wait, and stop runaway agent loops. Training a large model is a one off burst; inference is a running cost and a running emission that grows with users.</p>\n<div class=\"callout\"><b>A line for leadership.</b> \"Our AI emissions per resolved ticket fell 40% while volume doubled.\" A carbon rate per outcome, beside the cost per outcome, is the honest way to report sustainable growth.</div>",
+     "terms": [
+      "Carbon aware computing",
+      "Time shifting",
+      "SCI",
+      "Embodied emissions",
+      "Functional unit"
+     ],
+     "practice": "For one AI feature, pick a functional unit R and list which of the AIF 401 levers would cut both its cost and its SCI.",
+     "sources": [
+      [
+       "Green Software Foundation: Software Carbon Intensity",
+       "https://sci.greensoftware.foundation/"
+      ],
+      [
+       "FinOps Framework: Sustainability capability",
+       "https://www.finops.org/framework/capabilities/sustainability/"
+      ],
+      [
+       "AWS Well-Architected Sustainability Pillar",
+       "https://docs.aws.amazon.com/wellarchitected/latest/sustainability-pillar/sustainability-pillar.html"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "In SCI = ((E × I) + M) per R, what is M?",
+       "options": [
+        "Money spent",
+        "Embodied emissions of the hardware share used",
+        "Model size",
+        "Monthly users"
+       ],
+       "answer": 1,
+       "why": "M is the embodied emissions from making the hardware, for the share you used."
+      },
+      {
+       "q": "A nightly batch job has no deadline before 8 AM. Which carbon lever fits best?",
+       "options": [
+        "Buy a bigger instance",
+        "Shift it to cleaner grid hours",
+        "Move it to a SaaS tool",
+        "Add more replicas"
+       ],
+       "answer": 1,
+       "why": "Time shifting runs flexible work when grid carbon intensity is lower."
+      },
+      {
+       "q": "Which AI change usually cuts both cost and carbon?",
+       "options": [
+        "Routing simple tasks to a smaller model",
+        "Doubling the context window",
+        "Adding retries on every call",
+        "Using a frontier model for everything"
+       ],
+       "answer": 0,
+       "why": "A smaller model uses less compute per task, which lowers both cost and energy."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "capstone",
+   "code": "MST 701",
+   "title": "Master Studio: Cases and Capstone",
+   "level": "Master",
+   "color": "#334155",
+   "maps": [
+    "FinOps Certified Professional (later)",
+    "Portfolio"
+   ],
+   "summary": "Where you prove mastery: realistic cases that cut across every track, and a capstone you can publish as portfolio work.",
+   "lessons": [
+    {
+     "id": "m1",
+     "title": "How to work a FinOps case",
+     "minutes": 10,
+     "objectives": [
+      "Use a repeatable method for any cost problem",
+      "Write a recommendation leaders act on"
+     ],
+     "body": "\n<p>Every case in the Case Room follows the same five steps. Use them in interviews and at work.</p>\n<ol>\n<li><b>Frame:</b> what decision is needed, by whom, by when.</li>\n<li><b>Measure:</b> current spend, unit metric and trend, using the right cost column.</li>\n<li><b>Diagnose:</b> which driver moved: volume, mix, rate or efficiency.</li>\n<li><b>Options:</b> two or three choices with savings (combined correctly), risk and effort.</li>\n<li><b>Recommend:</b> one choice, the owner, the date, and the metric that will prove it worked.</li>\n</ol>\n<div class=\"callout\"><b>One page rule.</b> If your recommendation does not fit on one page with one chart, you have not finished diagnosing.</div>",
+     "terms": [
+      "Case method",
+      "Driver analysis"
+     ],
+     "practice": "Work Case 1 in the Case Room using the five steps, and write your answer in the notes box before you reveal the model answer.",
+     "sources": [
+      [
+       "FinOps Practice Operations capability",
+       "https://www.finops.org/framework/capabilities/finops-practice-operations/"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Spend rose 20% with flat usage volume and no new services. Which driver most likely moved?",
+       "options": [
+        "Volume",
+        "Rate or mix",
+        "Nothing",
+        "Currency"
+       ],
+       "answer": 1,
+       "why": "Flat volume and no new services point to price changes, expiring commitments or a shift in mix."
+      }
+     ]
+    },
+    {
+     "id": "m2",
+     "title": "Capstone: an AI unit economics standard",
+     "minutes": 20,
+     "objectives": [
+      "Design a public, reusable AI unit economics method",
+      "Ship it as portfolio work"
+     ],
+     "body": "\n<p>The capstone turns your learning into something other people can use and verify. Nothing in it should come from any employer's confidential material. Use public pricing, public frameworks and synthetic data.</p>\n<h3>The brief</h3>\n<ol>\n<li>Define three AI unit metrics for three common use cases (support, document processing, coding assistance), with formulas that include fallback and non token costs.</li>\n<li>Build a small open dataset in FOCUS shape (synthetic) that shows how to compute them.</li>\n<li>Add the method to your aws-finops-platform repo as a new view or notebook, with tests.</li>\n<li>Write a 1,500 word article explaining the method, citing the FinOps Foundation, FOCUS and provider pricing pages.</li>\n</ol>\n<h3>Done means</h3>\n<ul>\n<li>Every number can be recomputed from the dataset.</li>\n<li>Stacked savings are combined multiplicatively.</li>\n<li>Someone who never met you can follow the README and get the same result.</li>\n</ul>",
+     "terms": [
+      "Capstone",
+      "Synthetic data",
+      "Reproducibility"
+     ],
+     "practice": "Write the one paragraph problem statement for your capstone today.",
+     "sources": [
+      [
+       "FOCUS specification",
+       "https://focus.finops.org/docs/specification/v1-5/"
+      ],
+      [
+       "Unit Economics capability",
+       "https://www.finops.org/framework/capabilities/unit-economics/"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which data is safe to use in a public capstone?",
+       "options": [
+        "An employer's internal cost exports",
+        "Synthetic data and public pricing",
+        "A client's invoices",
+        "Screenshots of internal tools"
+       ],
+       "answer": 1,
+       "why": "Public work must use public or synthetic data only."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "labs": [
+  {
+   "id": "commit",
+   "title": "Commitment Lab",
+   "track": "optimize",
+   "summary": "Find the break even utilization for any discount and see what over buying costs you."
+  },
+  {
+   "id": "aicost",
+   "title": "AI Cost Lab",
+   "track": "aifinops",
+   "summary": "Model an LLM feature: tokens, price, caching, batch share, routing and success rate, down to cost per successful outcome."
+  },
+  {
+   "id": "alloc",
+   "title": "Allocation Lab",
+   "track": "focus",
+   "summary": "Split a shared cost three ways and see who wins and loses under each method."
+  },
+  {
+   "id": "roi",
+   "title": "Business Case Lab",
+   "track": "aiecon",
+   "summary": "ROI and payback for an AI initiative, with run cost growth."
+  }
+ ],
+ "cases": [
+  {
+   "id": "c1",
+   "title": "The support bot that got popular",
+   "tracks": [
+    "aifinops",
+    "aiecon"
+   ],
+   "brief": "A SaaS company launched an AI support assistant in March. Monthly AI spend went from $4,000 to $19,000 by September. The CFO wants it capped at $10,000. Facts: resolved conversations grew from 8,000 to 52,000 a month. Average input tokens per call rose from 1,200 to 3,900 after a June change that added the full chat history to every call. 80% of traffic uses a frontier model. Cache hit rate is 4%.",
+   "question": "What do you tell the CFO, and what do you change?",
+   "answer": "<p><b>Frame:</b> the CFO is reacting to the total, but the unit cost tells a better story. Cost per resolved conversation fell from $0.50 ($4,000 / 8,000) to about $0.37 ($19,000 / 52,000). The product is succeeding.</p><p><b>Diagnose:</b> two drivers. Volume grew 6.5x (good). Input tokens per call grew 3.25x after the June history change (waste).</p><p><b>Options:</b> summarize history instead of sending it whole (input tokens back toward 1,500), route simple intents to a small model after an evaluation, and cache the long, repeated system prompt. Combine savings multiplicatively, not by adding.</p><p><b>Recommend:</b> do not cap spend, which would cap a working product. Commit instead to a unit cost target, for example $0.20 per resolved conversation by Q1, owned by the support product lead, reviewed weekly. Show the CFO the unit cost chart next to the total.</p>"
+  },
+  {
+   "id": "c2",
+   "title": "The commitment nobody used",
+   "tracks": [
+    "optimize",
+    "focus"
+   ],
+   "brief": "In January the central team bought a one year Compute Savings Plan sized to last year's average usage. In April, two large workloads moved to containers on a different architecture and usage fell. Coverage is 97%, utilization is 61%. The plan's discount is about 35%. Product teams are charged on BilledCost.",
+   "question": "Is the commitment still better than On Demand, and what is wrong with the reporting?",
+   "answer": "<p><b>Break even:</b> with a 35% discount, break even utilization is 65%. At 61% the commitment now costs slightly more than paying On Demand for the same usage. It is underwater, but small.</p><p><b>Reporting:</b> charging on BilledCost puts the commitment's cost wherever the invoice lands and hides the unused share. Move to EffectiveCost for showback and chargeback, and show the unused commitment cost as a central line owned by the rate optimization team.</p><p><b>Actions:</b> because a Compute Savings Plan applies across instance families and regions (and to Fargate and Lambda), look for other eligible usage the plan could cover, and pause new commitments until utilization recovers. Next time, commit to the floor of usage, not the average, and ask engineering for its roadmap before buying.</p>"
+  },
+  {
+   "id": "c3",
+   "title": "Build or buy a contract assistant",
+   "tracks": [
+    "aiecon",
+    "aistrategy"
+   ],
+   "brief": "A legal team of 40 wants AI contract review. Option Buy: a SaaS tool at $90 per seat per month. Option Build: a RAG app on a managed model platform, about $70,000 to build, estimated $3,500 a month to run, and 0.25 of an engineer ongoing (about $3,000 a month). Contracts contain highly sensitive client data. The legal team expects to grow to 60 people in two years.",
+   "question": "Which option, over 24 months, and what else decides it?",
+   "answer": "<p><b>Buy:</b> 40 seats grows toward 60, say an average of 50 seats over 24 months: 50 x $90 x 24 = $108,000.</p><p><b>Build:</b> $70,000 + 24 x ($3,500 + $3,000) = $226,000.</p><p><b>Money alone favors Buy</b> by roughly $118,000.</p><p><b>What else decides it:</b> data control and responsible AI. Check whether the SaaS tool meets the firm's data residency, retention and confidentiality requirements and lets you keep client data out of model training. If it does, buy, and negotiate seat pricing at 60. If it does not, build is justified as a risk control, not as a saving, and the business case should say so plainly. Either way, set a baseline (hours per contract reviewed today) before launch.</p>"
+  }
+ ],
+ "glossary": [
+  [
+   "FinOps",
+   "An operational framework and cultural practice that maximizes the business value of technology through timely, data driven decisions and shared financial accountability."
+  ],
+  [
+   "FOCUS",
+   "FinOps Open Cost and Usage Specification. An open specification that normalizes billing data across vendors and technology categories."
+  ],
+  [
+   "EffectiveCost",
+   "FOCUS column for amortized cost after all discounts, with commitment fees spread across the usage they cover."
+  ],
+  [
+   "BilledCost",
+   "FOCUS column for the amount invoiced for a charge in the billing period."
+  ],
+  [
+   "ListCost",
+   "FOCUS column for public price times quantity before discounts."
+  ],
+  [
+   "ContractedCost",
+   "FOCUS column for cost at negotiated rates before commitment discounts."
+  ],
+  [
+   "ChargeCategory",
+   "FOCUS column classifying a charge as Usage, Purchase, Tax, Credit or Adjustment."
+  ],
+  [
+   "Coverage",
+   "Share of eligible usage that ran at a discounted commitment rate."
+  ],
+  [
+   "Utilization",
+   "Share of a purchased commitment that was actually used."
+  ],
+  [
+   "Break even utilization",
+   "The utilization above which a commitment beats On Demand. Equal to 1 minus the discount."
+  ],
+  [
+   "Showback",
+   "Reporting cost to the teams that own it without moving money."
+  ],
+  [
+   "Chargeback",
+   "Moving cost into the internal accounts of the teams that own it."
+  ],
+  [
+   "Unit economics",
+   "Cost and value measured per business unit such as a customer, order or resolved ticket."
+  ],
+  [
+   "FinOps Scope",
+   "A segment of spending across technology categories aligned to a business construct such as a product or cost center."
+  ],
+  [
+   "Zombie resources",
+   "Resources still running and billing after their purpose ended, such as unattached volumes or idle load balancers."
+  ],
+  [
+   "Model routing",
+   "Sending each request to the cheapest model that meets its quality bar."
+  ],
+  [
+   "Prompt caching",
+   "Reusing a processed prompt prefix across calls at a discounted rate."
+  ],
+  [
+   "Batch inference",
+   "Submitting requests that can wait for asynchronous processing at a lower price."
+  ],
+  [
+   "Provisioned throughput",
+   "Reserved model capacity billed by time, regardless of exact token usage."
+  ],
+  [
+   "Cost per successful outcome",
+   "Total cost divided by the number of attempts that succeeded, including fallback costs."
+  ],
+  [
+   "RAG",
+   "Retrieval augmented generation. Fetching relevant documents at query time and giving them to the model."
+  ],
+  [
+   "Fine tuning",
+   "Further training a foundation model on your own examples to change its behavior."
+  ],
+  [
+   "Hallucination",
+   "Confident model output that is not true."
+  ],
+  [
+   "Jevons paradox",
+   "When efficiency gains lower unit cost and total consumption rises."
+  ],
+  [
+   "AWS CAF",
+   "AWS Cloud Adoption Framework, organized into Business, People, Governance, Platform, Security and Operations perspectives."
+  ],
+  [
+   "Shared responsibility model",
+   "AWS secures the infrastructure and services; the customer secures data, access, configuration and use."
+  ],
+  [
+   "Crawl, Walk, Run",
+   "The FinOps maturity model, applied to each capability separately."
+  ],
+  [
+   "Inform, Optimize, Operate",
+   "The FinOps phases, run as a continuous loop."
+  ],
+  [
+   "GreenOps",
+   "Applying the FinOps way of working (visibility, ownership, optimization, cadence) to carbon emissions."
+  ],
+  [
+   "Scope 3",
+   "Emissions in your value chain that you don't own or buy directly. Public cloud usage is in the customer's Scope 3."
+  ],
+  [
+   "SCI",
+   "Software Carbon Intensity: ((E × I) + M) per R, a carbon rate per functional unit, published as ISO/IEC 21031:2024."
+  ]
+ ],
+ "certs": [
+  {
+   "id": "fcp",
+   "name": "FinOps Certified Practitioner",
+   "status": "Earned Aug 2026",
+   "tracks": [
+    "foundations",
+    "focus",
+    "optimize"
+   ],
+   "link": "https://learn.finops.org/"
+  },
+  {
+   "id": "aivalue",
+   "name": "FinOps Certified: AI Value",
+   "status": "In progress",
+   "tracks": [
+    "focus",
+    "aifinops",
+    "aiecon"
+   ],
+   "link": "https://learn.finops.org/"
+  },
+  {
+   "id": "aibc01",
+   "name": "AWS Certified AI Business Strategist (AIB-C01)",
+   "status": "Planned",
+   "tracks": [
+    "aistrategy",
+    "aiecon"
+   ],
+   "link": "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html"
+  },
+  {
+   "id": "greenops",
+   "name": "Cloud GreenOps and GreenOps for AI",
+   "status": "Earned",
+   "tracks": [
+    "greenops",
+    "optimize"
+   ],
+   "link": "https://www.finops.org/framework/capabilities/sustainability/"
+  }
+ ],
+ "name": "Ali Hashmi Personal University"
+}

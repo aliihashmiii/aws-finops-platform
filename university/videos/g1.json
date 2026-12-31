@@ -1,0 +1,13 @@
+{
+ "transcript": [
+  "Welcome to Green three five one, lesson one. This course is for the GreenOps side of you. When you order a parcel, the delivery van's fuel isn't on your receipt, but it was still burned for you. Cloud carbon is like that. It's real, it's yours to account for, and it hides behind the bill.",
+  "GreenOps takes the FinOps habits, visibility, ownership, optimization and a steady rhythm, and applies them to carbon. The FinOps Framework already lists Sustainability as a capability in the Optimize domain.",
+  "The Greenhouse Gas Protocol has three scopes. Scope one is direct emissions you own, like your own boilers and vehicles. Scope two is electricity you buy for your own buildings and data centers. Scope three is everything else in your value chain. Public cloud emissions are the provider's scope one and two, but your scope three. Moving to the cloud moves emissions from your scope two to your scope three. It doesn't make them disappear.",
+  "Location based uses the average carbon intensity of the grid where the power is used. Market based reflects the energy contracts and renewable certificates the buyer holds. Location based shows the physical grid. Market based can look much lower for exactly the same workload. Always ask which method a report uses before you compare numbers.",
+  "Each big provider has a carbon tool. The AWS Customer Carbon Footprint Tool, the Microsoft Emissions Impact Dashboard, and Google Cloud Carbon Footprint. They differ in scopes, methods, detail and delay. Treat them like early billing data: great for trends and ownership, not yet precise per resource.",
+  "Cost and carbon usually move together, because both follow usage. Delete a zombie resource and you save both. They split on location, and that trade off is where GreenOps judgment matters.",
+  "Here's a quick check. Pause the video if you need more time. Scope three. They're the provider's scope one and two, and part of your value chain.",
+  "To recap. GreenOps brings FinOps habits to carbon. Cloud emissions are your scope three. Check whether a report is location based or market based. Cost and carbon usually move together, and split on location."
+ ],
+ "seconds": 147.8
+}

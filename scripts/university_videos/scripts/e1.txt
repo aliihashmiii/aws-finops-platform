@@ -1,0 +1,34 @@
+# title | Prove the value, or the program loses its funding
+> Welcome to Eco five oh one, lesson one.
+> Before a diet, you step on the scale. Without that first number, you can never prove the diet worked. AI business cases fail for the same reason: nobody measured the before.
+# big | Baseline first | measure cost per unit, volume, quality and cycle time before launch
+> Before launch, record the current cost per unit, like handling cost per ticket, plus volume, quality and cycle time. The AWS AI Business Strategist exam guide says this directly: establish baseline metrics before you implement AI.
+# points | The two formulas
+- ROI = (total benefit − total cost) ÷ total cost :: Return on investment is total benefit minus total cost, divided by total cost.
+- Payback = upfront investment ÷ monthly net benefit :: Payback period is the upfront investment divided by the monthly net benefit.
+- Same time horizon for both, usually 12 to 36 months :: Use the same time horizon for benefit and cost, usually twelve to thirty six months.
+- Include running costs and people :: And include the running costs: inference, infrastructure, evaluation, monitoring, and the people who maintain it.
+# flow | A worked example: a support assistant
+- Build / 60,000 dollars :: A support assistant costs sixty thousand dollars to build,
+- Run / 8,000 dollars a month :: and eight thousand dollars a month to run.
+- Saves / 18,000 dollars a month :: It cuts handling cost from four dollars to three ten per ticket, on twenty thousand tickets a month. That saves eighteen thousand dollars a month.
+- Payback / 6 months :: Net benefit is ten thousand a month, so payback is six months.
+> Over twenty four months, benefit is four hundred and thirty two thousand, cost is two hundred and fifty two thousand, and ROI is about seventy one percent.
+# compare | Tangible and intangible benefits | Tangible | Intangible
+- L: Lower handling cost :: Tangible benefits are measurable in money, like lower handling cost,
+- L: Revenue lift, avoided hiring :: revenue from better conversion, or hiring you avoided.
+- R: Customer satisfaction :: Intangible benefits are real but hard to price, like customer satisfaction,
+- R: Employee experience, faster decisions :: employee experience and faster decisions.
+> Put tangible benefits in the ROI. List intangible ones next to it with the KPI you'll track, instead of inventing a dollar value.
+# check | A project costs 100,000 dollars upfront and nets 20,000 dollars a month. What is the payback period?
+o 2 months
+* 5 months
+o 10 months
+o 20 months
+> Quick check. A project costs a hundred thousand dollars upfront and nets twenty thousand a month. What's the payback period?
+! Five months. A hundred thousand divided by twenty thousand.
+# recap
+- Baseline before launch :: To recap. Measure the baseline before launch.
+- ROI and payback over the same horizon :: Compute ROI and payback over the same horizon.
+- Include running and people costs :: Include running costs and people.
+- Tangible in the ROI, intangible beside it :: Tangible benefits go in the ROI, intangible ones beside it with a KPI.

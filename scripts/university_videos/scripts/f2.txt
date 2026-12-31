@@ -1,0 +1,37 @@
+# title | Every cost decision has an owner
+> Welcome to FIN 101, lesson two. Today is about people.
+> Think of a hospital. The surgeon, the nurse, the pharmacist and the billing office all touch the same patient, and each one owns a different decision. FinOps works the same way. The Framework calls these people personas.
+# points | The six core personas
+> Core personas are always involved in a FinOps practice. There are six.
+- FinOps Practitioner :: The FinOps practitioner runs the practice. They build the reports, keep the rhythm going and connect everyone else.
+- Engineering :: Engineering designs, builds and runs the workloads. They own the usage decisions.
+- Finance :: Finance handles budgets, forecasts, the accounting treatment and chargeback.
+- Leadership :: Leadership sets strategy and targets, sponsors the practice and settles the hard trade offs.
+- Procurement :: Procurement manages vendors, contracts and negotiated rates.
+- Product :: And product owns the product's value, its roadmap and the unit metrics customers care about.
+# points | The allied personas
+> Allied personas support FinOps. Their work overlaps with it.
+- IT Asset Management, or ITAM :: IT asset management tracks what you own and license.
+- IT Financial Management, or ITFM :: IT financial management looks after the whole technology budget.
+- IT Service Management, or ITSM :: IT service management runs the service desk and processes.
+- Security and Sustainability :: And security and sustainability teams bring their own goals to every decision.
+> The Framework covers this overlap in a capability called Intersecting Disciplines.
+# flow | Why most FinOps failures are people failures
+- Wrong owner / a recommendation sent to someone who can't act :: A savings recommendation goes to someone who can't act on it.
+- No roadmap / a commitment bought without engineering :: A discount commitment is bought without checking engineering's roadmap.
+- No launch plan / a forecast built without product :: A forecast is built without product's launch plan.
+> In each case the math was fine. The wrong person was in the room.
+# big | Write the persona next to every step | When you design any process
+> Here's the habit that fixes it. Whenever you design a process, write the owning persona next to every single step.
+# check | A team wants to buy a three year commitment. Who must they check with first?
+o Security
+* Engineering, about the workload roadmap
+o The service desk
+o Nobody, discounts are always good
+> Quick check. A central team wants to buy a three year discount commitment. Who should they check with first?
+! Engineering. A commitment only pays off if the workload will still be there for the whole term, and engineering knows the roadmap.
+# recap
+- Six core personas are always involved :: To recap. Six core personas are always involved.
+- Allied personas overlap through Intersecting Disciplines :: Allied personas overlap with FinOps through Intersecting Disciplines.
+- Most failures come from the wrong owner :: Most failures come from the wrong owner, not the wrong math.
+- Name the persona for every step :: So name the persona for every step.

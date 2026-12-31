@@ -1,0 +1,12 @@
+{
+ "transcript": [
+  "Welcome to A I F four oh one, lesson three. A dripping tap wastes water slowly. A burst pipe floods the kitchen in an hour. Classic cloud waste is the drip. AI cost spikes are the burst pipe, and monthly reviews find them far too late.",
+  "A prompt change doubles the context length on every call. A retry loop goes wild overnight. A new feature ships to every user at once.",
+  "Watch daily or even hourly cost per application, not only the total. Alert on rates: tokens per request, calls per task, cost per user. Set hard spend caps or quotas per key for sandbox and development work.",
+  "A trend line on last year's AI bill is almost useless, because the business keeps changing the drivers. Forecast as a product of drivers instead. Users, times tasks per user, times calls per task, times tokens per call, times price per token.",
+  "What if adoption doubles? What if sixty percent of traffic moves to a cheaper model? What if the provider cuts prices in half? Careful with that last one. Price cuts often increase total spend, because cheaper calls make new use cases worth building. Plan for it.",
+  "Here's a quick check. Pause the video if you need more time. Because the drivers keep changing. More users, more calls per task, new models. Forecast from the drivers.",
+  "To recap. AI cost can spike in hours. Alert on rates per application, not just totals. Forecast from drivers, then build scenarios. And remember, price cuts can raise total spend."
+ ],
+ "seconds": 106.6
+}

@@ -1,0 +1,11 @@
+{
+ "transcript": [
+  "Welcome to A I F four oh one, lesson two. In a shared flat, one electricity meter serves everyone. Without a fair rule, the person whose name is on the bill pays for the whole flat. Shared AI infrastructure has the same problem, and the platform team usually gets stuck with the bill.",
+  "Use separate API keys or projects for each application or team, where the provider reports usage per key. Use cloud tagging. On Amazon Bedrock, application inference profiles can carry cost allocation tags, so usage shows up per application. Use gateway telemetry. A model gateway logs tokens per request, with the application, team and environment. That's often the most precise source.",
+  "Provisioned throughput, like Azure OpenAI provisioned throughput units or Bedrock Provisioned Throughput, is a fixed hourly cost shared by everyone. Treat it like a commitment. Split the used part by each team's share of tokens or requests, and show the unused part separately as a central cost.",
+  "Telemetry tells you each team's share. The invoice tells you the real total. Scale the shares to the invoice every month, and show the gap. A gap above a few percent means your telemetry is missing traffic.",
+  "Here's a quick check. Pause the video if you need more time. Your telemetry is missing traffic. Find the calls that bypass the gateway before you trust the split.",
+  "To recap. Use keys, projects, tags and gateway logs to allocate AI cost. Treat provisioned capacity like a commitment. Show unused capacity as a central cost. And reconcile telemetry to the invoice every month."
+ ],
+ "seconds": 113.0
+}
