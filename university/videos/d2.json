@@ -1,12 +1,57 @@
 {
  "transcript": [
-  "Welcome to Fin two oh one, lesson two. Imagine every shop printed receipts in a different language, with prices in different places. Adding up your month would be a nightmare. That's what cloud, SaaS and AI bills looked like. FOCUS fixes it.",
-  "FOCUS is an open specification that puts billing data from cloud, AI, SaaS and data center vendors into one common shape. The current version is one point five. Provider support varies. At the end of 2026, the FOCUS site listed AWS and Microsoft exports at version one point two, and several others like Snowflake and Databricks at one point three.",
-  "Cost and Usage is the main dataset, and it's where most of your daily work happens. Billing Period and Invoice Detail help you match the invoice. Contract Commitment describes what you've committed to. And SKU Price, which is still in preview, describes prices.",
-  "Charge category tells you the kind of charge. Filter to Usage when you study consumption, or you'll mix in tax and credits. Service category is a normalized group like compute or storage, and service name is the provider's own name. Consumed quantity is what you used. Pricing quantity is what you were billed for. They differ with blocks and tiers. Resource I D, tags and sub account I D are your hooks for allocation.",
-  "Since version one point three, FOCUS splits the provider into three columns. Who provides the service, who hosts it, and who issues the invoice. For AI this matters a lot. One model can reach you through a direct contract, a cloud marketplace or a reseller. These columns show the same model's cost across all three routes.",
-  "Here's a quick check. Pause the video if you need more time. Charge category equals Usage. Otherwise tax, credits and purchases sneak into your numbers.",
+  "Welcome to Fin two oh one, lesson two.",
+  "Imagine every shop printed receipts in a different language, with prices in different places, and totals hidden in odd corners. Adding up your month would be a nightmare. That's what cloud, SaaS and AI bills looked like. FOCUS fixes it.",
+  "FOCUS, the FinOps Open Cost and Usage Specification, is an open standard run under the FinOps Foundation. It puts billing data from cloud, AI, SaaS and data center vendors into one common shape. The current version is one point five. At the end of 2026, AWS and Microsoft exports were at one point two, and Snowflake and Databricks at one point three.",
+  "Cost and Usage is the main dataset. Most of your daily work happens here. Billing Period, and Invoice Detail help you match the invoice. Contract Commitment describes what you've committed to. And SKU Price, still in preview, describes prices.",
+  "Charge category tells you what kind of charge each row is. Here's a typical month. Usage, the consumption itself. Purchases, like upfront commitments. Tax. Credits. And adjustments. When you study consumption, filter to Usage, or tax and credits sneak into your numbers.",
+  "Since version one point three, FOCUS splits the provider into three columns. Who provides the service, who hosts it, and who issues the invoice. For AI this matters. One model can reach you through a direct contract, a cloud marketplace or a reseller. These columns show the same model's cost across all three routes.",
+  "Quick check. Pause the video if you need more time. Charge category equals Usage. Otherwise tax, credits and purchases sneak in.",
   "To recap. FOCUS puts every vendor's bill in one shape. Cost and Usage is the main dataset. Filter charge category to Usage for consumption. And provider, host and invoice issuer are separate columns."
  ],
- "seconds": 140.6
+ "seconds": 129.2,
+ "chapters": [
+  {
+   "t": 0.0,
+   "title": "Introduction"
+  },
+  {
+   "t": 3.1,
+   "title": "Every vendor, a different receipt"
+  },
+  {
+   "t": 17.6,
+   "title": "FOCUS in a nutshell"
+  },
+  {
+   "t": 42.8,
+   "title": "The FOCUS datasets"
+  },
+  {
+   "t": 58.7,
+   "title": "One month of raw rows by ChargeCategory"
+  },
+  {
+   "t": 77.0,
+   "title": "Who sold it, who ran it, who billed it"
+  },
+  {
+   "t": 98.0,
+   "title": "Quick check"
+  },
+  {
+   "t": 109.4,
+   "title": "Recap"
+  },
+  {
+   "t": 122.9,
+   "title": "Wrap up"
+  }
+ ],
+ "takeaways": [
+  "FOCUS puts every bill in one shape",
+  "Cost and Usage is the main dataset",
+  "Filter ChargeCategory to Usage",
+  "Provider, host and issuer are separate"
+ ]
 }

@@ -1,101 +1,129 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:03.627
+00:00:00.000 --> 00:00:04.084
 Welcome to the capstone, M S T seven oh one, lesson two.
 
 2
-00:00:03.907 --> 00:00:08.773
-A chef proves skill with a dish people can taste, not a list of recipes they've
+00:00:04.334 --> 00:00:07.299
+A chef doesn't prove skill with the recipes they've read.
 
 3
-00:00:08.773 --> 00:00:12.653
-read. Your capstone is a method other people can use and check.
+00:00:07.549 --> 00:00:08.979
+They prove it in the kitchen,
 
 4
-00:00:13.483 --> 00:00:18.646
-One rule before anything else. Nothing in this capstone comes from any employer's
+00:00:09.229 --> 00:00:13.862
+with a dish people can taste. Your capstone is a method other people can
 
 5
-00:00:18.646 --> 00:00:23.745
-confidential material. Use public pricing, public frameworks and synthetic data.
+00:00:13.862 --> 00:00:14.763
+use and check.
 
 6
-00:00:24.575 --> 00:00:30.271
-Define three AI unit metrics for support, document processing and coding assistance,
+00:00:15.013 --> 00:00:19.087
+One rule before anything else. Nothing in this capstone comes from any
 
 7
-00:00:30.271 --> 00:00:34.068
-with formulas that include fallback and non token costs.
+00:00:19.087 --> 00:00:21.008
+employer's confidential material.
 
 8
-00:00:34.348 --> 00:00:38.849
-Build a small, synthetic dataset in FOCUS shape that shows how to compute them.
+00:00:21.258 --> 00:00:23.519
+Use public pricing, public frameworks,
 
 9
-00:00:39.129 --> 00:00:43.749
-Add the method to your aws finops platform repo as a new view or notebook, with
+00:00:23.769 --> 00:00:25.485
+and synthetic data.
 
 10
-00:00:43.749 --> 00:00:44.100
-tests.
+00:00:25.735 --> 00:00:30.621
+Define three AI unit metrics, for support, document processing and coding
 
 11
-00:00:44.380 --> 00:00:49.642
-Write a fifteen hundred word article that explains the method and cites the FinOps
+00:00:30.621 --> 00:00:34.034
+assistance, including fallback and non token costs.
 
 12
-00:00:49.642 --> 00:00:52.529
-Foundation, FOCUS and provider pricing pages.
+00:00:34.284 --> 00:00:38.397
+Build a small, synthetic dataset in FOCUS shape that shows how to compute
 
 13
-00:00:53.359 --> 00:00:55.983
-Every number can be recomputed from the dataset.
+00:00:38.397 --> 00:00:38.679
+them.
 
 14
-00:00:56.263 --> 00:00:59.570
-Stacked savings are combined by multiplying, not adding.
+00:00:38.929 --> 00:00:42.686
+Add the method to your aws finops platform repo, as a new view or
 
 15
-00:00:59.850 --> 00:01:04.031
-And someone who never met you can follow the README and get the same result.
+00:00:42.686 --> 00:00:43.899
+notebook, with tests.
 
 16
-00:01:04.861 --> 00:01:09.537
-When you finish, you'll have something few practitioners have. Public, checkable
+00:00:44.149 --> 00:00:48.652
+Write a fifteen hundred word article that explains it, and cites the
 
 17
-00:01:09.537 --> 00:01:13.395
-proof that you can build an AI unit economics method from scratch.
+00:00:48.652 --> 00:00:52.095
+FinOps Foundation, FOCUS and provider pricing pages.
 
 18
-00:01:14.225 --> 00:01:17.126
-Here's a quick check. Pause the video if you need more time.
+00:00:52.345 --> 00:00:54.947
+Every number can be recomputed from the dataset.
 
 19
-00:01:20.406 --> 00:01:24.907
-Multiply what remains after each lever. Adding them overstates the saving.
+00:00:55.197 --> 00:00:58.376
+Stacked savings are combined by multiplying, not adding.
 
 20
-00:01:25.737 --> 00:01:29.279
-To recap. Use public sources and synthetic data only.
+00:00:58.626 --> 00:01:02.735
+And someone who never met you can follow the README and get the same
 
 21
-00:01:29.559 --> 00:01:34.231
-Ship three unit metrics, a FOCUS dataset, code with tests, and an article.
+00:01:02.735 --> 00:01:03.158
+result.
 
 22
-00:01:34.511 --> 00:01:36.239
-Make everything recomputable.
+00:01:03.408 --> 00:01:07.697
+When you finish, you'll have something few practitioners have. Public,
 
 23
-00:01:36.519 --> 00:01:38.865
-And turn it into proof of mastery you can show.
+00:01:07.697 --> 00:01:11.802
+checkable proof that you can build an AI unit economics method from
 
 24
-00:01:39.695 --> 00:01:44.306
-That's the video. Next, read the lesson and take the quiz. You've reached the end of
+00:01:11.802 --> 00:01:12.292
+scratch.
 
 25
-00:01:44.306 --> 00:01:44.965
-this course.
+00:01:12.542 --> 00:01:15.038
+Quick check. Pause the video if you need more time.
+
+26
+00:01:18.288 --> 00:01:23.161
+Multiply what remains after each lever. Adding them overstates the saving.
+
+27
+00:01:23.411 --> 00:01:26.846
+To recap. Use public sources and synthetic data only.
+
+28
+00:01:27.096 --> 00:01:31.661
+Ship three unit metrics, a FOCUS dataset, code with tests, and an article.
+
+29
+00:01:31.911 --> 00:01:33.618
+Make everything recomputable.
+
+30
+00:01:33.868 --> 00:01:36.651
+And turn it into proof of mastery you can show.
+
+31
+00:01:36.901 --> 00:01:40.940
+That's it for this video, and for this course. Now try the quiz to lock it
+
+32
+00:01:40.940 --> 00:01:41.103
+in.

@@ -1,32 +1,37 @@
-# title | Exam domain four: readiness, leadership and scaling
+# title | Exam domain four: readiness and scaling | 🚀 🏃 🧱
 > Welcome to A I S six oh one, lesson four, the last exam domain, worth twenty four percent.
-> You don't run a marathon after one good jog. You check your fitness, train, and add distance step by step. Scaling AI works the same way.
-# points | AWS Cloud Adoption Framework perspectives
-- Business and People :: The exam asks you to assess readiness across people, process, technology and governance. AWS's Cloud Adoption Framework organizes this into six perspectives. Business and People,
-- Governance and Platform :: Governance and Platform,
-- Security and Operations :: Security and Operations.
-> AWS also publishes a version of the framework specifically for AI, machine learning and generative AI.
-# big | Most failed pilots fail on data, not on the model | check quality, availability, access and governance first
+# scene | 🏃 📏 🏅 | Train before the marathon
+> You don't run a marathon after one good jog.
+> You check your fitness and add distance step by step,
+> and only then race. Scaling AI works the same way.
+# cards | Cloud Adoption Framework perspectives
+> The exam asks you to assess readiness across people, process, technology and governance. The AWS Cloud Adoption Framework organizes it into six perspectives.
+- 💼 Business :: Business,
+- 👥 People :: People,
+- 🏛️ Governance :: Governance,
+- 🧱 Platform :: Platform,
+- 🔒 Security :: Security,
+- ⚙️ Operations :: and Operations. AWS also publishes a version for AI, machine learning and generative AI.
+# stat | Data | is where most failed pilots fail, not the model | 🗄️
 > Before you promise an AI outcome, check the data foundations. Quality, availability, access and governance. Most failed pilots fail on data, not on the model.
-# points | Leading the change
-- Build an AI center of excellence :: Build an AI center of excellence, with members from across the business.
-- Train people for the new way of working :: Train people for the new way of working.
-- Explain what changes for each role :: Communicate what changes for each role.
-> Adoption is a people problem first.
+# cards | Leading the change
+- 🏢 Center of excellence :: Build an AI center of excellence, with members from across the business.
+- 🎓 Train people :: Train people for the new way of working.
+- 📣 Explain each role's change :: Communicate what changes for each role. Adoption is a people problem first.
 # flow | From pilot to scale
-- Prove / value in one process :: Prove value in one process.
-- Harden / security, cost controls, monitoring :: Harden it, with security, cost controls and monitoring.
-- Expand / step by step :: Then expand, step by step.
-> Track the unit metric at every step. If cost per outcome rises as you scale, stop and fix it before you go further.
+- 🧪 Prove / value in one process :: Prove value in one process.
+- 🔩 Harden / security, cost, monitoring :: Harden it, with security, cost controls and monitoring.
+- 📈 Expand / step by step :: Then expand, step by step.
+> Track the unit metric at every step. If cost per outcome rises as you scale, stop and fix it first.
 # check | Which is NOT one of the six AWS CAF perspectives?
 o Business
 o Platform
 * Marketing
 o Operations
-> Quick check. Which of these is not one of the six Cloud Adoption Framework perspectives?
+> Quick check. Which of these is not a Cloud Adoption Framework perspective?
 ! Marketing. The six are Business, People, Governance, Platform, Security and Operations.
 # recap
-- Six CAF perspectives :: To recap. Assess readiness with the six CAF perspectives.
-- Data foundations decide most pilots :: Data foundations decide most pilots.
-- A center of excellence and training lead the change :: A center of excellence and training lead the change.
-- Prove, harden, expand, and watch unit cost :: Prove, harden, expand, and watch unit cost all the way.
+- 🧭 Six CAF perspectives :: To recap. Assess readiness with the six CAF perspectives.
+- 🗄️ Data decides most pilots :: Data foundations decide most pilots.
+- 🏢 Lead with a CoE and training :: A center of excellence and training lead the change.
+- 📈 Prove, harden, expand :: Prove, harden, expand, and watch unit cost all the way.

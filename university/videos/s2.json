@@ -1,13 +1,62 @@
 {
  "transcript": [
-  "Welcome to A I S six oh one, lesson two. Domain two is the biggest on the exam, at twenty eight percent. A smart investor doesn't buy every stock. They pick a few, track them, and sell the losers early. AI use cases deserve the same discipline.",
-  "Align AI with business objectives. Measure the value. Use AI for competitive advantage.",
-  "Score each candidate on business value, feasibility, meaning data, skills and integration, risk, and strategic fit. The exam guide also names sustainability. Start with high value, high feasibility cases. Later, use the same scores to decide whether to scale, pause or stop. The exam expects you to make that call.",
-  "Track tangible KPIs, like cost reduction, and revenue growth. And intangible ones, like customer satisfaction, and employee experience. Set a baseline before launch, and calculate ROI with every cost included, as you learned in Eco five oh one.",
-  "Efficiency gains are valuable, but competitors can copy them. Unique data, a better customer experience or a new business model are hard to copy. That's real advantage.",
+  "Welcome to A I S six oh one, lesson two. Domain two is the biggest on the exam, at twenty eight percent.",
+  "A smart investor doesn't buy every stock. They pick a few and track them, and sell the losers early. AI use cases deserve the same discipline.",
+  "Score each candidate on business value, feasibility, meaning data, skills and integration, risk, strategic fit, and, as the exam guide adds, sustainability. Start with high value, high feasibility cases. Later, use the same scores to decide whether to scale, pause or stop.",
+  "Here's a quick scoring example, out of twenty five. A support assistant scores twenty one. Start here. Invoice extraction scores eighteen. Next in line. An AI ad generator scores nine. Park it.",
+  "Track tangible KPIs, like cost reduction, and revenue growth. And intangible ones, like customer satisfaction, and employee experience. Set a baseline first, and compute ROI with every cost included.",
+  "Efficiency gains are valuable, but competitors can copy them. Unique data, a better customer experience, or a new business model are hard to copy. That's real advantage.",
   "Know the pricing shapes. Consumption based, per token or request. Capacity based, like provisioned throughput or instances. And seat based. Also know that AWS Pricing Calculator and Cost Explorer support planning, Savings Plans reduce rates, and AWS Marketplace supports buy and partner choices.",
-  "Here's a quick check. Pause the video if you need more time. Pause scaling and fix the unit cost first. Scale, pause or stop is a decision the exam expects you to make with data.",
+  "Quick check. Pause the video if you need more time. Pause scaling and fix the unit cost first. Scale, pause or stop is a call the exam expects you to make with data.",
   "To recap. Prioritize on value, feasibility, risk and fit. Set a baseline, track KPIs and compute a full ROI. Hard to copy advantage beats easy efficiency. Know consumption, capacity and seat pricing."
  ],
- "seconds": 135.3
+ "seconds": 132.1,
+ "chapters": [
+  {
+   "t": 0.0,
+   "title": "Introduction"
+  },
+  {
+   "t": 7.5,
+   "title": "Invest like a pro"
+  },
+  {
+   "t": 17.0,
+   "title": "Score every use case"
+  },
+  {
+   "t": 36.4,
+   "title": "Three candidate use cases, total score"
+  },
+  {
+   "t": 49.3,
+   "title": "KPIs that tell the whole story"
+  },
+  {
+   "t": 63.7,
+   "title": "Competitive advantage"
+  },
+  {
+   "t": 75.4,
+   "title": "Pricing shapes to know"
+  },
+  {
+   "t": 96.2,
+   "title": "Quick check"
+  },
+  {
+   "t": 110.3,
+   "title": "Recap"
+  },
+  {
+   "t": 124.7,
+   "title": "Wrap up"
+  }
+ ],
+ "takeaways": [
+  "Score value, feasibility, risk, fit",
+  "Baseline, KPIs and full ROI",
+  "Hard to copy beats easy to copy",
+  "Consumption, capacity, seats"
+ ]
 }

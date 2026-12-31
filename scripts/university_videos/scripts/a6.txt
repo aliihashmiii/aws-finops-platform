@@ -1,19 +1,23 @@
-# title | Guardrails that keep experiments cheap, not slow
+# title | Guardrails that keep experiments cheap, not slow | 🛡️ 💳 🧪
 > Welcome to A I F four oh one, lesson six.
-> Good parents give a teenager a prepaid card, not a blank check and not a locked wallet. AI governance in FinOps works the same way. Keep experimenting cheap and fast, and stop runaway production cost.
-# points | Guardrails that work
-- Spend caps or quotas in sandbox and dev :: Spend caps or quotas per key in sandbox and development.
-- An approved model list with a small default :: An approved model list, with a small model as the default, and a light review to use a frontier model in production.
-- Required metadata on every request :: Required metadata on every request, like application, team and environment, through the gateway.
-- A cost estimate in design reviews :: A cost estimate in the design review for any feature that calls a model on every user action.
-# compare | What to centralize | Central team | Product teams
-- L: Provider contracts and committed spend :: Following the central enablement principle, the central team owns provider contracts and committed spend agreements,
-- L: Provisioned capacity and the gateway :: provisioned capacity purchases, and the gateway itself.
-- R: Prompt design and caching :: Product teams own prompt design and caching decisions,
-- R: Model choice within the approved list :: and model choice within the approved list, with their unit metric on a dashboard they check weekly.
-# flow | The AI cadence
-- Launch / weekly AI cost review :: Run a weekly AI cost review per product for the first months after launch.
-- Stable unit cost / move to monthly :: Once unit cost is stable, move to the normal monthly rhythm.
+# scene | 🧑 💳 🛍️ | A prepaid card, not a blank check
+> Good parents give a teenager a prepaid card.
+> Not a blank check,
+> and not a locked wallet. AI governance in FinOps works the same way. Keep experiments cheap and fast, and stop runaway production cost.
+# cards | Guardrails that work
+- 🧱 Caps in sandbox and dev :: Spend caps or quotas per key in sandbox and development.
+- 📋 Approved model list :: An approved model list, with a small model as the default, and a light review for a frontier model in production.
+- 🏷️ Metadata on every call :: Required metadata on every request, like application, team and environment, through the gateway.
+- 🧮 Cost in design reviews :: A cost estimate in the design review for any feature that calls a model on every user action.
+# compare | Who owns what | 🏛️ Central team | 📦 Product teams
+- L: 📝 Contracts and commitments :: Following the central enablement principle, the central team owns provider contracts and committed spend,
+- L: 🏭 Capacity and the gateway :: provisioned capacity, and the gateway itself.
+- R: ✍️ Prompts and caching :: Product teams own prompt design and caching,
+- R: 🔀 Model choice within the list :: and model choice within the approved list, with their unit metric on a dashboard they check weekly.
+# flow | The AI review rhythm
+- 🚀 Launch / weekly cost review :: Run a weekly AI cost review per product for the first months after launch.
+- 📉 Stable / unit cost settles :: Watch the unit cost until it settles.
+- 🗓️ Monthly / normal cadence :: Then move to the normal monthly rhythm.
 # check | Who should own committed spend agreements with AI providers?
 o Each product team
 * The central FinOps or procurement team
@@ -22,7 +26,7 @@ o Nobody, avoid commitments
 > Quick check. Who should own committed spend agreements with AI providers?
 ! The central team. Commitments are a rate decision, and rate is best centralized for scale.
 # recap
-- Caps in dev, approved models in production :: To recap. Use caps in dev and an approved model list in production.
-- Metadata on every request :: Require metadata on every request.
-- Centralize contracts, decentralize prompts :: Centralize contracts and capacity, leave prompts and model choice to teams.
-- Weekly reviews after launch, then monthly :: Review weekly after launch, then monthly.
+- 🧱 Caps in dev, approved models in prod :: To recap. Caps in dev, and an approved model list in production.
+- 🏷️ Metadata on every request :: Require metadata on every request.
+- 🏛️ Centralize contracts, not prompts :: Centralize contracts and capacity. Leave prompts and model choice to teams.
+- 🗓️ Weekly after launch, then monthly :: Review weekly after launch, then monthly.

@@ -1,29 +1,38 @@
-# title | Use less, from the easy wins to the big changes
+# title | Use less, from easy wins to big changes | 💡 🧟 📏
 > Welcome to Fin three oh one, lesson one.
-> Cutting your home electricity bill starts with turning off lights in empty rooms, not buying a new fridge. Cloud usage works the same way. Start easy, and save the big projects for later.
+# scene | 💡 🔌 🧊 | Start with the lights
+> Cutting your home electricity bill starts with turning off lights in empty rooms,
+> and unplugging things nobody uses,
+> not buying a new fridge. Cloud usage works the same way.
 # flow | The classic order, easiest first
-- Remove waste / zombie resources nobody uses :: First, remove waste. Unattached disks, idle load balancers, old snapshots, unused public IP addresses. On AWS, every public IPv4 address has a charge since February 2024, attached or not.
-- Schedule / turn off dev at night :: Second, schedule. Turn off non production environments outside working hours.
-- Rightsize / match size to real use :: Third, rightsize. Match the size of machines and containers to what they really use.
-- Modernize / newer chips, managed, serverless :: Fourth, modernize. Newer instance types, managed services, serverless, or ARM chips like Graviton. Bigger savings, more engineering work.
-# big | 50 of 168 hours | a dev environment that runs only in working hours costs about 70 percent less
-> A week has one hundred and sixty eight hours. A dev environment that only runs fifty of them cuts its compute cost by about seventy percent. That's often the easiest big win you'll find.
-# points | Rightsizing safely
-- Never size to the average :: Rightsizing to the average is a classic cause of outages.
-- Use p95 over at least two weeks :: Look at a sustained window, like p95 over at least two weeks, longer for monthly cycles.
-- Add headroom for peaks :: Add headroom for peaks.
-- Check memory, not only CPU :: And check memory as well as CPU. Low CPU alone doesn't prove a database is too big.
-# big | Engineering time is cost too | skip it if the fix costs more than a year of savings
-> And sometimes the right answer is don't optimize. If the engineering time to save two hundred dollars a month costs more than a year of that saving, skip it, or bundle it into a bigger change.
-# check | A database shows 8 percent average CPU. What should you do before shrinking it?
+- 🧟 Remove waste / zombie resources :: First, remove waste. Unattached disks, idle load balancers, old snapshots and unused public IP addresses. On AWS, every public IPv4 address has a charge since February 2024.
+- 🌙 Schedule / dev off at night :: Second, schedule. Turn off non production environments outside working hours.
+- 📏 Rightsize / match real use :: Third, rightsize. Match machine and container sizes to what they really use.
+- 🚀 Modernize / newer, managed, serverless :: Fourth, modernize. Newer instance types, managed services, serverless, or ARM chips like Graviton. Bigger savings, more work.
+# bars | A dev environment, hours per week | h
+> Here's the easiest big win you'll find. A week has one hundred and sixty eight hours.
+- 🌐 Always on = 168 :: A dev environment left always on runs all hundred and sixty eight.
+- 🕘 Working hours only = 50 :: Scheduled to working hours, it runs about fifty.
+> That cuts its compute cost by about seventy percent, with zero code changes.
+# compare | Rightsizing safely | ❌ Risky | ✅ Safe
+- L: 📉 Size to the average :: Rightsizing to the average is a classic cause of outages.
+- R: 📈 Use p95 over two weeks :: Instead, look at a sustained window, like p95 over at least two weeks.
+- L: 🧠 Look at CPU only :: Looking only at CPU is risky too.
+- R: 🧠 Check memory as well :: Check memory as well. Low CPU alone doesn't prove a database is too big.
+- R: 🛟 Keep headroom for peaks :: And always keep headroom for peaks.
+# scene | ⏳ 💵 🤷 | Sometimes, don't optimize
+> And sometimes the right answer is don't optimize.
+> If the engineering time to save two hundred dollars a month costs more than a year of that saving,
+> skip it, or bundle it into a bigger change.
+# check | A database averages 8 percent CPU. What do you do before shrinking it?
 o Shrink it right away
-* Check p95 over a few weeks and check memory too
+* Check p95 over a few weeks, and check memory too
 o Turn it off at night
 o Buy a commitment for it
 > Quick check. A database averages eight percent CPU. What do you do before shrinking it?
 ! Check a sustained p95 over a few weeks, and check memory. Databases are often memory bound.
 # recap
-- Waste, schedule, rightsize, modernize :: To recap. Remove waste, schedule, rightsize, then modernize.
-- Scheduling dev can save about 70 percent :: Scheduling dev environments can save about seventy percent.
-- Rightsize with p95 and headroom :: Rightsize with p95 and headroom, never the average.
-- Skip fixes that cost more than they save :: And skip fixes that cost more than they save.
+- 🧟 Waste, schedule, rightsize, modernize :: To recap. Remove waste, schedule, rightsize, then modernize.
+- 🌙 Scheduling dev saves about 70% :: Scheduling dev environments can save about seventy percent.
+- 📈 Rightsize with p95 and headroom :: Rightsize with p95 and headroom, never the average.
+- ⏳ Skip fixes that cost more than they save :: And skip fixes that cost more than they save.

@@ -65,13 +65,14 @@ class FileStore:
 class BlobStore:
     """Private Vercel Blob storage, newest version wins."""
 
-    prefix = "personal-university"
     keep = 3
 
     def __init__(self) -> None:
         from vercel.blob import sync  # imported lazily: only needed on Vercel
 
         self._sync = sync
+        # A separate prefix keeps a test deployment's data apart from the real one.
+        self.prefix = os.environ.get("UNIVERSITY_BLOB_PREFIX", "personal-university").strip("/") or "personal-university"
 
     def _versions(self, key: str) -> list[Any]:
         prefix = f"{self.prefix}/{_check(key)}/"

@@ -170,3 +170,61 @@ def test_university_page_is_only_a_shell(client):
     html = client.get("/university/").text
     assert "Ali Hashmi Personal University" in html
     assert "lessons" not in html.lower()
+
+
+def test_posters_captions_and_chapters_are_private(client, tmp_path, monkeypatch):
+    import json
+
+    from backend.routes import university as routes
+
+    folder = tmp_path / "videos"
+    folder.mkdir()
+    (folder / "f1.mp4").write_bytes(b"x" * 10)
+    (folder / "f1.jpg").write_bytes(b"\xff\xd8poster")
+    (folder / "f1.vtt").write_text("WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n", "utf-8")
+    (folder / "f1.json").write_text(json.dumps({
+        "transcript": ["Hello"], "seconds": 90,
+        "chapters": [{"t": 0, "title": "Start"}], "takeaways": ["One idea"],
+    }), "utf-8")
+    monkeypatch.setattr(routes, "VIDEO_DIR", folder)
+    routes._content.cache_clear()
+    for path in ["/api/university/poster/f1", "/api/university/captions/f1"]:
+        assert client.get(path).status_code == 401
+    _set_up(client)
+    r = client.get("/api/university/poster/f1")
+    assert r.status_code == 200 and r.headers["content-type"] == "image/jpeg"
+    assert client.get("/api/university/captions/f1").text.startswith("WEBVTT")
+    assert client.get("/api/university/poster/..%2Fx").status_code == 404
+    lesson = next(l for t in client.get("/api/university/content").json()["tracks"] for l in t["lessons"] if l["id"] == "f1")
+    assert lesson["video"] is True and lesson["video_minutes"] == 1.5
+    assert lesson["chapters"] == [{"t": 0, "title": "Start"}]
+    assert lesson["takeaways"] == ["One idea"]
+    routes._content.cache_clear()
+
+
+def test_sign_in_with_a_code(client):
+    code = _code(client)
+    assert client.post("/api/university/login-code", json={"email": OWNER, "code": code}).status_code == 200
+    assert client.get("/api/university/status").json() | {"code_goes_to": ""} == {"configured": True, "has_password": False, "signed_in": True, "code_goes_to": ""}
+    client.post("/api/university/logout")
+    store = auth.get_store()
+    record = store.get("codes") or {}
+    record["sent"] = []
+    store.put("codes", record)
+    _set_up(client)
+    client.post("/api/university/logout")
+    assert client.get("/api/university/status").json()["signed_in"] is False
+    auth._DEV_OUTBOX.clear()
+    store = auth.get_store()
+    record = store.get("codes") or {}
+    record["sent"] = []  # skip the one-a-minute limit for the test
+    store.put("codes", record)
+    code = _code(client)
+    assert client.post("/api/university/login-code", json={"email": "someone@else.com", "code": code}).status_code == 400
+    assert client.post("/api/university/login-code", json={"email": OWNER, "code": "000000"}).status_code == 400
+    r = client.post("/api/university/login-code", json={"email": OWNER, "code": code})
+    assert r.status_code == 200
+    assert client.get("/api/university/status").json()["signed_in"] is True
+    client.post("/api/university/logout")
+    assert client.post("/api/university/login-code", json={"email": OWNER, "code": code}).status_code == 400  # works once
+    assert client.post("/api/university/login", json={"email": OWNER, "password": PASSWORD}).status_code == 200  # password unchanged

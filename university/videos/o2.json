@@ -1,12 +1,57 @@
 {
  "transcript": [
-  "Welcome to Fin three oh one, lesson two. This one has the most useful formula in FinOps. A gym membership is cheaper per visit than paying at the door, but only if you actually go. Cloud commitments work exactly like that.",
-  "AWS says Compute Savings Plans save up to sixty six percent versus on demand. EC2 Instance Savings Plans and Reserved Instances save up to seventy two percent. And Spot saves up to ninety percent, for work that can be interrupted. Azure and Google Cloud have their own versions: reservations, savings plans, committed use discounts and spot machines.",
+  "Welcome to Fin three oh one, lesson two. This one has the most useful formula in FinOps.",
+  "A gym membership is cheaper per visit than paying at the door, but only if you actually go. If you stay on the sofa, you paid for nothing. Cloud commitments work exactly like that.",
+  "AWS says Compute Savings Plans save up to sixty six percent. EC2 Instance Savings Plans and Reserved Instances, up to seventy two percent. And Spot, for work that can be interrupted, up to ninety percent. Azure and Google Cloud have their own versions: reservations, savings plans, committed use discounts and spot machines.",
   "Coverage is the share of eligible usage that ran at a discount. Utilization is the share of what you bought that you actually used. Low coverage means you're leaving savings on the table. Low utilization means you bought too much. Always report both.",
   "Here's the rule. With a discount d, you pay one minus d of the on demand price for every committed hour, used or not. So the commitment wins when you use more than one minus d of it. A thirty percent discount breaks even at seventy percent utilization. A sixty percent discount breaks even at only forty percent. That's why deep discounts are attractive, and why the term length matters so much.",
   "Mature teams layer it. A flexible commitment covers the steady floor. Spot takes work that can be interrupted. And on demand handles the spiky top. Commit to the floor, not the average.",
-  "Here's a quick check. Pause the video if you need more time. Sixty percent. One minus point four is point six.",
+  "Quick check. Pause the video if you need more time. Sixty percent. One minus point four is point six.",
   "To recap. On AWS you have Savings Plans, Reserved Instances and Spot. Report coverage and utilization together. Break even utilization is one minus the discount. And commit to the floor, not the average."
  ],
- "seconds": 126.0
+ "seconds": 122.5,
+ "chapters": [
+  {
+   "t": 0.0,
+   "title": "Introduction"
+  },
+  {
+   "t": 6.5,
+   "title": "The gym membership"
+  },
+  {
+   "t": 17.7,
+   "title": "Maximum discount versus on demand, on AWS"
+  },
+  {
+   "t": 39.7,
+   "title": "Two numbers, never one"
+  },
+  {
+   "t": 55.4,
+   "title": "The formula"
+  },
+  {
+   "t": 79.9,
+   "title": "Layer your coverage"
+  },
+  {
+   "t": 91.9,
+   "title": "Quick check"
+  },
+  {
+   "t": 101.6,
+   "title": "Recap"
+  },
+  {
+   "t": 116.0,
+   "title": "Wrap up"
+  }
+ ],
+ "takeaways": [
+  "Savings Plans, RIs and Spot",
+  "Report coverage and utilization",
+  "Break even = 1 minus the discount",
+  "Commit to the floor"
+ ]
 }

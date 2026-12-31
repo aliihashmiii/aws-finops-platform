@@ -1,23 +1,31 @@
-# title | Who owns this dollar?
+# title | Who owns this dollar? | 🏷️ 🍕 ⚖️
 > Welcome to Fin two oh one, lesson three.
-> Splitting a restaurant bill sounds easy until someone ordered the lobster and someone else only had water. Allocation is how you split the cloud bill fairly, in a way finance will sign.
-# points | Three building blocks
-- Hierarchy: accounts and projects map to owners :: First, hierarchy. Accounts, subscriptions or projects map to owners. Simple and complete, but coarse.
-- Tags and labels: owner, environment, cost center :: Second, tags or labels on each resource. Precise, but you'll never reach a hundred percent, and some costs can't be tagged.
-- Shared cost rules :: Third, rules for shared costs, like support plans, platform clusters, data transfer or a shared AI gateway.
-# compare | Splitting shared cost | Method | What happens
-- L: Even split :: An even split is easy,
-- R: Punishes small teams :: but it punishes small teams.
-- L: Fixed percentage :: Fixed percentages are simple,
-- R: Drifts out of date :: but they drift out of date.
-- L: Proportional to a driver :: A proportional split follows a driver, like CPU hours, requests or tokens.
-- R: Usually fairest, moves with behavior :: That's usually the fairest, because it moves when behavior moves.
-# big | 92 percent allocated, 8 percent unallocated, and falling | earns more trust than a fake 100 percent
-> Unallocated cost is a number, not a failure. Report it as its own line, with a target to shrink it. Never hide it by quietly spreading it around.
+# scene | 🦞 💧 🧾 😤 | Splitting the dinner bill
+> Splitting a restaurant bill sounds easy,
+> until someone ordered the lobster,
+> and someone else only had water.
+> Allocation is how you split the cloud bill fairly, in a way finance will sign.
+# cards | Three building blocks
+- 🏢 Accounts and projects :: First, hierarchy. Accounts, subscriptions or projects map to owners. Simple and complete, but coarse.
+- 🏷️ Tags and labels :: Second, tags or labels on each resource, like owner, environment and cost center. Precise, but never a hundred percent.
+- 🔀 Shared cost rules :: Third, rules for shared costs, like support plans, platform clusters, data transfer or a shared AI gateway.
+# bars | A 30,000 dollar shared cluster, split three ways | $
+> Here's a real choice. A shared Kubernetes cluster costs thirty thousand dollars a month, used by three teams. First, an even split.
+- 🛒 Checkout team, even split = 10000 :: The checkout team pays ten thousand,
+- 🔍 Search team, even split = 10000 :: search pays ten thousand,
+- 🧪 Lab team, even split = 10000 :: and a tiny lab team also pays ten thousand. That punishes the small team.
+# bars | The same cluster, split by CPU hours | $
+> Now split it in proportion to a driver, like CPU hours.
+- 🛒 Checkout team, 60% of CPU = 18000 :: Checkout used sixty percent, so it pays eighteen thousand.
+- 🔍 Search team, 35% of CPU = 10500 :: Search used thirty five percent, ten thousand five hundred.
+- 🧪 Lab team, 5% of CPU = 1500 :: And the lab pays fifteen hundred.
+> A proportional split is usually fairest, because it moves when behavior moves.
+# stat | 92% | allocated, with 8% unallocated and falling | 📊
+> Unallocated cost is a number, not a failure. A practice that shows ninety two percent allocated, eight percent unallocated and falling, earns more trust than one that claims a fake hundred percent.
 # flow | Showback first, chargeback later
-- Showback / report cost to owners :: Showback reports cost to the owners.
-- Fix the data / until people trust it :: Then you fix the data until people trust it.
-- Chargeback / move the money internally :: Only then do you charge back, moving money between internal budgets.
+- 👀 Showback / report cost to owners :: Showback reports cost to the owners.
+- 🔧 Fix the data / until people trust it :: Then you fix the data until people trust it.
+- 💸 Chargeback / move money internally :: Only then do you charge back, moving money between internal budgets.
 > Charging back on data people don't trust creates arguments, not accountability.
 # check | Which shared cost split is usually the fairest?
 o Even split
@@ -27,7 +35,7 @@ o Whoever has the biggest budget
 > Quick check. Which way of splitting shared cost is usually fairest?
 ! Proportional to a driver, like tokens or CPU hours, because it changes when behavior changes.
 # recap
-- Hierarchy, tags and shared cost rules :: To recap. Allocation uses hierarchy, tags and shared cost rules.
-- Proportional split is usually fairest :: A proportional split is usually fairest.
-- Show unallocated honestly :: Show unallocated cost honestly.
-- Showback before chargeback :: And do showback before chargeback.
+- 🏷️ Hierarchy, tags and shared cost rules :: To recap. Allocation uses hierarchy, tags and shared cost rules.
+- ⚖️ Proportional split is usually fairest :: A proportional split is usually fairest.
+- 📊 Show unallocated honestly :: Show unallocated cost honestly.
+- 👀 Showback before chargeback :: And do showback before chargeback.

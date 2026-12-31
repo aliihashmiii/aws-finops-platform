@@ -1,28 +1,37 @@
-# title | Use less, then pay less, and add savings the right way
+# title | Use less, then pay less, and add savings right | 🛣️ ⛽ 🧮
 > Welcome to A I F four oh one, lesson four. These are the levers you'll pull most often.
-> Saving on a road trip means two things. Drive fewer miles, and pay less per mile. AI is the same: workload levers use less, rate levers pay less for the same work.
-# points | Workload levers: use less
-- Model routing: small model for easy tasks :: Model routing. Send easy tasks, like classification or extraction, to a small model, and hard ones to a frontier model. Test quality first.
-- Context discipline :: Context discipline. Trim system prompts, summarize history, retrieve fewer and better documents.
-- Output control :: Output control. Structured output and length limits.
-- Fewer calls :: Fewer calls. Combine steps, stop agent loops early, and cache full answers to repeated questions.
-# points | Rate levers: pay less
-- Batch: 50 percent of standard price :: Batch processing. OpenAI's Batch API and Anthropic's Message Batches API are priced at half the standard rate, for work that can wait.
-- Prompt caching: cheap reads of repeated prefixes :: Prompt caching. Anthropic prices cache reads at ten percent of the base input price, with a premium to write the cache. It pays when a long, identical prefix is reused often.
-- Provisioned capacity: for steady, high traffic :: Provisioned capacity pays off when traffic is steady and high. Use the break even rule from Fin three oh one.
-- Negotiated discounts, handled centrally :: And negotiated discounts, handled centrally.
-# big | 1,000 × (1 − 0.6 × 0.7) = 580 dollars | savings multiply, they don't add
-> Here's the trap. Levers stack, they don't add. Say routing cuts a thousand dollar workload by forty percent, and caching cuts it by thirty percent.
-> What's left is point six times point seven, which is forty two percent. So the saving is five hundred and eighty dollars, not seven hundred.
-# check | Routing saves 50 percent and caching saves 20 percent on a 1,000 dollar workload. What is the combined saving?
+# scene | 🚗 🛣️ ⛽ | Saving on a road trip
+> Saving on a road trip means two things.
+> Drive fewer miles,
+> and pay less per mile. AI is the same. Workload levers use less. Rate levers pay less for the same work.
+# cards | Workload levers: use less
+- 🔀 Model routing :: Model routing. Send easy tasks, like classification or extraction, to a small model, and hard ones to a frontier model. Test quality first.
+- ✂️ Context discipline :: Context discipline. Trim system prompts, summarize history, retrieve fewer and better documents.
+- 📏 Output control :: Output control. Structured output and length limits.
+- 🛑 Fewer calls :: Fewer calls. Combine steps, stop agent loops early, and cache full answers to repeated questions.
+# cards | Rate levers: pay less
+- 📦 Batch: 50% off :: Batch processing. OpenAI's Batch API and Anthropic's Message Batches API are priced at half the standard rate, for work that can wait.
+- 🗂️ Prompt caching :: Prompt caching. Anthropic prices cache reads at ten percent of the base input price, with a premium to write the cache. It pays when a long prefix is reused often.
+- 🏭 Provisioned capacity :: Provisioned capacity pays off when traffic is steady and high. Use the break even rule from Fin three oh one.
+- 🤝 Negotiated discounts :: And negotiated discounts, handled centrally.
+# bars | A 1,000 dollar workload, two levers | $
+> Here's the trap. Levers stack, they don't add.
+- 🏁 Starting cost = 1000 :: Start with a thousand dollar workload.
+- 🔀 After routing, minus 40% = 600 :: Routing cuts forty percent, leaving six hundred.
+- 🗂️ After caching, minus 30% = 420 :: Caching cuts thirty percent of what's left, leaving four hundred and twenty.
+> So the saving is five hundred and eighty dollars, not seven hundred.
+# formula | Saving = cost × (1 − remaining₁ × remaining₂) | 1,000 × (1 − 0.6 × 0.7) = 580
+- ❌ Adding: 40% + 30% = 700 :: Adding the percentages gives seven hundred. That's wrong.
+- ✅ Multiplying: 1,000 − 420 = 580 :: Multiplying what remains gives five hundred and eighty. That's right.
+# check | Routing saves 50% and caching 20% on a 1,000 dollar workload. Combined saving?
 o 700 dollars
 * 600 dollars
 o 500 dollars
 o 200 dollars
 > Quick check. On a thousand dollar workload, routing saves fifty percent and caching saves twenty percent. What's the combined saving?
-! Six hundred dollars. What's left is point five times point eight, which is forty percent, so you save sixty percent.
+! Six hundred dollars. What's left is point five times point eight, forty percent. So you save sixty percent.
 # recap
-- Workload levers use less :: To recap. Workload levers use less: routing, context, output and fewer calls.
-- Rate levers pay less :: Rate levers pay less: batch, caching, provisioned capacity and discounts.
-- Combine savings by multiplying what remains :: Combine savings by multiplying what remains.
-- Check current prices before quoting :: And always check the provider's current pricing page before you quote a number.
+- ✂️ Workload levers use less :: To recap. Workload levers use less: routing, context, output and fewer calls.
+- 🏷️ Rate levers pay less :: Rate levers pay less: batch, caching, provisioned capacity and discounts.
+- 🧮 Multiply what remains :: Combine savings by multiplying what remains.
+- 🔎 Check current prices before quoting :: And always check the provider's current pricing page before quoting a number.

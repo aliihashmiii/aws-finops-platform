@@ -181,11 +181,13 @@ def read_session(token: str | None) -> Session | None:
 def send_code_email(code: str) -> None:
     to = code_recipient()
     key = os.environ.get("RESEND_API_KEY")
+    # Test mode: print the code to the server log instead of emailing it. Only for
+    # local runs and throwaway test deployments that use a test email address.
+    if os.environ.get("UNIVERSITY_DEV_CODES") == "1":
+        print(f"[university] sign-in code for {to}: {code}", file=sys.stderr)
+        _DEV_OUTBOX.append(code)
+        return
     if not key:
-        if os.environ.get("UNIVERSITY_DEV_CODES") == "1":
-            print(f"[university] sign-in code for {to}: {code}", file=sys.stderr)
-            _DEV_OUTBOX.append(code)
-            return
         raise AuthError(503, "Email is not set up yet, so a code can't be sent.")
     sender = os.environ.get("UNIVERSITY_EMAIL_FROM", "Ali Hashmi Personal University <onboarding@resend.dev>")
     text = (
@@ -248,11 +250,8 @@ def request_code(email: str) -> dict[str, Any]:
     return generic
 
 
-def set_password(email: str, code: str, password: str) -> str:
-    if not is_allowed(email):
-        raise AuthError(400, "That code isn't right, or it has expired.")
-    if len(password or "") < MIN_PASSWORD:
-        raise AuthError(400, f"Use at least {MIN_PASSWORD} characters.")
+def _use_code(code: str) -> None:
+    """Check an emailed code. A right code works once; wrong tries are counted."""
     store = get_store()
     record = store.get("codes") or {}
     now = time.time()
@@ -264,6 +263,34 @@ def set_password(email: str, code: str, password: str) -> str:
         left = CODE_TRIES - record["tries"]
         raise AuthError(400, "That code isn't right." + (f" {left} tries left." if left > 0 else " Ask for a new one."))
     store.put("codes", {"sent": record.get("sent", [])})  # a code works once
+
+
+def login_with_code(email: str, code: str) -> str:
+    """Sign in with an emailed code instead of a password.
+
+    This gives no more than the set-password and reset flows already do (a code
+    holder can set a new password), but leaves any password and other devices as
+    they are.
+    """
+    if not is_allowed(email):
+        raise AuthError(400, "That code isn't right, or it has expired.")
+    _use_code(code)
+    store = get_store()
+    account = store.get("account")
+    if not account:
+        account = {"version": 1, "failed": 0, "locked_until": 0}
+        store.put("account", account)
+    return make_session(_norm(email), int(account.get("version", 0)))
+
+
+def set_password(email: str, code: str, password: str) -> str:
+    if not is_allowed(email):
+        raise AuthError(400, "That code isn't right, or it has expired.")
+    if len(password or "") < MIN_PASSWORD:
+        raise AuthError(400, f"Use at least {MIN_PASSWORD} characters.")
+    store = get_store()
+    now = time.time()
+    _use_code(code)
     account = store.get("account") or {}
     version = int(account.get("version", 0)) + 1
     store.put("account", {"password": hash_password(password), "version": version, "changed": int(now), "failed": 0, "locked_until": 0})

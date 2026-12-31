@@ -1,153 +1,177 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:05.091
-Welcome to Green three five one, lesson one. This course is for the GreenOps side of
+00:00:00.000 --> 00:00:04.425
+Welcome to Green three five one, lesson one. This course is for the
 
 2
-00:00:05.091 --> 00:00:05.333
-you.
+00:00:04.425 --> 00:00:05.812
+GreenOps side of you.
 
 3
-00:00:05.613 --> 00:00:10.462
-When you order a parcel, the delivery van's fuel isn't on your receipt, but it was
+00:00:06.062 --> 00:00:07.363
+When you order a parcel,
 
 4
-00:00:10.462 --> 00:00:15.251
-still burned for you. Cloud carbon is like that. It's real, it's yours to account
+00:00:07.613 --> 00:00:09.512
+the van's fuel isn't on your receipt,
 
 5
-00:00:15.251 --> 00:00:17.261
-for, and it hides behind the bill.
+00:00:09.762 --> 00:00:14.282
+but it was still burned for you. Cloud carbon is like that. It's real, and
 
 6
-00:00:18.091 --> 00:00:23.509
-GreenOps takes the FinOps habits, visibility, ownership, optimization and a steady
+00:00:14.282 --> 00:00:15.809
+it hides behind the bill.
 
 7
-00:00:23.509 --> 00:00:28.134
-rhythm, and applies them to carbon. The FinOps Framework already lists
+00:00:16.059 --> 00:00:18.832
+GreenOps takes the FinOps habits, visibility,
 
 8
-00:00:28.134 --> 00:00:31.702
-Sustainability as a capability in the Optimize domain.
+00:00:19.082 --> 00:00:19.914
+ownership,
 
 9
-00:00:32.532 --> 00:00:37.667
-The Greenhouse Gas Protocol has three scopes. Scope one is direct emissions you own,
+00:00:20.164 --> 00:00:21.252
+optimization,
 
 10
-00:00:37.667 --> 00:00:39.807
-like your own boilers and vehicles.
+00:00:21.502 --> 00:00:25.880
+and a steady rhythm, and applies them to carbon. The FinOps Framework
 
 11
-00:00:40.087 --> 00:00:44.268
-Scope two is electricity you buy for your own buildings and data centers.
+00:00:25.880 --> 00:00:30.194
+already lists Sustainability as a capability in the Optimize domain.
 
 12
-00:00:44.548 --> 00:00:47.236
-Scope three is everything else in your value chain.
+00:00:30.444 --> 00:00:34.348
+The Greenhouse Gas Protocol has three scopes. Scope one is direct
 
 13
-00:00:47.516 --> 00:00:52.153
-Public cloud emissions are the provider's scope one and two, but your scope three.
+00:00:34.348 --> 00:00:37.591
+emissions you own, like your own boilers and vehicles.
 
 14
-00:00:52.153 --> 00:00:56.621
-Moving to the cloud moves emissions from your scope two to your scope three. It
+00:00:37.841 --> 00:00:41.915
+Scope two is electricity you buy for your own buildings and data centers.
 
 15
-00:00:56.621 --> 00:00:58.204
-doesn't make them disappear.
+00:00:42.165 --> 00:00:44.789
+Scope three is everything else in your value chain.
 
 16
-00:00:59.034 --> 00:01:04.030
-Location based uses the average carbon intensity of the grid where the power is
+00:00:45.039 --> 00:00:48.984
+Public cloud emissions are the provider's scope one and two, but your
 
 17
-00:01:04.030 --> 00:01:04.346
-used.
+00:00:48.984 --> 00:00:53.042
+scope three. Moving to the cloud moves emissions from your scope two to
 
 18
-00:01:04.626 --> 00:01:09.305
-Market based reflects the energy contracts and renewable certificates the buyer
+00:00:53.042 --> 00:00:55.843
+your scope three. It doesn't make them disappear.
 
 19
-00:01:09.305 --> 00:01:09.661
-holds.
+00:00:56.093 --> 00:00:59.881
+There are two ways to count electricity, and they can tell very different
 
 20
-00:01:09.941 --> 00:01:12.159
-Location based shows the physical grid.
+00:00:59.881 --> 00:01:00.296
+stories.
 
 21
-00:01:12.439 --> 00:01:16.151
-Market based can look much lower for exactly the same workload.
+00:01:00.546 --> 00:01:04.801
+Location based uses the average carbon of the local grid. Say a hundred
 
 22
-00:01:16.431 --> 00:01:20.293
-Always ask which method a report uses before you compare numbers.
+00:01:04.801 --> 00:01:05.879
+and twenty tonnes.
 
 23
-00:01:21.123 --> 00:01:26.307
-Each big provider has a carbon tool. The AWS Customer Carbon Footprint Tool,
+00:01:06.129 --> 00:01:10.277
+Market based reflects the renewable contracts and certificates the buyer
 
 24
-00:01:26.587 --> 00:01:28.912
-the Microsoft Emissions Impact Dashboard,
+00:01:10.277 --> 00:01:13.041
+holds. The same workload might show just thirty.
 
 25
-00:01:29.192 --> 00:01:31.155
-and Google Cloud Carbon Footprint.
+00:01:13.291 --> 00:01:17.631
+Always ask which method a report uses before you compare numbers.
 
 26
-00:01:31.435 --> 00:01:36.444
-They differ in scopes, methods, detail and delay. Treat them like early billing
+00:01:17.881 --> 00:01:22.560
+Each big provider has a carbon tool. The AWS Customer Carbon Footprint
 
 27
-00:01:36.444 --> 00:01:40.693
-data: great for trends and ownership, not yet precise per resource.
+00:01:22.560 --> 00:01:22.895
+Tool,
 
 28
-00:01:41.523 --> 00:01:46.763
-Cost and carbon usually move together, because both follow usage. Delete a zombie
+00:01:23.145 --> 00:01:25.363
+the Microsoft Emissions Impact Dashboard,
 
 29
-00:01:46.763 --> 00:01:51.873
-resource and you save both. They split on location, and that trade off is where
+00:01:25.613 --> 00:01:30.409
+and Google Cloud Carbon Footprint. They differ in scopes, methods, detail
 
 30
-00:01:51.873 --> 00:01:53.555
-GreenOps judgment matters.
+00:01:30.409 --> 00:01:33.431
+and delay. Treat them like early billing data.
 
 31
-00:01:54.385 --> 00:01:57.287
-Here's a quick check. Pause the video if you need more time.
+00:01:33.681 --> 00:01:38.329
+Cost and carbon usually move together, because both follow usage. Delete a
 
 32
-00:02:00.567 --> 00:02:05.089
-Scope three. They're the provider's scope one and two, and part of your value chain.
+00:01:38.329 --> 00:01:40.465
+zombie resource and you save both.
 
 33
-00:02:05.919 --> 00:02:09.311
-To recap. GreenOps brings FinOps habits to carbon.
+00:01:40.715 --> 00:01:45.185
+They split on location. A cheap region can sit on a dirty grid, and a
 
 34
-00:02:09.591 --> 00:02:11.447
-Cloud emissions are your scope three.
+00:01:45.185 --> 00:01:49.656
+clean region can cost more. That trade off is where GreenOps judgment
 
 35
-00:02:11.727 --> 00:02:15.162
-Check whether a report is location based or market based.
+00:01:49.656 --> 00:01:50.175
+matters.
 
 36
-00:02:15.442 --> 00:02:19.047
-Cost and carbon usually move together, and split on location.
+00:01:50.425 --> 00:01:52.921
+Quick check. Pause the video if you need more time.
 
 37
-00:02:19.877 --> 00:02:25.356
-That's the video. Next, read the lesson and take the quiz. Up next: Cutting carbon
+00:01:56.171 --> 00:02:00.339
+Scope three. They're the provider's scope one and two, and part of your
 
 38
-00:02:25.356 --> 00:02:27.493
-and cost together, including AI.
+00:02:00.339 --> 00:02:01.044
+value chain.
+
+39
+00:02:01.294 --> 00:02:04.643
+To recap. GreenOps brings FinOps habits to carbon.
+
+40
+00:02:04.893 --> 00:02:06.664
+Cloud emissions are your scope three.
+
+41
+00:02:06.914 --> 00:02:10.199
+Check whether a report is location based or market based.
+
+42
+00:02:10.449 --> 00:02:14.469
+Cost and carbon usually move together, and split on location.
+
+43
+00:02:14.719 --> 00:02:19.441
+That's it for this video. Now try the quiz to lock it in. Up next: Cutting
+
+44
+00:02:19.441 --> 00:02:21.930
+carbon and cost together, including AI.

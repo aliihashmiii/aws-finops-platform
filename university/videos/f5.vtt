@@ -1,129 +1,149 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:02.496
-Welcome to FIN 101, lesson five.
+00:00:00.000 --> 00:00:02.911
+Welcome to Fin one oh one, lesson five.
 
 2
-00:00:02.776 --> 00:00:07.896
-A family budget isn't just groceries. It's rent, phone plans, streaming, and the
+00:00:03.161 --> 00:00:05.443
+A family budget isn't just groceries.
 
 3
-00:00:07.896 --> 00:00:13.208
-car, all serving one household. Modern products are the same. Their cost comes from
+00:00:05.693 --> 00:00:07.080
+It's rent, phone plans,
 
 4
-00:00:13.208 --> 00:00:17.688
-many kinds of technology at once. That's why the Framework has scopes.
+00:00:07.330 --> 00:00:08.141
+streaming,
 
 5
-00:00:18.518 --> 00:00:23.969
-A FinOps scope is a defined segment of spending, across technology categories, lined
+00:00:08.391 --> 00:00:12.795
+and the car, all serving one household. Modern products are the same.
 
 6
-00:00:23.969 --> 00:00:29.161
-up with a business construct like a product, a cost center or an environment. It
+00:00:13.045 --> 00:00:16.458
+Every product now pulls from several technology categories.
 
 7
-00:00:29.161 --> 00:00:32.406
-guides how you apply FinOps to get the most value.
+00:00:16.708 --> 00:00:17.519
+AI,
 
 8
-00:00:33.236 --> 00:00:35.732
-The technology categories today are AI,
+00:00:17.769 --> 00:00:18.814
+public cloud,
 
 9
-00:00:36.012 --> 00:00:37.889
-public cloud and private cloud,
+00:00:19.064 --> 00:00:20.088
+private cloud,
 
 10
-00:00:38.169 --> 00:00:39.535
-SaaS and licenses,
+00:00:20.338 --> 00:00:21.021
+SaaS,
 
 11
-00:00:39.815 --> 00:00:42.119
-data platforms and the data center.
+00:00:21.271 --> 00:00:22.252
+licenses,
 
 12
-00:00:42.399 --> 00:00:46.772
-Each one has its own cost model, data sources, owners and KPIs.
+00:00:22.502 --> 00:00:23.675
+data platforms,
 
 13
-00:00:47.602 --> 00:00:51.271
-Take a customer support product. It runs on cloud compute,
+00:00:23.925 --> 00:00:29.350
+and the data center. Each has its own cost model, data sources, owners and
 
 14
-00:00:51.551 --> 00:00:53.173
-uses a SaaS ticketing tool,
+00:00:29.350 --> 00:00:29.716
+KPIs.
 
 15
-00:00:53.453 --> 00:00:55.373
-calls an LLM for answers,
+00:00:29.966 --> 00:00:33.942
+Let's look at a real example. A customer support product costs forty
 
 16
-00:00:55.653 --> 00:00:57.445
-and stores data in a warehouse.
+00:00:33.942 --> 00:00:36.515
+thousand dollars a month, across four bills.
 
 17
-00:00:57.725 --> 00:01:02.816
-Without a scope, that's four reports owned by four teams. With a scope, it's one
+00:00:36.765 --> 00:00:39.368
+Cloud compute runs the app. Eighteen thousand.
 
 18
-00:01:02.816 --> 00:01:05.426
-product, one total cost, one value story.
+00:00:39.618 --> 00:00:41.922
+The SaaS ticketing tool. Nine thousand.
 
 19
-00:01:06.256 --> 00:01:09.328
-First, pick the business construct, such as the product.
+00:00:42.172 --> 00:00:45.329
+The AI model answering questions. Eight thousand.
 
 20
-00:01:09.608 --> 00:01:12.808
-Second, list every technology category that feeds it.
+00:00:45.579 --> 00:00:48.566
+And the data warehouse for reporting. Five thousand.
 
 21
-00:01:13.088 --> 00:01:18.288
-Third, choose the capabilities and maturity each category needs. AI might need
+00:00:48.816 --> 00:00:53.405
+Without a scope, that's four reports owned by four teams. With a scope,
 
 22
-00:01:18.288 --> 00:01:22.688
-anomaly alerts on day one, because token spend can spike in hours.
+00:00:53.405 --> 00:00:56.313
+it's one product, one total, one value story.
 
 23
-00:01:22.968 --> 00:01:25.912
-Fourth, agree on one unit metric for the whole scope.
+00:00:56.563 --> 00:00:59.571
+First, pick the business construct, such as the product.
 
 24
-00:01:26.742 --> 00:01:29.643
-Here's a quick check. Pause the video if you need more time.
+00:00:59.821 --> 00:01:02.915
+Second, list every technology category that feeds it.
 
 25
-00:01:32.923 --> 00:01:37.411
-To manage a product's total technology cost and value together, across every
+00:01:03.165 --> 00:01:07.801
+Third, choose the capabilities each category needs. AI might need anomaly
 
 26
-00:01:37.411 --> 00:01:38.769
-category that feeds it.
+00:01:07.801 --> 00:01:11.485
+alerts on day one, because token spend can spike in hours.
 
 27
-00:01:39.599 --> 00:01:42.884
-To recap. A scope ties spending to a business construct.
+00:01:11.735 --> 00:01:16.116
+Fourth, agree on one unit metric for the whole scope, like cost per
 
 28
-00:01:43.164 --> 00:01:46.983
-There are seven technology categories, each with its own cost model.
+00:01:16.116 --> 00:01:17.163
+resolved ticket.
 
 29
-00:01:47.263 --> 00:01:50.548
-Scopes are how AI and SaaS join a FinOps practice.
+00:01:17.413 --> 00:01:19.909
+Quick check. Pause the video if you need more time.
 
 30
-00:01:50.828 --> 00:01:52.855
-And each scope gets one unit metric.
+00:01:23.159 --> 00:01:27.525
+To manage a product's total technology cost and value together, across
 
 31
-00:01:53.685 --> 00:01:58.295
-That's the video. Next, read the lesson and take the quiz. You've reached the end of
+00:01:27.525 --> 00:01:29.333
+every category that feeds it.
 
 32
-00:01:58.295 --> 00:01:58.954
-this course.
+00:01:29.583 --> 00:01:32.805
+To recap. A scope ties spending to a business construct.
+
+33
+00:01:33.055 --> 00:01:36.788
+There are seven technology categories, each with its own cost model.
+
+34
+00:01:37.038 --> 00:01:40.174
+Scopes are how AI and SaaS join a FinOps practice.
+
+35
+00:01:40.424 --> 00:01:42.908
+And each scope gets one unit metric.
+
+36
+00:01:43.158 --> 00:01:47.197
+That's it for this video, and for this course. Now try the quiz to lock it
+
+37
+00:01:47.197 --> 00:01:47.361
+in.

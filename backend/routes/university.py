@@ -95,6 +95,19 @@ async def set_password(body: SetPasswordIn, request: Request, response: Response
     return {"ok": True}
 
 
+class CodeLoginIn(BaseModel):
+    email: str = Field(max_length=320)
+    code: str = Field(max_length=12)
+
+
+@router.post("/login-code")
+async def login_code(body: CodeLoginIn, request: Request, response: Response) -> dict[str, Any]:
+    _same_origin(request)
+    token = auth.login_with_code(body.email, body.code)
+    _set_cookie(request, response, token)
+    return {"ok": True}
+
+
 @router.post("/login")
 async def login(body: LoginIn, request: Request, response: Response) -> dict[str, Any]:
     _same_origin(request)
@@ -121,6 +134,8 @@ def _content() -> dict[str, Any]:
                 info = json.loads(extra.read_text("utf-8"))
                 lesson["transcript"] = info.get("transcript", [])
                 lesson["video_minutes"] = round(info.get("seconds", 0) / 60, 1)
+                lesson["chapters"] = info.get("chapters", [])
+                lesson["takeaways"] = info.get("takeaways", [])
     return data
 
 
@@ -159,6 +174,14 @@ async def captions(lesson_id: str, session: auth.Session = Depends(require_sessi
     if not _LESSON_ID.match(lesson_id) or not path.is_file():
         return JSONResponse({"detail": "Not found."}, status_code=404)
     return Response(path.read_text("utf-8"), media_type="text/vtt", headers={"Cache-Control": "private, max-age=3600"})
+
+
+@router.get("/poster/{lesson_id}")
+async def poster(lesson_id: str, session: auth.Session = Depends(require_session)):
+    path = VIDEO_DIR / f"{lesson_id}.jpg"
+    if not _LESSON_ID.match(lesson_id) or not path.is_file():
+        return JSONResponse({"detail": "Not found."}, status_code=404)
+    return Response(path.read_bytes(), media_type="image/jpeg", headers={"Cache-Control": "private, max-age=3600"})
 
 
 @router.get("/video/{lesson_id}")

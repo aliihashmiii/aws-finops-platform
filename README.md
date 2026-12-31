@@ -123,14 +123,14 @@ In live mode the settings endpoint is read-only by default, because thresholds c
 
 ## Personal university
 
-`/university/` is a private learning campus for one person: Ali Hashmi Personal University. It has 8 courses and 28 lessons on FinOps, FOCUS, optimization, AI FinOps, AI economics, AI strategy (mapped to the AWS AIB-C01 exam domains) and GreenOps. Every lesson has a narrated explainer video with captions and a transcript, a reading, key terms, a practice task, sources and a graded quiz. There are also labs (commitment break even, AI cost, shared cost allocation, ROI), a case room, a glossary and spaced review flashcards.
+`/university/` is a private learning campus for one person: Ali Hashmi Personal University. It has 8 courses and 28 lessons on FinOps, FOCUS, optimization, AI FinOps, AI economics, AI strategy (mapped to the AWS AIB-C01 exam domains) and GreenOps. Every lesson opens with a narrated, picture-led explainer video (captions on by default, clickable chapters, a transcript), then key ideas, a reading, tap-to-open key terms, a practice task, a one-tap quiz with instant feedback, notes and sources. It works on a phone as well as a desktop. There are also labs (commitment break even, AI cost, shared cost allocation, ROI), a case room, a glossary and spaced review flashcards.
 
 **What is private and what is not.** This repository is public, so the lesson text, the video files and the code can be read by anyone on GitHub. All of it is written from public sources (the FinOps Foundation Framework and FOCUS under CC BY 4.0, provider documentation and the AWS exam guide) and contains no employer or client material. On the website, nothing loads until you sign in: the page itself is an empty shell, and the lessons, videos, captions and your progress all come from `/api/university`, which refuses every request without a valid session. Your password hash, your progress, notes and quiz scores live only in a private Vercel Blob store and never touch the repository.
 
 **Sign-in.**
 
 - Only the address in `UNIVERSITY_EMAIL` (plus spellings in `UNIVERSITY_EMAIL_ALIASES`) can sign in. Nothing about the owner is in the code.
-- There is no default password. On the first visit, ask for a code, which is emailed through Resend to `UNIVERSITY_CODE_TO` (or the sign-in email), and use it to set your own password. "Forgot your password?" uses the same flow and signs out every other device.
+- There is no default password. On the first visit, ask for a code, which is emailed through Resend to `UNIVERSITY_CODE_TO` (or the sign-in email), and use it to set your own password. "Forgot your password?" uses the same flow and signs out every other device. "Sign in with a code" is always offered too: it signs in with a one-time code and leaves any password and other devices as they are.
 - Codes are 6 digits, stored only as a hash, expire in 15 minutes, allow 5 tries and can be requested once a minute and 6 times an hour. Passwords are at least 12 characters and hashed with scrypt. Five wrong passwords pause sign-in for 15 minutes.
 - Sessions are HttpOnly, SameSite=Lax cookies signed with HMAC-SHA256 and last 30 days. Writes from another origin are refused.
 
@@ -145,10 +145,20 @@ In live mode the settings endpoint is read-only by default, because thresholds c
 | `UNIVERSITY_EMAIL_FROM` | Optional sender. Without a verified domain, Resend only delivers from `onboarding@resend.dev` to the Resend account's own email |
 | `BLOB_READ_WRITE_TOKEN` | Set by Vercel when a private Blob store is connected. Without it, data is kept in `.university-data/` (local runs only) |
 | `UNIVERSITY_SESSION_SECRET` | Optional. Without it, a random secret is created once and kept in the private store |
+| `UNIVERSITY_BLOB_PREFIX` | Optional folder inside the Blob store, `personal-university` by default. Give a test deployment its own prefix so its data stays apart |
+| `UNIVERSITY_DEV_CODES` | Test mode only: `1` prints codes to the server log instead of emailing them. Never set it where the real email is configured |
 
-Run it locally with `UNIVERSITY_EMAIL=you@example.com UNIVERSITY_DEV_CODES=1 python3 -m uvicorn backend.main:app` and open http://127.0.0.1:8000/university/. With `UNIVERSITY_DEV_CODES=1` and no Resend key, codes are printed in the server log instead of emailed.
+Run it locally with `UNIVERSITY_EMAIL=you@example.com UNIVERSITY_DEV_CODES=1 python3 -m uvicorn backend.main:app` and open http://127.0.0.1:8000/university/. With `UNIVERSITY_DEV_CODES=1`, codes are printed in the server log instead of emailed.
 
-**Videos.** `scripts/university_videos/render.py` turns each script in `scripts/university_videos/scripts/` into an AWS training style video: a title card with objectives, slides that build as the narrator reaches each point, simple diagrams, a knowledge check with a pause to think, a recap and captions. The voice is Kokoro, an open source text to speech model that runs offline, so no paid service is involved. Edit a script and run `python scripts/university_videos/render.py --models <folder with the Kokoro files> <lesson id>`.
+**Videos.** `scripts/university_videos/render.py` turns each script in `scripts/university_videos/scripts/` into a picture-led explainer in the style of a good training video. Each scene is drawn to match the narration: real-world analogy scenes, icon card grids, flow diagrams whose arrows draw in, bar and donut charts that grow and count up with real cost examples, big number reveals, before and after comparisons, formulas built step by step, a knowledge check with a countdown, and a recap checklist. On-screen text is kept short and captions carry the words. The renderer also writes chapters, key takeaways and a poster image for the lesson page. A script is plain text, for example:
+
+```
+# bars | Same workload, two accounting methods | t
+- 📍 Location based = 120 :: Location based uses the average carbon of the local grid.
+- 📜 Market based = 30 :: Market based reflects the renewable contracts the buyer holds.
+```
+
+The voice is Kokoro (Apache 2.0), an open source text to speech model that runs offline, and the pictures are Noto Color Emoji (SIL Open Font License 1.1), so no paid service is involved. Edit a script and run `python scripts/university_videos/render.py --models <folder with the Kokoro files> <lesson id>`; `--preview` writes still frames to check the layout.
 
 ## Configuration
 

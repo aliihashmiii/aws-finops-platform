@@ -1,27 +1,32 @@
-# title | Every cloud bill has a carbon shadow
+# title | Every cloud bill has a carbon shadow | 🌱 ☁️ 🏭
 > Welcome to Green three five one, lesson one. This course is for the GreenOps side of you.
-> When you order a parcel, the delivery van's fuel isn't on your receipt, but it was still burned for you. Cloud carbon is like that. It's real, it's yours to account for, and it hides behind the bill.
-# big | GreenOps = the FinOps way of working, applied to carbon | visibility, ownership, optimization, cadence
-> GreenOps takes the FinOps habits, visibility, ownership, optimization and a steady rhythm, and applies them to carbon. The FinOps Framework already lists Sustainability as a capability in the Optimize domain.
+# scene | 📦 🚚 💨 | The hidden fuel
+> When you order a parcel,
+> the van's fuel isn't on your receipt,
+> but it was still burned for you. Cloud carbon is like that. It's real, and it hides behind the bill.
+# cards | GreenOps in one idea
+- 🔍 Visibility :: GreenOps takes the FinOps habits, visibility,
+- 🙋 Ownership :: ownership,
+- 🛠️ Optimization :: optimization,
+- 🔁 Steady rhythm :: and a steady rhythm, and applies them to carbon. The FinOps Framework already lists Sustainability as a capability in the Optimize domain.
 # flow | The three emission scopes
-- Scope 1 / direct emissions you own :: The Greenhouse Gas Protocol has three scopes. Scope one is direct emissions you own, like your own boilers and vehicles.
-- Scope 2 / electricity you buy for your sites :: Scope two is electricity you buy for your own buildings and data centers.
-- Scope 3 / everything else in your value chain :: Scope three is everything else in your value chain.
+- 🏭 Scope 1 / direct, you own it :: The Greenhouse Gas Protocol has three scopes. Scope one is direct emissions you own, like your own boilers and vehicles.
+- 🔌 Scope 2 / electricity you buy :: Scope two is electricity you buy for your own buildings and data centers.
+- 🔗 Scope 3 / your value chain :: Scope three is everything else in your value chain.
 > Public cloud emissions are the provider's scope one and two, but your scope three. Moving to the cloud moves emissions from your scope two to your scope three. It doesn't make them disappear.
-# compare | Two ways to count electricity | Location based | Market based
-- L: The average carbon of the local grid :: Location based uses the average carbon intensity of the grid where the power is used.
-- R: Reflects contracts and certificates you hold :: Market based reflects the energy contracts and renewable certificates the buyer holds.
-- L: Shows the physical reality of the grid :: Location based shows the physical grid.
-- R: Can look much lower for the same workload :: Market based can look much lower for exactly the same workload.
+# bars | Same workload, two accounting methods | t
+> There are two ways to count electricity, and they can tell very different stories.
+- 📍 Location based = 120 :: Location based uses the average carbon of the local grid. Say a hundred and twenty tonnes.
+- 📜 Market based = 30 :: Market based reflects the renewable contracts and certificates the buyer holds. The same workload might show just thirty.
 > Always ask which method a report uses before you compare numbers.
-# points | The data you can get
-- AWS Customer Carbon Footprint Tool :: Each big provider has a carbon tool. The AWS Customer Carbon Footprint Tool,
-- Microsoft Emissions Impact Dashboard :: the Microsoft Emissions Impact Dashboard,
-- Google Cloud Carbon Footprint :: and Google Cloud Carbon Footprint.
-> They differ in scopes, methods, detail and delay. Treat them like early billing data: great for trends and ownership, not yet precise per resource.
-# big | Cost and carbon usually move together | they split on location: a cheap region can have a dirty grid
-> Cost and carbon usually move together, because both follow usage. Delete a zombie resource and you save both. They split on location, and that trade off is where GreenOps judgment matters.
-# check | You run a workload on a public cloud. Which scope are its emissions in for your company?
+# cards | Where the data comes from
+- ☁️ AWS Carbon Footprint Tool :: Each big provider has a carbon tool. The AWS Customer Carbon Footprint Tool,
+- 🪟 Microsoft Emissions Dashboard :: the Microsoft Emissions Impact Dashboard,
+- 🔵 Google Cloud Carbon Footprint :: and Google Cloud Carbon Footprint. They differ in scopes, methods, detail and delay. Treat them like early billing data.
+# compare | Cost and carbon | 🤝 Move together | ↔️ Split apart
+- L: 🧟 Delete a zombie resource :: Cost and carbon usually move together, because both follow usage. Delete a zombie resource and you save both.
+- R: 🌍 Region choice :: They split on location. A cheap region can sit on a dirty grid, and a clean region can cost more. That trade off is where GreenOps judgment matters.
+# check | Your workload runs on a public cloud. Which scope are its emissions in for you?
 o Scope 1
 o Scope 2
 * Scope 3
@@ -29,7 +34,7 @@ o They don't count
 > Quick check. Your workload runs on a public cloud. Which scope are its emissions in, for your company?
 ! Scope three. They're the provider's scope one and two, and part of your value chain.
 # recap
-- GreenOps brings FinOps habits to carbon :: To recap. GreenOps brings FinOps habits to carbon.
-- Cloud emissions are your Scope 3 :: Cloud emissions are your scope three.
-- Check location based versus market based :: Check whether a report is location based or market based.
-- Cost and carbon split on location :: Cost and carbon usually move together, and split on location.
+- 🌱 GreenOps brings FinOps habits to carbon :: To recap. GreenOps brings FinOps habits to carbon.
+- 🔗 Cloud emissions are your Scope 3 :: Cloud emissions are your scope three.
+- 📜 Location or market based? :: Check whether a report is location based or market based.
+- 🌍 Cost and carbon split on location :: Cost and carbon usually move together, and split on location.

@@ -1,12 +1,62 @@
 {
  "transcript": [
-  "Welcome to Eco five oh one, lesson one. Before a diet, you step on the scale. Without that first number, you can never prove the diet worked. AI business cases fail for the same reason: nobody measured the before.",
-  "Before launch, record the current cost per unit, like handling cost per ticket, plus volume, quality and cycle time. The AWS AI Business Strategist exam guide says this directly: establish baseline metrics before you implement AI.",
-  "Return on investment is total benefit minus total cost, divided by total cost. Payback period is the upfront investment divided by the monthly net benefit. Use the same time horizon for benefit and cost, usually twelve to thirty six months. And include the running costs: inference, infrastructure, evaluation, monitoring, and the people who maintain it.",
-  "A support assistant costs sixty thousand dollars to build, and eight thousand dollars a month to run. It cuts handling cost from four dollars to three ten per ticket, on twenty thousand tickets a month. That saves eighteen thousand dollars a month. Net benefit is ten thousand a month, so payback is six months. Over twenty four months, benefit is four hundred and thirty two thousand, cost is two hundred and fifty two thousand, and ROI is about seventy one percent.",
-  "Tangible benefits are measurable in money, like lower handling cost, revenue from better conversion, or hiring you avoided. Intangible benefits are real but hard to price, like customer satisfaction, employee experience and faster decisions. Put tangible benefits in the ROI. List intangible ones next to it with the KPI you'll track, instead of inventing a dollar value.",
-  "Here's a quick check. Pause the video if you need more time. Five months. A hundred thousand divided by twenty thousand.",
+  "Welcome to Eco five oh one, lesson one.",
+  "Before a diet, you step on the scale. Then you change what you eat. Without that first number, you can never prove the diet worked. AI business cases fail for the same reason. Nobody measured the before.",
+  "The AWS AI Business Strategist exam guide says it directly: establish baseline metrics before you implement AI. Measure four things. The cost per unit, like handling cost per ticket. The volume. The quality. And the cycle time.",
+  "Two formulas do most of the work. Use the same time horizon for both, usually twelve to thirty six months, and include running costs and people.",
+  "A support assistant costs sixty thousand dollars to build, and eight thousand dollars a month to run. It cuts handling cost from four dollars to three ten per ticket, on twenty thousand tickets. That saves eighteen thousand a month. Net benefit is ten thousand a month, so payback is six months.",
+  "Over twenty four months, the benefit is four hundred and thirty two thousand dollars. The total cost is two hundred and fifty two thousand. The net return is a hundred and eighty thousand. Divide by the cost, and ROI is about seventy one percent.",
+  "Tangible benefits are measured in money, like lower handling cost, revenue lift, or hiring you avoided. Intangible benefits are real but hard to price, like customer satisfaction, and employee experience. Put tangible benefits in the ROI. List intangible ones beside it with the KPI you'll track, instead of inventing a dollar value.",
+  "Quick check. Pause the video if you need more time. Five months. A hundred thousand divided by twenty thousand.",
   "To recap. Measure the baseline before launch. Compute ROI and payback over the same horizon. Include running costs and people. Tangible benefits go in the ROI, intangible ones beside it with a KPI."
  ],
- "seconds": 143.0
+ "seconds": 130.4,
+ "chapters": [
+  {
+   "t": 0.0,
+   "title": "Introduction"
+  },
+  {
+   "t": 3.2,
+   "title": "Step on the scale first"
+  },
+  {
+   "t": 16.1,
+   "title": "Measure the baseline before launch"
+  },
+  {
+   "t": 33.2,
+   "title": "The formula"
+  },
+  {
+   "t": 42.6,
+   "title": "A support assistant, worked example"
+  },
+  {
+   "t": 60.5,
+   "title": "Over 24 months"
+  },
+  {
+   "t": 76.0,
+   "title": "Two kinds of benefit"
+  },
+  {
+   "t": 98.8,
+   "title": "Quick check"
+  },
+  {
+   "t": 108.9,
+   "title": "Recap"
+  },
+  {
+   "t": 123.1,
+   "title": "Wrap up"
+  }
+ ],
+ "takeaways": [
+  "Baseline before launch",
+  "ROI and payback, same horizon",
+  "Include running and people costs",
+  "Tangible in ROI, intangible beside it"
+ ]
 }

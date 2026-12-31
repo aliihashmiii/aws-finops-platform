@@ -33,14 +33,21 @@
       login: `<h1>Sign in</h1><p class="muted">Welcome back. Pick up where you left off.</p>`,
       first: `<h1>Set your password</h1><p class="muted">First visit. Enter your email and I'll send a 6 digit code to ${esc(status.code_goes_to || "your inbox")}. Then choose your own password.</p>`,
       reset: `<h1>Reset your password</h1><p class="muted">Enter your email and I'll send a 6 digit code to ${esc(status.code_goes_to || "your inbox")}.</p>`,
+      quick: `<h1>Sign in with a code</h1><p class="muted">No password needed. I'll email a 6 digit code to ${esc(status.code_goes_to || "your inbox")}.</p>`,
+      quickcode: `<h1>Check your email</h1><p class="muted">Enter the code sent to ${esc(status.code_goes_to || "your inbox")}. It works once, for 15 minutes.</p>`,
       code: `<h1>Check your email</h1><p class="muted">A code is on its way to ${esc(status.code_goes_to || "your inbox")}. It works for 15 minutes. Check spam if you don't see it.</p>`
     }[mode];
     let form = "";
     if (mode === "login") form = `<form id="f-login"><label>Email<input name="email" type="email" autocomplete="username" required></label>
 <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-<button class="btn wide">Sign in</button></form><p class="auth-links"><a href="#" data-mode="reset">Forgot your password?</a></p>`;
+<button class="btn wide">Sign in</button></form><p class="auth-links"><a href="#" data-mode="quick">Email me a sign-in code instead</a> · <a href="#" data-mode="reset">Forgot your password?</a></p>`;
+    if (mode === "quick") form = `<form id="f-code" data-next="quickcode"><label>Email<input name="email" type="email" autocomplete="username" required value="${esc(sessionStorage.getItem("apu-email") || "")}"></label>
+<button class="btn wide">Email me a sign-in code</button></form><p class="auth-links"><a href="#" data-mode="${status.has_password ? "login" : "first"}">Back</a></p>`;
+    if (mode === "quickcode") form = `<form id="f-quick"><input type="hidden" name="email" value="${esc(sessionStorage.getItem("apu-email") || "")}">
+<label>6 digit code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+<button class="btn wide">Sign in</button></form><p class="auth-links"><a href="#" data-mode="quick">Send a new code</a> · <a href="#" data-mode="${status.has_password ? "login" : "first"}">${status.has_password ? "Use my password" : "Set a password instead"}</a></p>`;
     if (mode === "first" || mode === "reset") form = `<form id="f-code"><label>Email<input name="email" type="email" autocomplete="username" required value="${esc(sessionStorage.getItem("apu-email") || "")}"></label>
-<button class="btn wide">Email me a code</button></form>${status.has_password ? `<p class="auth-links"><a href="#" data-mode="login">Back to sign in</a></p>` : ""}`;
+<button class="btn wide">Email me a code</button></form>${status.has_password ? `<p class="auth-links"><a href="#" data-mode="login">Back to sign in</a></p>` : `<p class="auth-links"><a href="#" data-mode="quick">Or sign in with a code for now, and set a password later</a></p>`}`;
     if (mode === "code") form = `<form id="f-set"><input type="hidden" name="email" value="${esc(sessionStorage.getItem("apu-email") || "")}">
 <label>6 digit code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
 <label>New password <small class="muted">(at least 12 characters)</small><input name="password" type="password" autocomplete="new-password" minlength="12" required></label>
@@ -59,8 +66,14 @@
     const fc = $("#f-code");
     if (fc) fc.addEventListener("submit", async (e) => {
       e.preventDefault(); busy(fc, true); msg("Sending…");
-      try { sessionStorage.setItem("apu-email", fc.elements.email.value.trim()); await api("/request-code", { method: "POST", body: JSON.stringify({ email: fc.elements.email.value }) }); renderAuth(status, "code"); }
+      try { sessionStorage.setItem("apu-email", fc.elements.email.value.trim()); await api("/request-code", { method: "POST", body: JSON.stringify({ email: fc.elements.email.value }) }); renderAuth(status, fc.dataset.next || "code"); }
       catch (err) { msg(err.message, true); busy(fc, false); }
+    });
+    const fq = $("#f-quick");
+    if (fq) fq.addEventListener("submit", async (e) => {
+      e.preventDefault(); busy(fq, true); msg("Signing in…");
+      try { await api("/login-code", { method: "POST", body: JSON.stringify({ email: fq.elements.email.value, code: fq.elements.code.value }) }); boot(); }
+      catch (err) { msg(err.message, true); busy(fq, false); }
     });
     const fs = $("#f-set");
     if (fs) fs.addEventListener("submit", async (e) => {
@@ -199,7 +212,7 @@
   <div class="card stat"><span>Lessons completed</span><b>${lessons.filter((l) => state.completed[l.id]).length} of ${lessons.length}</b><small>${U.tracks.length} tracks, ${U.labs.length} labs, ${U.cases.length} cases</small></div>
   <div class="card stat"><span>Cards due for review</span><b>${reviewDue}</b><small><a href="#review">Start a review</a></small></div>
 </section>
-${nx ? `<section class="card next"><div><p class="eyebrow">Up next in ${esc(nx.track.code)}</p><h2>${esc(nx.title)}</h2><p>${esc(nx.track.title)} · ${nx.minutes} min · ${nx.quiz.length} quiz questions</p></div><a class="btn" href="#lesson-${nx.id}">Continue learning</a></section>` : `<section class="card next"><div><h2>You finished every lesson.</h2><p>Work the Case Room and the capstone next.</p></div><a class="btn" href="#cases">Open the Case Room</a></section>`}
+${nx ? `<section class="card next cont" style="--c:${nx.track.color}">${nx.video ? `<a class="thumb" href="#lesson-${nx.id}" aria-label="Play ${esc(nx.title)}"><img src="${API}/poster/${esc(nx.id)}" alt="" loading="lazy"><span class="play"><i>▶</i></span></a>` : `<span class="ticon">${esc(nx.track.icon || "📘")}</span>`}<div><p class="eyebrow">${state.videos[nx.id] || state.quiz[nx.id] ? "Continue" : "Up next"} · ${esc(nx.track.icon || "")} ${esc(nx.track.code)}</p><h2>${esc(nx.title)}</h2><p>${nx.video ? "🎬 " + (nx.video_minutes || "?") + " min video · " : ""}📖 ${nx.minutes} min read · ✅ ${nx.quiz.length} questions</p><p style="margin-top:12px"><a class="btn" href="#lesson-${nx.id}">${nx.video ? "▶ Watch now" : "Continue learning"}</a></p></div></section>` : `<section class="card next"><div><h2>You finished every lesson.</h2><p>Work the Case Room and the capstone next.</p></div><a class="btn" href="#cases">Open the Case Room</a></section>`}
 <section class="cols">
   <div class="card"><h3>Certification readiness</h3>${U.certs.map((c) => { const r = certReadiness(c); return `<div class="cert"><div class="cert-h"><b>${esc(c.name)}</b><span class="pill">${esc(c.status)}</span></div><div class="cert-row"><span>Lessons</span>${bar(r.lessons)}<em>${r.done}/${r.n}</em></div><div class="cert-row"><span>Quiz average</span>${bar(r.quiz, "var(--good)")}<em>${pct(r.quiz)}</em></div></div>`; }).join("")}</div>
   <div class="card"><h3>Tracks</h3>${U.tracks.map((t) => `<a class="trow" href="#track-${t.id}"><span class="dot" style="background:${t.color}"></span><span class="tname"><b>${esc(t.code)}</b> ${esc(t.title)}</span>${bar(trackProgress(t), t.color)}<em>${pct(trackProgress(t))}</em></a>`).join("")}</div>
@@ -219,67 +232,102 @@ ${nx ? `<section class="card next"><div><p class="eyebrow">Up next in ${esc(nx.t
 
   function viewTracks() {
     return `<header class="ph"><h1>Courses</h1><p class="lede">${U.tracks.length} tracks and ${lessons.length} lessons, all written from public sources and cited in every lesson.</p></header>
-<div class="tgrid">${U.tracks.map((t) => `<a class="card tcard" href="#track-${t.id}" style="--c:${t.color}"><p class="eyebrow">${esc(t.code)} · ${esc(t.level)}</p><h2>${esc(t.title)}</h2><p>${esc(t.summary)}</p><div class="tc-f">${bar(trackProgress(t), t.color)}<span>${t.lessons.length} lessons · ${t.lessons.reduce((a, l) => a + l.minutes, 0)} min</span></div></a>`).join("")}</div>`;
+<div class="tgrid">${U.tracks.map((t) => `<a class="card tcard" href="#track-${t.id}" style="--c:${t.color}"><span class="ticon">${esc(t.icon || "📘")}</span><p class="eyebrow">${esc(t.code)} · ${esc(t.level)}</p><h2>${esc(t.title)}</h2><p>${esc(t.summary)}</p><div class="tc-f">${bar(trackProgress(t), t.color)}<span>${t.lessons.length} lessons · ${t.lessons.reduce((a, l) => a + l.minutes, 0)} min</span></div></a>`).join("")}</div>`;
   }
 
   function viewTrack(id) {
     const t = trackById[id]; if (!t) return notFound();
-    return `<header class="ph"><p class="eyebrow"><a href="#tracks">Courses</a> / ${esc(t.code)}</p><h1>${esc(t.title)}</h1><p class="lede">${esc(t.summary)}</p><p class="maps">${t.maps.map((m) => `<span class="pill">${esc(m)}</span>`).join(" ")}</p></header>
-<div class="card"><ol class="llist">${t.lessons.map((l, i) => `<li class="${state.completed[l.id] ? "done" : ""}"><span class="ln">${state.completed[l.id] ? "✓" : i + 1}</span><a href="#lesson-${l.id}"><b>${esc(l.title)}</b><small>${l.objectives.map(esc).join(" · ")}</small></a><span class="lm">${l.minutes} min${state.quiz[l.id] ? "<br>quiz " + pct(state.quiz[l.id].best) : ""}</span></li>`).join("")}</ol></div>
+    return `<header class="ph" style="--c:${t.color}"><p class="eyebrow"><a href="#tracks">Courses</a> / ${esc(t.code)}</p><div style="display:flex;gap:14px;align-items:center"><span class="ticon">${esc(t.icon || "📘")}</span><h1 style="margin:0">${esc(t.title)}</h1></div><p class="lede">${esc(t.summary)}</p><p class="maps">${t.maps.map((m) => `<span class="pill">${esc(m)}</span>`).join(" ")}</p></header>
+<div class="lgrid">${t.lessons.map((l, i) => `<a class="card lcard ${state.completed[l.id] ? "done" : ""}" href="#lesson-${l.id}" style="--c:${t.color}">${l.video ? `<span class="thumb"><img src="${API}/poster/${esc(l.id)}" alt="" loading="lazy"><span class="play"><i>▶</i></span>${state.completed[l.id] ? `<span class="badge-done">✓ Done</span>` : ""}</span>` : ""}<span class="lc-b"><small>Lesson ${i + 1}${l.video_minutes ? " · 🎬 " + l.video_minutes + " min" : ""} · 📖 ${l.minutes} min${state.quiz[l.id] ? " · quiz " + pct(state.quiz[l.id].best) : ""}</small><b>${esc(l.title)}</b></span></a>`).join("")}</div>
 ${U.labs.filter((x) => x.track === id).map((x) => `<a class="card lablink" href="#lab-${x.id}"><b>Lab: ${esc(x.title)}</b><span>${esc(x.summary)}</span></a>`).join("")}`;
   }
 
+  function fmtTime(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
   function viewLesson(id) {
     const l = byId[id]; if (!l) return notFound();
     const t = l.track, prev = t.lessons[l.index - 1], next = t.lessons[l.index + 1];
     const q = state.quiz[id];
-    return `<article class="lesson">
-<header class="ph"><p class="eyebrow"><a href="#track-${t.id}">${esc(t.code)} ${esc(t.title)}</a> · Lesson ${l.index + 1} of ${t.lessons.length} · ${l.minutes} min</p><h1>${esc(l.title)}</h1></header>
-${l.video ? `<div class="card vid"><div class="vid-h"><h3>Watch the lesson</h3><span class="muted small">${state.videos[id] ? "Watched ✓" : "Explainer video" + (l.video_minutes ? " · " + l.video_minutes + " min" : "")}</span></div>
-<video id="vid" controls preload="metadata" playsinline src="${API}/video/${esc(id)}"><track kind="captions" srclang="en" label="English" src="${API}/captions/${esc(id)}"></video>
-${l.transcript ? `<details class="tx"><summary>Read the transcript</summary>${l.transcript.map((p) => `<p>${esc(p)}</p>`).join("")}</details>` : ""}</div>` : ""}
-<div class="card obj"><h3>By the end you can</h3><ul>${l.objectives.map((o) => `<li>${esc(o)}</li>`).join("")}</ul></div>
-<div class="card prose">${l.body}</div>
-<div class="cols"><div class="card"><h3>Key terms</h3><p>${l.terms.map((x) => `<span class="pill">${esc(x)}</span>`).join(" ")}</p></div>
-<div class="card"><h3>Practice</h3><p>${esc(l.practice)}</p></div></div>
-<div class="card"><h3>Your notes</h3><textarea id="notes" rows="5" placeholder="Write what you want to remember, in your own words.">${esc(state.notes[id] || "")}</textarea></div>
-<div class="card quiz" id="quiz"><h3>Check yourself${q ? ` <span class="muted">best ${pct(q.best)} over ${q.attempts} attempt${q.attempts === 1 ? "" : "s"}</span>` : ""}</h3>
-${l.quiz.map((qq, i) => `<fieldset data-i="${i}"><legend>${i + 1}. ${esc(qq.q)}</legend>${qq.options.map((o, j) => `<label><input type="radio" name="q${i}" value="${j}"> ${esc(o)}</label>`).join("")}<p class="why" hidden></p></fieldset>`).join("")}
-<button class="btn" id="grade">Check answers</button> <span id="score"></span></div>
-<div class="card src"><h3>Sources</h3><ul>${l.sources.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a></li>`).join("")}</ul><p class="muted small">FinOps Framework content is from the FinOps Foundation under CC BY 4.0. Provider facts are from each provider's public pages; check current pricing before quoting it.</p></div>
-<div class="lesson-foot">${prev ? `<a class="btn ghost" href="#lesson-${prev.id}">← ${esc(prev.title)}</a>` : "<span></span>"}
-<button class="btn ${state.completed[id] ? "ghost" : ""}" id="done">${state.completed[id] ? "Completed ✓ (undo)" : "Mark lesson complete"}</button>
-${next ? `<a class="btn ghost" href="#lesson-${next.id}">${esc(next.title)} →</a>` : `<a class="btn ghost" href="#track-${t.id}">Back to track</a>`}</div>
+    const done = !!state.completed[id];
+    const terms = Object.fromEntries((U.glossary || []).map(([k, v]) => [k.toLowerCase(), v]));
+    const steps = [["watch", "🎬", "Watch"], ["takeaways", "💡", "Key ideas"], ["read", "📖", "Read"], ["practice", "🛠️", "Practice"], ["quiz", "✅", "Quiz"], ["notes", "📝", "Notes"]]
+      .filter(([k]) => (k !== "watch" || l.video) && (k !== "takeaways" || (l.takeaways && l.takeaways.length)));
+    return `<article class="lesson2" style="--c:${t.color}">
+<header class="l-head">
+  <p class="crumbs"><a href="#tracks">Courses</a> <span>›</span> <a href="#track-${t.id}">${esc(t.icon || "")} ${esc(t.code)} ${esc(t.title)}</a> <span>›</span> Lesson ${l.index + 1} of ${t.lessons.length}</p>
+  <h1>${esc(l.title)}</h1>
+  <div class="chips">${l.video ? `<span class="chip">🎬 ${l.video_minutes || "?"} min video</span>` : ""}<span class="chip">📖 ${l.minutes} min read</span><span class="chip">✅ ${l.quiz.length} questions</span>${done ? `<span class="chip good">🎓 Completed</span>` : q ? `<span class="chip">Best quiz ${pct(q.best)}</span>` : ""}</div>
+</header>
+<nav class="l-steps" aria-label="Lesson sections">${steps.map(([k, ic, label]) => `<a href="#" data-jump="${k}"><span>${ic}</span>${label}</a>`).join("")}</nav>
+${l.video ? `<section id="s-watch" class="l-watch">
+  <div class="player"><video id="vid" controls preload="metadata" playsinline poster="${API}/poster/${esc(id)}" src="${API}/video/${esc(id)}"><track kind="captions" srclang="en" label="English" src="${API}/captions/${esc(id)}" default></video>
+    <div class="player-bar"><span class="muted small">${state.videos[id] ? "✅ Watched" : "Captions are on. Use CC in the player to hide them."}</span><span class="speeds">${[1, 1.25, 1.5].map((s) => `<button class="speed" data-s="${s}">${s}x</button>`).join("")}</span></div>
+  </div>
+  ${l.chapters && l.chapters.length ? `<aside class="chapters card"><h3>Chapters</h3><ol>${l.chapters.map((c, i) => `<li><button class="chap" data-t="${c.t}" data-i="${i}"><span class="ct">${fmtTime(c.t)}</span><span>${esc(c.title)}</span></button></li>`).join("")}</ol>
+  ${l.transcript ? `<details class="tx"><summary>Transcript</summary>${l.transcript.map((p) => `<p>${esc(p)}</p>`).join("")}</details>` : ""}</aside>` : ""}
+</section>` : ""}
+${l.takeaways && l.takeaways.length ? `<section id="s-takeaways" class="card takeaways"><h2>💡 Key ideas</h2><div class="tk-grid">${l.takeaways.map((x, i) => `<div class="tk"><b>${i + 1}</b><span>${esc(x)}</span></div>`).join("")}</div></section>` : ""}
+<section class="card goals"><h3>🎯 By the end you can</h3><ul class="ticks">${l.objectives.map((o) => `<li>${esc(o)}</li>`).join("")}</ul></section>
+<section id="s-read" class="card prose"><div class="sec-h"><h2>📖 Read</h2><span class="muted small">${l.minutes} min</span></div>${l.body}</section>
+<section class="card terms"><h3>🔑 Key terms</h3><div class="term-list">${l.terms.map((x) => { const d = terms[String(x).toLowerCase()]; return d ? `<details class="term"><summary>${esc(x)}</summary><p>${esc(d)}</p></details>` : `<span class="term plain">${esc(x)}</span>`; }).join("")}</div></section>
+<section id="s-practice" class="card practice"><h2>🛠️ Practice</h2><p>${esc(l.practice)}</p></section>
+<section id="s-quiz" class="card quiz2"><div class="sec-h"><h2>✅ Quiz</h2><span class="muted small">${q ? `Best ${pct(q.best)} · ${q.attempts} attempt${q.attempts === 1 ? "" : "s"}` : "Full marks completes the lesson"}</span></div>
+${l.quiz.map((qq, i) => `<div class="qcard" data-i="${i}"><p class="qn">Question ${i + 1} of ${l.quiz.length}</p><p class="qq">${esc(qq.q)}</p><div class="opts">${qq.options.map((o, j) => `<button class="opt" data-j="${j}"><span class="ol">${"ABCD"[j]}</span><span>${esc(o)}</span></button>`).join("")}</div><p class="why" hidden></p></div>`).join("")}
+<div class="qres" id="qres" hidden></div><button class="btn ghost" id="retry" hidden>Try again</button></section>
+<section id="s-notes" class="card"><h2>📝 Your notes</h2><textarea id="notes" rows="5" placeholder="Write what you want to remember, in your own words. It saves by itself.">${esc(state.notes[id] || "")}</textarea></section>
+<section class="card src"><h3>📚 Sources</h3><ul>${l.sources.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a></li>`).join("")}</ul><p class="muted small">FinOps Framework content is from the FinOps Foundation under CC BY 4.0. Provider facts are from each provider's public pages; check current pricing before quoting it. Video pictures: Noto Color Emoji (OFL 1.1).</p></section>
+<footer class="l-foot">${prev ? `<a class="navcard" href="#lesson-${prev.id}"><small>← Previous</small><b>${esc(prev.title)}</b></a>` : "<span></span>"}
+<button class="btn big ${done ? "ghost" : ""}" id="done">${done ? "Completed ✓ (undo)" : "Mark lesson complete"}</button>
+${next ? `<a class="navcard r" href="#lesson-${next.id}"><small>Next →</small><b>${esc(next.title)}</b></a>` : `<a class="navcard r" href="#track-${t.id}"><small>Course</small><b>Back to ${esc(t.code)}</b></a>`}</footer>
 </article>`;
   }
   function bindLesson(id) {
     const l = byId[id]; if (!l) return;
+    document.querySelectorAll("[data-jump]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); const el = $("#s-" + a.dataset.jump); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }));
     const vid = $("#vid");
     if (vid) {
       const speed = Number(localStorage.getItem("apu-speed") || 1); vid.playbackRate = speed;
-      vid.addEventListener("ratechange", () => { try { localStorage.setItem("apu-speed", String(vid.playbackRate)); } catch (e) { /* ignore */ } });
+      const marks = () => document.querySelectorAll(".speed").forEach((b) => b.classList.toggle("on", Number(b.dataset.s) === vid.playbackRate));
+      marks();
+      document.querySelectorAll(".speed").forEach((b) => b.addEventListener("click", () => { vid.playbackRate = Number(b.dataset.s); }));
+      vid.addEventListener("ratechange", () => { marks(); try { localStorage.setItem("apu-speed", String(vid.playbackRate)); } catch (e) { /* ignore */ } });
+      const tracks = vid.textTracks; if (tracks && tracks[0]) tracks[0].mode = "showing";
+      const chaps = [...document.querySelectorAll(".chap")];
+      chaps.forEach((b) => b.addEventListener("click", () => { vid.currentTime = Number(b.dataset.t) + 0.05; vid.play().catch(() => {}); }));
+      vid.addEventListener("timeupdate", () => {
+        let cur = 0; chaps.forEach((b, i) => { if (vid.currentTime + 0.2 >= Number(b.dataset.t)) cur = i; });
+        chaps.forEach((b, i) => b.classList.toggle("on", i === cur));
+      });
       vid.addEventListener("ended", () => { if (!state.videos[id]) { state.videos[id] = Date.now(); save(); } });
     }
     const notes = $("#notes");
     notes.addEventListener("input", () => { state.notes[id] = notes.value; save(); });
     $("#done").addEventListener("click", () => { if (state.completed[id]) delete state.completed[id]; else state.completed[id] = Date.now(); save(); render(); });
-    $("#grade").addEventListener("click", () => {
-      let right = 0, answered = 0;
-      l.quiz.forEach((qq, i) => {
-        const fs = $(`fieldset[data-i="${i}"]`), pick = fs.querySelector("input:checked"), why = fs.querySelector(".why");
-        fs.classList.remove("ok", "bad");
-        if (pick) answered++;
-        const ok = pick && Number(pick.value) === qq.answer; if (ok) right++;
-        fs.classList.add(ok ? "ok" : "bad");
-        why.hidden = false; why.innerHTML = `<b>${ok ? "Correct." : "Answer: " + esc(qq.options[qq.answer]) + "."}</b> ${esc(qq.why)}`;
-      });
+    const picks = {};
+    const finish = () => {
+      const right = l.quiz.filter((qq, i) => picks[i] === qq.answer).length;
       const score = right / l.quiz.length;
       const prev = state.quiz[id] || { best: 0, attempts: 0 };
       state.quiz[id] = { best: Math.max(prev.best, score), last: score, attempts: prev.attempts + 1, at: Date.now() };
-      if (score === 1 && !state.completed[id]) state.completed[id] = Date.now();
+      const full = score === 1;
+      if (full && !state.completed[id]) state.completed[id] = Date.now();
       save();
-      $("#score").textContent = `${right} of ${l.quiz.length} correct${answered < l.quiz.length ? " (some unanswered)" : ""}${score === 1 ? ". Full marks, lesson marked complete." : "."}`;
+      const r = $("#qres"); r.hidden = false; r.className = "qres " + (full ? "good" : "mid");
+      r.innerHTML = full ? `<span class="big-emoji">🎉</span><div><b>${right} of ${l.quiz.length}. Full marks!</b><br>This lesson is now complete.</div>` : `<span class="big-emoji">💪</span><div><b>${right} of ${l.quiz.length} correct.</b><br>Read the explanations, then try again for full marks.</div>`;
+      $("#retry").hidden = full;
+    };
+    document.querySelectorAll(".qcard").forEach((card) => {
+      const i = Number(card.dataset.i), qq = l.quiz[i];
+      card.querySelectorAll(".opt").forEach((btn) => btn.addEventListener("click", () => {
+        if (picks[i] !== undefined) return;
+        const j = Number(btn.dataset.j); picks[i] = j;
+        card.querySelectorAll(".opt").forEach((b) => { const k = Number(b.dataset.j); b.disabled = true; if (k === qq.answer) b.classList.add("right"); else if (k === j) b.classList.add("wrong"); });
+        const why = card.querySelector(".why"); why.hidden = false;
+        why.innerHTML = `<b>${j === qq.answer ? "✅ Correct." : "❌ Not quite. The answer is " + esc(qq.options[qq.answer]) + "."}</b> ${esc(qq.why)}`;
+        card.classList.add(j === qq.answer ? "ok" : "bad");
+        if (Object.keys(picks).length === l.quiz.length) finish();
+      }));
     });
+    $("#retry").addEventListener("click", () => { render(); setTimeout(() => { const el = $("#s-quiz"); if (el) el.scrollIntoView({ block: "start" }); }, 30); });
   }
 
   // ---------- Labs ----------

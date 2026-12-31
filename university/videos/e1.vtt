@@ -1,133 +1,153 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:02.603
+00:00:00.000 --> 00:00:02.996
 Welcome to Eco five oh one, lesson one.
 
 2
-00:00:02.883 --> 00:00:07.986
-Before a diet, you step on the scale. Without that first number, you can never prove
+00:00:03.246 --> 00:00:05.230
+Before a diet, you step on the scale.
 
 3
-00:00:07.986 --> 00:00:12.847
-the diet worked. AI business cases fail for the same reason: nobody measured the
+00:00:05.480 --> 00:00:06.931
+Then you change what you eat.
 
 4
-00:00:12.847 --> 00:00:13.272
-before.
+00:00:07.181 --> 00:00:11.451
+Without that first number, you can never prove the diet worked. AI
 
 5
-00:00:14.102 --> 00:00:20.091
-Before launch, record the current cost per unit, like handling cost per ticket, plus
+00:00:11.451 --> 00:00:15.851
+business cases fail for the same reason. Nobody measured the before.
 
 6
-00:00:20.091 --> 00:00:26.009
-volume, quality and cycle time. The AWS AI Business Strategist exam guide says this
+00:00:16.101 --> 00:00:21.147
+The AWS AI Business Strategist exam guide says it directly: establish
 
 7
-00:00:26.009 --> 00:00:30.358
-directly: establish baseline metrics before you implement AI.
+00:00:21.147 --> 00:00:25.680
+baseline metrics before you implement AI. Measure four things.
 
 8
-00:00:31.188 --> 00:00:36.735
-Return on investment is total benefit minus total cost, divided by total cost.
+00:00:25.930 --> 00:00:28.746
+The cost per unit, like handling cost per ticket.
 
 9
-00:00:37.015 --> 00:00:41.921
-Payback period is the upfront investment divided by the monthly net benefit.
+00:00:28.996 --> 00:00:29.913
+The volume.
 
 10
-00:00:42.201 --> 00:00:47.385
-Use the same time horizon for benefit and cost, usually twelve to thirty six months.
+00:00:30.163 --> 00:00:31.017
+The quality.
 
 11
-00:00:47.665 --> 00:00:52.417
-And include the running costs: inference, infrastructure, evaluation, monitoring,
+00:00:31.267 --> 00:00:32.919
+And the cycle time.
 
 12
-00:00:52.417 --> 00:00:54.236
-and the people who maintain it.
+00:00:33.169 --> 00:00:37.620
+Two formulas do most of the work. Use the same time horizon for both,
 
 13
-00:00:55.066 --> 00:00:58.330
-A support assistant costs sixty thousand dollars to build,
+00:00:37.620 --> 00:00:42.394
+usually twelve to thirty six months, and include running costs and people.
 
 14
-00:00:58.610 --> 00:01:00.850
-and eight thousand dollars a month to run.
+00:00:42.644 --> 00:00:45.801
+A support assistant costs sixty thousand dollars to build,
 
 15
-00:01:01.130 --> 00:01:05.929
-It cuts handling cost from four dollars to three ten per ticket, on twenty thousand
+00:00:46.051 --> 00:00:48.249
+and eight thousand dollars a month to run.
 
 16
-00:01:05.929 --> 00:01:09.514
-tickets a month. That saves eighteen thousand dollars a month.
+00:00:48.499 --> 00:00:52.757
+It cuts handling cost from four dollars to three ten per ticket, on twenty
 
 17
-00:01:09.794 --> 00:01:13.463
-Net benefit is ten thousand a month, so payback is six months.
+00:00:52.757 --> 00:00:55.923
+thousand tickets. That saves eighteen thousand a month.
 
 18
-00:01:13.743 --> 00:01:18.882
-Over twenty four months, benefit is four hundred and thirty two thousand, cost is
+00:00:56.173 --> 00:01:00.235
+Net benefit is ten thousand a month, so payback is six months.
 
 19
-00:01:18.882 --> 00:01:23.514
-two hundred and fifty two thousand, and ROI is about seventy one percent.
+00:01:00.485 --> 00:01:04.042
+Over twenty four months, the benefit is four hundred and thirty two
 
 20
-00:01:24.344 --> 00:01:28.440
-Tangible benefits are measurable in money, like lower handling cost,
+00:01:04.042 --> 00:01:04.944
+thousand dollars.
 
 21
-00:01:28.720 --> 00:01:32.027
-revenue from better conversion, or hiring you avoided.
+00:01:05.194 --> 00:01:08.159
+The total cost is two hundred and fifty two thousand.
 
 22
-00:01:32.307 --> 00:01:37.107
-Intangible benefits are real but hard to price, like customer satisfaction,
+00:01:08.409 --> 00:01:13.477
+The net return is a hundred and eighty thousand. Divide by the cost, and
 
 23
-00:01:37.387 --> 00:01:39.925
-employee experience and faster decisions.
+00:01:13.477 --> 00:01:15.800
+ROI is about seventy one percent.
 
 24
-00:01:40.205 --> 00:01:45.717
-Put tangible benefits in the ROI. List intangible ones next to it with the KPI
+00:01:16.050 --> 00:01:19.890
+Tangible benefits are measured in money, like lower handling cost,
 
 25
-00:01:45.717 --> 00:01:49.251
-you'll track, instead of inventing a dollar value.
+00:01:20.140 --> 00:01:22.295
+revenue lift, or hiring you avoided.
 
 26
-00:01:50.081 --> 00:01:52.982
-Here's a quick check. Pause the video if you need more time.
+00:01:22.545 --> 00:01:26.431
+Intangible benefits are real but hard to price, like customer
 
 27
-00:01:56.262 --> 00:01:59.910
-Five months. A hundred thousand divided by twenty thousand.
+00:01:26.431 --> 00:01:27.259
+satisfaction,
 
 28
-00:02:00.740 --> 00:02:03.364
-To recap. Measure the baseline before launch.
+00:01:27.509 --> 00:01:28.960
+and employee experience.
 
 29
-00:02:03.644 --> 00:02:06.951
-Compute ROI and payback over the same horizon.
+00:01:29.210 --> 00:01:34.586
+Put tangible benefits in the ROI. List intangible ones beside it with the
 
 30
-00:02:07.231 --> 00:02:09.001
-Include running costs and people.
+00:01:34.586 --> 00:01:38.563
+KPI you'll track, instead of inventing a dollar value.
 
 31
-00:02:09.281 --> 00:02:14.615
-Tangible benefits go in the ROI, intangible ones beside it with a KPI.
+00:01:38.813 --> 00:01:41.309
+Quick check. Pause the video if you need more time.
 
 32
-00:02:15.445 --> 00:02:20.584
-That's the video. Next, read the lesson and take the quiz. Up next: Total cost of
+00:01:44.559 --> 00:01:48.601
+Five months. A hundred thousand divided by twenty thousand.
 
 33
-00:02:20.584 --> 00:02:22.741
-ownership and build, buy, partner.
+00:01:48.851 --> 00:01:51.432
+To recap. Measure the baseline before launch.
+
+34
+00:01:51.682 --> 00:01:54.861
+Compute ROI and payback over the same horizon.
+
+35
+00:01:55.111 --> 00:01:56.839
+Include running costs and people.
+
+36
+00:01:57.089 --> 00:02:02.837
+Tangible benefits go in the ROI, intangible ones beside it with a KPI.
+
+37
+00:02:03.087 --> 00:02:07.573
+That's it for this video. Now try the quiz to lock it in. Up next: Total
+
+38
+00:02:07.573 --> 00:02:10.191
+cost of ownership and build, buy, partner.

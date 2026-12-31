@@ -1,11 +1,52 @@
 {
  "transcript": [
-  "Welcome to A I F four oh one, lesson two. In a shared flat, one electricity meter serves everyone. Without a fair rule, the person whose name is on the bill pays for the whole flat. Shared AI infrastructure has the same problem, and the platform team usually gets stuck with the bill.",
-  "Use separate API keys or projects for each application or team, where the provider reports usage per key. Use cloud tagging. On Amazon Bedrock, application inference profiles can carry cost allocation tags, so usage shows up per application. Use gateway telemetry. A model gateway logs tokens per request, with the application, team and environment. That's often the most precise source.",
-  "Provisioned throughput, like Azure OpenAI provisioned throughput units or Bedrock Provisioned Throughput, is a fixed hourly cost shared by everyone. Treat it like a commitment. Split the used part by each team's share of tokens or requests, and show the unused part separately as a central cost.",
-  "Telemetry tells you each team's share. The invoice tells you the real total. Scale the shares to the invoice every month, and show the gap. A gap above a few percent means your telemetry is missing traffic.",
-  "Here's a quick check. Pause the video if you need more time. Your telemetry is missing traffic. Find the calls that bypass the gateway before you trust the split.",
+  "Welcome to A I F four oh one, lesson two.",
+  "In a shared flat, one electricity meter serves everyone. The bill arrives in one person's name. Without a fair rule, that person pays for the whole flat. Shared AI infrastructure has the same problem, and the platform team usually gets stuck with the bill.",
+  "Use separate API keys or projects for each application or team, where the provider reports usage per key. Use cloud tagging. On Amazon Bedrock, application inference profiles can carry cost allocation tags. Use gateway telemetry. A model gateway logs tokens per request, with application, team and environment. Often the most precise source.",
+  "Provisioned throughput, like Azure OpenAI provisioned throughput units or Bedrock Provisioned Throughput, is a fixed hourly cost. Treat it like a commitment. Split the used part by each team's share of tokens. The support bot used half, so five thousand. Document AI used thirty percent, three thousand. The code assistant, five hundred. And the fifteen percent nobody used shows separately, as a central cost.",
+  "Telemetry gives the split. The invoice gives the truth. Say the gateway logs explain eighty five hundred dollars, but the invoice says ten thousand. Scale the shares to the invoice every month, and show the gap. A gap of fifteen percent means some calls bypass your gateway. Find them before you trust the split.",
+  "Quick check. Pause the video if you need more time. Your telemetry is missing traffic. Find the calls that bypass the gateway.",
   "To recap. Use keys, projects, tags and gateway logs to allocate AI cost. Treat provisioned capacity like a commitment. Show unused capacity as a central cost. And reconcile telemetry to the invoice every month."
  ],
- "seconds": 113.0
+ "seconds": 119.1,
+ "chapters": [
+  {
+   "t": 0.0,
+   "title": "Introduction"
+  },
+  {
+   "t": 3.3,
+   "title": "One meter, a whole flat"
+  },
+  {
+   "t": 18.9,
+   "title": "Allocation hooks"
+  },
+  {
+   "t": 42.4,
+   "title": "Provisioned capacity: 10,000 dollars a month, shared"
+  },
+  {
+   "t": 68.4,
+   "title": "Telemetry versus invoice"
+  },
+  {
+   "t": 86.9,
+   "title": "Quick check"
+  },
+  {
+   "t": 97.8,
+   "title": "Recap"
+  },
+  {
+   "t": 112.3,
+   "title": "Wrap up"
+  }
+ ],
+ "takeaways": [
+  "Keys, projects, tags and gateway logs",
+  "Provisioned capacity is a commitment",
+  "Unused capacity is central cost",
+  "Reconcile to the invoice monthly"
+ ]
 }

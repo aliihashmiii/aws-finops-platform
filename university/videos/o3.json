@@ -1,11 +1,52 @@
 {
  "transcript": [
-  "Welcome to Fin three oh one, lesson three. When you build a house, the floor plan decides most of your heating bill for the next thirty years. Insulation later helps, but the big choices were made on paper. Cloud architecture is the same.",
-  "The region, the data flow, the storage class, managed versus self run. These choices lock in most of the cost before the workload ever runs. That's why the Framework puts Architecting and Workload Placement inside Optimize, and why the ownership principle says cost is a first class metric from day one.",
-  "Where does data cross a region or availability zone boundary, and how much? Data transfer is often the surprise line. Does it need to be always on, or can it run only when events arrive? Which storage tier matches how often data is read? Lifecycle policies move cold data automatically. And for AI. Does this task need a frontier model, a small model, or no model at all?",
+  "Welcome to Fin three oh one, lesson three.",
+  "When you build a house, the floor plan decides most of your heating bill for thirty years. Insulation later helps, but the big choices were made on paper. Cloud architecture is the same.",
+  "The region, the data flow, the storage class, and managed versus self run. These choices lock in most of the cost before anything runs. That's why the Framework puts Architecting and Workload Placement inside Optimize, and why cost is a first class metric from day one.",
+  "Where does data cross a region or zone boundary, and how much? Data transfer is often the surprise line. Does it need to be always on, or can it run only when events arrive? Which storage tier matches how often data is read? Lifecycle policies move cold data automatically. And for AI, does this task need a frontier model, a small model, or no model at all?",
   "A steady, predictable GPU workload might be cheaper on reserved capacity or owned hardware. A spiky one belongs on pay as you go pricing. Steady work can safely commit for the term. Spiky work should pay only for what runs. Placement now spans public cloud, private cloud, data center, SaaS and AI APIs. Decide by cost model, not by habit.",
-  "Here's a quick check. Pause the video if you need more time. Because the design choices set most of a workload's lifetime cost, long before any savings work starts.",
-  "To recap. Design decides most of the cost. Watch data transfer, always on versus event driven, and storage tiers. Ask whether an AI task needs a big model at all. And place workloads by cost model, not habit."
+  "Quick check. Pause the video if you need more time. Because design choices set most of a workload's lifetime cost, long before any savings work starts.",
+  "To recap. Design decides most of the cost. Watch data transfer, and always on versus event driven. Ask whether an AI task needs a big model at all. And place workloads by cost model, not habit."
  ],
- "seconds": 117.5
+ "seconds": 109.3,
+ "chapters": [
+  {
+   "t": 0.0,
+   "title": "Introduction"
+  },
+  {
+   "t": 3.1,
+   "title": "The floor plan decides the heating bill"
+  },
+  {
+   "t": 14.6,
+   "title": "Choices that lock in cost"
+  },
+  {
+   "t": 32.8,
+   "title": "Questions that change the bill"
+  },
+  {
+   "t": 55.7,
+   "title": "Workload placement"
+  },
+  {
+   "t": 79.2,
+   "title": "Quick check"
+  },
+  {
+   "t": 91.8,
+   "title": "Recap"
+  },
+  {
+   "t": 104.9,
+   "title": "Wrap up"
+  }
+ ],
+ "takeaways": [
+  "Design decides most of the cost",
+  "Watch data transfer and uptime",
+  "Ask if AI needs a big model at all",
+  "Place by cost model, not habit"
+ ]
 }

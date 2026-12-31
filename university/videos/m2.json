@@ -1,12 +1,57 @@
 {
  "transcript": [
-  "Welcome to the capstone, M S T seven oh one, lesson two. A chef proves skill with a dish people can taste, not a list of recipes they've read. Your capstone is a method other people can use and check.",
-  "One rule before anything else. Nothing in this capstone comes from any employer's confidential material. Use public pricing, public frameworks and synthetic data.",
-  "Define three AI unit metrics for support, document processing and coding assistance, with formulas that include fallback and non token costs. Build a small, synthetic dataset in FOCUS shape that shows how to compute them. Add the method to your aws finops platform repo as a new view or notebook, with tests. Write a fifteen hundred word article that explains the method and cites the FinOps Foundation, FOCUS and provider pricing pages.",
+  "Welcome to the capstone, M S T seven oh one, lesson two.",
+  "A chef doesn't prove skill with the recipes they've read. They prove it in the kitchen, with a dish people can taste. Your capstone is a method other people can use and check.",
+  "One rule before anything else. Nothing in this capstone comes from any employer's confidential material. Use public pricing, public frameworks, and synthetic data.",
+  "Define three AI unit metrics, for support, document processing and coding assistance, including fallback and non token costs. Build a small, synthetic dataset in FOCUS shape that shows how to compute them. Add the method to your aws finops platform repo, as a new view or notebook, with tests. Write a fifteen hundred word article that explains it, and cites the FinOps Foundation, FOCUS and provider pricing pages.",
   "Every number can be recomputed from the dataset. Stacked savings are combined by multiplying, not adding. And someone who never met you can follow the README and get the same result.",
   "When you finish, you'll have something few practitioners have. Public, checkable proof that you can build an AI unit economics method from scratch.",
-  "Here's a quick check. Pause the video if you need more time. Multiply what remains after each lever. Adding them overstates the saving.",
+  "Quick check. Pause the video if you need more time. Multiply what remains after each lever. Adding them overstates the saving.",
   "To recap. Use public sources and synthetic data only. Ship three unit metrics, a FOCUS dataset, code with tests, and an article. Make everything recomputable. And turn it into proof of mastery you can show."
  ],
- "seconds": 105.2
+ "seconds": 101.4,
+ "chapters": [
+  {
+   "t": 0.0,
+   "title": "Introduction"
+  },
+  {
+   "t": 4.3,
+   "title": "Proof you can taste"
+  },
+  {
+   "t": 15.0,
+   "title": "Public sources only"
+  },
+  {
+   "t": 25.7,
+   "title": "The brief"
+  },
+  {
+   "t": 52.3,
+   "title": "Done means"
+  },
+  {
+   "t": 63.4,
+   "title": "public, checkable method that proves mastery"
+  },
+  {
+   "t": 72.5,
+   "title": "Quick check"
+  },
+  {
+   "t": 83.4,
+   "title": "Recap"
+  },
+  {
+   "t": 96.9,
+   "title": "Wrap up"
+  }
+ ],
+ "takeaways": [
+  "Public sources and synthetic data",
+  "Metrics, dataset, code, article",
+  "Everything recomputable",
+  "Proof you can show"
+ ]
 }

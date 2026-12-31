@@ -1,26 +1,34 @@
-# title | When one AI gateway serves every team
+# title | When one AI gateway serves every team | 🔀 🏠 ⚡
 > Welcome to A I F four oh one, lesson two.
-> In a shared flat, one electricity meter serves everyone. Without a fair rule, the person whose name is on the bill pays for the whole flat. Shared AI infrastructure has the same problem, and the platform team usually gets stuck with the bill.
-# points | Allocation hooks
-- Separate API keys or projects per team :: Use separate API keys or projects for each application or team, where the provider reports usage per key.
-- Cloud tags: Bedrock application inference profiles :: Use cloud tagging. On Amazon Bedrock, application inference profiles can carry cost allocation tags, so usage shows up per application.
-- Gateway telemetry: tokens per request with metadata :: Use gateway telemetry. A model gateway logs tokens per request, with the application, team and environment. That's often the most precise source.
-# big | Provisioned capacity is a commitment | allocate the used share, show the unused share as central cost
-> Provisioned throughput, like Azure OpenAI provisioned throughput units or Bedrock Provisioned Throughput, is a fixed hourly cost shared by everyone. Treat it like a commitment. Split the used part by each team's share of tokens or requests, and show the unused part separately as a central cost.
-# flow | Telemetry gives the split, the invoice gives the truth
-- Telemetry / each team's share :: Telemetry tells you each team's share.
-- Invoice / the real total :: The invoice tells you the real total.
-- Scale and reconcile / show the gap :: Scale the shares to the invoice every month, and show the gap.
-> A gap above a few percent means your telemetry is missing traffic.
+# scene | 🏠 ⚡ 🧾 😩 | One meter, a whole flat
+> In a shared flat, one electricity meter serves everyone.
+> The bill arrives in one person's name.
+> Without a fair rule, that person pays for the whole flat.
+> Shared AI infrastructure has the same problem, and the platform team usually gets stuck with the bill.
+# cards | Allocation hooks
+- 🔑 Keys or projects per team :: Use separate API keys or projects for each application or team, where the provider reports usage per key.
+- 🏷️ Cloud tags :: Use cloud tagging. On Amazon Bedrock, application inference profiles can carry cost allocation tags.
+- 📡 Gateway telemetry :: Use gateway telemetry. A model gateway logs tokens per request, with application, team and environment. Often the most precise source.
+# donut | Provisioned capacity: 10,000 dollars a month, shared | $
+> Provisioned throughput, like Azure OpenAI provisioned throughput units or Bedrock Provisioned Throughput, is a fixed hourly cost. Treat it like a commitment.
+- 💬 Support bot, 50% of tokens = 5000 :: Split the used part by each team's share of tokens. The support bot used half, so five thousand.
+- 📄 Document AI, 30% = 3000 :: Document AI used thirty percent, three thousand.
+- 🧑‍💻 Code assistant, 5% = 500 :: The code assistant, five hundred.
+- 🏛️ Unused, central = 1500 :: And the fifteen percent nobody used shows separately, as a central cost.
+# bars | Telemetry versus invoice | $
+> Telemetry gives the split. The invoice gives the truth.
+- 📡 Gateway logs = 8500 :: Say the gateway logs explain eighty five hundred dollars,
+- 🧾 Invoice = 10000 :: but the invoice says ten thousand.
+> Scale the shares to the invoice every month, and show the gap. A gap of fifteen percent means some calls bypass your gateway. Find them before you trust the split.
 # check | Your gateway logs explain 85 percent of the invoice. What does that tell you?
 o Your invoice is wrong
 * Your telemetry is missing some traffic
 o You should split the bill evenly
 o Nothing, that is normal
 > Quick check. Your gateway logs only explain eighty five percent of the invoice. What does that tell you?
-! Your telemetry is missing traffic. Find the calls that bypass the gateway before you trust the split.
+! Your telemetry is missing traffic. Find the calls that bypass the gateway.
 # recap
-- Use keys, projects, tags and gateway logs :: To recap. Use keys, projects, tags and gateway logs to allocate AI cost.
-- Treat provisioned capacity like a commitment :: Treat provisioned capacity like a commitment.
-- Show unused capacity as central cost :: Show unused capacity as a central cost.
-- Reconcile telemetry to the invoice monthly :: And reconcile telemetry to the invoice every month.
+- 🔑 Keys, projects, tags and gateway logs :: To recap. Use keys, projects, tags and gateway logs to allocate AI cost.
+- 📦 Provisioned capacity is a commitment :: Treat provisioned capacity like a commitment.
+- 🏛️ Unused capacity is central cost :: Show unused capacity as a central cost.
+- 🧾 Reconcile to the invoice monthly :: And reconcile telemetry to the invoice every month.

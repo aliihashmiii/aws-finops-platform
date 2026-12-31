@@ -1,101 +1,145 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:04.160
+00:00:00.000 --> 00:00:04.596
 Welcome to the Master Studio, M S T seven oh one, lesson one.
 
 2
-00:00:04.440 --> 00:00:09.503
-A good doctor doesn't jump to a prescription. They ask questions, run tests, find
+00:00:04.846 --> 00:00:07.150
+A good doctor doesn't jump to a prescription.
 
 3
-00:00:09.503 --> 00:00:14.629
-the cause, weigh treatments, then recommend one. You'll work every FinOps case the
+00:00:07.400 --> 00:00:09.363
+They ask questions and run tests,
 
 4
-00:00:14.629 --> 00:00:15.192
-same way.
+00:00:09.613 --> 00:00:14.315
+then recommend one treatment. You'll work every FinOps case the same way.
 
 5
-00:00:16.022 --> 00:00:19.371
+00:00:14.565 --> 00:00:17.829
 Frame. What decision is needed, by whom, and by when.
 
 6
-00:00:19.651 --> 00:00:24.515
-Measure. Current spend, the unit metric and the trend, using the right cost column.
+00:00:18.079 --> 00:00:22.104
+Measure. Current spend, the unit metric and the trend, using the right
 
 7
-00:00:24.795 --> 00:00:29.211
-Diagnose. Which driver moved: volume, mix, rate or efficiency.
+00:00:22.104 --> 00:00:22.794
+cost column.
 
 8
-00:00:29.491 --> 00:00:34.483
-Options. Two or three choices, with savings combined correctly, risk and effort.
+00:00:23.044 --> 00:00:24.921
+Diagnose. Which driver moved.
 
 9
-00:00:34.763 --> 00:00:38.987
-Recommend. One choice, the owner, the date, and the metric that will prove it
+00:00:25.171 --> 00:00:29.604
+Options. Two or three choices, with savings combined correctly, risk and
 
 10
-00:00:38.987 --> 00:00:39.371
-worked.
+00:00:29.604 --> 00:00:30.035
+effort.
 
 11
-00:00:40.201 --> 00:00:43.209
-Volume means more of the same thing, like more users.
+00:00:30.285 --> 00:00:34.674
+Recommend. One choice, the owner, the date, and the metric that proves it
 
 12
-00:00:43.489 --> 00:00:47.457
-Mix means a different blend, like more traffic on an expensive model.
+00:00:34.674 --> 00:00:35.095
+worked.
 
 13
-00:00:47.737 --> 00:00:51.087
-Rate means a different price, like a discount that expired.
+00:00:35.345 --> 00:00:37.947
+Volume. More of the same thing, like more users.
 
 14
-00:00:51.367 --> 00:00:55.732
-Efficiency means more or less resource per unit, like a prompt that doubled in
+00:00:38.197 --> 00:00:41.867
+Mix. A different blend, like more traffic on an expensive model.
 
 15
-00:00:55.732 --> 00:00:56.124
-length.
+00:00:42.117 --> 00:00:45.167
+Rate. A different price, like a discount that expired.
 
 16
-00:00:56.954 --> 00:01:01.771
-Here's the rule. If your recommendation doesn't fit on one page with one chart, you
+00:00:45.417 --> 00:00:49.845
+Efficiency. More or less resource per unit, like a prompt that doubled in
 
 17
-00:01:01.771 --> 00:01:03.397
-haven't finished diagnosing.
+00:00:49.845 --> 00:00:50.269
+length.
 
 18
-00:01:04.227 --> 00:01:07.128
-Here's a quick check. Pause the video if you need more time.
+00:00:50.519 --> 00:00:55.124
+Here's a real diagnosis. The AI bill rose by four thousand dollars this
 
 19
-00:01:10.408 --> 00:01:14.141
-Mix. The volume can be the same, but the blend got pricier.
+00:00:55.124 --> 00:00:57.005
+month. Break it into drivers.
 
 20
-00:01:14.971 --> 00:01:18.662
-To recap. Frame, measure, diagnose, options, recommend.
+00:00:57.255 --> 00:00:59.004
+More users added a thousand.
 
 21
-00:01:18.942 --> 00:01:22.014
-Diagnose volume, mix, rate or efficiency.
+00:00:59.254 --> 00:01:03.330
+Traffic shifting to a pricier model added twenty five hundred. That's the
 
 22
-00:01:22.294 --> 00:01:26.006
-Recommend one choice with an owner, a date and a proof metric.
+00:01:03.330 --> 00:01:03.777
+big one.
 
 23
-00:01:26.286 --> 00:01:27.694
-One page, one chart.
+00:01:04.027 --> 00:01:05.264
+Rates didn't change.
 
 24
-00:01:28.524 --> 00:01:34.366
-That's the video. Next, read the lesson and take the quiz. Up next: Capstone: an AI
+00:01:05.514 --> 00:01:07.477
+And longer prompts added five hundred.
 
 25
-00:01:34.366 --> 00:01:36.055
-unit economics standard.
+00:01:07.727 --> 00:01:11.448
+Now you know where to act first: routing, not user growth.
+
+26
+00:01:11.698 --> 00:01:12.701
+Here's the rule.
+
+27
+00:01:12.951 --> 00:01:16.428
+If your recommendation doesn't fit on one page with one chart,
+
+28
+00:01:16.678 --> 00:01:18.863
+you haven't finished diagnosing.
+
+29
+00:01:19.113 --> 00:01:21.609
+Quick check. Pause the video if you need more time.
+
+30
+00:01:24.859 --> 00:01:28.943
+Mix. The volume can be the same, but the blend got pricier.
+
+31
+00:01:29.193 --> 00:01:32.692
+To recap. Frame, measure, diagnose, options, recommend.
+
+32
+00:01:32.942 --> 00:01:35.886
+Diagnose volume, mix, rate or efficiency.
+
+33
+00:01:36.136 --> 00:01:39.741
+Recommend one choice with an owner, a date and a proof metric.
+
+34
+00:01:39.991 --> 00:01:41.878
+One page, one chart.
+
+35
+00:01:42.128 --> 00:01:46.671
+That's it for this video. Now try the quiz to lock it in. Up next:
+
+36
+00:01:46.671 --> 00:01:49.424
+Capstone: an AI unit economics standard.

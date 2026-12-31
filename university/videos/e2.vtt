@@ -1,117 +1,129 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:02.539
+00:00:00.000 --> 00:00:03.017
 Welcome to Eco five oh one, lesson two.
 
 2
-00:00:02.819 --> 00:00:07.662
-A cheap printer with expensive ink costs more over a year than a pricier printer
+00:00:03.267 --> 00:00:05.273
+A cheap printer looks like a bargain,
 
 3
-00:00:07.662 --> 00:00:12.141
-with cheap ink. That's total cost of ownership, and AI hides a lot of ink.
+00:00:05.523 --> 00:00:06.845
+until you buy the ink.
 
 4
-00:00:12.971 --> 00:00:19.647
-Model costs. API tokens, or GPU hours for self hosted models, plus fine tuning and
+00:00:07.095 --> 00:00:11.709
+Over a year, it costs more than a pricier printer with cheap ink. That's
 
 5
-00:00:19.647 --> 00:00:20.950
-evaluation runs.
+00:00:11.709 --> 00:00:14.977
+total cost of ownership, and AI hides a lot of ink.
 
 6
-00:00:21.230 --> 00:00:26.009
-Data. Preparation, labeling, storage, vector databases and pipelines.
+00:00:15.227 --> 00:00:20.688
+Model costs. Tokens or GPU hours, plus fine tuning and evaluation runs.
 
 7
-00:00:26.289 --> 00:00:30.811
-Platform. Gateways, observability, guardrails and security reviews.
+00:00:20.938 --> 00:00:25.589
+Data. Preparation, labeling, storage, vector databases and pipelines.
 
 8
-00:00:31.091 --> 00:00:36.363
-People and change. Engineers, product owners, human reviewers, staff training and
+00:00:25.839 --> 00:00:30.233
+Platform. Gateways, observability, guardrails and security reviews.
 
 9
-00:00:36.363 --> 00:00:37.470
-process redesign.
+00:00:30.483 --> 00:00:33.726
+People. Engineers, product owners and human reviewers.
 
 10
-00:00:37.750 --> 00:00:41.697
-And exit. The cost of moving to another model or platform later.
+00:00:33.976 --> 00:00:36.920
+Change. Training staff and redesigning processes.
 
 11
-00:00:42.527 --> 00:00:47.263
-Buy, as SaaS or embedded AI, when the use case is common and speed matters.
+00:00:37.170 --> 00:00:40.434
+And exit. The cost of switching models or platforms later.
 
 12
-00:00:47.543 --> 00:00:52.569
-The hidden cost: seat prices that grow with headcount, lock in, and less control of
+00:00:40.684 --> 00:00:44.597
+In this example, tokens are under a third of the real cost.
 
 13
-00:00:52.569 --> 00:00:53.175
-your data.
+00:00:44.847 --> 00:00:48.938
+Buy, as SaaS or embedded AI, when the use case is common and speed
 
 14
-00:00:53.455 --> 00:00:58.294
-Build on a managed platform when it's core to your product and needs your data and
+00:00:48.938 --> 00:00:49.434
+matters.
 
 15
-00:00:58.294 --> 00:00:58.767
-control.
+00:00:49.684 --> 00:00:53.503
+The hidden cost: seat prices that grow with headcount, and lock in.
 
 16
-00:00:59.047 --> 00:01:02.652
-The hidden cost: ongoing maintenance, evaluation and talent.
+00:00:53.753 --> 00:00:57.786
+Build on a managed platform when it's core to your product and needs your
 
 17
-00:01:02.932 --> 00:01:06.772
-Partner when you need expertise you don't have yet, or a joint offering.
+00:00:57.786 --> 00:00:58.062
+data.
 
 18
-00:01:07.052 --> 00:01:10.871
-The hidden cost: dependency, revenue share and coordination.
+00:00:58.312 --> 00:01:01.853
+The hidden cost: ongoing maintenance, evaluation and talent.
 
 19
-00:01:11.701 --> 00:01:16.811
-The AI Business Strategist exam frames this as weighing budget, timelines,
+00:01:02.103 --> 00:01:04.621
+Partner when you need expertise you don't have yet.
 
 20
-00:01:16.811 --> 00:01:22.405
-capabilities and vendor factors. In FinOps terms, compare the options on cost per
+00:01:04.871 --> 00:01:07.973
+The hidden cost: dependency and revenue share.
 
 21
-00:01:22.405 --> 00:01:26.549
-successful outcome, over the same horizon, including people.
+00:01:08.223 --> 00:01:12.900
+The AI Business Strategist exam frames this as weighing budget, timelines,
 
 22
-00:01:27.379 --> 00:01:30.280
-Here's a quick check. Pause the video if you need more time.
+00:01:12.900 --> 00:01:14.922
+capabilities and vendor factors.
 
 23
-00:01:33.560 --> 00:01:37.016
-Per seat costs that grow as headcount grows, plus lock in.
+00:01:15.172 --> 00:01:20.168
+In FinOps terms, compare the options on cost per successful outcome, over
 
 24
-00:01:37.846 --> 00:01:40.619
-To recap. TCO is far more than tokens.
+00:01:20.168 --> 00:01:22.563
+the same horizon, including people.
 
 25
-00:01:40.899 --> 00:01:44.355
-Data, platform, people, change and exit all count.
+00:01:22.813 --> 00:01:25.309
+Quick check. Pause the video if you need more time.
 
 26
-00:01:44.635 --> 00:01:47.387
-Build, buy and partner each hide a different cost.
+00:01:28.559 --> 00:01:31.917
+Per seat costs that grow with headcount, plus lock in.
 
 27
-00:01:47.667 --> 00:01:50.078
-Compare them on cost per successful outcome.
+00:01:32.167 --> 00:01:34.919
+To recap. TCO is far more than tokens.
 
 28
-00:01:50.908 --> 00:01:56.092
-That's the video. Next, read the lesson and take the quiz. Up next: Where AI unit
+00:01:35.169 --> 00:01:38.497
+Data, platform, people, change and exit all count.
 
 29
-00:01:56.092 --> 00:01:57.244
-costs are heading.
+00:01:38.747 --> 00:01:41.435
+Build, buy and partner each hide a different cost.
+
+30
+00:01:41.685 --> 00:01:44.511
+Compare them on cost per successful outcome.
+
+31
+00:01:44.761 --> 00:01:49.275
+That's it for this video. Now try the quiz to lock it in. Up next: Where
+
+32
+00:01:49.275 --> 00:01:50.905
+AI unit costs are heading.

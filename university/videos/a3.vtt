@@ -1,109 +1,137 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:02.667
+00:00:00.000 --> 00:00:03.103
 Welcome to A I F four oh one, lesson three.
 
 2
-00:00:02.947 --> 00:00:08.029
-A dripping tap wastes water slowly. A burst pipe floods the kitchen in an hour.
+00:00:03.353 --> 00:00:05.379
+A dripping tap wastes water slowly.
 
 3
-00:00:08.029 --> 00:00:13.112
-Classic cloud waste is the drip. AI cost spikes are the burst pipe, and monthly
+00:00:05.629 --> 00:00:07.784
+A burst pipe floods the kitchen in an hour.
 
 4
-00:00:13.112 --> 00:00:15.107
-reviews find them far too late.
+00:00:08.034 --> 00:00:12.804
+Classic cloud waste is the drip. AI cost spikes are the burst pipe, and
 
 5
-00:00:15.937 --> 00:00:19.158
-A prompt change doubles the context length on every call.
+00:00:12.804 --> 00:00:15.425
+monthly reviews find them far too late.
 
 6
-00:00:19.438 --> 00:00:21.635
-A retry loop goes wild overnight.
+00:00:15.675 --> 00:00:18.853
+A prompt change doubles the context length on every call.
 
 7
-00:00:21.915 --> 00:00:24.326
-A new feature ships to every user at once.
+00:00:19.103 --> 00:00:21.173
+A retry loop goes wild overnight.
 
 8
-00:00:25.156 --> 00:00:29.572
-Watch daily or even hourly cost per application, not only the total.
+00:00:21.423 --> 00:00:24.269
+A new feature ships to every user at once.
 
 9
-00:00:29.852 --> 00:00:34.119
-Alert on rates: tokens per request, calls per task, cost per user.
+00:00:24.519 --> 00:00:26.674
+Here's what that looks like on a daily chart.
 
 10
-00:00:34.399 --> 00:00:38.751
-Set hard spend caps or quotas per key for sandbox and development work.
+00:00:26.924 --> 00:00:28.993
+Monday, a hundred and twenty dollars.
 
 11
-00:00:39.581 --> 00:00:45.067
-A trend line on last year's AI bill is almost useless, because the business keeps
+00:00:29.243 --> 00:00:30.587
+Tuesday, about the same.
 
 12
-00:00:45.067 --> 00:00:50.621
-changing the drivers. Forecast as a product of drivers instead. Users, times tasks
+00:00:30.837 --> 00:00:31.797
+Wednesday too.
 
 13
-00:00:50.621 --> 00:00:55.837
-per user, times calls per task, times tokens per call, times price per token.
+00:00:32.047 --> 00:00:35.674
+Thursday, a retry loop starts. Six hundred and ten dollars.
 
 14
-00:00:56.667 --> 00:00:58.203
-What if adoption doubles?
+00:00:35.924 --> 00:00:40.395
+A monthly review would see this in four weeks. A daily alert sees it the
 
 15
-00:00:58.483 --> 00:01:01.405
-What if sixty percent of traffic moves to a cheaper model?
+00:00:40.395 --> 00:00:41.203
+same morning.
 
 16
-00:01:01.685 --> 00:01:03.883
-What if the provider cuts prices in half?
+00:00:41.453 --> 00:00:45.719
+Watch daily or even hourly cost per application, not only the total.
 
 17
-00:01:04.163 --> 00:01:09.281
-Careful with that last one. Price cuts often increase total spend, because cheaper
+00:00:45.969 --> 00:00:50.108
+Alert on rates: tokens per request, calls per task, cost per user.
 
 18
-00:01:09.281 --> 00:01:12.589
-calls make new use cases worth building. Plan for it.
+00:00:50.358 --> 00:00:54.911
+Set hard spend caps or quotas per key for sandbox and development.
 
 19
-00:01:13.419 --> 00:01:16.321
-Here's a quick check. Pause the video if you need more time.
+00:00:55.161 --> 00:00:59.375
+A trend line on last year's AI bill is almost useless, because the
 
 20
-00:01:19.601 --> 00:01:24.480
-Because the drivers keep changing. More users, more calls per task, new models.
+00:00:59.375 --> 00:01:03.781
+business keeps changing the drivers. Forecast as a product of drivers
 
 21
-00:01:24.480 --> 00:01:26.086
-Forecast from the drivers.
+00:01:03.781 --> 00:01:04.292
+instead.
 
 22
-00:01:26.916 --> 00:01:29.583
-To recap. AI cost can spike in hours.
+00:01:04.542 --> 00:01:06.739
+What if adoption doubles? Cost doubles.
 
 23
-00:01:29.863 --> 00:01:32.828
-Alert on rates per application, not just totals.
+00:01:06.989 --> 00:01:10.872
+What if sixty percent of traffic moves to a cheaper model? A big drop.
 
 24
-00:01:33.108 --> 00:01:35.860
-Forecast from drivers, then build scenarios.
+00:01:11.122 --> 00:01:15.649
+What if the provider halves prices? Careful. Total spend often rises,
 
 25
-00:01:36.140 --> 00:01:38.785
-And remember, price cuts can raise total spend.
+00:01:15.649 --> 00:01:19.323
+because cheaper calls make new use cases worth building.
 
 26
-00:01:39.615 --> 00:01:44.888
-That's the video. Next, read the lesson and take the quiz. Up next: AI rate and
+00:01:19.573 --> 00:01:22.069
+Quick check. Pause the video if you need more time.
 
 27
-00:01:44.888 --> 00:01:46.357
-workload optimization.
+00:01:25.319 --> 00:01:29.927
+Because the drivers keep changing. More users, more calls per task, new
+
+28
+00:01:29.927 --> 00:01:32.134
+models. Forecast from the drivers.
+
+29
+00:01:32.384 --> 00:01:34.965
+To recap. AI cost can spike in hours.
+
+30
+00:01:35.215 --> 00:01:38.074
+Alert on rates per application, not just totals.
+
+31
+00:01:38.324 --> 00:01:40.948
+Forecast from drivers, then build scenarios.
+
+32
+00:01:41.198 --> 00:01:44.279
+And remember, price cuts can raise total spend.
+
+33
+00:01:44.529 --> 00:01:49.328
+That's it for this video. Now try the quiz to lock it in. Up next: AI rate
+
+34
+00:01:49.328 --> 00:01:51.015
+and workload optimization.

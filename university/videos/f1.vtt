@@ -1,173 +1,209 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:03.221
-Hi Ali, and welcome to FIN 101, lesson one.
+00:00:00.000 --> 00:00:02.923
+Hi Ali, welcome to Fin one oh one, lesson one.
 
 2
-00:00:03.501 --> 00:00:08.338
-Picture your company's cloud bill as a restaurant tab that never closes. Everyone
+00:00:03.173 --> 00:00:07.172
+In the next few minutes you'll see what FinOps really is, the six
 
 3
-00:00:08.338 --> 00:00:13.353
-keeps ordering, nobody sees the total, and the bill shows up at the end of the month
+00:00:07.172 --> 00:00:11.725
+principles behind it, and the one question that separates good FinOps from
 
 4
-00:00:13.353 --> 00:00:14.189
-as a surprise.
+00:00:11.725 --> 00:00:11.971
+bad.
 
 5
-00:00:14.469 --> 00:00:18.986
-FinOps is how a company stops being surprised, and starts deciding what that
+00:00:12.221 --> 00:00:16.509
+Picture your company's cloud bill as a restaurant tab that never closes.
 
 6
-00:00:18.986 --> 00:00:21.957
-spending is worth. Let's see what it really means.
+00:00:16.759 --> 00:00:19.746
+Everyone keeps ordering, and nobody sees the total.
 
 7
-00:00:22.787 --> 00:00:27.904
-The FinOps Foundation describes FinOps as an operating framework and a culture. It
+00:00:19.996 --> 00:00:23.196
+Then the bill lands at the end of the month, and everyone is shocked.
 
 8
-00:00:27.904 --> 00:00:32.583
-helps a company get the most business value from cloud and technology, make
+00:00:23.446 --> 00:00:27.933
+FinOps is how a company stops being surprised, and starts deciding what
 
 9
-00:00:32.583 --> 00:00:37.699
-decisions quickly with good data, and hold people accountable for what they spend.
+00:00:27.933 --> 00:00:29.386
+that spending is worth.
 
 10
-00:00:37.979 --> 00:00:43.334
-Notice one word that is missing. Savings. FinOps is not a cost cutting program.
+00:00:29.636 --> 00:00:34.230
+The FinOps Foundation describes FinOps as an operating framework and a
 
 11
-00:00:44.164 --> 00:00:45.785
-Team A doubles its cloud bill.
+00:00:34.230 --> 00:00:36.527
+culture. Three ideas sit inside it.
 
 12
-00:00:46.065 --> 00:00:49.372
-But revenue per customer triples. That's good FinOps.
+00:00:36.777 --> 00:00:40.041
+It gets the most business value from cloud and technology.
 
 13
-00:00:49.652 --> 00:00:51.892
-Team B cuts its bill by thirty percent.
+00:00:40.291 --> 00:00:43.299
+It helps people make decisions quickly, with good data.
 
 14
-00:00:52.172 --> 00:00:55.521
-And breaks a product launch on the way. That's bad FinOps.
+00:00:43.549 --> 00:00:47.517
+And it makes engineering, finance and business teams accountable together.
 
 15
-00:00:55.801 --> 00:00:59.791
-The question is never just how much we spent. It's what did we get for it.
+00:00:47.767 --> 00:00:52.784
+Notice one word that's missing. Savings. FinOps is not a cost cutting
 
 16
-00:01:00.621 --> 00:01:05.079
-There are six principles. They're not in any special order, and they work as a set.
+00:00:52.784 --> 00:00:53.365
+program.
 
 17
-00:01:05.359 --> 00:01:10.217
-One. Teams need to collaborate. Finance, engineering, product and leaders work
+00:00:53.615 --> 00:00:55.279
+Let's test that with two teams.
 
 18
-00:01:10.217 --> 00:01:10.778
-together.
+00:00:55.529 --> 00:00:57.065
+Team A doubled its cloud bill.
 
 19
-00:01:11.058 --> 00:01:16.371
-Two. Business value drives technology decisions. Look at cost per customer or per
+00:00:57.315 --> 00:01:00.515
+But revenue per customer tripled. That's good FinOps.
 
 20
-00:01:16.371 --> 00:01:18.077
-order, not only the total.
+00:01:00.765 --> 00:01:02.920
+Team B cut its bill by thirty percent.
 
 21
-00:01:18.357 --> 00:01:23.742
-Three. Everyone takes ownership for their own technology usage. Engineers own cost,
+00:01:03.170 --> 00:01:07.409
+But it broke a product launch, and revenue per customer fell. That's bad
 
 22
-00:01:23.742 --> 00:01:26.143
-just like they own speed and quality.
+00:01:07.409 --> 00:01:07.821
+FinOps.
 
 23
-00:01:26.423 --> 00:01:31.676
-Four. FinOps data should be accessible, timely and accurate. Share it as soon as it
+00:01:08.071 --> 00:01:12.549
+The question is never just how much did we spend. It's what did we get for
 
 24
-00:01:31.676 --> 00:01:32.119
-exists.
+00:01:12.549 --> 00:01:12.731
+it.
 
 25
-00:01:32.399 --> 00:01:37.567
-Five. FinOps should be enabled centrally. A small central team sets things up and
+00:01:12.981 --> 00:01:17.384
+One. Teams need to collaborate. Finance, engineering, product and leaders
 
 26
-00:01:37.567 --> 00:01:39.354
-buys discounts for everyone.
+00:01:17.384 --> 00:01:18.229
+work together.
 
 27
-00:01:39.634 --> 00:01:45.095
-Six. Take advantage of the variable cost model. Buy just in time and plan in short
+00:01:18.479 --> 00:01:22.609
+Two. Business value drives technology decisions. Look at cost per
 
 28
-00:01:45.095 --> 00:01:47.293
-loops, not one giant yearly plan.
+00:01:22.609 --> 00:01:24.452
+customer, not only the total.
 
 29
-00:01:48.123 --> 00:01:53.182
-Principles three and five look like they fight each other. They don't. Engineers own
+00:01:24.702 --> 00:01:29.332
+Three. Everyone takes ownership for their own technology usage. Engineers
 
 30
-00:01:53.182 --> 00:01:56.315
-usage. How much they run, how big, and for how long.
+00:01:29.332 --> 00:01:31.742
+own cost, just like speed and quality.
 
 31
-00:01:56.595 --> 00:02:01.047
-The central team owns rate. That's the price you pay, through commitments,
+00:01:31.992 --> 00:01:36.395
+Four. FinOps data should be accessible, timely and accurate. Share it as
 
 32
-00:02:01.047 --> 00:02:02.611
-negotiation and discounts.
+00:01:36.395 --> 00:01:37.496
+soon as it exists.
 
 33
-00:02:02.891 --> 00:02:07.701
-Keep that split in your head. Exam questions love it, and real teams are organized
+00:01:37.746 --> 00:01:42.424
+Five. FinOps should be enabled centrally. A small central team sets things
 
 34
-00:02:07.701 --> 00:02:08.288
-around it.
+00:01:42.424 --> 00:01:44.637
+up and buys discounts for everyone.
 
 35
-00:02:09.118 --> 00:02:12.019
-Here's a quick check. Pause the video if you need more time.
+00:01:44.887 --> 00:01:49.914
+Six. Take advantage of the variable cost model. Buy just in time, and plan
 
 36
-00:02:15.299 --> 00:02:20.696
-The answer is the baseline and the unit cost. A savings number with no baseline and
+00:01:49.914 --> 00:01:50.933
+in short loops.
 
 37
-00:02:20.696 --> 00:02:23.427
-no unit metric is a receipt, not a result.
+00:01:51.183 --> 00:01:55.280
+Principles three and five look like they fight each other. They don't.
 
 38
-00:02:24.257 --> 00:02:28.033
-To recap. FinOps is about business value, not cost cutting.
+00:01:55.280 --> 00:01:57.562
+Engineers own usage. How much they run,
 
 39
-00:02:28.313 --> 00:02:31.001
-There are six principles, and you use them together.
+00:01:57.812 --> 00:01:59.391
+how big, and for how long.
 
 40
-00:02:31.281 --> 00:02:34.609
-Engineers own usage, and the central team owns rate.
+00:01:59.641 --> 00:02:02.563
+The central team owns rate. That's the price you pay,
 
 41
-00:02:34.889 --> 00:02:37.833
-And always ask: compared to what, and per what unit.
+00:02:02.813 --> 00:02:05.501
+through commitments, negotiation and discounts.
 
 42
-00:02:38.663 --> 00:02:43.922
-That's the video. Next, read the lesson and take the quiz. Up next: Personas: who
+00:02:05.751 --> 00:02:10.300
+Keep that split in your head. Exam questions love it, and real teams are
 
 43
-00:02:43.922 --> 00:02:44.701
-does FinOps.
+00:02:10.300 --> 00:02:11.563
+organized around it.
+
+44
+00:02:11.813 --> 00:02:14.309
+Quick check. Pause the video if you need more time.
+
+45
+00:02:17.559 --> 00:02:22.436
+The baseline and the unit cost. A savings number with no baseline and no
+
+46
+00:02:22.436 --> 00:02:25.078
+unit metric is a receipt, not a result.
+
+47
+00:02:25.328 --> 00:02:29.061
+To recap. FinOps is about business value, not cost cutting.
+
+48
+00:02:29.311 --> 00:02:31.914
+There are six principles, and you use them together.
+
+49
+00:02:32.164 --> 00:02:35.407
+Engineers own usage, and the central team owns rate.
+
+50
+00:02:35.657 --> 00:02:39.079
+And always ask: compared to what, and per what unit?
+
+51
+00:02:39.329 --> 00:02:43.645
+That's it for this video. Now try the quiz to lock it in. Up next:
+
+52
+00:02:43.645 --> 00:02:45.345
+Personas: who does FinOps.

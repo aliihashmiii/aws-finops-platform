@@ -1,24 +1,30 @@
-# title | Cut carbon and cost together, AI included
+# title | Cut carbon and cost together, AI included | 🌍 ⚡ 🤖
 > Welcome to Green three five one, lesson two.
-> You can cut a car's emissions three ways: drive less, drive a cleaner car, and avoid rush hour traffic. Cloud and AI carbon has the same three levers.
-# points | Levers that cut carbon
-- Use less :: Use less. Every usage lever from Fin three oh one, removing waste, scheduling and rightsizing, cuts carbon too.
-- Choose where :: Choose where. Grid carbon intensity varies widely by region. If data residency and latency allow, a lower carbon region can cut emissions sharply.
-- Choose when :: Choose when. The grid gets cleaner and dirtier through the day. Batch jobs that can wait can run in cleaner hours. That's called carbon aware computing.
-- Choose efficient hardware :: Choose efficient hardware. Newer chips and ARM processors often do more work per watt.
-# big | SCI = ((E × I) + M) per R | Software Carbon Intensity, ISO/IEC 21031:2024
+# scene | 🚗 🚲 🕗 | Three ways to cut a car's emissions
+> You can cut a car's emissions three ways.
+> Drive less, or switch to a cleaner ride,
+> and avoid rush hour traffic. Cloud and AI carbon has the same levers.
+# cards | Levers that cut carbon
+- 📉 Use less :: Use less. Removing waste, scheduling and rightsizing all cut carbon too.
+- 🌍 Choose where :: Choose where. Grid carbon varies widely by region. If residency and latency allow, a lower carbon region can cut emissions sharply.
+- 🕗 Choose when :: Choose when. The grid gets cleaner and dirtier through the day. Batch jobs can run in cleaner hours. That's carbon aware computing.
+- 🔋 Efficient hardware :: Choose efficient hardware. Newer chips and ARM processors often do more work per watt.
+# formula | SCI = ((E × I) + M) per R | Software Carbon Intensity, ISO/IEC 21031:2024
 > To measure software, not just servers, the Green Software Foundation created the Software Carbon Intensity specification. It's now an ISO standard.
-> E is the energy used. I is the carbon intensity of that energy. M is the embodied emissions of the hardware you used. And R is a functional unit, like per user or per transaction.
-> Just like a FinOps unit metric, it rewards efficiency instead of punishing growth.
-# points | GreenOps for AI
-- Route simple tasks to smaller models :: AI is energy hungry, and inference runs every time a user asks something. The cost levers are carbon levers too. Route simple tasks to smaller models.
-- Trim context and cache repeated prefixes :: Trim context, and cache repeated prompt prefixes.
-- Batch work that can wait :: Batch work that can wait.
-- Stop runaway agent loops :: And stop runaway agent loops.
+- ⚡ E = energy used :: E is the energy used.
+- 🏭 I = grid carbon intensity :: I is the carbon intensity of that energy.
+- 🔩 M = embodied hardware emissions :: M is the embodied emissions of the hardware share you used.
+- 🎯 R = functional unit :: And R is a functional unit, like per user or per transaction. Like a FinOps unit metric, it rewards efficiency instead of punishing growth.
+# cards | GreenOps for AI
+> AI is energy hungry, and inference runs every time a user asks something. The cost levers are carbon levers too.
+- 🔀 Smaller models for easy tasks :: Route simple tasks to smaller models.
+- ✂️ Trim context, cache prefixes :: Trim context, and cache repeated prompt prefixes.
+- 📦 Batch what can wait :: Batch work that can wait.
+- 🛑 Stop runaway agent loops :: And stop runaway agent loops.
 > Training is a one off burst. Inference is a running emission that grows with users.
-# big | "AI emissions per resolved ticket fell 40 percent while volume doubled" | report a carbon rate per outcome, beside cost per outcome
-> Here's a line for leadership. Our AI emissions per resolved ticket fell forty percent while volume doubled. A carbon rate per outcome, beside the cost per outcome, is the honest way to report sustainable growth.
-# check | A nightly batch job just needs to finish by 8 AM. Which carbon lever fits best?
+# stat | −40% | AI emissions per resolved ticket, while volume doubled | 🌱
+> Here's a line for leadership. Our AI emissions per resolved ticket fell forty percent while volume doubled. A carbon rate per outcome, beside cost per outcome, is the honest way to report sustainable growth.
+# check | A nightly batch job just needs to finish by 8 AM. Best carbon lever?
 o Buy a bigger machine
 * Shift it to cleaner grid hours
 o Add more replicas
@@ -26,7 +32,7 @@ o Move it to a SaaS tool
 > Quick check. A nightly batch job only needs to finish by eight in the morning. Which carbon lever fits best?
 ! Shift it to cleaner grid hours. That's time shifting, the heart of carbon aware computing.
 # recap
-- Use less, choose where, choose when, choose hardware :: To recap. Use less, choose where, choose when, and choose efficient hardware.
-- SCI is a carbon rate per functional unit :: SCI is a carbon rate per functional unit.
-- AI cost levers are carbon levers :: AI cost levers are carbon levers too.
-- Report carbon per outcome next to cost per outcome :: Report carbon per outcome next to cost per outcome.
+- 🌍 Use less, choose where and when :: To recap. Use less, choose where, choose when, and pick efficient hardware.
+- 🧮 SCI is carbon per functional unit :: SCI is a carbon rate per functional unit.
+- 🤖 AI cost levers are carbon levers :: AI cost levers are carbon levers too.
+- 🌱 Report carbon per outcome :: Report carbon per outcome next to cost per outcome.

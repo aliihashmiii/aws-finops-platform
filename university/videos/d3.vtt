@@ -1,125 +1,161 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:02.432
+00:00:00.000 --> 00:00:02.868
 Welcome to Fin two oh one, lesson three.
 
 2
-00:00:02.712 --> 00:00:07.469
-Splitting a restaurant bill sounds easy until someone ordered the lobster and
+00:00:03.118 --> 00:00:05.145
+Splitting a restaurant bill sounds easy,
 
 3
-00:00:07.469 --> 00:00:12.659
-someone else only had water. Allocation is how you split the cloud bill fairly, in a
+00:00:05.395 --> 00:00:07.272
+until someone ordered the lobster,
 
 4
-00:00:12.659 --> 00:00:14.019
-way finance will sign.
+00:00:07.522 --> 00:00:09.378
+and someone else only had water.
 
 5
-00:00:14.849 --> 00:00:20.141
-First, hierarchy. Accounts, subscriptions or projects map to owners. Simple and
+00:00:09.628 --> 00:00:14.185
+Allocation is how you split the cloud bill fairly, in a way finance will
 
 6
-00:00:20.141 --> 00:00:21.547
-complete, but coarse.
+00:00:14.185 --> 00:00:14.501
+sign.
 
 7
-00:00:21.827 --> 00:00:26.717
-Second, tags or labels on each resource. Precise, but you'll never reach a hundred
+00:00:14.751 --> 00:00:19.147
+First, hierarchy. Accounts, subscriptions or projects map to owners.
 
 8
-00:00:26.717 --> 00:00:29.102
-percent, and some costs can't be tagged.
+00:00:19.147 --> 00:00:21.215
+Simple and complete, but coarse.
 
 9
-00:00:29.382 --> 00:00:34.828
-Third, rules for shared costs, like support plans, platform clusters, data transfer
+00:00:21.465 --> 00:00:26.151
+Second, tags or labels on each resource, like owner, environment and cost
 
 10
-00:00:34.828 --> 00:00:36.337
-or a shared AI gateway.
+00:00:26.151 --> 00:00:29.039
+center. Precise, but never a hundred percent.
 
 11
-00:00:37.167 --> 00:00:38.660
-An even split is easy,
+00:00:29.289 --> 00:00:34.314
+Third, rules for shared costs, like support plans, platform clusters, data
 
 12
-00:00:38.940 --> 00:00:40.540
-but it punishes small teams.
+00:00:34.314 --> 00:00:36.487
+transfer or a shared AI gateway.
 
 13
-00:00:40.820 --> 00:00:42.527
-Fixed percentages are simple,
+00:00:36.737 --> 00:00:41.142
+Here's a real choice. A shared Kubernetes cluster costs thirty thousand
 
 14
-00:00:42.807 --> 00:00:44.257
-but they drift out of date.
+00:00:41.142 --> 00:00:44.801
+dollars a month, used by three teams. First, an even split.
 
 15
-00:00:44.537 --> 00:00:49.679
-A proportional split follows a driver, like CPU hours, requests or tokens.
+00:00:45.051 --> 00:00:46.950
+The checkout team pays ten thousand,
 
 16
-00:00:49.959 --> 00:00:53.329
-That's usually the fairest, because it moves when behavior moves.
+00:00:47.200 --> 00:00:48.672
+search pays ten thousand,
 
 17
-00:00:54.159 --> 00:00:59.059
-Unallocated cost is a number, not a failure. Report it as its own line, with a
+00:00:48.922 --> 00:00:53.966
+and a tiny lab team also pays ten thousand. That punishes the small team.
 
 18
-00:00:59.059 --> 00:01:03.205
-target to shrink it. Never hide it by quietly spreading it around.
+00:00:54.216 --> 00:00:57.672
+Now split it in proportion to a driver, like CPU hours.
 
 19
-00:01:04.035 --> 00:01:05.997
-Showback reports cost to the owners.
+00:00:57.922 --> 00:01:01.229
+Checkout used sixty percent, so it pays eighteen thousand.
 
 20
-00:01:06.277 --> 00:01:08.880
-Then you fix the data until people trust it.
+00:01:01.479 --> 00:01:04.764
+Search used thirty five percent, ten thousand five hundred.
 
 21
-00:01:09.160 --> 00:01:13.064
-Only then do you charge back, moving money between internal budgets.
+00:01:05.014 --> 00:01:06.657
+And the lab pays fifteen hundred.
 
 22
-00:01:13.344 --> 00:01:18.016
-Charging back on data people don't trust creates arguments, not accountability.
+00:01:06.907 --> 00:01:11.361
+A proportional split is usually fairest, because it moves when behavior
 
 23
-00:01:18.846 --> 00:01:21.747
-Here's a quick check. Pause the video if you need more time.
+00:01:11.361 --> 00:01:11.737
+moves.
 
 24
-00:01:25.027 --> 00:01:30.793
-Proportional to a driver, like tokens or CPU hours, because it changes when behavior
+00:01:11.987 --> 00:01:16.695
+Unallocated cost is a number, not a failure. A practice that shows ninety
 
 25
-00:01:30.793 --> 00:01:31.342
-changes.
+00:01:16.695 --> 00:01:21.338
+two percent allocated, eight percent unallocated and falling, earns more
 
 26
-00:01:32.172 --> 00:01:36.631
-To recap. Allocation uses hierarchy, tags and shared cost rules.
+00:01:21.338 --> 00:01:24.562
+trust than one that claims a fake hundred percent.
 
 27
-00:01:36.911 --> 00:01:39.343
-A proportional split is usually fairest.
+00:01:24.812 --> 00:01:26.732
+Showback reports cost to the owners.
 
 28
-00:01:39.623 --> 00:01:41.671
-Show unallocated cost honestly.
+00:01:26.982 --> 00:01:29.478
+Then you fix the data until people trust it.
 
 29
-00:01:41.951 --> 00:01:43.935
-And do showback before chargeback.
+00:01:29.728 --> 00:01:33.525
+Only then do you charge back, moving money between internal budgets.
 
 30
-00:01:44.765 --> 00:01:49.375
-That's the video. Next, read the lesson and take the quiz. You've reached the end of
+00:01:33.775 --> 00:01:37.832
+Charging back on data people don't trust creates arguments, not
 
 31
-00:01:49.375 --> 00:01:50.034
-this course.
+00:01:37.832 --> 00:01:38.798
+accountability.
+
+32
+00:01:39.048 --> 00:01:41.544
+Quick check. Pause the video if you need more time.
+
+33
+00:01:44.794 --> 00:01:49.817
+Proportional to a driver, like tokens or CPU hours, because it changes
+
+34
+00:01:49.817 --> 00:01:51.395
+when behavior changes.
+
+35
+00:01:51.645 --> 00:01:55.997
+To recap. Allocation uses hierarchy, tags and shared cost rules.
+
+36
+00:01:56.247 --> 00:01:58.594
+A proportional split is usually fairest.
+
+37
+00:01:58.844 --> 00:02:00.849
+Show unallocated cost honestly.
+
+38
+00:02:01.099 --> 00:02:03.541
+And do showback before chargeback.
+
+39
+00:02:03.791 --> 00:02:07.830
+That's it for this video, and for this course. Now try the quiz to lock it
+
+40
+00:02:07.830 --> 00:02:07.993
+in.

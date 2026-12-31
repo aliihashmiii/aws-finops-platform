@@ -1,30 +1,36 @@
-# title | The business doesn't buy tokens
+# title | The business doesn't buy tokens | 🍞 🎯 🧮
 > Welcome to A I F four oh one, lesson five.
-> A bakery doesn't measure success in kilos of flour. It measures loaves sold. Tokens are the flour. The business buys resolved tickets, processed documents and minutes saved.
-# points | A good AI unit metric
-- Something the product owner already reports :: A good AI unit metric is something the product owner already reports,
-- Happens often :: happens often,
-- Changes when the AI changes :: and changes when the AI changes.
-> Examples: cost per resolved support conversation, cost per document extracted, cost per code review completed.
-# big | Cost per successful outcome = total cost ÷ (attempts × success rate) | and put the human fallback cost in the total
-> Count only successes. Cost per successful outcome is total cost divided by attempts times success rate. And when the AI fails and a person takes over, that person's cost goes in the total.
-# compare | Cheap model versus good model, per 1,000 attempts | Model A | Model B
-- L: 0.4 cents per attempt, 62 percent success :: Model A costs point four cents per attempt and succeeds sixty two percent of the time.
-- L: 4 dollars plus 380 human fallbacks = 460 dollars :: That's four dollars, plus three hundred and eighty fallbacks at a dollar twenty each. Four hundred and sixty dollars.
-- R: 2 cents per attempt, 94 percent success :: Model B costs two cents per attempt and succeeds ninety four percent of the time.
-- R: 20 dollars plus 60 fallbacks = 92 dollars :: That's twenty dollars, plus sixty fallbacks. Ninety two dollars.
+# scene | 🌾 🍞 🛍️ | Flour versus loaves
+> A bakery buys flour,
+> bakes loaves,
+> and measures success in loaves sold, not kilos of flour. Tokens are the flour. The business buys resolved tickets, processed documents and minutes saved.
+# cards | A good AI unit metric
+- 📋 Already reported :: A good AI unit metric is something the product owner already reports,
+- 🔁 Happens often :: happens often,
+- 🎚️ Moves when the AI changes :: and changes when the AI changes.
+> Like cost per resolved conversation, cost per document extracted, or cost per code review.
+# formula | Cost per success = total cost ÷ (attempts × success rate) | Count only successes, and add the human fallback cost
+> Count only successes. And when the AI fails and a person takes over, that person's cost goes in the total.
+# bars | 1,000 support attempts: cost per outcome | $
+> Let's compare two models on a thousand attempts.
+- 🐣 Model A tokens = 4 :: Model A costs four dollars in tokens. Cheap.
+- 🦅 Model B tokens = 20 :: Model B costs twenty dollars. Five times more.
+- 🐣 Model A with fallback = 460 :: But model A only succeeds sixty two percent of the time. Three hundred and eighty humans step in at a dollar twenty each. Four hundred and sixty dollars in total.
+- 🦅 Model B with fallback = 92 :: Model B succeeds ninety four percent of the time. Only sixty fallbacks. Ninety two dollars.
 > The model that looked five times more expensive is five times cheaper per outcome.
-# big | Hold quality constant | same test set, cost per successful outcome, and latency if users feel it
-> When you compare models, run both on the same evaluation set, compute cost per successful outcome for each, and include latency if users feel it. That's the only fair basis for a routing decision.
-# check | Why can a cheaper model cost more per outcome?
+# cards | A fair model comparison
+- 🧪 Same test set :: When you compare models, run both on the same evaluation set,
+- ✅ Cost per success :: compute cost per successful outcome for each,
+- ⏱️ Latency if users feel it :: and include latency if users feel it. That's the only fair basis for a routing decision.
+# check | How can a cheaper model cost more per outcome?
 o Cheaper models use more GPUs
 * Lower success rates add retries and human fallback
 o Cheaper models are billed per seat
 o It can't, cheaper is always cheaper
 > Quick check. How can a cheaper model end up costing more per outcome?
-! Because a lower success rate adds retries and human fallback, and those costs swamp the token savings.
+! A lower success rate adds retries and human fallback, and those costs swamp the token savings.
 # recap
-- Pick a unit the business recognizes :: To recap. Pick a unit the business already recognizes.
-- Divide by successes, not attempts :: Divide by successes, not attempts.
-- Include human fallback cost :: Include the cost of human fallback.
-- Compare models at equal quality :: And compare models at equal quality.
+- 🍞 Pick a unit the business knows :: To recap. Pick a unit the business already recognizes.
+- ✅ Divide by successes :: Divide by successes, not attempts.
+- 🙋 Include human fallback :: Include the cost of human fallback.
+- 🧪 Compare at equal quality :: And compare models at equal quality.

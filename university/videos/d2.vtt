@@ -1,145 +1,173 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:02.453
+00:00:00.000 --> 00:00:02.847
 Welcome to Fin two oh one, lesson two.
 
 2
-00:00:02.733 --> 00:00:07.317
-Imagine every shop printed receipts in a different language, with prices in
+00:00:03.097 --> 00:00:06.233
+Imagine every shop printed receipts in a different language,
 
 3
-00:00:07.317 --> 00:00:12.451
-different places. Adding up your month would be a nightmare. That's what cloud, SaaS
+00:00:06.483 --> 00:00:08.275
+with prices in different places,
 
 4
-00:00:12.451 --> 00:00:14.957
-and AI bills looked like. FOCUS fixes it.
+00:00:08.525 --> 00:00:10.445
+and totals hidden in odd corners.
 
 5
-00:00:15.787 --> 00:00:21.545
-FOCUS is an open specification that puts billing data from cloud, AI, SaaS and data
+00:00:10.695 --> 00:00:15.257
+Adding up your month would be a nightmare. That's what cloud, SaaS and AI
 
 6
-00:00:21.545 --> 00:00:26.817
-center vendors into one common shape. The current version is one point five.
+00:00:15.257 --> 00:00:17.381
+bills looked like. FOCUS fixes it.
 
 7
-00:00:27.097 --> 00:00:33.209
-Provider support varies. At the end of 2026, the FOCUS site listed AWS and Microsoft
+00:00:17.631 --> 00:00:22.579
+FOCUS, the FinOps Open Cost and Usage Specification, is an open standard
 
 8
-00:00:33.209 --> 00:00:39.175
-exports at version one point two, and several others like Snowflake and Databricks
+00:00:22.579 --> 00:00:24.778
+run under the FinOps Foundation.
 
 9
-00:00:39.175 --> 00:00:40.558
-at one point three.
+00:00:25.028 --> 00:00:29.927
+It puts billing data from cloud, AI, SaaS and data center vendors into one
 
 10
-00:00:41.388 --> 00:00:46.167
-Cost and Usage is the main dataset, and it's where most of your daily work happens.
+00:00:29.927 --> 00:00:30.788
+common shape.
 
 11
-00:00:46.447 --> 00:00:50.009
-Billing Period and Invoice Detail help you match the invoice.
+00:00:31.038 --> 00:00:35.961
+The current version is one point five. At the end of 2026, AWS and
 
 12
-00:00:50.289 --> 00:00:53.233
-Contract Commitment describes what you've committed to.
+00:00:35.961 --> 00:00:41.331
+Microsoft exports were at one point two, and Snowflake and Databricks at
 
 13
-00:00:53.513 --> 00:00:57.119
-And SKU Price, which is still in preview, describes prices.
+00:00:41.331 --> 00:00:42.525
+one point three.
 
 14
-00:00:57.949 --> 00:01:02.573
-Charge category tells you the kind of charge. Filter to Usage when you study
+00:00:42.775 --> 00:00:47.255
+Cost and Usage is the main dataset. Most of your daily work happens here.
 
 15
-00:01:02.573 --> 00:01:05.373
-consumption, or you'll mix in tax and credits.
+00:00:47.505 --> 00:00:48.593
+Billing Period,
 
 16
-00:01:05.653 --> 00:01:10.865
-Service category is a normalized group like compute or storage, and service name is
+00:00:48.843 --> 00:00:51.403
+and Invoice Detail help you match the invoice.
 
 17
-00:01:10.865 --> 00:01:12.373
-the provider's own name.
+00:00:51.653 --> 00:00:54.533
+Contract Commitment describes what you've committed to.
 
 18
-00:01:12.653 --> 00:01:17.476
-Consumed quantity is what you used. Pricing quantity is what you were billed for.
+00:00:54.783 --> 00:00:58.483
+And SKU Price, still in preview, describes prices.
 
 19
-00:01:17.476 --> 00:01:19.501
-They differ with blocks and tiers.
+00:00:58.733 --> 00:01:02.597
+Charge category tells you what kind of charge each row is. Here's a
 
 20
-00:01:19.781 --> 00:01:24.154
-Resource I D, tags and sub account I D are your hooks for allocation.
+00:01:02.597 --> 00:01:03.405
+typical month.
 
 21
-00:01:24.984 --> 00:01:29.834
-Since version one point three, FOCUS splits the provider into three columns. Who
+00:01:03.655 --> 00:01:05.553
+Usage, the consumption itself.
 
 22
-00:01:29.834 --> 00:01:31.107
-provides the service,
+00:01:05.803 --> 00:01:07.787
+Purchases, like upfront commitments.
 
 23
-00:01:31.387 --> 00:01:32.368
-who hosts it,
+00:01:08.037 --> 00:01:08.763
+Tax.
 
 24
-00:01:32.648 --> 00:01:34.227
-and who issues the invoice.
+00:01:09.013 --> 00:01:09.802
+Credits.
 
 25
-00:01:34.507 --> 00:01:39.783
-For AI this matters a lot. One model can reach you through a direct contract, a
+00:01:10.052 --> 00:01:11.055
+And adjustments.
 
 26
-00:01:39.783 --> 00:01:45.393
-cloud marketplace or a reseller. These columns show the same model's cost across all
+00:01:11.305 --> 00:01:15.958
+When you study consumption, filter to Usage, or tax and credits sneak into
 
 27
-00:01:45.393 --> 00:01:46.261
-three routes.
+00:01:15.958 --> 00:01:16.775
+your numbers.
 
 28
-00:01:47.091 --> 00:01:49.993
-Here's a quick check. Pause the video if you need more time.
+00:01:17.025 --> 00:01:20.974
+Since version one point three, FOCUS splits the provider into three
 
 29
-00:01:53.273 --> 00:01:58.657
-Charge category equals Usage. Otherwise tax, credits and purchases sneak into your
+00:01:20.974 --> 00:01:22.977
+columns. Who provides the service,
 
 30
-00:01:58.657 --> 00:01:59.182
-numbers.
+00:01:23.227 --> 00:01:24.166
+who hosts it,
 
 31
-00:02:00.012 --> 00:02:03.383
-To recap. FOCUS puts every vendor's bill in one shape.
+00:01:24.416 --> 00:01:25.952
+and who issues the invoice.
 
 32
-00:02:03.663 --> 00:02:06.009
-Cost and Usage is the main dataset.
+00:01:26.202 --> 00:01:31.144
+For AI this matters. One model can reach you through a direct contract, a
 
 33
-00:02:06.289 --> 00:02:09.447
-Filter charge category to Usage for consumption.
+00:01:31.144 --> 00:01:36.085
+cloud marketplace or a reseller. These columns show the same model's cost
 
 34
-00:02:09.727 --> 00:02:13.183
-And provider, host and invoice issuer are separate columns.
+00:01:36.085 --> 00:01:37.710
+across all three routes.
 
 35
-00:02:14.013 --> 00:02:19.167
-That's the video. Next, read the lesson and take the quiz. Up next: Allocation that
+00:01:37.960 --> 00:01:40.456
+Quick check. Pause the video if you need more time.
 
 36
-00:02:19.167 --> 00:02:20.285
-finance will sign.
+00:01:43.706 --> 00:01:48.937
+Charge category equals Usage. Otherwise tax, credits and purchases sneak
+
+37
+00:01:48.937 --> 00:01:49.155
+in.
+
+38
+00:01:49.405 --> 00:01:52.733
+To recap. FOCUS puts every vendor's bill in one shape.
+
+39
+00:01:52.983 --> 00:01:55.309
+Cost and Usage is the main dataset.
+
+40
+00:01:55.559 --> 00:01:58.609
+Filter charge category to Usage for consumption.
+
+41
+00:01:58.859 --> 00:02:02.602
+And provider, host and invoice issuer are separate columns.
+
+42
+00:02:02.852 --> 00:02:06.907
+That's it for this video. Now try the quiz to lock it in. Up next:
+
+43
+00:02:06.907 --> 00:02:08.996
+Allocation that finance will sign.
