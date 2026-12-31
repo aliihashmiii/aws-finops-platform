@@ -1,19 +1,19 @@
 {
   "cluster": {
-    "allocated_cost": 10560.0,
+    "allocated_cost": 11910.0,
     "cluster_id": "cluster-demo",
-    "efficiency": 82.2,
+    "efficiency": 92.8,
     "monthly_cost": 12840.0,
     "name": "finops-demo",
     "provider": "EKS-compatible",
     "region": "us-east-1",
-    "unallocated_cost": 2280.0
+    "unallocated_cost": 930.0
   },
-  "last_updated": "2026-11-12T03:59:56.479652+00:00",
+  "last_updated": "2026-12-31T17:14:30.885339+00:00",
   "mode": "demo",
   "namespaces": [
     {
-      "cluster_cost_pct": 66.7,
+      "cluster_cost_pct": 59.1,
       "cpu_cost": 3872.0,
       "memory_cost": 3168.0,
       "monthly_cost": 7040.0,
@@ -22,7 +22,7 @@
       "workload_count": 2
     },
     {
-      "cluster_cost_pct": 29.8,
+      "cluster_cost_pct": 26.4,
       "cpu_cost": 1732.5,
       "memory_cost": 1417.5,
       "monthly_cost": 3150.0,
@@ -31,7 +31,7 @@
       "workload_count": 2
     },
     {
-      "cluster_cost_pct": 16.3,
+      "cluster_cost_pct": 14.4,
       "cpu_cost": 946.0,
       "memory_cost": 774.0,
       "monthly_cost": 1720.0,
@@ -109,7 +109,7 @@
       "category": "workload-rightsizing",
       "confidence": "High",
       "estimated_monthly_savings": 1016.4,
-      "explanation": "CPU efficiency is 20.0% and memory efficiency is 26.2%. Recommendations retain a configurable safety margin and are not a blind match to current usage.",
+      "explanation": "CPU efficiency is 20.0% and memory efficiency is 26.2%. Recommendations retain a configurable safety margin and are not a blind match to current usage. Request reductions move showback cost between owners; they become cash savings only when node consolidation removes capacity, so they are excluded from the cash total.",
       "id": "kubernetes:wl-checkout:workload-rightsizing",
       "issue": "checkout-api is requesting more capacity than its observed usage supports.",
       "overlap_group": null,
@@ -119,7 +119,7 @@
       "resource_id": "wl-checkout",
       "resource_type": "Deployment",
       "risk": "High",
-      "savings_basis": "cash",
+      "savings_basis": "allocation",
       "service": "Kubernetes",
       "source": "Kubernetes API + Prometheus"
     },
@@ -129,7 +129,7 @@
       "category": "workload-rightsizing",
       "confidence": "High",
       "estimated_monthly_savings": 543.95,
-      "explanation": "CPU efficiency is 23.3% and memory efficiency is 30.0%. Recommendations retain a configurable safety margin and are not a blind match to current usage.",
+      "explanation": "CPU efficiency is 23.3% and memory efficiency is 30.0%. Recommendations retain a configurable safety margin and are not a blind match to current usage. Request reductions move showback cost between owners; they become cash savings only when node consolidation removes capacity, so they are excluded from the cash total.",
       "id": "kubernetes:wl-search:workload-rightsizing",
       "issue": "search-indexer is requesting more capacity than its observed usage supports.",
       "overlap_group": null,
@@ -139,7 +139,7 @@
       "resource_id": "wl-search",
       "resource_type": "StatefulSet",
       "risk": "Medium",
-      "savings_basis": "cash",
+      "savings_basis": "allocation",
       "service": "Kubernetes",
       "source": "Kubernetes API + Prometheus"
     },
@@ -179,7 +179,7 @@
       "resource_id": "wl-worker",
       "resource_type": "Deployment",
       "risk": "High",
-      "savings_basis": "cash",
+      "savings_basis": "allocation",
       "service": "Kubernetes",
       "source": "kube-state-metrics + Prometheus"
     },
@@ -189,7 +189,7 @@
       "category": "workload-rightsizing",
       "confidence": "High",
       "estimated_monthly_savings": 272.8,
-      "explanation": "CPU efficiency is 20.0% and memory efficiency is 33.3%. Recommendations retain a configurable safety margin and are not a blind match to current usage.",
+      "explanation": "CPU efficiency is 20.0% and memory efficiency is 33.3%. Recommendations retain a configurable safety margin and are not a blind match to current usage. Request reductions move showback cost between owners; they become cash savings only when node consolidation removes capacity, so they are excluded from the cash total.",
       "id": "kubernetes:wl-portal:workload-rightsizing",
       "issue": "internal-portal is requesting more capacity than its observed usage supports.",
       "overlap_group": null,
@@ -199,7 +199,7 @@
       "resource_id": "wl-portal",
       "resource_type": "Deployment",
       "risk": "Medium",
-      "savings_basis": "cash",
+      "savings_basis": "allocation",
       "service": "Kubernetes",
       "source": "Kubernetes API + Prometheus"
     },
@@ -209,7 +209,7 @@
       "category": "workload-rightsizing",
       "confidence": "High",
       "estimated_monthly_savings": 191.68,
-      "explanation": "CPU efficiency is 15.0% and memory efficiency is 26.7%. Recommendations retain a configurable safety margin and are not a blind match to current usage.",
+      "explanation": "CPU efficiency is 15.0% and memory efficiency is 26.7%. Recommendations retain a configurable safety margin and are not a blind match to current usage. Request reductions move showback cost between owners; they become cash savings only when node consolidation removes capacity, so they are excluded from the cash total.",
       "id": "kubernetes:wl-cron:workload-rightsizing",
       "issue": "report-cron is requesting more capacity than its observed usage supports.",
       "overlap_group": null,
@@ -219,7 +219,7 @@
       "resource_id": "wl-cron",
       "resource_type": "CronJob",
       "risk": "Medium",
-      "savings_basis": "cash",
+      "savings_basis": "allocation",
       "service": "Kubernetes",
       "source": "Kubernetes API + Prometheus"
     },

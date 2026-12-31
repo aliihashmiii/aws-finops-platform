@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-12T03:59:56.481050+00:00",
+  "last_updated": "2026-12-31T17:14:30.886968+00:00",
   "metrics": [
     {
       "denominator_count": 469000,
@@ -11,15 +11,15 @@
     {
       "denominator_count": 54118,
       "metric": "Cost per support ticket",
-      "numerator_cost": 1840,
-      "unit": "USD/ticket",
+      "numerator_cost": 1840.0,
+      "unit": "USD/support ticket",
       "value": 0.034
     },
     {
       "denominator_count": 83889,
       "metric": "Cost per document processed",
-      "numerator_cost": 1510,
-      "unit": "USD/document",
+      "numerator_cost": 1510.0,
+      "unit": "USD/document processed",
       "value": 0.018
     },
     {

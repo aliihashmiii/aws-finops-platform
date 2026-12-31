@@ -6,10 +6,10 @@
     "kubernetes": true,
     "live_mode": false
   },
-  "last_updated": "2026-11-12T03:59:56.477339+00:00",
+  "last_updated": "2026-12-31T17:14:30.881308+00:00",
   "mode": "demo",
   "service": "cloud-finops-control-plane",
   "status": "ok",
-  "version": "2.0.0",
+  "version": "2.2.0",
   "warnings": []
 }

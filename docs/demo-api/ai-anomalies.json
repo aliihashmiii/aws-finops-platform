@@ -1,18 +1,27 @@
 {
   "anomalies": [
     {
-      "detail": "Input tokens are up 62%; premium model usage is the top contributor.",
-      "estimated_additional_cost": 840,
-      "id": "ai-spend-spike",
-      "primary_cause": "Customer Support application",
+      "detail": "$5,510 against a $5,000 budget with alerts at 80%.",
+      "estimated_additional_cost": 510.0,
+      "id": "ai-budget",
+      "primary_cause": "Customer Support",
       "severity": "HIGH",
       "status": "investigate",
-      "title": "AI spend increased 47% this week"
+      "title": "AI spend is at 110% of the monthly budget"
+    },
+    {
+      "detail": "One application concentrates spend risk; check its model mix and caching first.",
+      "estimated_additional_cost": 0,
+      "id": "ai-concentration",
+      "primary_cause": "Customer Support",
+      "severity": "MEDIUM",
+      "status": "review",
+      "title": "Customer Support drives 33% of AI spend"
     }
   ],
-  "baseline_spend": 3748.3,
+  "baseline_spend": 5657.4,
   "current_spend": 5510.0,
-  "last_updated": "2026-11-12T03:59:56.481041+00:00",
+  "last_updated": "2026-12-31T17:14:30.886948+00:00",
   "mode": "demo",
   "status": "ok",
   "warnings": []

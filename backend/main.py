@@ -7,8 +7,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from backend.routes import ai, aws, dashboard, kubernetes
+from backend.services.finops_service import VERSION
 
-app = FastAPI(title="Cloud FinOps Control Plane", version="2.0.0", description="AWS, Kubernetes, and AI FinOps visibility and optimization API.")
+app = FastAPI(title="Cloud FinOps Control Plane", version=VERSION, description="AWS, Kubernetes, and AI FinOps visibility and optimization API.")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=False, allow_methods=["*"], allow_headers=["*"])
 app.include_router(dashboard.router)
 app.include_router(aws.router)

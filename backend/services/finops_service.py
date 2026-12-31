@@ -4,11 +4,16 @@ from __future__ import annotations
 
 from collections import defaultdict
 from datetime import datetime, timezone
-from typing import Any, Dict, Iterable, List
+from statistics import median
+from typing import Any, Dict, List
+
+from fastapi import HTTPException
 
 from backend.services.config_service import ConfigService
 from finops.demo_data import load_demo_data
-from finops.models.findings import dedupe_findings, make_finding, total_savings
+from finops.models.findings import dedupe_findings, gross_savings, make_finding, total_savings
+
+VERSION = "2.2.0"
 
 
 class FinOpsService:
@@ -144,9 +149,9 @@ class FinOpsService:
         findings: List[Dict[str, Any]] = []
         for workload in self._k8s_workloads():
             if workload["cpu_efficiency"] < cpu_threshold or workload["memory_efficiency"] < mem_threshold:
-                findings.append(make_finding(platform="Kubernetes", resource_id=workload["workload_id"], resource_type=workload["type"], service="Kubernetes", category="workload-rightsizing", issue=f"{workload['name']} is requesting more capacity than its observed usage supports.", recommendation=f"Evaluate CPU request {workload['recommended_cpu_request']:.2f} cores and memory request {workload['recommended_memory_request']:.2f} GiB using a sustained utilization window and safety margin.", savings=workload["estimated_savings"], confidence=workload["confidence"], priority="HIGH" if workload["efficiency"] < 0.35 else "MEDIUM", risk=workload["risk"], source="Kubernetes API + Prometheus", explanation=f"CPU efficiency is {workload['cpu_efficiency']:.1%} and memory efficiency is {workload['memory_efficiency']:.1%}. Recommendations retain a configurable safety margin and are not a blind match to current usage."))
+                findings.append(make_finding(platform="Kubernetes", resource_id=workload["workload_id"], resource_type=workload["type"], service="Kubernetes", category="workload-rightsizing", issue=f"{workload['name']} is requesting more capacity than its observed usage supports.", recommendation=f"Evaluate CPU request {workload['recommended_cpu_request']:.2f} cores and memory request {workload['recommended_memory_request']:.2f} GiB using a sustained utilization window and safety margin.", savings=workload["estimated_savings"], savings_basis="allocation", confidence=workload["confidence"], priority="HIGH" if workload["efficiency"] < 0.35 else "MEDIUM", risk=workload["risk"], source="Kubernetes API + Prometheus", explanation=f"CPU efficiency is {workload['cpu_efficiency']:.1%} and memory efficiency is {workload['memory_efficiency']:.1%}. Recommendations retain a configurable safety margin and are not a blind match to current usage. Request reductions move showback cost between owners; they become cash savings only when node consolidation removes capacity, so they are excluded from the cash total."))
             if workload.get("replicas", 0) >= 5 and workload["efficiency"] < 0.6:
-                findings.append(make_finding(platform="Kubernetes", resource_id=workload["workload_id"], resource_type=workload["type"], service="Kubernetes", category="replica-efficiency", issue=f"{workload['name']} has {workload['replicas']} replicas with low average efficiency.", recommendation="Evaluate replica autoscaling and peak-load requirements before reducing the replica floor.", savings=workload["monthly_cost"] * 0.12, confidence="Low", priority="MEDIUM", risk="High", source="kube-state-metrics + Prometheus", explanation="Replica count may be intentional for availability or burst capacity; validate SLOs before changing it."))
+                findings.append(make_finding(platform="Kubernetes", resource_id=workload["workload_id"], resource_type=workload["type"], service="Kubernetes", category="replica-efficiency", issue=f"{workload['name']} has {workload['replicas']} replicas with low average efficiency.", recommendation="Evaluate replica autoscaling and peak-load requirements before reducing the replica floor.", savings=workload["monthly_cost"] * 0.12, savings_basis="allocation", confidence="Low", priority="MEDIUM", risk="High", source="kube-state-metrics + Prometheus", explanation="Replica count may be intentional for availability or burst capacity; validate SLOs before changing it."))
             if not workload.get("has_requests", True):
                 findings.append(make_finding(platform="Kubernetes", resource_id=workload["workload_id"], resource_type=workload["type"], service="Kubernetes", category="missing-requests", issue=f"{workload['name']} has no resource requests.", recommendation="Define CPU and memory requests so the workload can be allocated and governed accurately.", savings=0, confidence="High", priority="MEDIUM", risk="Medium", source="Kubernetes API + kube-state-metrics", explanation="Without requests, allocation and scheduling efficiency are less reliable."))
             if not workload.get("has_limits", True):
@@ -159,16 +164,43 @@ class FinOpsService:
         return findings
 
     def _ai_findings(self) -> List[Dict[str, Any]]:
+        """Data driven AI optimization rules.
+
+        Every rule reads the normalized usage records, so the same logic works in demo and live
+        mode. Findings that target the same application share an overlap group with the
+        application's monthly cost as baseline, so stacked levers (cheaper model, caching,
+        smaller context, output control) are combined multiplicatively instead of summed.
+        """
+        settings = self.config.snapshot().get("ai_finops", {})
+        apps = self.ai_applications()
+        if not apps:
+            return []
         usage = self.ai_usage()
-        by_model = {item["model"]: item for item in self.ai_models()}
+        cheapest = min((m["cost_per_1k_tokens"] for m in self.ai_models() if m["cost_per_1k_tokens"] > 0), default=0)
+        fleet_cpr = median([a["cost_per_request"] for a in apps if a["requests"]]) if apps else 0
+        high_cost_request = float(settings.get("high_cost_request", 0.10))
         findings: List[Dict[str, Any]] = []
-        if "gpt-4o" in by_model:
-            findings.append(make_finding(platform="AI", resource_id="Customer Support", resource_type="Model workload", service="AI", category="model-overprovisioning", issue="Premium model usage is concentrated in a support workload with classification-like traffic.", recommendation="Evaluate a lower-cost model for simple classification and extraction after quality validation.", savings=620, confidence="Medium", priority="HIGH", risk="High", source="Normalized AI usage", explanation="Model substitution is an evaluation, not a guaranteed quality-preserving change. Validate accuracy, latency, and escalation behavior."))
-        if usage:
-            support = next((item for item in usage if item["application"] == "Customer Support"), usage[0])
-            findings.append(make_finding(platform="AI", resource_id=support["application"], resource_type="AI application", service="AI", category="cache-opportunity", issue="Repeated or highly similar prompts suggest a cacheable request cohort.", recommendation="Evaluate semantic or exact-response caching for deterministic support intents.", savings=430, confidence="Medium", priority="HIGH", risk="Medium", source="Normalized AI usage", explanation=f"The observed cache hit rate is {support.get('cache_hit_rate', 0):.1%}; savings require a validated cache policy and freshness boundary."))
-            findings.append(make_finding(platform="AI", resource_id=support["application"], resource_type="AI application", service="AI", category="excessive-input", issue="Average input context is unusually large for a material request volume.", recommendation="Reduce redundant context, summarize history, and retrieve only relevant documents.", savings=290, confidence="Medium", priority="MEDIUM", risk="Medium", source="Normalized AI usage", explanation="Input-token reduction should be evaluated against answer quality and retrieval recall."))
-            findings.append(make_finding(platform="AI", resource_id="Document Processing", resource_type="AI application", service="AI", category="output-variance", issue="Output-token variance creates avoidable spend volatility.", recommendation="Use structured output and explicit response constraints where the task allows it.", savings=180, confidence="Low", priority="MEDIUM", risk="Low", source="Normalized AI usage", explanation="The estimate is a scenario based on output-token control, not a provider invoice adjustment."))
+        for app in apps:
+            name, cost = app["application"], app["cost"]
+            rows = [u for u in usage if u["application"] == name]
+            requests = app["requests"] or 0
+            tokens = app["tokens"] or 0
+            input_tokens = sum(r["input_tokens"] for r in rows)
+            cache = (sum(r.get("cache_hit_rate", 0) * r["request_count"] for r in rows) / requests) if requests else 0
+            per_1k = cost / tokens * 1000 if tokens else 0
+            group = f"ai:{name}"
+            common = dict(platform="AI", resource_id=name, resource_type="AI application", service="AI", source="Normalized AI usage", overlap_group=group, baseline_cost=cost)
+            if cheapest and per_1k >= 2.5 * cheapest and app["environment"] == "production":
+                findings.append(make_finding(**common, category="model-overprovisioning", issue=f"{name} pays ${per_1k:.4f} per 1K tokens, {per_1k / cheapest:.1f}x the cheapest model in the fleet.", recommendation="Route simple classification and extraction intents to a lower cost model after a quality evaluation.", savings=cost * 0.35, confidence="Medium", priority="HIGH", risk="High", explanation="Model substitution is an evaluation, not a guaranteed quality preserving change. The 35% scenario assumes only part of the traffic can move.", calculation=f"{cost:.2f} x 35% routable traffic scenario"))
+            if requests >= 50000 and cache < 0.15:
+                lift = min(0.30, 0.35 - cache)
+                findings.append(make_finding(**common, category="cache-opportunity", issue=f"{name} serves {requests:,} requests a month with a {cache:.0%} cache hit rate.", recommendation="Evaluate exact or semantic response caching for repeated, deterministic intents.", savings=cost * lift, confidence="Medium", priority="HIGH", risk="Medium", explanation=f"Raising the hit rate from {cache:.0%} toward 35% avoids that share of paid calls. Savings need a validated cache policy and freshness boundary.", calculation=f"{cost:.2f} x {lift:.0%} additional hit rate"))
+            avg_input = input_tokens / requests if requests else 0
+            if avg_input > 300 and requests >= 50000:
+                findings.append(make_finding(**common, category="excessive-input", issue=f"{name} averages {avg_input:,.0f} input tokens per request at material volume.", recommendation="Trim repeated system prompts, summarize history and retrieve only relevant documents.", savings=cost * 0.15, confidence="Medium", priority="MEDIUM", risk="Medium", explanation="Input token reduction must be checked against answer quality and retrieval recall.", calculation=f"{cost:.2f} x 15% context reduction scenario"))
+            cpr = app["cost_per_request"]
+            if fleet_cpr and (cpr >= 1.5 * fleet_cpr or cpr >= high_cost_request):
+                findings.append(make_finding(**common, category="output-variance", issue=f"{name} costs ${cpr:.4f} per request, {cpr / fleet_cpr:.1f}x the fleet median.", recommendation="Use structured output and explicit response length limits where the task allows it.", savings=cost * 0.12, confidence="Low", priority="MEDIUM", risk="Low", explanation="A scenario based on output token control, not a provider invoice adjustment.", calculation=f"{cost:.2f} x 12% output control scenario"))
         return findings
 
     def all_findings(self) -> List[Dict[str, Any]]:
@@ -176,14 +208,14 @@ class FinOpsService:
 
     def dashboard(self) -> Dict[str, Any]:
         aws_spend = float(self.aws.get("total_monthly_cost", 0))
-        k8s_spend = 12840.0
+        k8s_spend = self._k8s_cluster_costs()["monthly_cost"]
         ai_spend = round(sum(item["cost"] for item in self.ai_usage()), 2)
         findings = self.all_findings()
         savings = total_savings(findings)
         total = round(aws_spend + k8s_spend + ai_spend, 2)
         budgets = self.config.snapshot().get("budgets", {}) or {}
         monthly_budget = float(budgets.get("total", 0) or 0)
-        return {**self._envelope(), "account_id": self.data.get("account_id"), "region": self.data.get("region"), "summary": {"total_monthly_spend": total, "potential_monthly_savings": savings, "waste_pct": round(savings / total * 100, 1) if total else 0, "overall_efficiency": 82.0, "aws_spend": aws_spend, "kubernetes_spend": k8s_spend, "ai_spend": ai_spend, "finding_count": len(findings), "monthly_budget": monthly_budget, "budget_utilization": round(total / monthly_budget * 100, 1) if monthly_budget else None}, "platforms": [{"name": "AWS", "spend": aws_spend, "savings": total_savings(self._aws_findings())}, {"name": "Kubernetes", "spend": k8s_spend, "savings": total_savings(self._k8s_findings())}, {"name": "AI", "spend": ai_spend, "savings": total_savings(self._ai_findings())}], "top_opportunities": findings[:6], "history": self.cost_history()["history"]}
+        return {**self._envelope(), "account_id": self.data.get("account_id"), "region": self.data.get("region"), "summary": {"total_monthly_spend": total, "potential_monthly_savings": savings, "gross_savings": gross_savings(findings), "waste_pct": round(savings / total * 100, 1) if total else 0, "overall_efficiency": round(100 - (savings / total * 100), 1) if total else 100.0, "aws_spend": aws_spend, "kubernetes_spend": k8s_spend, "ai_spend": ai_spend, "finding_count": len(findings), "monthly_budget": monthly_budget, "budget_utilization": round(total / monthly_budget * 100, 1) if monthly_budget else None}, "platforms": [{"name": "AWS", "spend": aws_spend, "savings": total_savings(self._aws_findings())}, {"name": "Kubernetes", "spend": k8s_spend, "savings": total_savings(self._k8s_findings())}, {"name": "AI", "spend": ai_spend, "savings": total_savings(self._ai_findings())}], "top_opportunities": findings[:6], "history": self.cost_history()["history"]}
 
     def costs(self) -> Dict[str, Any]:
         return {**self._envelope(), "total_monthly_cost": self.aws.get("total_monthly_cost", 0), "by_service": self.aws.get("costs_by_service", {}), "by_region": self.aws.get("costs_by_region", {}), "by_team": self.aws.get("costs_by_team", {}), "by_environment": self.aws.get("costs_by_environment", {})}
@@ -205,10 +237,13 @@ class FinOpsService:
         return {**self._envelope(), "total_waste": round(sum(grouped.values()), 2), "by_category": dict(sorted(grouped.items(), key=lambda pair: -pair[1])), "findings": findings}
 
     def recommendations(self) -> Dict[str, Any]:
-        return {**self._envelope(), "total_potential_savings": total_savings(self.all_findings()), "recommendations": self.all_findings()}
+        findings = self.all_findings()
+        return {**self._envelope(), "total_potential_savings": total_savings(findings), "gross_savings": gross_savings(findings), "recommendations": findings}
 
     def explain(self, finding_id: str) -> Dict[str, Any]:
         match = next((item for item in self.all_findings() if item["id"] == finding_id), None)
+        if match is None:
+            raise HTTPException(status_code=404, detail=f"No finding with id {finding_id}")
         return {**self._envelope(), "finding": match}
 
     def forecast(self) -> Dict[str, Any]:
@@ -241,11 +276,16 @@ class FinOpsService:
         compliance = round(sum(tag_scores.values()) / len(tag_scores), 1) if tag_scores else 100
         return {**self._envelope(), "required_tags": required, "aws": {"overall": compliance, "by_tag": tag_scores, "resources": resources}, "kubernetes": {"requests_compliance": k8s_requests, "limits_compliance": k8s_limits, "workloads_without_requests": [item["name"] for item in workloads if not item["has_requests"]], "workloads_without_limits": [item["name"] for item in workloads if not item["has_limits"]]}, "ai": {"monthly_budget": budget, "spend": ai_spend, "budget_utilization": ai_budget, "budget_compliance": round(max(0, 100 - ai_budget), 1)}}
 
+    def _k8s_cluster_costs(self) -> Dict[str, float]:
+        """Allocated cost is the sum of namespace showback; unallocated comes from the collector."""
+        allocated = round(sum(item["monthly_cost"] for item in self._k8s_namespace_rows()), 2)
+        unallocated = round(float(self.k8s.get("cluster", {}).get("unallocated_cost", 0)), 2)
+        total = round(allocated + unallocated, 2)
+        return {"monthly_cost": total, "allocated_cost": allocated, "unallocated_cost": unallocated, "efficiency": round(allocated / total * 100, 1) if total else 0.0}
+
     def k8s_overview(self) -> Dict[str, Any]:
         cluster = self.k8s["cluster"]
-        allocated = 10560.0
-        unallocated = 2280.0
-        return {**self._envelope(), "cluster": {**cluster, "monthly_cost": allocated + unallocated, "allocated_cost": allocated, "unallocated_cost": unallocated, "efficiency": round(allocated / (allocated + unallocated) * 100, 1)}, "nodes": self._k8s_nodes(), "namespaces": self.k8s_namespaces(), "workloads": self._k8s_workloads(), "recommendations": self._k8s_findings()}
+        return {**self._envelope(), "cluster": {**{k: v for k, v in cluster.items() if k not in {"unallocated_cost", "namespace_overhead"}}, **self._k8s_cluster_costs()}, "nodes": self._k8s_nodes(), "namespaces": self.k8s_namespaces(), "workloads": self._k8s_workloads(), "recommendations": self._k8s_findings()}
 
     def k8s_clusters(self) -> Dict[str, Any]:
         return {**self._envelope(), "clusters": [self.k8s_overview()["cluster"]]}
@@ -253,8 +293,10 @@ class FinOpsService:
     def k8s_nodes_response(self) -> Dict[str, Any]:
         return {**self._envelope(), "nodes": self._k8s_nodes()}
 
-    def k8s_namespaces(self) -> List[Dict[str, Any]]:
-        overhead = {"production": 2890.0, "staging": 1010.0, "development": 690.0}
+    def _k8s_namespace_rows(self) -> List[Dict[str, Any]]:
+        # Shared node overhead per namespace (system pods, daemonsets, idle headroom) is provided
+        # by the collector, so showback adds up to the cluster's allocated cost.
+        overhead = {k: float(v) for k, v in (self.k8s.get("cluster", {}).get("namespace_overhead") or {}).items()}
         grouped: Dict[str, Dict[str, Any]] = {}
         for item in self._k8s_workloads():
             ns = item["namespace"]
@@ -264,12 +306,18 @@ class FinOpsService:
             entry["memory_cost"] += item["monthly_cost"] * 0.45
             entry["pod_count"] += item["replicas"]
             entry["workload_count"] += 1
-        total = 10560.0
+        for ns, cost in overhead.items():
+            grouped.setdefault(ns, {"namespace": ns, "monthly_cost": cost, "cpu_cost": cost * 0.55, "memory_cost": cost * 0.45, "pod_count": 0, "workload_count": 0})
+        return list(grouped.values())
+
+    def k8s_namespaces(self) -> List[Dict[str, Any]]:
+        grouped = {item["namespace"]: dict(item) for item in self._k8s_namespace_rows()}
+        total = sum(item["monthly_cost"] for item in grouped.values())
         for item in grouped.values():
             item["monthly_cost"] = round(item["monthly_cost"], 2)
             item["cpu_cost"] = round(item["cpu_cost"], 2)
             item["memory_cost"] = round(item["memory_cost"], 2)
-            item["cluster_cost_pct"] = round(item["monthly_cost"] / total * 100, 1)
+            item["cluster_cost_pct"] = round(item["monthly_cost"] / total * 100, 1) if total else 0.0
         return sorted(grouped.values(), key=lambda item: -item["monthly_cost"])
 
     def k8s_workloads_response(self) -> Dict[str, Any]:
@@ -337,14 +385,44 @@ class FinOpsService:
         return {**self._envelope(), "recommendations": [item for item in self._ai_findings() if item["estimated_monthly_savings"] > 0]}
 
     def ai_anomalies(self) -> Dict[str, Any]:
-        spend = self.dashboard()["summary"]["ai_spend"]
-        return {**self._envelope(), "anomalies": [{"id": "ai-spend-spike", "severity": "HIGH", "title": "AI spend increased 47% this week", "primary_cause": "Customer Support application", "detail": "Input tokens are up 62%; premium model usage is the top contributor.", "estimated_additional_cost": 840, "status": "investigate"}], "baseline_spend": round(spend / 1.47, 2), "current_spend": spend}
+        """Computed alerts: budget pressure, month over month change and spend concentration."""
+        settings = self.config.snapshot().get("ai_finops", {})
+        spend = round(sum(item["cost"] for item in self.ai_usage()), 2)
+        history = [item["cost"] for item in self.ai.get("history", [])]
+        prior = history[-4:-1] if len(history) >= 4 else history[:-1]
+        baseline = round(sum(prior) / len(prior), 2) if prior else spend
+        anomalies: List[Dict[str, Any]] = []
+        budget = float(settings.get("monthly_budget", 0) or 0)
+        alert_at = float(settings.get("alert_threshold", 80))
+        if budget and spend / budget * 100 >= alert_at:
+            used = spend / budget * 100
+            anomalies.append({"id": "ai-budget", "severity": "HIGH" if used >= 100 else "MEDIUM", "title": f"AI spend is at {used:.0f}% of the monthly budget", "primary_cause": self.ai_applications()[0]["application"] if self.ai_applications() else "AI usage", "detail": f"${spend:,.0f} against a ${budget:,.0f} budget with alerts at {alert_at:.0f}%.", "estimated_additional_cost": round(max(0.0, spend - budget), 2), "status": "investigate"})
+        if baseline and abs(spend - baseline) / baseline >= 0.15:
+            change = (spend - baseline) / baseline
+            anomalies.append({"id": "ai-trend", "severity": "HIGH" if change >= 0.3 else "MEDIUM", "title": f"AI spend moved {change:+.0%} against the 3 month baseline", "primary_cause": "Usage trend", "detail": f"Current ${spend:,.0f} versus baseline ${baseline:,.0f}.", "estimated_additional_cost": round(max(0.0, spend - baseline), 2), "status": "investigate"})
+        apps = self.ai_applications()
+        if apps and spend and apps[0]["cost"] / spend >= 0.30:
+            top = apps[0]
+            anomalies.append({"id": "ai-concentration", "severity": "MEDIUM", "title": f"{top['application']} drives {top['cost'] / spend:.0%} of AI spend", "primary_cause": top["application"], "detail": "One application concentrates spend risk; check its model mix and caching first.", "estimated_additional_cost": 0, "status": "review"})
+        return {**self._envelope(), "anomalies": anomalies, "baseline_spend": baseline, "current_spend": spend}
 
     def ai_unit_economics(self) -> Dict[str, Any]:
+        """Cost per business outcome comes from outcome counts supplied with the usage records."""
         usage = self.ai_usage()
-        cost = sum(item["cost"] for item in usage)
+        cost = round(sum(item["cost"] for item in usage), 2)
         requests = sum(item["request_count"] for item in usage)
-        return {**self._envelope(), "metrics": [{"metric": "Cost per AI request", "value": round(cost / requests, 4) if requests else 0, "unit": "USD/request", "numerator_cost": cost, "denominator_count": requests}, {"metric": "Cost per support ticket", "value": 0.034, "unit": "USD/ticket", "numerator_cost": 1840, "denominator_count": 54118}, {"metric": "Cost per document processed", "value": 0.018, "unit": "USD/document", "numerator_cost": 1510, "denominator_count": 83889}, {"metric": "Cost per 1,000 API requests", "value": round(cost / requests * 1000, 2) if requests else 0, "unit": "USD/1K requests", "numerator_cost": cost, "denominator_count": requests}]}
+        metrics = [{"metric": "Cost per AI request", "value": round(cost / requests, 4) if requests else 0, "unit": "USD/request", "numerator_cost": cost, "denominator_count": requests}]
+        outcomes: Dict[str, Dict[str, Any]] = {}
+        for item in usage:
+            outcome = item.get("outcome") or {}
+            if outcome.get("unit") and outcome.get("count"):
+                entry = outcomes.setdefault(outcome["unit"], {"cost": 0.0, "count": 0})
+                entry["cost"] += item["cost"]
+                entry["count"] += int(outcome["count"])
+        for unit, entry in outcomes.items():
+            metrics.append({"metric": f"Cost per {unit}", "value": round(entry["cost"] / entry["count"], 4), "unit": f"USD/{unit}", "numerator_cost": round(entry["cost"], 2), "denominator_count": entry["count"]})
+        metrics.append({"metric": "Cost per 1,000 API requests", "value": round(cost / requests * 1000, 2) if requests else 0, "unit": "USD/1K requests", "numerator_cost": cost, "denominator_count": requests})
+        return {**self._envelope(), "metrics": metrics}
 
     def settings(self) -> Dict[str, Any]:
         values = self.config.snapshot()
@@ -366,4 +444,4 @@ class FinOpsService:
         return self.settings()
 
     def health(self) -> Dict[str, Any]:
-        return {**self._envelope(), "service": "cloud-finops-control-plane", "version": "2.0.0", "capabilities": {"aws": True, "kubernetes": True, "ai_finops": True, "demo_mode": True, "live_mode": self.mode == "live"}}
+        return {**self._envelope(), "service": "cloud-finops-control-plane", "version": VERSION, "capabilities": {"aws": True, "kubernetes": True, "ai_finops": True, "demo_mode": True, "live_mode": self.mode == "live"}}

@@ -64,3 +64,59 @@ def test_savings_are_deduplicated_by_unique_identity():
     unrelated = dict(first, id="aws:i-456:idle-instance", resource_id="i-456", estimated_monthly_savings=25)
     assert len(dedupe_findings([first, duplicate, unrelated])) == 2
     assert total_savings([first, duplicate, unrelated]) == 125
+
+
+def test_kubernetes_spend_is_derived_and_namespace_shares_add_up():
+    finops = service()
+    cluster = finops.k8s_overview()["cluster"]
+    assert cluster["monthly_cost"] == cluster["allocated_cost"] + cluster["unallocated_cost"]
+    assert finops.dashboard()["summary"]["kubernetes_spend"] == cluster["monthly_cost"]
+    shares = sum(item["cluster_cost_pct"] for item in finops.k8s_namespaces())
+    assert 99.5 <= shares <= 100.5
+
+
+def test_allocation_savings_are_not_counted_as_cash():
+    findings = service().all_findings()
+    rightsizing = [f for f in findings if f["category"] == "workload-rightsizing"]
+    assert rightsizing and all(f["savings_basis"] == "allocation" for f in rightsizing)
+    assert total_savings(findings) == total_savings([f for f in findings if f["savings_basis"] == "cash"])
+
+
+def test_stacked_ai_levers_do_not_exceed_application_cost():
+    finops = service()
+    findings = finops._ai_findings()
+    for app in finops.ai_applications():
+        same = [f for f in findings if f["resource_id"] == app["application"]]
+        assert total_savings(same) <= app["cost"]
+        if len(same) > 1:
+            assert total_savings(same) < sum(f["estimated_monthly_savings"] for f in same)
+
+
+def test_unknown_recommendation_returns_404():
+    from fastapi.testclient import TestClient
+    from backend.main import app
+
+    client = TestClient(app)
+    assert client.get("/api/recommendations/does-not-exist").status_code == 404
+    first = client.get("/api/recommendations").json()["recommendations"][0]["id"]
+    assert client.get(f"/api/recommendations/{first}").status_code == 200
+
+
+def test_unit_economics_come_from_outcome_data():
+    metrics = {m["metric"]: m for m in service().ai_unit_economics()["metrics"]}
+    ticket = metrics["Cost per support ticket"]
+    assert ticket["value"] == round(ticket["numerator_cost"] / ticket["denominator_count"], 4)
+
+
+def test_cli_single_engine_flags_do_not_crash(tmp_path):
+    import json
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    cli = Path(__file__).resolve().parents[1] / "finops.py"
+    for flags in (["--waste"], ["--visibility"], ["--forecast", "3"], []):
+        result = subprocess.run([sys.executable, str(cli), "--demo", *flags], capture_output=True, text=True, cwd=tmp_path)
+        assert result.returncode == 0, result.stdout + result.stderr
+    result = subprocess.run([sys.executable, str(cli), "--demo", "--format", "json"], capture_output=True, text=True, cwd=tmp_path)
+    assert "waste" in json.loads(result.stdout)

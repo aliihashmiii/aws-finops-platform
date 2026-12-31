@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-12T03:59:56.480298+00:00",
+  "last_updated": "2026-12-31T17:14:30.886652+00:00",
   "mode": "demo",
   "status": "ok",
   "usage": [
@@ -13,6 +13,10 @@
       "input_tokens": 42000000,
       "latency_ms": 740.0,
       "model": "gpt-4o",
+      "outcome": {
+        "count": 54118,
+        "unit": "support ticket"
+      },
       "output_tokens": 8000000,
       "provider": "OpenAI",
       "request_count": 125000,
@@ -64,6 +68,10 @@
       "input_tokens": 10000000,
       "latency_ms": 820.0,
       "model": "gemini-1.5-pro",
+      "outcome": {
+        "count": 83889,
+        "unit": "document processed"
+      },
       "output_tokens": 1500000,
       "provider": "Google",
       "request_count": 54000,

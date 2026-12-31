@@ -1,9 +1,9 @@
 {
-  "last_updated": "2026-11-12T03:59:56.480018+00:00",
+  "last_updated": "2026-12-31T17:14:30.886014+00:00",
   "mode": "demo",
   "namespaces": [
     {
-      "cluster_cost_pct": 66.7,
+      "cluster_cost_pct": 59.1,
       "cpu_cost": 3872.0,
       "memory_cost": 3168.0,
       "monthly_cost": 7040.0,
@@ -12,7 +12,7 @@
       "workload_count": 2
     },
     {
-      "cluster_cost_pct": 29.8,
+      "cluster_cost_pct": 26.4,
       "cpu_cost": 1732.5,
       "memory_cost": 1417.5,
       "monthly_cost": 3150.0,
@@ -21,7 +21,7 @@
       "workload_count": 2
     },
     {
-      "cluster_cost_pct": 16.3,
+      "cluster_cost_pct": 14.4,
       "cpu_cost": 946.0,
       "memory_cost": 774.0,
       "monthly_cost": 1720.0,

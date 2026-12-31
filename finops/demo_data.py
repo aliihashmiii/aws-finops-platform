@@ -70,10 +70,10 @@ def load_demo_data() -> Dict[str, Any]:
     ]
 
     ai_usage = [
-        {"provider": "OpenAI", "model": "gpt-4o", "timestamp": "2026-08-01", "application": "Customer Support", "team": "Support", "environment": "production", "input_tokens": 42000000, "output_tokens": 8000000, "request_count": 125000, "latency_ms": 740.0, "cost": 1840.0, "cache_hit_rate": 0.12},
+        {"provider": "OpenAI", "model": "gpt-4o", "timestamp": "2026-08-01", "application": "Customer Support", "team": "Support", "environment": "production", "input_tokens": 42000000, "output_tokens": 8000000, "request_count": 125000, "latency_ms": 740.0, "cost": 1840.0, "cache_hit_rate": 0.12, "outcome": {"unit": "support ticket", "count": 54118}},
         {"provider": "Anthropic", "model": "claude-3-5-sonnet", "timestamp": "2026-08-01", "application": "Search", "team": "Engineering", "environment": "production", "input_tokens": 31000000, "output_tokens": 6000000, "request_count": 80000, "latency_ms": 610.0, "cost": 920.0, "cache_hit_rate": 0.08},
         {"provider": "OpenAI", "model": "gpt-4o-mini", "timestamp": "2026-08-01", "application": "Internal Tools", "team": "Engineering", "environment": "development", "input_tokens": 12000000, "output_tokens": 2500000, "request_count": 170000, "latency_ms": 290.0, "cost": 410.0, "cache_hit_rate": 0.22},
-        {"provider": "Google", "model": "gemini-1.5-pro", "timestamp": "2026-08-01", "application": "Document Processing", "team": "Operations", "environment": "production", "input_tokens": 10000000, "output_tokens": 1500000, "request_count": 54000, "latency_ms": 820.0, "cost": 1510.0, "cache_hit_rate": 0.05},
+        {"provider": "Google", "model": "gemini-1.5-pro", "timestamp": "2026-08-01", "application": "Document Processing", "team": "Operations", "environment": "production", "input_tokens": 10000000, "output_tokens": 1500000, "request_count": 54000, "latency_ms": 820.0, "cost": 1510.0, "cache_hit_rate": 0.05, "outcome": {"unit": "document processed", "count": 83889}},
         {"provider": "AWS Bedrock", "model": "amazon.nova-lite", "timestamp": "2026-08-01", "application": "Marketing", "team": "Marketing", "environment": "staging", "input_tokens": 8000000, "output_tokens": 1000000, "request_count": 40000, "latency_ms": 350.0, "cost": 830.0, "cache_hit_rate": 0.18},
     ]
 
@@ -83,6 +83,6 @@ def load_demo_data() -> Dict[str, Any]:
         "region": "us-east-1",
         "collected_at": f"{date.today().isoformat()}T12:00:00",
         "aws": aws_resources,
-        "kubernetes": {"cluster": {"cluster_id": "cluster-demo", "name": "finops-demo", "provider": "EKS-compatible", "region": "us-east-1"}, "nodes": k8s_nodes, "workloads": k8s_workloads, "history": [{"period": item["period"], "cost": round(item["cost"] * 0.20, 2), "platform": "Kubernetes"} for item in _months()]},
+        "kubernetes": {"cluster": {"cluster_id": "cluster-demo", "name": "finops-demo", "provider": "EKS-compatible", "region": "us-east-1", "namespace_overhead": {"production": 2890.0, "staging": 1010.0, "development": 690.0}, "unallocated_cost": 930.0}, "nodes": k8s_nodes, "workloads": k8s_workloads, "history": [{"period": item["period"], "cost": round(item["cost"] * 0.20, 2), "platform": "Kubernetes"} for item in _months()]},
         "ai": {"usage": ai_usage, "history": [{"period": item["period"], "cost": round(item["cost"] * 0.09, 2), "platform": "AI"} for item in _months()]},
     }

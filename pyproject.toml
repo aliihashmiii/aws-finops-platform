@@ -1,6 +1,6 @@
 [project]
 name = "cloud-finops-control-plane"
-version = "2.1.0"
+version = "2.2.0"
 description = "AWS, Kubernetes, and AI FinOps visibility and optimization control plane"
 requires-python = ">=3.11"
 dependencies = [

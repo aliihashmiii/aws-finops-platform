@@ -1,7 +1,6 @@
 from fastapi import APIRouter, Depends, Query
 
 from backend.api_state import get_service
-from finops.models.findings import finding_id
 from backend.services.finops_service import FinOpsService
 
 router = APIRouter(prefix="/api", tags=["aws"])

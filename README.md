@@ -10,6 +10,23 @@ This repository extends the original AWS FinOps CLI into a portfolio-ready contr
 
 The public site is a credential-free, read-only demo powered by repository-local JSON fixtures. The FastAPI deployment remains available for live AWS, Kubernetes, and normalized AI telemetry integrations.
 
+## What changed in 2.2.0
+
+A bug fix and accuracy pass. The headline numbers now come from the data instead of fixed values, and savings are no longer counted twice.
+
+| Area | Before | After |
+| --- | --- | --- |
+| CLI `--waste`, `--visibility`, `--forecast` | Crashed with a KeyError because the report assumed every section ran | Each flag prints only its own section |
+| CLI bottom line | Added waste and quick wins together, counting the same idle EC2, EBS and EIP dollars twice | Waste plus medium and long term actions only |
+| CLI reserved instance advice | Suggested commitments for instances already flagged as idle | Idle instances are excluded from commitment candidates |
+| CLI `--format json` and `pdf` | Accepted but ignored | JSON prints clean, pipeable output; PDF is written with reportlab |
+| Kubernetes spend | Hardcoded at $12,840 with namespace shares adding up to 113% | Derived from namespace showback plus unallocated cost; shares add up to 100% |
+| Kubernetes rightsizing savings | Counted as cash | Marked as allocation savings, as `finops/models/findings.py` documents, and kept out of the cash total |
+| AI findings | Fixed dollar amounts tied to hardcoded model and app names | Rules read the usage data, and stacked levers on one app are combined multiplicatively |
+| AI anomalies and unit economics | A fixed "47% spike" and fixed ticket counts | Computed budget, trend and concentration alerts; cost per outcome from outcome counts in the usage records |
+| `GET /api/recommendations/{id}` | Returned 200 with `null` for an unknown id | Returns 404 |
+| Efficiency score | Fixed at 82% | 100 minus the cash waste percentage |
+
 ## Product overview
 
 The control plane closes three measurable optimization loops:

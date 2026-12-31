@@ -1,17 +1,17 @@
 {
   "clusters": [
     {
-      "allocated_cost": 10560.0,
+      "allocated_cost": 11910.0,
       "cluster_id": "cluster-demo",
-      "efficiency": 82.2,
+      "efficiency": 92.8,
       "monthly_cost": 12840.0,
       "name": "finops-demo",
       "provider": "EKS-compatible",
       "region": "us-east-1",
-      "unallocated_cost": 2280.0
+      "unallocated_cost": 930.0
     }
   ],
-  "last_updated": "2026-11-12T03:59:56.479833+00:00",
+  "last_updated": "2026-12-31T17:14:30.885669+00:00",
   "mode": "demo",
   "status": "ok",
   "warnings": []

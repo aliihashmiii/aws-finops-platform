@@ -625,7 +625,10 @@ class OptimizationEngine:
         opts = []
         
         # Reserved Instances
-        running_ec2 = [i for i in self.data.get('ec2_instances', []) if i['state'] == 'running']
+        # Instances flagged as idle are recommended for stopping, so committing to them would
+        # double count the same dollars and lock in waste.
+        idle_ids = {i['resource_id'] for i in self.waste_report['categories'].get('idle_ec2', [])}
+        running_ec2 = [i for i in self.data.get('ec2_instances', []) if i['state'] == 'running' and i['id'] not in idle_ids]
         if len(running_ec2) >= 3:
             # Assume 30% savings with 1-year RI
             current_cost = sum(FinOpsConfig.EC2_PRICING.get(i['type'], 50) for i in running_ec2)
@@ -802,7 +805,11 @@ class ReportGenerator:
     
     @staticmethod
     def generate_text_report(analysis: Dict) -> str:
-        """Generate comprehensive text report"""
+        """Generate a text report with only the sections that were run.
+
+        ``--waste``, ``--visibility`` and ``--forecast`` each run a single engine, so every
+        section is optional and the bottom line only appears for a full analysis.
+        """
         report = []
         report.append("=" * 70)
         report.append("AWS FINOPS ANALYSIS REPORT")
@@ -811,135 +818,127 @@ class ReportGenerator:
         report.append(f"Account: {analysis['metadata']['account_id']}")
         report.append(f"Region: {analysis['metadata']['region']}")
         report.append("=" * 70)
-        
-        # COST VISIBILITY
-        vis = analysis['visibility']
-        report.append("\n💰 COST VISIBILITY")
-        report.append("-" * 70)
-        report.append(f"Total Monthly Spend: ${vis['total_monthly_cost']:,.2f}")
-        
-        if vis['by_service']:
-            report.append("\n📊 By Service:")
-            for svc in vis['by_service'][:5]:
-                report.append(f"  • {svc['name']:20} ${svc['cost']:>10,.2f} ({svc['percentage']:>5.1f}%)")
-        
-        if vis['by_team']:
-            report.append("\n👥 By Team:")
-            for team in vis['by_team']:
-                report.append(f"  • {team['name']:20} ${team['cost']:>10,.2f} ({team['percentage']:>5.1f}%)")
-        
-        if vis['by_environment']:
-            report.append("\n🌍 By Environment:")
-            for env in vis['by_environment']:
-                report.append(f"  • {env['name']:20} ${env['cost']:>10,.2f} ({env['percentage']:>5.1f}%)")
-        
-        # WASTE DETECTION
-        waste = analysis['waste']
-        report.append("\n\n💸 WASTE DETECTION")
-        report.append("-" * 70)
-        report.append(f"Total Waste Found: ${waste['total_monthly_savings']:,.2f}/month")
-        report.append(f"Annual Impact: ${waste['total_annual_savings']:,.2f}/year")
-        report.append(f"Total Items: {waste['total_items']}")
-        
-        # Idle EC2
-        if waste['categories']['idle_ec2']:
-            idle = waste['categories']['idle_ec2']
-            total = sum(i['monthly_cost'] for i in idle)
-            report.append(f"\n🔴 Idle EC2 Instances ({len(idle)} found)")
-            report.append(f"   Savings: ${total:,.2f}/month")
-            for inst in idle[:3]:
-                report.append(f"   • {inst['resource_id']} ({inst['type']}) - CPU: {inst['cpu_avg']}%")
-                report.append(f"     → {inst['recommendation']}")
-        
-        # Unattached EBS
-        if waste['categories']['unattached_ebs']:
-            ebs = waste['categories']['unattached_ebs']
-            total = sum(v['monthly_cost'] for v in ebs)
-            report.append(f"\n💾 Unattached EBS Volumes ({len(ebs)} found)")
-            report.append(f"   Savings: ${total:,.2f}/month")
-        
-        # Old Snapshots
-        if waste['categories']['old_snapshots']:
-            snaps = waste['categories']['old_snapshots']
-            total = sum(s['monthly_cost'] for s in snaps)
-            report.append(f"\n📸 Old Snapshots ({len(snaps)} found, 90+ days)")
-            report.append(f"   Savings: ${total:,.2f}/month")
-        
-        # OPTIMIZATION
-        opt = analysis['optimization']
-        report.append("\n\n⚙️  OPTIMIZATION OPPORTUNITIES")
-        report.append("-" * 70)
-        report.append(f"Total Potential: ${opt['total_potential_savings']:,.2f}/month")
-        
-        if opt['quick_wins']:
-            report.append("\n🚀 QUICK WINS (0-30 days):")
-            for rec in opt['quick_wins']:
-                report.append(f"   • {rec['title']}")
-                report.append(f"     Savings: ${rec['monthly_savings']:,.2f}/month | Effort: {rec['effort']}")
-        
-        # FORECAST
+
+        vis = analysis.get('visibility')
+        waste = analysis.get('waste')
+        opt = analysis.get('optimization')
+
+        if vis:
+            report.append("\n💰 COST VISIBILITY")
+            report.append("-" * 70)
+            report.append(f"Total Monthly Spend: ${vis['total_monthly_cost']:,.2f}")
+            for label, key, limit in (("📊 By Service:", 'by_service', 5), ("👥 By Team:", 'by_team', None), ("🌍 By Environment:", 'by_environment', None)):
+                rows = vis.get(key) or []
+                if rows:
+                    report.append(f"\n{label}")
+                    for row in rows[:limit]:
+                        report.append(f"  • {row['name']:20} ${row['cost']:>10,.2f} ({row['percentage']:>5.1f}%)")
+
+        if waste:
+            cats = waste['categories']
+            report.append("\n\n💸 WASTE DETECTION")
+            report.append("-" * 70)
+            report.append(f"Total Waste Found: ${waste['total_monthly_savings']:,.2f}/month")
+            report.append(f"Annual Impact: ${waste['total_annual_savings']:,.2f}/year")
+            report.append(f"Total Items: {waste['total_items']}")
+            if cats.get('idle_ec2'):
+                idle = cats['idle_ec2']
+                report.append(f"\n🔴 Idle EC2 Instances ({len(idle)} found)")
+                report.append(f"   Savings: ${sum(i['monthly_cost'] for i in idle):,.2f}/month")
+                for inst in idle[:3]:
+                    report.append(f"   • {inst['resource_id']} ({inst['type']}) - CPU: {inst['cpu_avg']}%")
+                    report.append(f"     → {inst['recommendation']}")
+            for icon, key, label in (("🗄️", 'idle_rds', "Idle RDS Databases"), ("💾", 'unattached_ebs', "Unattached EBS Volumes"), ("📸", 'old_snapshots', "Old Snapshots"), ("🌐", 'unused_eips', "Unused Elastic IPs")):
+                items = cats.get(key) or []
+                if items:
+                    report.append(f"\n{icon} {label} ({len(items)} found)")
+                    report.append(f"   Savings: ${sum(i['monthly_cost'] for i in items):,.2f}/month")
+
+        if opt:
+            report.append("\n\n⚙️  OPTIMIZATION OPPORTUNITIES")
+            report.append("-" * 70)
+            for title, key in (("🚀 QUICK WINS (0-30 days):", 'quick_wins'), ("🛠️  MEDIUM TERM (30-90 days):", 'medium_term'), ("🏗️  LONG TERM (90+ days):", 'long_term')):
+                if opt.get(key):
+                    report.append(f"\n{title}")
+                    for rec in opt[key]:
+                        report.append(f"   • {rec['title']}")
+                        report.append(f"     Savings: ${rec['monthly_savings']:,.2f}/month | Effort: {rec['effort']}")
+
         if 'forecast' in analysis:
             forecast = analysis['forecast']
-            report.append("\n\n📈 12-MONTH FORECAST")
+            months = forecast['months']
+            checkpoints = sorted({m for m in (3, 6, 12, months) if m <= months})
+            report.append(f"\n\n📈 {months}-MONTH FORECAST")
             report.append("-" * 70)
             for scenario in forecast['scenarios']:
                 report.append(f"\n{scenario['name']}:")
-                report.append(f"   Month 3:  ${scenario['month_3']:,.2f}")
-                report.append(f"   Month 6:  ${scenario['month_6']:,.2f}")
-                report.append(f"   Month 12: ${scenario['month_12']:,.2f}")
-                report.append(f"   Year Total: ${scenario['year_total']:,.2f}")
-        
-        # GOVERNANCE
+                for m in checkpoints:
+                    report.append(f"   Month {m:<3} ${scenario['projections'][m - 1]['cost']:,.2f}")
+                report.append(f"   Total over {months} months: ${sum(p['cost'] for p in scenario['projections']):,.2f}")
+
         if 'governance' in analysis:
             gov = analysis['governance']
             report.append("\n\n🛡️  GOVERNANCE & COMPLIANCE")
             report.append("-" * 70)
             report.append(f"Tag Compliance: {gov['tag_compliance']}%")
             report.append(f"Untagged Resources: {gov['untagged_resources']}")
-        
-        # ACTION PLAN
-        report.append("\n\n" + "=" * 70)
-        report.append("📋 ACTION PLAN (PRIORITY ORDER)")
-        report.append("=" * 70)
-        
-        actions = []
-        if waste['categories']['idle_ec2']:
-            actions.append(('HIGH', 'Terminate idle EC2 instances', 
-                          sum(i['monthly_cost'] for i in waste['categories']['idle_ec2'])))
-        if waste['categories']['idle_rds']:
-            actions.append(('HIGH', 'Stop/right-size idle RDS databases',
-                          sum(db['monthly_cost'] for db in waste['categories']['idle_rds'])))
-        if waste['categories']['unattached_ebs']:
-            actions.append(('MEDIUM', 'Delete unattached EBS volumes',
-                          sum(v['monthly_cost'] for v in waste['categories']['unattached_ebs'])))
-        if waste['categories']['unused_eips']:
-            actions.append(('MEDIUM', 'Release unused Elastic IPs',
-                          sum(e['monthly_cost'] for e in waste['categories']['unused_eips'])))
-        if waste['categories']['old_snapshots']:
-            actions.append(('LOW', 'Delete old snapshots',
-                          sum(s['monthly_cost'] for s in waste['categories']['old_snapshots'])))
-        
-        for i, (priority, action, savings) in enumerate(sorted(actions, key=lambda x: x[2], reverse=True), 1):
-            report.append(f"\n{i}. [{priority}] {action}")
-            report.append(f"   Monthly Savings: ${savings:,.2f}")
-        
-        # BOTTOM LINE
-        report.append("\n\n" + "=" * 70)
-        report.append("💰 BOTTOM LINE")
-        report.append("=" * 70)
-        report.append(f"Current Monthly Spend: ${vis['total_monthly_cost']:,.2f}")
-        report.append(f"Identified Waste: ${waste['total_monthly_savings']:,.2f}")
-        report.append(f"Optimization Potential: ${opt['total_potential_savings']:,.2f}")
-        total_savings = waste['total_monthly_savings'] + opt['total_potential_savings']
-        report.append(f"Total Monthly Savings Potential: ${total_savings:,.2f}")
-        report.append(f"Total Annual Impact: ${total_savings * 12:,.2f}")
-        optimized = vis['total_monthly_cost'] - total_savings
-        report.append(f"Optimized Monthly Spend: ${optimized:,.2f}")
-        reduction_pct = (total_savings / vis['total_monthly_cost'] * 100) if vis['total_monthly_cost'] > 0 else 0
-        report.append(f"Cost Reduction: {reduction_pct:.1f}%")
-        report.append("=" * 70)
-        
+
+        if waste:
+            cats = waste['categories']
+            report.append("\n\n" + "=" * 70)
+            report.append("📋 ACTION PLAN (PRIORITY ORDER)")
+            report.append("=" * 70)
+            actions = []
+            for priority, key, action in (('HIGH', 'idle_ec2', 'Terminate idle EC2 instances'), ('HIGH', 'idle_rds', 'Stop/right-size idle RDS databases'), ('MEDIUM', 'unattached_ebs', 'Delete unattached EBS volumes'), ('MEDIUM', 'unused_eips', 'Release unused Elastic IPs'), ('LOW', 'old_snapshots', 'Delete old snapshots')):
+                if cats.get(key):
+                    actions.append((priority, action, sum(i['monthly_cost'] for i in cats[key])))
+            for i, (priority, action, savings) in enumerate(sorted(actions, key=lambda x: x[2], reverse=True), 1):
+                report.append(f"\n{i}. [{priority}] {action}")
+                report.append(f"   Monthly Savings: ${savings:,.2f}")
+
+        if vis and waste and opt:
+            # Quick wins repeat the waste items (idle EC2, unattached EBS, unused EIPs), so only the
+            # medium and long term actions are added on top of waste to avoid counting dollars twice.
+            extra = sum(r['monthly_savings'] for r in opt['medium_term']) + sum(r['monthly_savings'] for r in opt['long_term'])
+            total_savings = waste['total_monthly_savings'] + extra
+            report.append("\n\n" + "=" * 70)
+            report.append("💰 BOTTOM LINE")
+            report.append("=" * 70)
+            report.append(f"Current Monthly Spend: ${vis['total_monthly_cost']:,.2f}")
+            report.append(f"Identified Waste: ${waste['total_monthly_savings']:,.2f}")
+            report.append(f"Additional Optimization (gp3, commitments): ${extra:,.2f}")
+            report.append(f"Total Monthly Savings Potential: ${total_savings:,.2f}")
+            report.append(f"Total Annual Impact: ${total_savings * 12:,.2f}")
+            report.append(f"Optimized Monthly Spend: ${vis['total_monthly_cost'] - total_savings:,.2f}")
+            reduction_pct = (total_savings / vis['total_monthly_cost'] * 100) if vis['total_monthly_cost'] > 0 else 0
+            report.append(f"Cost Reduction: {reduction_pct:.1f}%")
+            report.append("=" * 70)
+
         return "\n".join(report)
+
+    @staticmethod
+    def generate_json_report(analysis: Dict) -> str:
+        return json.dumps(analysis, indent=2, default=str)
+
+    @staticmethod
+    def write_pdf_report(text: str, filename: str) -> None:
+        try:
+            from reportlab.lib.pagesizes import A4
+            from reportlab.pdfgen import canvas
+        except ImportError as exc:
+            raise RuntimeError("PDF output needs reportlab: pip install reportlab") from exc
+        pdf = canvas.Canvas(filename, pagesize=A4)
+        width, height = A4
+        y = height - 40
+        pdf.setFont("Courier", 8)
+        for line in text.splitlines():
+            # Built in PDF fonts cannot draw emoji, so keep the plain text only.
+            clean = line.encode("latin-1", "ignore").decode("latin-1")
+            if y < 40:
+                pdf.showPage(); pdf.setFont("Courier", 8); y = height - 40
+            pdf.drawString(36, y, clean[:120])
+            y -= 11
+        pdf.save()
 
 # ============================================================================
 # CLI INTERFACE
@@ -958,30 +957,34 @@ class FinOpsCLI:
         
         try:
             # Collect data
-            print("\n🔍 Collecting AWS data...")
+            self._log("\n🔍 Collecting AWS data...")
             collector = AWSCollector(demo_mode=self.demo_mode, region=self.args.region)
             data = collector.collect_all()
-            print(f"✅ Data collected from account: {data['account_id']}")
+            self._log(f"✅ Data collected from account: {data['account_id']}")
             
             # Run analysis
-            print("\n📊 Running FinOps analysis...")
+            self._log("\n📊 Running FinOps analysis...")
             analysis = self._analyze(data)
             
             # Generate report
-            print("\n📝 Generating report...\n")
-            report = ReportGenerator.generate_text_report(analysis)
-            
+            self._log("\n📝 Generating report...\n")
+            fmt = getattr(self.args, 'format', 'text')
+            report = ReportGenerator.generate_json_report(analysis) if fmt == 'json' else ReportGenerator.generate_text_report(analysis)
+
             # Output
-            print(report)
-            
-            # Save if requested
-            if self.args.output:
-                self._save_report(report)
+            if fmt == 'pdf':
+                filename = self._report_filename('pdf')
+                ReportGenerator.write_pdf_report(report, filename)
+                print(f"\n✅ PDF report saved: {filename}")
+            else:
+                print(report)
+                if self.args.output:
+                    self._save_report(report)
             
             return 0
             
         except Exception as e:
-            print(f"\n❌ Error: {str(e)}")
+            print(f"\n❌ Error: {str(e)}", file=sys.stderr)
             import traceback
             traceback.print_exc()
             return 1
@@ -1027,26 +1030,32 @@ class FinOpsCLI:
         """Print application banner"""
         banner = """
 ╔═══════════════════════════════════════════════════════════╗
-║         AWS FinOps Platform v1.0.0                        ║
+║         AWS FinOps Platform v2.2.0                        ║
 ║     Professional Cloud Cost Management                    ║
 ╚═══════════════════════════════════════════════════════════╝
         """
-        print(banner)
+        self._log(banner)
         
         if self.demo_mode:
-            print("🎯 Running in DEMO mode (no AWS credentials needed)\n")
+            self._log("🎯 Running in DEMO mode (no AWS credentials needed)\n")
     
+    def _log(self, message: str) -> None:
+        # Progress goes to stderr in JSON mode so stdout stays valid, pipeable JSON.
+        print(message, file=sys.stderr if getattr(self.args, 'format', 'text') == 'json' else sys.stdout)
+
+    def _report_filename(self, ext: str) -> str:
+        if not self.args.output or self.args.output == 'auto':
+            return f"finops_report_{datetime.now().strftime('%Y%m%d_%H%M%S')}.{ext}"
+        return self.args.output
+
     def _save_report(self, report: str):
         """Save report to file"""
-        if self.args.output == 'auto':
-            filename = f"finops_report_{datetime.now().strftime('%Y%m%d_%H%M%S')}.txt"
-        else:
-            filename = self.args.output
-        
+        filename = self._report_filename('json' if self.args.format == 'json' else 'txt')
+
         with open(filename, 'w') as f:
             f.write(report)
         
-        print(f"\n✅ Report saved: {filename}")
+        self._log(f"\n✅ Report saved: {filename}")
 
 # ============================================================================
 # MAIN
@@ -1095,7 +1104,7 @@ Examples:
                        help='Report format (default: text)')
     parser.add_argument('--output', 
                        help='Save report to file (use "auto" for auto-naming)')
-    parser.add_argument('--version', action='version', version='FinOps Platform 1.0.0')
+    parser.add_argument('--version', action='version', version='FinOps Platform 2.2.0')
     
     args = parser.parse_args()
     
