@@ -46,6 +46,7 @@ textarea,.search,.f input{width:100%;font:inherit;border:1px solid var(--line);b
 @media(max-width:900px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.side nav{display:flex;flex-wrap:wrap;gap:4px}.side-foot{margin-top:12px}.grid3,.cols,.lab{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start}}
 
 /* ---------- Sign in ---------- */
+.app>.auth{grid-column:1/-1}
 .auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,#1e2a4a 0%,#2c3e6b 55%,#f4f1ea 55%)}
 .auth-card{width:100%;max-width:420px;padding:32px}
 .auth-card h1{font-size:26px;margin:18px 0 6px}
