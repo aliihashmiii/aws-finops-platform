@@ -1,9 +1,9 @@
 {
   "ai": {
-    "budget_compliance": 0,
-    "budget_utilization": 110.2,
+    "budget_compliance": 100,
+    "budget_utilization": 83.5,
     "monthly_budget": 5000.0,
-    "spend": 5510.0
+    "spend": 4176.26
   },
   "aws": {
     "by_tag": {
@@ -16,18 +16,21 @@
       {
         "compliant": true,
         "missing_tags": [],
+        "monthly_cost": 30.37,
         "resource_id": "i-demo001",
         "resource_type": "ec2_instance"
       },
       {
         "compliant": true,
         "missing_tags": [],
+        "monthly_cost": 70.08,
         "resource_id": "i-demo002",
         "resource_type": "ec2_instance"
       },
       {
         "compliant": true,
         "missing_tags": [],
+        "monthly_cost": 60.74,
         "resource_id": "i-demo003",
         "resource_type": "ec2_instance"
       },
@@ -36,18 +39,21 @@
         "missing_tags": [
           "CostCenter"
         ],
+        "monthly_cost": 10.0,
         "resource_id": "i-demo004",
         "resource_type": "ec2_instance"
       },
       {
         "compliant": true,
         "missing_tags": [],
+        "monthly_cost": 280.32,
         "resource_id": "i-prod001",
         "resource_type": "ec2_instance"
       },
       {
         "compliant": true,
         "missing_tags": [],
+        "monthly_cost": 124.1,
         "resource_id": "i-prod002",
         "resource_type": "ec2_instance"
       },
@@ -58,6 +64,7 @@
           "Team",
           "CostCenter"
         ],
+        "monthly_cost": 10.0,
         "resource_id": "vol-demo001",
         "resource_type": "ebs_volume"
       },
@@ -68,18 +75,21 @@
           "Team",
           "CostCenter"
         ],
+        "monthly_cost": 5.0,
         "resource_id": "vol-demo002",
         "resource_type": "ebs_volume"
       },
       {
         "compliant": true,
         "missing_tags": [],
+        "monthly_cost": 16.0,
         "resource_id": "vol-demo003",
         "resource_type": "ebs_volume"
       },
       {
         "compliant": true,
         "missing_tags": [],
+        "monthly_cost": 50.0,
         "resource_id": "vol-demo004",
         "resource_type": "ebs_volume"
       },
@@ -90,6 +100,7 @@
           "Team",
           "CostCenter"
         ],
+        "monthly_cost": 4.0,
         "resource_id": "snap-demo001",
         "resource_type": "snapshot"
       },
@@ -100,6 +111,7 @@
           "Team",
           "CostCenter"
         ],
+        "monthly_cost": 5.0,
         "resource_id": "snap-demo002",
         "resource_type": "snapshot"
       },
@@ -110,6 +122,7 @@
           "Team",
           "CostCenter"
         ],
+        "monthly_cost": 2.5,
         "resource_id": "snap-demo003",
         "resource_type": "snapshot"
       },
@@ -120,6 +133,7 @@
           "Team",
           "CostCenter"
         ],
+        "monthly_cost": 1.5,
         "resource_id": "snap-demo004",
         "resource_type": "snapshot"
       },
@@ -130,32 +144,39 @@
           "Team",
           "CostCenter"
         ],
+        "monthly_cost": 3.65,
         "resource_id": "eip-demo001",
         "resource_type": "elastic_ip"
       },
       {
         "compliant": true,
         "missing_tags": [],
+        "monthly_cost": 3.65,
         "resource_id": "eip-demo002",
         "resource_type": "elastic_ip"
       },
       {
         "compliant": true,
         "missing_tags": [],
+        "monthly_cost": 55.39,
         "resource_id": "db-demo001",
         "resource_type": "rds_instance"
       },
       {
         "compliant": true,
         "missing_tags": [],
+        "monthly_cost": 194.0,
         "resource_id": "db-prod001",
         "resource_type": "rds_instance"
       }
-    ]
+    ],
+    "untagged_resource_cost": 41.65,
+    "untagged_spend": 2000.0
   },
+  "billing_period": "2026-11",
   "kubernetes": {
-    "limits_compliance": 66.7,
-    "requests_compliance": 83.3,
+    "limits_compliance": 75.0,
+    "requests_compliance": 87.5,
     "workloads_without_limits": [
       "search-indexer",
       "report-cron"
@@ -164,7 +185,7 @@
       "report-cron"
     ]
   },
-  "last_updated": "2026-11-12T03:59:56.479616+00:00",
+  "last_updated": "2026-12-01T00:00:00+00:00",
   "mode": "demo",
   "required_tags": [
     "Environment",

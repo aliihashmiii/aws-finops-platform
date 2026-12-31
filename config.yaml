@@ -1,93 +1,47 @@
 # Cloud FinOps Control Plane configuration
-# Credentials are intentionally not stored here. Use AWS credential chain, kubeconfig,
-# service-account credentials, and provider-specific environment variables.
-aws:
-  default_region: us-east-1
-  regions:
-    - us-east-1
-    - us-west-2
-  profile: default
+# Every key here is read by the engine. Credentials never live in this file: use the AWS
+# credential chain, kubeconfig or service-account credentials, and environment variables.
+
+application:
+  mode: demo            # demo or live (FINOPS_MODE overrides)
+  region: us-east-1     # FINOPS_AWS_REGION or AWS_REGION overrides
 
 analysis:
-  idle_cpu_threshold: 5.0
+  idle_cpu_threshold: 5.0         # % average CPU below which EC2 and RDS count as idle
   idle_days: 7
   old_snapshot_days: 90
-  snapshot_retention: 30
+  schedule_hours_per_week: 60     # business-hours schedule used for idle non-production instances
 
 governance:
   required_tags:
     - Environment
     - Team
     - CostCenter
-  kubernetes_require_requests: true
-  kubernetes_require_limits: true
-  ai_require_application_metadata: true
-
-tagging:
-  required_tags:
-    - Environment
-    - Team
-    - CostCenter
-    - Project
-  enforce: true
-  valid_environments:
-    - production
-    - staging
-    - development
-    - qa
 
 forecast:
   horizon_months: 6
-  growth_rate: 0.05
+  growth_rate: 0.05       # fallback monthly growth when there are fewer than 3 months of history
+  savings_adoption: 0.6   # share of identified savings expected to be realized
+  ramp_months: 3          # months to reach that adoption
 
 kubernetes:
   cpu_efficiency_threshold: 0.40
   memory_efficiency_threshold: 0.50
   node_utilization_threshold: 0.30
-  safety_margin: 0.20
+  safety_margin: 0.20            # headroom added to observed usage for request recommendations
+  consolidation_headroom: 0.25   # capacity kept free on remaining nodes after consolidation
 
 ai_finops:
   monthly_budget: 5000
   alert_threshold: 80
-  high_cost_request: 0.10
-  optimization_sensitivity: medium
-
-application:
-  mode: demo
-  region: us-east-1
-  kubernetes_cluster: finops-demo
-  ai_provider: normalized-telemetry
-
-budgets:
-  engineering: 20000
-  data_science: 18000
-  infrastructure: 8000
-  total: 70000
-
-reporting:
-  default_format: text
-  auto_save: true
-  output_dir: ./reports
-  detailed: true
+  high_cost_request: 0.10              # USD per request policy line
+  target_cache_hit_rate: 0.35
+  max_input_tokens_per_request: 8000
+  anomaly_threshold: 25                # % month-over-month spend change flagged per application
 
 optimization:
-  recommend_ri: true
-  recommend_sp: true
-  min_savings_threshold: 10.0
-  risk_profile: moderate
+  savings_plan_discount: 0.27      # replace with your own Compute Savings Plans quote
+  target_baseline_coverage: 0.90   # share of the steady baseline to cover with commitments
 
-notifications:
-  slack:
-    enabled: false
-    webhook_url: ""
-    channel: "#finops"
-  email:
-    enabled: false
-    smtp_server: ""
-    from_address: ""
-    to_addresses: []
-
-advanced:
-  ml_forecasting: false
-  anomaly_detection: true
-  multi_account: false
+budgets:
+  total: 70000   # monthly cloud + AI budget

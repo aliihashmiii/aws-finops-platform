@@ -1,28 +1,32 @@
 {
+  "billing_period": "2026-11",
   "by_environment": {
-    "development": 4534.5,
+    "Untagged": 1000.0,
+    "development": 3534.5,
     "production": 31650.0,
     "staging": 9050.0
   },
   "by_region": {
-    "eu-west-1": 0.0,
-    "us-east-1": 38420.0,
+    "us-east-1": 30420.0,
     "us-west-2": 14814.5
   },
   "by_service": {
+    "Amazon Bedrock": 134.28,
+    "Amazon EKS": 73.0,
     "Data Transfer": 4890.0,
     "EBS": 2100.0,
     "EC2": 18450.0,
-    "Other": 1824.5,
+    "Other": 1617.22,
     "RDS": 12300.0,
     "S3": 5670.0
   },
   "by_team": {
     "Backend": 7464.5,
     "Data": 15670.0,
-    "Engineering": 22100.0
+    "Engineering": 20100.0,
+    "Untagged": 2000.0
   },
-  "last_updated": "2026-11-12T03:59:56.477921+00:00",
+  "last_updated": "2026-12-01T00:00:00+00:00",
   "mode": "demo",
   "status": "ok",
   "total_monthly_cost": 45234.5,

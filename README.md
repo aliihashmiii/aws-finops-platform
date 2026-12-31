@@ -1,252 +1,256 @@
 # Cloud FinOps Control Plane
 
-**AWS + Kubernetes + AI cost visibility, allocation, waste detection, governance, and optimization.**
+**AWS, Kubernetes and AI cost visibility, allocation, optimization, forecasting and FOCUS export, with every number traceable to a price and a formula.**
 
-This repository extends the original AWS FinOps CLI into a portfolio-ready control plane. It preserves `finops.py` for CLI compatibility and adds a FastAPI backend plus a React dashboard. Demo mode uses the same data, analysis, API, and frontend path as live mode, so the product can be explored without cloud credentials.
+> **Live demo:** [aliihashmiii.github.io/aws-finops-platform](https://aliihashmiii.github.io/aws-finops-platform/)
+> Credential-free and read-only. It runs on the same engine as the API, from generated fixtures.
 
 ![Cloud FinOps Control Plane dashboard](docs/screenshots/control-plane-dashboard.webp)
 
-> **Permanent demo site:** [aliihashmiii.github.io/aws-finops-platform](https://aliihashmiii.github.io/aws-finops-platform/)
+## Why I built this
 
-The public site is a credential-free, read-only demo powered by repository-local JSON fixtures. The FastAPI deployment remains available for live AWS, Kubernetes, and normalized AI telemetry integrations.
+Most cost dashboards show a big savings number and hope nobody asks how it was added up. I wanted the opposite: a control plane where a FinOps practitioner can click any figure and see the list price, the formula and the reason it is or is not counted. Cloud and AI spend now sit on the same invoice lines, so the hard part is not finding waste. It is not counting the same dollar twice.
 
-## Product overview
+## What it does
 
-The control plane closes three measurable optimization loops:
+Three optimization loops, one engine:
 
 ```text
 AWS:         Infrastructure → Usage → Cost → Waste → Optimization
-Kubernetes:  Requests → Actual Usage → Allocation → Efficiency → Rightsizing
-AI:          Tokens → Model → Cost → Latency/Quality → Optimization
+Kubernetes:  Requests → Actual usage → Allocation → Idle cost → Rightsizing → Node removal
+AI:          Tokens → Model → Cost → Unit economics → Routing, caching, context and output controls
 ```
 
-The centerpiece is cost intelligence and actionable recommendations, not a chatbot. Every recommendation includes a stable identity, platform, resource, category, estimated monthly savings, confidence, risk, source, and deterministic explanation. Savings are aggregated from unique finding identities so the same opportunity cannot be counted twice.
+Every finding carries a stable identity, platform, resource, category, estimated monthly savings, savings basis (cash or showback), confidence, risk, data source, a plain explanation and the calculation behind it. Nothing is applied automatically.
 
-## Architecture
+## How the numbers stay honest
 
-```text
-AWS Cost Explorer / CloudWatch / EC2 / EBS / RDS
-Kubernetes API / Prometheus / kube-state-metrics
-Normalized AI usage telemetry
-                 ↓
-         Collectors + demo data
-                 ↓
-       Unified FinOpsService engine
-                 ↓
-               FastAPI
-                 ↓
-        React control-plane dashboard
-```
-
-The repository remains Python-first to preserve the original project and its CLI. The dashboard is a React 18 client that can be served directly by FastAPI or published as a static GitHub Pages project site. The static build uses the same deterministic demo responses as the backend and falls back from `/api/*` calls to `frontend/demo-api/*.json`. It does not claim a Next.js runtime that is not present in this repository.
-
-## Implemented capabilities
-
-| Domain | Implemented now | Data posture |
+| Rule | What it prevents | Where it lives |
 | --- | --- | --- |
-| AWS FinOps | Cost breakdown by service, region, team, and environment; EC2/EBS/snapshot/EIP/RDS findings; tag governance; cost history; forecasting scenarios | Demo mode is complete. Live mode uses read-only boto3 collection and surfaces partial AWS errors. |
-| Kubernetes FinOps | Cluster, node, namespace, workload, requests-vs-usage efficiency, unallocated cost, replica and rightsizing findings | Demo mode is complete. Live discovery is an extension point; Prometheus and kube-state-metrics are required for usage-grade allocation. |
-| AI FinOps | Provider-neutral usage records, model/application allocation, token math, cost per request and per 1K tokens, caching/context/output/model recommendations, anomaly and unit-economics views | Demo mode is complete. Live mode accepts normalized JSON telemetry through `FINOPS_AI_USAGE_FILE`. |
-| Cross-platform | Unified recommendations, stable finding identities, savings deduplication, deterministic explanations, partial-data warnings, configurable thresholds | Implemented through `FinOpsService` and the API routes. |
+| **Spend is counted once.** An EKS cluster and Amazon Bedrock are billed on the AWS invoice, so the AWS slice excludes them and they appear once, in their own slice. Total = AWS invoice + AI invoices from other providers. | Adding Kubernetes and Bedrock on top of an AWS bill that already contains them | `FinOpsService._spend_slices` |
+| **Savings are counted once.** Findings are deduplicated by `platform + resource_id + category`. Levers on the same AI application combine multiplicatively, so two 50% cuts on $100 count as $75. | A savings total bigger than the spend it came from | `finops/models/findings.py` |
+| **Showback is not cash.** Lower Kubernetes requests move cost between owners. The bill drops only when nodes are removed, which a bin-packing check estimates separately. | Reporting request cuts as money saved | `savings_basis` on each finding |
+| **Live mode never shows demo numbers.** A failed source returns a warning and empty data, and the browser only falls back to fixtures when no API is running. | A live dashboard quietly mixing in demo data | `FinOpsService._load_live_data`, `frontend/app.js` |
 
-## Demo mode
+The test suite enforces each of these (see [Testing](#testing)).
 
-Demo mode is the default and requires no AWS credentials, Kubernetes cluster, Prometheus server, kube-state-metrics, or AI provider credentials.
+## The demo dataset
+
+The demo is deterministic and every view reconciles:
+
+* **AWS:** a $45,234.50 November invoice whose service, region, team and environment views all add up to the invoice. Untagged spend stays visible as its own bucket. Resource costs (EC2, EBS, snapshots, public IPv4, RDS) come from public us-east-1 on-demand list prices, not typed-in values.
+* **Kubernetes:** an 8-node EKS cluster priced at EC2 list price, with 39 pods placed by a simple spread scheduler. Namespace cost plus idle capacity plus control plane equals cluster cost.
+* **AI:** five applications across OpenAI, Anthropic, Google and Amazon Bedrock. Cost is computed from input, cached input and output tokens at each model's list price, with the previous month kept for anomaly analysis.
+
+## Dashboard sections
+
+| Section | What it shows |
+| --- | --- |
+| Overview | KPI cards, spend trend with forecast, non-overlapping platform mix, top opportunities (cash only), AI economics, FinOps health score, forecast vs budget |
+| Metrics | Grafana-style board with a 3, 6 or 12 month range: stat panels, threshold gauges, bar gauges, time series with mean, max and last |
+| Cost Analytics | AWS service, team, environment and region views; waste by category; forecast scenarios; **FOCUS 1.3 export** with CSV download |
+| Optimization | Deduplicated queue with platform tabs, search, showback labels and a "why this recommendation" panel with the calculation |
+| Kubernetes | Allocation, idle cost, node and workload efficiency, namespace showback |
+| AI Insights | Token usage, model economics, application allocation, month-over-month anomalies with drivers, cost per ticket and per document |
+| Budgets & Alerts | Budget gauges, computed alerts, tag and Kubernetes policy compliance |
+| Settings | Thresholds that drive every calculation, written back to `config.yaml` |
+
+## Quick start
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-python finops.py --demo
-python3 -m uvicorn backend.main:app --reload
+python finops.py --demo                       # CLI report on the demo dataset
+python3 -m uvicorn backend.main:app --reload  # API + dashboard
 ```
 
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The demo dataset includes AWS services and resources, a multi-node Kubernetes cluster with namespaces and workloads, and multiple AI providers and models. Totals reconcile across platform views.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Interactive API docs are at `/docs`.
 
-### Dashboard sections
+The CLI runs the same engine as the dashboard, so its numbers match the screen:
 
-| Section | What it shows |
-| --- | --- |
-| Overview | KPI cards with sparklines, spend trend with forecast or stacked-by-platform view, platform mix, grouped opportunities, AI economics, FinOps health score, forecast vs budget |
-| Metrics | Grafana-style board with a 3/6/12-month range: stat panels, threshold-coloured gauges, LCD and gradient bar gauges, smooth time series with mean/max/last legends, stacked and grouped bar charts |
-| Cost Analytics | AWS service, team, environment and region views; waste by category; forecast scenarios |
-| Optimization | Deduplicated recommendation queue with platform tabs, search and per-finding explanations |
-| Kubernetes | Allocation, node and workload efficiency gauges, namespace showback |
-| AI Insights | Token usage, model economics, application allocation, anomalies, unit economics |
-| Budgets & Alerts | Budget gauges, computed alerts, tag and Kubernetes policy compliance |
-
-Gauge and bar-gauge colours use Grafana-style step thresholds. Utilization uses a band (too low is paid-for idle capacity, too high is saturation risk); budgets turn amber at the configured alert threshold and red above 100%.
-
-### Permanent static website
-
-The repository includes a ready-to-publish static artifact under `docs/`. In GitHub, open **Settings → Pages**, choose **Deploy from a branch**, select `main`, select the `/docs` folder, and save. GitHub Pages will publish the project-site URL shown above. The site is intentionally read-only in static mode: settings changes are previewed locally but are not written to `config.yaml` without the FastAPI backend. Run `python3 scripts/generate_static_demo.py` after changing the frontend or demo service behavior; it regenerates `frontend/demo-api/` and `docs/demo-api/` and copies the client (`index.html`, `app.js`, `styles.css`, `vendor/`) into `docs/` so the Pages site never drifts from the app.
+```bash
+python finops.py --demo --waste
+python finops.py --demo --forecast 12
+python finops.py --demo --format json --output report.json
+python finops.py --waste                      # live, read-only AWS collection
+```
 
 ## Live mode
 
-Set `application.mode` to `live` in `config.yaml`, or set `FINOPS_MODE=live` in the deployment environment. AWS uses the standard boto3 credential chain and read-only API calls. Kubernetes discovery uses kubeconfig or in-cluster credentials when the optional `kubernetes` package is installed. AI live analysis reads normalized records from a file rather than accepting provider secrets in the browser.
+Set `application.mode: live` in `config.yaml`, or `FINOPS_MODE=live` in the environment.
+
+**AWS** uses the standard boto3 credential chain and read-only calls only. It collects EC2, EBS, snapshots, Elastic IPs and RDS (with CloudWatch CPU over 14 days), prices them at list price, and reads the last full calendar month from Cost Explorer by service, region and the `Team` and `Environment` tags, plus 12 months of history.
+
+* Activate `Team` and `Environment` as cost allocation tags in the Billing console, or the tag views will be empty.
+* AWS bills Cost Explorer API requests at $0.01 each. One collection makes about six.
+* Cost Explorer is served from `us-east-1` whatever region you analyze.
+
+Minimum IAM policy:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Effect": "Allow",
+    "Action": [
+      "sts:GetCallerIdentity",
+      "ce:GetCostAndUsage",
+      "ec2:DescribeInstances", "ec2:DescribeVolumes", "ec2:DescribeSnapshots", "ec2:DescribeAddresses",
+      "rds:DescribeDBInstances",
+      "cloudwatch:GetMetricStatistics"
+    ],
+    "Resource": "*"
+  }]
+}
+```
+
+**Kubernetes** discovery uses kubeconfig or in-cluster credentials when the optional `kubernetes` package is installed. It reads nodes and prices them from their instance-type label. Pod-level allocation needs Prometheus and kube-state-metrics, so the result is reported as partial until those are connected.
+
+**AI** reads normalized usage records from a file, so provider keys never reach the browser:
+
+```bash
+FINOPS_MODE=live FINOPS_AI_USAGE_FILE=/secure/path/ai-usage.json python3 -m uvicorn backend.main:app
+```
+
+Each record needs `provider`, `model`, `timestamp`, `application`, `team`, `environment`, `input_tokens`, `output_tokens`, `request_count`, `latency_ms` and `cost` (as billed). `cache_hit_rate`, `routable_share` and `business_outcome` (`{"unit": "ticket resolved", "count": 41000}`) are optional and unlock caching, routing and unit-economics findings. Billed cost is the source of truth. The model catalog is only used for what-if comparisons, scaled to your billed cost so contract discounts carry over.
 
 ### Vercel deployment
 
-Vercel can deploy the existing FastAPI app through the root `main:app` entrypoint declared in `pyproject.toml`, which forwards to the application in `backend/main.py`. Import this repository into a Vercel project, keep the default Python detection, and add the following **private** environment variables in the Vercel project settings: `FINOPS_MODE=live`, `FINOPS_AWS_REGION=us-east-1`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY`. The public UI and API then share the same Vercel origin, so no browser-side AWS credential handling is needed. Use an AWS IAM principal restricted to read-only FinOps collection actions, rotate it regularly, and never commit the values to GitHub.
+Vercel deploys the FastAPI app through the root `main:app` entrypoint in `pyproject.toml`. Import the repository, keep Python detection, and add these **private** environment variables: `FINOPS_MODE=live`, `FINOPS_AWS_REGION=us-east-1`, `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`. Use an IAM user or role limited to the policy above and rotate the keys.
 
-The Vercel Hobby plan is suitable for personal demos, but serverless execution has request-duration and bundle limits. The site may use the static GitHub Pages URL for the credential-free demo, while the Vercel URL is the live-data deployment.
-
-```bash
-FINOPS_AI_USAGE_FILE=/secure/path/ai-usage.json python3 -m uvicorn backend.main:app
-```
-
-A normalized AI usage record must contain `provider`, `model`, `timestamp`, `application`, `team`, `environment`, `input_tokens`, `output_tokens`, `request_count`, `latency_ms`, and `cost`. `cache_hit_rate` is optional.
+In live mode the settings endpoint is read-only by default, because thresholds change every number on screen and a public URL should not let anyone change them. Set `FINOPS_SETTINGS_WRITABLE=true` only on a private deployment. Vercel's file system is read-only, so changes there last for the running instance only.
 
 ## Configuration
 
-`config.yaml` is loaded by `ConfigService` and controls the engine, API, and settings screen. The key thresholds are:
+`config.yaml` drives the engine and the Settings page, and every key in it is used:
 
 ```yaml
 analysis:
   idle_cpu_threshold: 5.0
-  idle_days: 7
   old_snapshot_days: 90
-
-governance:
-  required_tags:
-    - Environment
-    - Team
-    - CostCenter
-
-forecast:
-  horizon_months: 6
-  growth_rate: 0.05
+  schedule_hours_per_week: 60     # business-hours schedule for idle non-production instances
 
 kubernetes:
-  cpu_efficiency_threshold: 0.40
-  memory_efficiency_threshold: 0.50
-  node_utilization_threshold: 0.30
-  safety_margin: 0.20
+  safety_margin: 0.20             # headroom over observed usage for request recommendations
+  consolidation_headroom: 0.25    # capacity kept free after consolidation
 
 ai_finops:
   monthly_budget: 5000
-  alert_threshold: 80
-  high_cost_request: 0.10
+  target_cache_hit_rate: 0.35
+  max_input_tokens_per_request: 8000
+  anomaly_threshold: 25           # % month-over-month change flagged per application
+
+optimization:
+  savings_plan_discount: 0.27     # replace with your own Compute Savings Plans quote
+  target_baseline_coverage: 0.90
+
+forecast:
+  horizon_months: 6
+  savings_adoption: 0.6
+  ramp_months: 3
 ```
 
-The settings screen updates the allow-listed analysis values and writes them back to `config.yaml`. Required governance tags remain explicit policy rather than frontend-only labels.
+Saving from the Settings page edits only the changed lines, so comments and ordering survive and runtime overrides such as `FINOPS_MODE` are never written into the file.
 
 ## API reference
 
-All endpoints return `status`, `mode`, `last_updated`, and `warnings` when applicable. A partial response is not silently converted to zero.
+All endpoints return `status`, `mode`, `billing_period`, `last_updated` and `warnings`. A partial response is never silently turned into zero.
 
 | Endpoint | Purpose |
 | --- | --- |
-| `GET /api/health` | Service health and available capabilities |
-| `GET /api/mode` | Demo/live mode, account, region, and warnings |
-| `GET /api/dashboard` | Unified spend, savings, platform posture, trend, and top findings |
-| `GET /api/costs` | AWS service, region, team, and environment cost views |
-| `GET /api/cost-history` | AWS + Kubernetes + AI historical series |
-| `GET /api/waste` | Positive-savings findings grouped as waste categories |
-| `GET /api/recommendations` | Deduplicated cross-platform recommendation queue |
-| `GET /api/recommendations/{id}` | Deterministic explanation for one finding |
-| `GET /api/forecast` | Baseline, conservative, and aggressive scenario model |
-| `GET /api/governance` | AWS tag, Kubernetes policy, and AI budget posture |
-| `GET /api/settings` | Current engine settings |
-| `PATCH /api/settings` | Update allow-listed runtime settings |
-| `GET /api/kubernetes/overview` | Cluster cost, allocation, utilization, namespaces, workloads, and findings |
-| `GET /api/kubernetes/clusters` | Cluster inventory |
-| `GET /api/kubernetes/nodes` | Node capacity and utilization |
-| `GET /api/kubernetes/namespaces` | Namespace showback allocation |
-| `GET /api/kubernetes/workloads` | Workload requests, usage, efficiency, and savings |
-| `GET /api/kubernetes/recommendations` | Kubernetes-only optimization queue |
-| `GET /api/kubernetes/cost-history` | Kubernetes cost history |
-| `GET /api/ai/overview` | Spend, tokens, blended cost, models, applications, and findings |
-| `GET /api/ai/usage` | Normalized AIUsage records |
-| `GET /api/ai/cost-history` | AI cost history |
-| `GET /api/ai/models` | Provider/model economics |
-| `GET /api/ai/applications` | Application, team, environment, and unit-cost allocation |
-| `GET /api/ai/recommendations` | AI optimization queue |
-| `GET /api/ai/anomalies` | Spend and token anomaly queue |
-| `GET /api/ai/unit-economics` | Cost per request, ticket, document, and 1K requests |
+| `GET /api/health` | Service health, version and capabilities |
+| `GET /api/mode` | Demo or live, account, region and warnings |
+| `GET /api/dashboard` | Non-overlapping spend slices, savings (cash, gross and showback), platform posture, trend and top findings |
+| `GET /api/costs` | AWS service, region, team and environment views |
+| `GET /api/cost-history` | 12 months of AWS, Kubernetes and AI spend that reconcile to the summary |
+| `GET /api/waste` | Cash findings grouped by category, plus showback |
+| `GET /api/recommendations` | Deduplicated cross-platform queue (`?platform=aws` to filter) |
+| `GET /api/recommendations/{id}` | One finding with its explanation and calculation |
+| `GET /api/forecast` | Log-linear trend, upper band and optimized scenario |
+| `GET /api/governance` | AWS tag coverage, Kubernetes request and limit policy, AI budget |
+| `GET /api/focus` | Cost rows with FOCUS 1.3 column names (`?format=csv` downloads a file) |
+| `GET /api/settings`, `PATCH /api/settings` | Read or update allow-listed thresholds |
+| `GET /api/kubernetes/overview` | Cluster cost, allocation, idle cost, nodes, namespaces, workloads and findings |
+| `GET /api/kubernetes/{clusters,nodes,namespaces,workloads,recommendations,cost-history}` | Kubernetes detail views |
+| `GET /api/ai/overview` | Spend, tokens, blended cost per 1K tokens, models, applications and findings |
+| `GET /api/ai/{usage,models,applications,recommendations,cost-history}` | AI detail views |
+| `GET /api/ai/anomalies` | Month-over-month spikes per application, split into volume, prompt size and price drivers |
+| `GET /api/ai/unit-economics` | Cost per request, per ticket, per document and per 1K requests |
 
-Interactive API documentation is available at `/docs` while the backend is running.
+## Methodology
 
-## Cost allocation and optimization methodology
+**AWS findings.** Idle non-production EC2 is scheduled to business hours: `cost x (1 - 60/168)`. Idle production EC2 is rightsized one size down. A stopped instance only pays for its EBS storage, so that is the saving, not the instance price. gp2 volumes get a gp3 finding at $0.02 per GB-month. Every public IPv4 address is billed at $0.005 an hour since February 2024, so an unassociated Elastic IP costs $3.65 a month for nothing. Idle RDS is priced against the next smaller instance class. Commitment coverage compares Compute Savings Plans coverage with the steady baseline, and should be sized after rightsizing.
 
-AWS cost visibility uses Cost Explorer groupings when live billing access is available and uses internally consistent service, region, team, and environment totals in demo mode. Resource findings are estimates unless backed by authoritative billing or pricing data.
+**Kubernetes allocation (OpenCost style).** Each node's list price is split into a CPU pool and a memory pool by relative weight. Pods pay `max(request, usage)` of each resource at the node's unit price. What remains is idle capacity, owned by the platform team and never spread into team showback. CPU efficiency is `usage / request`, and recommended requests add the configured safety margin. Node consolidation runs a first-fit-decreasing check per node family with rightsized pods, DaemonSet overhead and headroom. It ignores affinity, topology spread and disruption budgets, so treat it as an estimate.
 
-Kubernetes allocation separates node cost into CPU and memory allocation, then aggregates to workloads and namespaces. Unallocated cluster cost remains visible and is not treated as savings. CPU efficiency is `actual CPU usage / CPU request`; memory efficiency is `actual memory usage / memory request`. Recommended requests include the configured safety margin and must be validated against sustained usage, SLOs, disruption budgets, and workload constraints.
+**AI unit economics.** `total_tokens = input + output`. `cost_per_1k_tokens = cost / total_tokens x 1,000`. Cached input tokens are billed at the cached rate. Routing compares the routable share of traffic on the premium model with the same tokens on its listed alternative. Caching compares input cost at the current and target hit rate. Context and output controls are scenarios (25% and 20%) with low confidence. All levers on one application share an overlap group, so their total can never exceed the application's spend.
 
-AI usage is normalized before analysis. Token totals equal input plus output tokens. Cost per 1K tokens equals `cost / total_tokens * 1,000`; cost per request equals `cost / request_count`. Model substitution, caching, prompt reduction, routing, batching, and output controls are evaluations with confidence and risk rather than guaranteed savings.
+**Forecast.** A constant monthly growth rate is fitted by least squares on log spend. The upper band widens the baseline by historical volatility (`1.28 x volatility x sqrt(month)`, about the 90th percentile). The optimized line ramps in identified cash savings at the configured adoption rate.
 
-Every finding uses the identity `platform + resource_id + category`. `dedupe_findings()` keeps one finding per identity, and `total_savings()` sums only the deduplicated collection. This is the critical control against savings double-counting.
+**Anomalies.** Spend change per application is split into request volume, tokens per request and cost per token, and the largest mover is named as the primary driver.
 
-## Security and permissions
+**FOCUS.** `/api/focus` returns one row per AWS invoice line plus one per AI usage record billed by another provider, using FOCUS 1.3 names: `ServiceProviderName`, `HostProviderName` and `InvoiceIssuerName` (the deprecated `ProviderName` and `PublisherName` are not emitted), `BilledCost`, `EffectiveCost`, `ServiceCategory`, `ChargeCategory`, `ConsumedQuantity` and more. It is a FOCUS-aligned view for reporting and learning, not a conformance claim. `EffectiveCost` equals `BilledCost` because commitment amortization is not modelled yet.
 
-Never commit AWS access keys, provider secrets, kubeconfigs, or telemetry containing sensitive payloads. Use environment variables, the AWS credential chain, IAM roles/profiles, standard Kubernetes service-account or kubeconfig mechanisms, and provider-specific secret stores. The analysis path is intended to be read-only.
+## Security
 
-For AWS live mode, grant only the read permissions required by the enabled collectors, such as `sts:GetCallerIdentity`, `ce:GetCostAndUsage`, `ec2:DescribeInstances`, `ec2:DescribeVolumes`, `ec2:DescribeSnapshots`, `ec2:DescribeAddresses`, `rds:DescribeDBInstances`, and `cloudwatch:GetMetricStatistics`. Cost Explorer is regionalized through `us-east-1` by AWS. Review and narrow permissions for the account and regions in which the collector runs.
+Never commit AWS keys, provider secrets, kubeconfigs or telemetry with sensitive payloads. Use environment variables, IAM roles, the AWS credential chain and provider secret stores. Every collector is read-only. The settings endpoint is the only write. It is allow-listed and validated, and off by default in live mode.
 
-For Kubernetes live mode, grant read access to nodes, namespaces, pods, deployments, stateful sets, and resource metadata. Prometheus and kube-state-metrics are needed for usage, request, limit, and replica telemetry. The current collector intentionally reports a partial-data warning when those sources are not available.
+## Testing
+
+```bash
+python3 -m pytest -q
+```
+
+The suite checks that spend slices add up to the AWS invoice plus direct AI invoices, that every AWS dimension view reconciles, that namespaces plus idle cost equal cluster cost, that AI cost matches token math, that stopped instances, public IPv4 and gp2 are priced correctly, that showback is never counted as cash, that overlapping AI levers combine, that Cost Explorer reads the last full month, that a partial live failure keeps live data and never shows demo data, that settings saves keep comments, that the FOCUS export reconciles, and that the CLI matches the engine. API contract tests run where FastAPI and httpx are installed. GitHub Actions runs everything on each pull request and fails if the static demo was not regenerated.
+
+After changing the engine or the frontend, regenerate the GitHub Pages copy:
+
+```bash
+python3 scripts/generate_static_demo.py
+```
+
+It writes fixtures to `frontend/demo-api/` and `docs/demo-api/` and copies the client into `docs/`. Fixtures are byte-for-byte reproducible.
+
+## Publishing the demo
+
+In GitHub, open **Settings → Pages**, choose **Deploy from a branch**, then select `main` and the `/docs` folder. The static site is read-only, so settings changes need the FastAPI backend.
+
+## Known limitations and roadmap
+
+Done in this version: list-price resource costing, Compute Savings Plans coverage, FOCUS 1.3 export, AI anomaly decomposition, business unit economics and live partial-data handling.
+
+Not implemented yet: commitment amortization in `EffectiveCost`, Compute Optimizer and Cost Optimization Hub integration, AWS Organizations multi-account collection, Prometheus and kube-state-metrics adapters for live pod allocation, multi-cluster support, direct OpenAI, Anthropic, Google and Bedrock usage adapters, OpenTelemetry GenAI telemetry, quality-aware routing, policy as code, carbon data and automated remediation. Model prices in `finops/ai/pricing.py` are illustrative public list prices, so edit them to match your contracts.
 
 ## Repository map
 
 ```text
 backend/
-  main.py                         FastAPI application and static frontend host
-  routes/                         Dashboard, AWS, Kubernetes, AI, and compatibility routes
-  services/                       Configuration and unified FinOps service
-  schemas/models.py               Typed request and response models
+  main.py                    FastAPI app and static frontend host
+  routes/                    Dashboard, AWS (incl. FOCUS), Kubernetes and AI routes
+  services/finops_service.py The engine: findings, allocation, forecast, governance, FOCUS
+  services/config_service.py config.yaml loading and comment-preserving saves
+  schemas/models.py          Typed request and response models
 finops/
-  demo_data.py                    Deterministic three-domain dataset
-  aws/collector.py                Read-only AWS collector
-  kubernetes/                     Collector and calculation modules
-  ai/usage.py                     Normalized AIUsage loader
-  models/findings.py              Finding identity and deduplication
-frontend/
-  index.html                      React shell
-  app.js                          API-backed dashboard client with static fallback
-  styles.css                      Light/dark design tokens and layout
-  demo-api/                       Generated read-only fixtures for GitHub Pages
-  vendor/                         Locally vendored React runtime
-scripts/
-  generate_static_demo.py         Refresh static fixtures from the FinOps service
-docs/
-  index.html                      Branch-based GitHub Pages artifact
-  app.js, styles.css              Static dashboard assets
-  demo-api/                       Generated read-only fixtures
-  vendor/                         Locally vendored React runtime
-finops.py                         Original CLI compatibility layer
-config.yaml                       Application configuration
- tests/                           Calculation and API-engine tests
+  demo_data.py               Deterministic, reconciling three-domain dataset
+  aws/collector.py           Read-only AWS collector (paginated, priced, partial-aware)
+  aws/pricing.py             AWS list-price estimates
+  kubernetes/                Discovery, OpenCost-style allocation, rightsizing and bin packing
+  ai/                        Usage normalization, model price catalog, anomaly decomposition
+  analyzers/forecast.py      Log-linear forecast with upper band and optimized scenario
+  models/findings.py         Finding identity, savings basis and overlap-aware totals
+frontend/                    React 18 client with no build step, plus generated fixtures
+docs/                        GitHub Pages copy of the client and fixtures
+scripts/generate_static_demo.py
+finops.py                    CLI on top of the same engine
+config.yaml                  Thresholds and assumptions
+tests/                       Engine, live-mode, CLI and API tests
 ```
 
-## Testing and validation
+## About
 
-```bash
-python3 -m compileall -q .
-python3 -m pytest -q
-python3 -m uvicorn backend.main:app
-```
-
-The test suite covers AWS thresholds, Kubernetes efficiency and safe requests, AI token/cost calculations, forecasting scenarios, governance gaps, and the duplicate-finding control. The validated demo path loads the dashboard, AWS, Kubernetes, AI, forecast, governance, and settings views through the API.
-
-## Known limitations
-
-Live AWS resource pricing is not inferred from hard-coded approximate values. Where Cost Explorer or pricing data is unavailable, the API surfaces a partial warning rather than presenting a false zero. Live Kubernetes discovery currently proves API connectivity but requires Prometheus and kube-state-metrics for usage-grade allocation. Live AI integrations are intentionally provider-neutral and currently use normalized JSON telemetry; direct OpenAI, Anthropic, Google, Azure OpenAI, and Bedrock adapters are extension points. No automatic remediation is implemented.
-
-## Roadmap
-
-The following items are explicitly **not implemented** in this version: AWS Pricing API enrichment, Compute Optimizer and Cost Optimization Hub integration, Savings Plans optimization, AWS Organizations multi-account support, production Prometheus and kube-state-metrics adapters, EKS-specific allocation, multi-cluster support, autoscaler optimization, OpenTelemetry LLM telemetry, more provider adapters, quality-aware routing, semantic caching, AI forecasting, an LLM-based FinOps analyst, FOCUS normalization, policy-as-code, automated remediation, and budget workflow integrations.
-
-## Legacy CLI
-
-The original CLI remains available:
-
-```bash
-python finops.py --demo
-python finops.py --analyze
-python finops.py --waste
-python finops.py --forecast 12
-python finops.py --analyze --format json --output data.json
-```
+Built by Ali Qureshi, FinOps Certified Practitioner and author of *Cloud Money: Real Time Cloud Financial Management for Business in the FinOps Era*. Feedback and issues are welcome.
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).

@@ -1,4 +1,4 @@
-/* FinOps AI Control Plane — React 18 client without a build step.
+/* FinOps AI Control Plane: a React 18 client without a build step.
  * Every figure on screen is read from the API (or the generated static fixtures on GitHub Pages).
  * Derived numbers (deltas, health score, budget status, forecast crossover) are computed here
  * from those responses and never typed in. */
@@ -18,13 +18,20 @@ function staticPath(path) {
 }
 
 let STATIC_MODE = false;
+let API_SEEN = false;
 async function fetchJSON(path, options) {
   let live = null;
   try { live = await fetch(path, options); } catch (e) { live = null; }
-  if (live && live.ok) {
-    const type = live.headers.get('content-type') || '';
-    if (type.includes('application/json')) return live.json();
+  const type = (live && live.headers.get('content-type')) || '';
+  if (live && live.ok && type.includes('application/json')) { API_SEEN = true; return live.json(); }
+  // A running API that answers with an error must show that error. Falling back to demo
+  // fixtures there would put demo numbers on a live deployment.
+  if (live && type.includes('application/json')) {
+    let detail = 'Request failed with status ' + live.status + '.';
+    try { const body = await live.json(); if (body && body.detail) detail = typeof body.detail === 'string' ? body.detail : JSON.stringify(body.detail); } catch (e) { /* keep the generic message */ }
+    throw new Error(detail);
   }
+  if (API_SEEN && live && live.status !== 404) throw new Error('The API returned status ' + live.status + ' for ' + path + '.');
   if (options && options.method && options.method !== 'GET') throw new Error('Saving needs the FastAPI backend. This static site is a read-only demo.');
   const fallback = await fetch(staticPath(path));
   if (!fallback.ok) throw new Error('The API is unavailable and no static demo fixture exists for ' + path + '.');
@@ -101,14 +108,19 @@ const CATEGORY = {
   'old-snapshot': { label: 'Aged EBS snapshots', icon: 'camera' },
   'unused-eip': { label: 'Unassociated Elastic IPs', icon: 'globe' },
   'idle-rds': { label: 'Underused RDS instances', icon: 'database' },
+  'gp3-migration': { label: 'Move gp2 volumes to gp3', icon: 'disk' },
+  'commitment-coverage': { label: 'Raise Savings Plans coverage', icon: 'wallet' },
   'workload-rightsizing': { label: 'Rightsize Kubernetes workloads', icon: 'cube' },
   'node-consolidation': { label: 'Consolidate Kubernetes nodes', icon: 'layers' },
+  'underutilized-node': { label: 'Underutilized Kubernetes nodes', icon: 'layers' },
   'replica-efficiency': { label: 'Review replica floors', icon: 'layers' },
-  'model-overprovisioning': { label: 'Route simple tasks to lower-cost models', icon: 'sparkles' },
-  'cache-opportunity': { label: 'Cache repeat AI requests', icon: 'sparkles' },
+  'model-routing': { label: 'Route simple requests to cheaper models', icon: 'sparkles' },
+  'prompt-caching': { label: 'Raise prompt cache hit rate', icon: 'sparkles' },
   'excessive-input': { label: 'Trim AI input context', icon: 'sparkles' },
-  'output-variance': { label: 'Constrain AI output length', icon: 'sparkles' },
+  'output-length': { label: 'Constrain AI output length', icon: 'sparkles' },
+  'high-cost-request': { label: 'High cost per AI request', icon: 'sparkles' },
 };
+const isShowback = (f) => f.savings_basis === 'allocation';
 const catLabel = (c) => (CATEGORY[c] && CATEGORY[c].label) || c.replace(/-/g, ' ');
 const catIcon = (c) => (CATEGORY[c] && CATEGORY[c].icon) || 'zap';
 const effortOf = (risk) => ({ Low: 'low', Medium: 'medium', High: 'high' }[risk] || 'medium');
@@ -116,7 +128,7 @@ const PLATFORM_COLORS = { AWS: '#f2711c', Kubernetes: '#1f7a4d', AI: '#7c5cd6' }
 
 function groupByCategory(findings) {
   const map = new Map();
-  findings.filter((f) => f.estimated_monthly_savings > 0).forEach((f) => {
+  findings.filter((f) => f.estimated_monthly_savings > 0 && !isShowback(f)).forEach((f) => {
     const g = map.get(f.category) || { category: f.category, platform: f.platform, count: 0, savings: 0, risks: [] };
     g.count += 1; g.savings += f.estimated_monthly_savings; g.risks.push(f.risk); map.set(f.category, g);
   });
@@ -414,7 +426,7 @@ function Overview({ data, go, onExplain }) {
       h('div', { className: 'card kpi' }, h('div', { className: 'kpi-icon' }, h(Icon, { name: 'wallet' })), h('div', { className: 'kpi-body' }, h('div', { className: 'kpi-label' }, 'Total Cloud + AI Spend'), h('div', { className: 'kpi-value num' }, money(s.total_monthly_spend)), h('div', { className: 'kpi-foot' }, h(Delta, { value: change(totals) }))), h(Sparkline, { values: totals.slice(-8) })),
       h('div', { className: 'card kpi' }, h('div', { className: 'kpi-icon orange' }, h(Icon, { name: 'zap' })), h('div', { className: 'kpi-body' }, h('div', { className: 'kpi-label' }, 'Optimization Opportunity'), h('div', { className: 'kpi-value num' }, money(s.potential_monthly_savings)), h('div', { className: 'kpi-foot' }, h('span', { className: 'delta bad' }, pct(s.waste_pct)), ' of spend · ', number(s.finding_count), ' findings'))),
       h('div', { className: 'card kpi' }, h('div', { className: 'kpi-icon purple' }, h(Icon, { name: 'sparkles' })), h('div', { className: 'kpi-body' }, h('div', { className: 'kpi-label' }, 'AI Inference Spend'), h('div', { className: 'kpi-value num' }, money(s.ai_spend)), h('div', { className: 'kpi-foot' }, h(Delta, { value: change(aiHist) }))), h(Sparkline, { values: aiHist.slice(-8), color: 'var(--purple)' })),
-      h('div', { className: 'card budget-kpi' }, h(Ring, { value: s.budget_utilization, size: 92, color: status.tone === 'bad' ? 'var(--red)' : status.tone === 'warn' ? 'var(--amber)' : 'var(--green)', label: s.budget_utilization == null ? '—' : Math.round(s.budget_utilization) + '%' }), h('div', null, h('div', { className: 'label' }, 'Budget Utilization'), h('div', { className: 'status ' + status.tone }, status.label), h('div', { className: 'note', style: { marginTop: 8 } }, `${compact(s.total_monthly_spend)} / ${compact(s.monthly_budget)}`)))),
+      h('div', { className: 'card budget-kpi' }, h(Ring, { value: s.budget_utilization, size: 92, color: status.tone === 'bad' ? 'var(--red)' : status.tone === 'warn' ? 'var(--amber)' : 'var(--green)', label: s.budget_utilization == null ? 'n/a' : Math.round(s.budget_utilization) + '%' }), h('div', null, h('div', { className: 'label' }, 'Budget Utilization'), h('div', { className: 'status ' + status.tone }, status.label), h('div', { className: 'note', style: { marginTop: 8 } }, `${compact(s.total_monthly_spend)} / ${compact(s.monthly_budget)}`)))),
 
     h('div', { className: 'grid row-trend gap-top' },
       h(Card, { title: 'Spending Trend', icon: 'chart', action: h('div', { style: { marginLeft: 'auto' } }, h(Tabs, { tabs: [['history', '12 months'], ['forecast', '+ Forecast'], ['stacked', 'By platform']], active: range, onChange: setRange })) },
@@ -423,7 +435,8 @@ function Overview({ data, go, onExplain }) {
           : h(LineChart, { labels, series: trendSeries.map((x) => ({ ...x, smooth: true })), highlight: totals.length ? { index: totals.length - 1, value: totals[totals.length - 1], color: 'var(--green)' } : null })),
       h(Card, { title: 'Spend by Platform', icon: 'cloud', action: h('button', { className: 'link', onClick: () => go('costs', 'aws') }, 'View details', h(Icon, { name: 'arrowRight', size: 15 })) },
         h('div', { className: 'donut-wrap' }, h(Donut, { items: platforms, size: 138, stroke: 24, centerLabel: compact(platformTotal), centerSub: 'Total spend' }),
-          h('div', { className: 'legend-list' }, platforms.map((p) => h('div', { className: 'legend-row', key: p.name }, h('span', { className: 'name' }, h('i', { className: 'legend-dot', style: { background: p.color } }), p.name), h('span', { className: 'muted num' }, pct(p.value / (platformTotal || 1) * 100)), h('span', { className: 'num' }, money(p.value)))))))),
+          h('div', { className: 'legend-list' }, platforms.map((p) => h('div', { className: 'legend-row', key: p.name }, h('span', { className: 'name' }, h('i', { className: 'legend-dot', style: { background: p.color } }), p.name), h('span', { className: 'muted num' }, pct(p.value / (platformTotal || 1) * 100)), h('span', { className: 'num' }, money(p.value)))))),
+        dashboard.spend_basis && h('div', { className: 'note', style: { marginTop: 12 } }, dashboard.spend_basis))),
 
     h('div', { className: 'grid row-three gap-top' },
       h(Card, { title: 'Top Optimization Opportunities', icon: 'zap', iconTone: 'orange', action: h('button', { className: 'link', onClick: () => go('optimization', 'all') }, 'View all', h(Icon, { name: 'arrowRight', size: 15 })) },
@@ -443,7 +456,7 @@ function Overview({ data, go, onExplain }) {
         h('div', { className: 'big-value num' }, compact(ai.monthly_spend), h('small', null, ' / month')),
         h('div', { className: 'kpi-foot', style: { marginTop: 4 } }, 'AI token costs · ', h(Delta, { value: change(aiHist), suffix: 'MoM' })),
         h(AreaSpark, { values: aiHist }),
-        h('div', { className: 'econ-foot' }, 'Top model', h('strong', null, topModel ? topModel.model : '—'), h('span', { className: 'right num' }, topModel ? `${compact(topModel.cost)} (${pct(topModel.cost / (ai.monthly_spend || 1) * 100, 0)})` : '')),
+        h('div', { className: 'econ-foot' }, 'Top model', h('strong', null, topModel ? topModel.model : 'n/a'), h('span', { className: 'right num' }, topModel ? `${compact(topModel.cost)} (${pct(topModel.cost / (ai.monthly_spend || 1) * 100, 0)})` : '')),
         h('div', { className: 'econ-foot' }, 'Blended cost / 1K tokens', h('span', { className: 'right num' }, '$' + Number(ai.cost_per_1k_tokens || 0).toFixed(4))))),
 
     h('div', { className: 'grid row-bottom gap-top' },
@@ -522,7 +535,7 @@ function RecommendationTable({ items, onExplain }) {
   return h(Table, { empty: 'No findings match the current filters and thresholds.', headers: [
     { label: 'Finding', render: (f) => h('div', { className: 'opp-name' }, h('span', { className: 'opp-icon' }, h(Icon, { name: catIcon(f.category), size: 16 })), h('div', null, h('div', { className: 'cell-title' }, f.issue), h('div', { className: 'cell-sub' }, f.recommendation))) },
     { label: 'Platform', render: (f) => h('span', { className: 'platform-badge ' + ({ AWS: 'aws', Kubernetes: 'k8s', AI: 'ai' }[f.platform] || '') }, f.platform) },
-    { label: 'Savings / mo', right: true, render: (f) => money2(f.estimated_monthly_savings) },
+    { label: 'Savings / mo', right: true, render: (f) => isShowback(f) ? h('div', null, money2(f.estimated_monthly_savings), h('div', { className: 'cell-sub', title: 'Moves cost between owners. Becomes cash only when nodes are removed.' }, 'showback')) : money2(f.estimated_monthly_savings) },
     { label: 'Confidence', render: (f) => h(Pill, { tone: { High: 'low', Medium: 'medium', Low: 'high' }[f.confidence] || 'neutral' }, f.confidence) },
     { label: 'Risk', render: (f) => h(Pill, { tone: effortOf(f.risk) }, f.risk) },
     { label: '', render: (f) => h('button', { className: 'btn ghost', onClick: () => onExplain(f) }, 'Explain') },
@@ -548,20 +561,44 @@ function CostsPage({ tab, data, onExplain }) {
     const cats = Object.entries(d.by_category || {}).map(([k, v]) => ({ key: k, name: k, value: v }));
     const max = Math.max(...cats.map((c) => c.value), 1);
     return h(Fragment, null,
-      h('div', { className: 'metric-strip' }, h(Stat, { label: 'Identified waste', value: money(d.total_waste), note: 'Monthly, unique findings' }), h(Stat, { label: 'Findings', value: number((d.findings || []).length) }), h(Stat, { label: 'High priority', value: number((d.findings || []).filter((f) => f.priority === 'HIGH').length) }), h(Stat, { label: 'Remediation', value: 'Manual', note: 'Nothing is auto-applied' })),
+      h('div', { className: 'metric-strip' }, h(Stat, { label: 'Identified savings', value: money(d.total_waste), note: d.showback_savings ? `Cash, overlap aware. Plus ${money(d.showback_savings)} showback` : 'Cash, overlap aware' }), h(Stat, { label: 'Findings', value: number((d.findings || []).length) }), h(Stat, { label: 'High priority', value: number((d.findings || []).filter((f) => f.priority === 'HIGH').length) }), h(Stat, { label: 'Remediation', value: 'Manual', note: 'Nothing is auto-applied' })),
       h('div', { className: 'grid two' }, h(Card, { title: 'Waste by category', icon: 'chart' }, h(HBarChart, { items: cats.map((c) => { const [platform, cat] = c.name.split(' · '); return { label: catLabel(cat || c.name), value: c.value, color: PLATFORM_COLORS[platform] }; }) })),
-        h(Card, { title: 'How savings are counted', icon: 'shield' }, h('div', { className: 'callout' }, h('strong', null, 'One identity per opportunity. '), 'Each finding is keyed by platform + resource + category, so the same dollars cannot be counted twice across the waste, optimization, and platform views. Every number is an estimate with a confidence and risk rating, and should be validated before action.'))),
+        h(Card, { title: 'How savings are counted', icon: 'shield' }, h('div', { className: 'callout' }, h('strong', null, 'One identity per opportunity. '), 'Each finding is keyed by platform + resource + category, so the same dollars cannot be counted twice. ', h('strong', null, 'Overlap aware. '), 'Levers on the same AI application combine multiplicatively, so two 50% cuts on $100 count as $75. ', h('strong', null, 'Cash versus showback. '), 'Lower Kubernetes requests move cost between owners; only removed nodes count as cash. Every number is an estimate with a confidence and risk rating, so validate before acting.'))),
       h(Card, { title: 'Waste findings', icon: 'zap', iconTone: 'orange', className: 'gap-top' }, h(RecommendationTable, { items: d.findings || [], onExplain })));
   }
-  const history = d.historical || [], proj = d.projections || [], last = history.length ? history[history.length - 1].period : null;
+  if (tab === 'focus') return h(FocusExport, { data: d });
+  const history = d.historical || [], proj = d.projections || [], last = history.length ? history[history.length - 1].period : null, a = d.assumptions;
   const labels = history.map((p) => periodLabel(p.period)).concat(proj.map((p) => periodLabel(addMonths(last, p.month))));
   const actual = history.map((p) => p.total).concat(Array(proj.length).fill(null));
   const join = Array(Math.max(0, history.length - 1)).fill(null).concat(history.length ? [history[history.length - 1].total] : []);
   return h(Fragment, null,
-    h('div', { className: 'metric-strip' }, h(Stat, { label: 'Method', value: d.method || '—', note: 'Explicit, explainable assumptions' }), h(Stat, { label: 'Growth assumption', value: pct((d.growth_rate || 0) * 100), note: 'Monthly, set in Settings' }), h(Stat, { label: 'Horizon', value: number(d.horizon_months) + ' months' }), h(Stat, { label: 'Next month (baseline)', value: money(proj[0] && proj[0].baseline) })),
-    h(Card, { title: 'Spend history and scenarios', icon: 'trend' }, h('div', { className: 'chart-legend' }, h('span', null, h('i', { className: 'legend-dot', style: { background: 'var(--green)' } }), 'Actual'), h('span', null, h('i', { className: 'legend-dot', style: { background: 'var(--orange)' } }), 'Baseline'), h('span', null, h('i', { className: 'legend-dot', style: { background: 'var(--teal)' } }), 'Optimized scenarios')),
-      h(LineChart, { labels, height: 260, series: [{ name: 'Actual', values: actual, color: 'var(--green)', fill: true }, { name: 'Baseline', values: join.concat(proj.map((p) => p.baseline)), color: 'var(--orange)', dashed: true }, { name: 'Conservative optimization', values: join.concat(proj.map((p) => p.conservative)), color: 'var(--teal)', dashed: true, width: 1.8 }, { name: 'Aggressive optimization', values: join.concat(proj.map((p) => p.aggressive)), color: 'var(--green-mid)', dashed: true, width: 1.6 }] })),
-    h(Card, { title: 'Scenario table', icon: 'calendar', className: 'gap-top' }, h(Table, { headers: [{ label: 'Month', render: (r) => periodLabel(addMonths(last, r.month), true) }, { label: 'Baseline', right: true, render: (r) => money(r.baseline) }, { label: 'Conservative optimization', right: true, render: (r) => money(r.conservative) }, { label: 'Aggressive optimization', right: true, render: (r) => money(r.aggressive) }], rows: proj.map((p) => ({ ...p, key: p.month })) })));
+    h('div', { className: 'metric-strip' }, h(Stat, { label: 'Method', value: d.method || 'n/a', note: `${number(d.history_points)} months of history` }), h(Stat, { label: 'Fitted growth', value: pct((d.growth_rate || 0) * 100, 2), note: 'Per month, from the trend' }), h(Stat, { label: 'Horizon', value: number(d.horizon_months) + ' months', note: 'Set in Settings' }), h(Stat, { label: 'Next month (baseline)', value: money(proj[0] && proj[0].baseline), note: proj[0] ? `Plan for up to ${money(proj[0].upper)}` : '' })),
+    h(Card, { title: 'Spend history and scenarios', icon: 'trend' }, h('div', { className: 'chart-legend' }, h('span', null, h('i', { className: 'legend-dot', style: { background: 'var(--green)' } }), 'Actual'), h('span', null, h('i', { className: 'legend-dot', style: { background: 'var(--orange)' } }), 'Baseline trend'), h('span', null, h('i', { className: 'legend-dot', style: { background: 'var(--red)' } }), 'Upper band (p90)'), h('span', null, h('i', { className: 'legend-dot', style: { background: 'var(--teal)' } }), 'With savings realized')),
+      h(LineChart, { labels, height: 260, series: [{ name: 'Actual', values: actual, color: 'var(--green)', fill: true }, { name: 'Baseline', values: join.concat(proj.map((p) => p.baseline)), color: 'var(--orange)', dashed: true }, { name: 'Upper band', values: join.concat(proj.map((p) => p.upper)), color: 'var(--red)', dashed: true, width: 1.6 }, { name: 'Optimized', values: join.concat(proj.map((p) => p.optimized)), color: 'var(--teal)', dashed: true, width: 1.8 }] }),
+      a && h('div', { className: 'note', style: { marginTop: 10 } }, `Optimized assumes ${pct((a.adoption || 0) * 100, 0)} of the ${money(a.identified_savings)} identified monthly savings is realized, ramping in over ${a.ramp_months} months. The upper band is ${a.upper_band}.`)),
+    h(Card, { title: 'Scenario table', icon: 'calendar', className: 'gap-top' }, h(Table, { headers: [{ label: 'Month', render: (r) => periodLabel(addMonths(last, r.month), true) }, { label: 'Baseline', right: true, render: (r) => money(r.baseline) }, { label: 'Upper band', right: true, render: (r) => money(r.upper) }, { label: 'Optimized', right: true, render: (r) => money(r.optimized) }, { label: 'Savings realized', right: true, render: (r) => money(r.realized_savings) }], rows: proj.map((p) => ({ ...p, key: p.month })) })));
+}
+
+function focusCsv(d) {
+  const cols = d.columns || [];
+  const cell = (v) => { if (v == null) return ''; const t = typeof v === 'object' ? JSON.stringify(v) : String(v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+  return [cols.join(',')].concat((d.rows || []).map((r) => cols.map((c) => cell(r[c])).join(','))).join('\n') + '\n';
+}
+function FocusExport({ data: d }) {
+  const download = () => {
+    const blob = new Blob([focusCsv(d)], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a'); link.href = url; link.download = `focus-${d.billing_period || 'latest'}.csv`; document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  const rows = d.rows || [];
+  const byCategory = {}; rows.forEach((r) => { byCategory[r.ServiceCategory] = (byCategory[r.ServiceCategory] || 0) + r.BilledCost; });
+  return h(Fragment, null,
+    h('div', { className: 'metric-strip' }, h(Stat, { label: 'Spec', value: 'FOCUS ' + (d.focus_version || ''), note: 'Column names from the FinOps Foundation spec' }), h(Stat, { label: 'Rows', value: number(rows.length) }), h(Stat, { label: 'Billed cost', value: money(d.total_billed_cost), note: 'Matches total cloud + AI spend' }), h(Stat, { label: 'Providers', value: number(new Set(rows.map((r) => r.ServiceProviderName)).size) })),
+    h('div', { className: 'grid two' },
+      h(Card, { title: 'Billed cost by ServiceCategory', icon: 'layers' }, h(HBarChart, { items: Object.entries(byCategory).sort((a, b) => b[1] - a[1]).map(([k, v], i) => ({ label: k, value: v, color: SERIES_COLORS[i % SERIES_COLORS.length] })) })),
+      h(Card, { title: 'About this export', icon: 'book', action: h('button', { className: 'btn', style: { marginLeft: 'auto' }, onClick: download }, 'Download CSV') }, h('p', { className: 'note' }, d.notes), h('div', { className: 'tag-row', style: { marginTop: 12 } }, (d.columns || []).map((c) => h('span', { className: 'tag', key: c }, c))))),
+    h(Card, { title: 'FOCUS rows', icon: 'chart', className: 'gap-top' }, h(Table, { headers: [{ label: 'ServiceProviderName', key: 'ServiceProviderName' }, { label: 'ServiceName', key: 'ServiceName' }, { label: 'ServiceCategory', key: 'ServiceCategory' }, { label: 'ChargeDescription', key: 'ChargeDescription' }, { label: 'BilledCost', right: true, render: (r) => money2(r.BilledCost) }], rows: rows.map((r, i) => ({ ...r, key: i })) })));
 }
 
 function OptimizationPage({ tab, data, filter, query, onExplain, go }) {
@@ -570,9 +607,9 @@ function OptimizationPage({ tab, data, filter, query, onExplain, go }) {
   if (tab !== 'all') items = items.filter((f) => f.platform.toLowerCase() === tab);
   if (filter) items = items.filter((f) => f.category === filter);
   if (query) { const q = query.toLowerCase(); items = items.filter((f) => [f.issue, f.recommendation, f.resource_id, f.category, f.platform, f.service].join(' ').toLowerCase().includes(q)); }
-  const savings = sum(items.map((f) => f.estimated_monthly_savings));
+  const savings = sum(items.filter((f) => !isShowback(f)).map((f) => f.estimated_monthly_savings));
   return h(Fragment, null,
-    h('div', { className: 'metric-strip' }, h(Stat, { label: 'Savings in view', value: money(savings), note: 'Monthly estimate' }), h(Stat, { label: 'Findings', value: number(items.length) }), h(Stat, { label: 'High priority', value: number(items.filter((f) => f.priority === 'HIGH').length) }), h(Stat, { label: 'Queue total', value: money(d.total_potential_savings), note: 'All platforms, deduplicated' })),
+    h('div', { className: 'metric-strip' }, h(Stat, { label: 'Sum in view', value: money(savings), note: 'Before overlap, cash only' }), h(Stat, { label: 'Findings', value: number(items.length) }), h(Stat, { label: 'High priority', value: number(items.filter((f) => f.priority === 'HIGH').length) }), h(Stat, { label: 'Queue total', value: money(d.total_potential_savings), note: 'All platforms, deduplicated and overlap aware' })),
     (filter || query) && h('div', { className: 'banner', style: { background: 'var(--green-soft)', borderColor: 'transparent' } }, h(Icon, { name: 'search', size: 16 }), h('div', null, 'Filtered by ', filter && h('strong', null, catLabel(filter) + ' '), query && h('strong', null, `"${query}" `), h('button', { className: 'link', style: { marginLeft: 8, display: 'inline' }, onClick: () => go('optimization', tab) }, 'Clear'))),
     h(Card, { title: 'Optimization queue', icon: 'zap', iconTone: 'orange', meta: 'Sorted by estimated savings' }, h(RecommendationTable, { items, onExplain })));
 }
@@ -582,13 +619,13 @@ function KubernetesPage({ tab, data, onExplain }) {
   if (tab === 'overview') {
     const c = d.cluster || {};
     return h(Fragment, null,
-      h('div', { className: 'metric-strip' }, h(Stat, { label: 'Cluster cost', value: money(c.monthly_cost), note: c.name }), h(Stat, { label: 'Allocated', value: money(c.allocated_cost), note: 'To namespaces and workloads' }), h(Stat, { label: 'Unallocated', value: money(c.unallocated_cost), note: 'Visible, not counted as savings' }), h(Stat, { label: 'Allocation efficiency', value: pct(c.efficiency) })),
+      h('div', { className: 'metric-strip' }, h(Stat, { label: 'Cluster cost', value: money(c.monthly_cost), note: c.name }), h(Stat, { label: 'Allocated', value: money(c.allocated_cost), note: 'To namespaces and workloads' }), h(Stat, { label: 'Unallocated', value: money(c.unallocated_cost), note: `Idle ${money(c.idle_cost)} + control plane ${money(c.control_plane_cost)}` }), h(Stat, { label: 'Allocation efficiency', value: pct(c.efficiency) })),
       h('div', { className: 'grid two' },
         h(Card, { title: 'Node utilization', icon: 'server', meta: 'CPU · memory' }, h(BarGauge, { items: (d.nodes || []).flatMap((n) => [{ key: n.node_id + 'c', label: n.name + ' · CPU', sub: n.instance_type + ' · ' + money(n.monthly_cost), value: n.cpu_utilization * 100 }, { key: n.node_id + 'm', label: n.name + ' · Mem', value: n.memory_utilization * 100 }]), max: 100, thresholds: UTIL_BAND, cells: 24 })),
         h(Card, { title: 'Namespace allocation', icon: 'layers' }, h(Table, { headers: [{ label: 'Namespace', key: 'namespace' }, { label: 'Cost', right: true, render: (r) => money(r.monthly_cost) }, { label: 'Share', right: true, render: (r) => pct(r.cluster_cost_pct) }], rows: (d.namespaces || []).map((n) => ({ ...n, key: n.namespace })) }))),
       h(Card, { title: 'Top Kubernetes opportunities', icon: 'zap', iconTone: 'orange', className: 'gap-top' }, h(RecommendationTable, { items: (d.recommendations || []).filter((f) => f.estimated_monthly_savings > 0).slice(0, 6), onExplain })));
   }
-  if (tab === 'workloads') return h(Fragment, null, h('div', { className: 'gf-grid', style: { marginBottom: 18 } }, h(Panel, { span: 6, title: 'CPU efficiency', info: 'Usage / request per workload' }, h(BarGauge, { mode: 'gradient', items: (d.workloads || []).map((w) => ({ label: w.name, sub: w.namespace, value: w.cpu_efficiency * 100 })), max: 100, thresholds: T.higherIsBetter(40, 60) })), h(Panel, { span: 6, title: 'Memory efficiency', info: 'Usage / request per workload' }, h(BarGauge, { mode: 'gradient', items: (d.workloads || []).map((w) => ({ label: w.name, sub: w.namespace, value: w.memory_efficiency * 100 })), max: 100, thresholds: T.higherIsBetter(50, 70) }))), h(Card, { title: 'Requests vs actual usage', icon: 'cube', meta: 'CPU cores / memory GiB' }, h(Table, { headers: [{ label: 'Workload', render: (r) => h('div', null, h('div', { className: 'cell-title' }, r.name), h('div', { className: 'cell-sub' }, `${r.namespace} · ${r.type} · ${r.replicas} replicas`)) }, { label: 'CPU req / used', right: true, render: (r) => `${r.cpu_request} / ${r.cpu_usage}` }, { label: 'Memory req / used', right: true, render: (r) => `${r.memory_request} / ${r.memory_usage}` }, { label: 'Efficiency', render: (r) => h('div', { style: { minWidth: 100 } }, h(Progress, { value: r.efficiency * 100, color: r.efficiency < .4 ? 'var(--orange)' : 'var(--green)' })) }, { label: 'Suggested CPU / mem', right: true, render: (r) => `${r.recommended_cpu_request} / ${r.recommended_memory_request}` }, { label: 'Savings', right: true, render: (r) => money(r.estimated_savings) }], rows: (d.workloads || []).map((w) => ({ ...w, key: w.workload_id })) })));
+  if (tab === 'workloads') return h(Fragment, null, h('div', { className: 'gf-grid', style: { marginBottom: 18 } }, h(Panel, { span: 6, title: 'CPU efficiency', info: 'Usage / request per workload' }, h(BarGauge, { mode: 'gradient', items: (d.workloads || []).map((w) => ({ label: w.name, sub: w.namespace, value: w.cpu_efficiency * 100 })), max: 100, thresholds: T.higherIsBetter(40, 60) })), h(Panel, { span: 6, title: 'Memory efficiency', info: 'Usage / request per workload' }, h(BarGauge, { mode: 'gradient', items: (d.workloads || []).map((w) => ({ label: w.name, sub: w.namespace, value: w.memory_efficiency * 100 })), max: 100, thresholds: T.higherIsBetter(50, 70) }))), h(Card, { title: 'Requests vs actual usage', icon: 'cube', meta: 'CPU cores / memory GiB' }, h(Table, { headers: [{ label: 'Workload', render: (r) => h('div', null, h('div', { className: 'cell-title' }, r.name), h('div', { className: 'cell-sub' }, `${r.namespace} · ${r.type} · ${r.replicas} replicas`)) }, { label: 'CPU req / used', right: true, render: (r) => `${r.cpu_request} / ${r.cpu_usage}` }, { label: 'Memory req / used', right: true, render: (r) => `${r.memory_request} / ${r.memory_usage}` }, { label: 'Efficiency', render: (r) => h('div', { style: { minWidth: 100 } }, h(Progress, { value: r.efficiency * 100, color: r.efficiency < .4 ? 'var(--orange)' : 'var(--green)' })) }, { label: 'Suggested per replica', right: true, render: (r) => `${r.recommended_cpu_request} / ${r.recommended_memory_request}` }, { label: 'Showback cut', right: true, render: (r) => money(r.estimated_savings) }], rows: (d.workloads || []).map((w) => ({ ...w, key: w.workload_id })) })));
   if (tab === 'namespaces') return h(Card, { title: 'Namespace showback', icon: 'layers' }, h(Table, { headers: [{ label: 'Namespace', key: 'namespace' }, { label: 'Workloads', right: true, key: 'workload_count' }, { label: 'Pods', right: true, key: 'pod_count' }, { label: 'CPU cost', right: true, render: (r) => money(r.cpu_cost) }, { label: 'Memory cost', right: true, render: (r) => money(r.memory_cost) }, { label: 'Total', right: true, render: (r) => money(r.monthly_cost) }, { label: 'Share', right: true, render: (r) => pct(r.cluster_cost_pct) }], rows: (d.namespaces || []).map((n) => ({ ...n, key: n.namespace })) }));
   const u = clusterUtil(d.nodes || []);
   return h(Fragment, null, h('div', { className: 'gf-grid', style: { marginBottom: 18 } },
@@ -668,23 +705,27 @@ function ExplainModal({ item, onClose }) {
     h('div', { className: 'tag-row' }, h('span', { className: 'platform-badge ' + ({ AWS: 'aws', Kubernetes: 'k8s', AI: 'ai' }[item.platform] || '') }, item.platform), h(Pill, { tone: 'neutral' }, item.resource_id), h(Pill, { tone: 'neutral' }, item.confidence + ' confidence'), h(Pill, { tone: effortOf(item.risk) }, item.risk + ' risk')),
     h('p', null, h('strong', null, item.issue)), h('p', null, item.explanation),
     item.calculation && h('p', { className: 'note' }, h('strong', null, 'Calculation: '), item.calculation),
-    h('div', { className: 'callout' }, h('strong', null, 'Estimated savings: ' + money2(item.estimated_monthly_savings) + ' / month. '), item.recommendation),
+    h('div', { className: 'callout' }, h('strong', null, (isShowback(item) ? 'Showback reduction: ' : 'Estimated savings: ') + money2(item.estimated_monthly_savings) + ' / month. '), item.recommendation),
+    isShowback(item) && h('p', { className: 'note' }, 'This lowers the cost charged to the owning team. The cloud bill only drops when the freed capacity lets nodes be removed, which is a separate finding.'),
     h('p', { className: 'note' }, 'Source: ' + item.source + ' · Finding ID ' + item.id)));
 }
 function MethodModal({ onClose }) {
   return h('div', { className: 'overlay', onClick: onClose }, h('div', { className: 'card modal', onClick: (e) => e.stopPropagation() },
     h('div', { className: 'card-head' }, h(Icon, { name: 'book', className: 'head-icon' }), h('h2', null, 'Methodology'), h('button', { className: 'close', onClick: onClose, 'aria-label': 'Close' }, h(Icon, { name: 'x', size: 16 }))),
     h('p', null, h('strong', null, 'Measurement before remediation. '), 'Every finding carries an estimated monthly saving, a confidence level, a risk rating, its data source and a plain-language explanation. Nothing is applied automatically.'),
-    h('p', null, h('strong', null, 'No double counting. '), 'Findings are keyed by platform + resource + category, and totals are summed over unique identities only.'),
-    h('p', null, h('strong', null, 'Kubernetes allocation. '), 'Node cost is split into CPU and memory, charged to workloads by requests, and rolled up to namespaces. Unallocated cost stays visible and is never treated as savings.'),
-    h('p', null, h('strong', null, 'AI unit economics. '), 'Usage is normalised across providers. Cost per 1K tokens = cost ÷ total tokens × 1,000. Model routing, caching and context reduction are evaluations that must be validated for quality.')));
+    h('p', null, h('strong', null, 'No double counting of spend. '), 'An EKS cluster and Amazon Bedrock are billed on the AWS invoice, so the AWS slice excludes them and they appear once in their own slice. Total = AWS invoice + AI invoices from other providers.'),
+    h('p', null, h('strong', null, 'No double counting of savings. '), 'Findings are keyed by platform + resource + category. Overlapping levers on one AI application combine multiplicatively. Kubernetes request cuts are showback; only removed nodes are cash.'),
+    h('p', null, h('strong', null, 'Kubernetes allocation. '), 'Each node\u2019s list price is split into CPU and memory pools. Pods pay max(request, usage) of each. What is left is idle capacity: visible, owned by the platform team, never spread into team showback.'),
+    h('p', null, h('strong', null, 'AI unit economics. '), 'Cost is computed from input, cached input and output tokens at each model\u2019s list price. Cost per 1K tokens = cost / total tokens x 1,000. Cost per ticket or document uses business outcomes, not just requests.'),
+    h('p', null, h('strong', null, 'Forecast. '), 'A log-linear trend fitted to 12 months of history, an upper band from historical volatility, and an optimized line that ramps in identified savings at a stated adoption rate.'),
+    h('p', null, h('strong', null, 'FOCUS export. '), 'Cost Analytics can export the month as rows with FOCUS 1.3 column names (ServiceProviderName, HostProviderName, BilledCost, EffectiveCost, ServiceCategory).')));
 }
 
 /* ---------------------------------------------------------------- app shell */
 const PAGES = {
   overview: { label: 'Overview', icon: 'home', tabs: null, load: () => loadAll(['/api/dashboard', '/api/forecast', '/api/governance', '/api/ai/overview', '/api/settings', '/api/recommendations']) },
   metrics: { label: 'Metrics', icon: 'gauge', title: 'Metrics', sub: 'Grafana-style panels: time series, bar charts, gauges and bar gauges over the same engine data.', tabs: [['3', 'Last 3 months'], ['6', 'Last 6 months'], ['12', 'Last 12 months']], load: () => loadAll(['/api/dashboard', '/api/kubernetes/overview', '/api/ai/overview', '/api/governance', '/api/settings', '/api/waste']) },
-  costs: { label: 'Cost Analytics', icon: 'chart', title: 'Cost analytics', sub: 'Where the money goes, what is wasted, and where spend is heading.', tabs: [['aws', 'AWS costs'], ['waste', 'Waste'], ['forecast', 'Forecast']], load: (t) => t === 'aws' ? loadAll(['/api/costs', '/api/cost-history']) : loadAll([{ waste: '/api/waste', forecast: '/api/forecast' }[t]]) },
+  costs: { label: 'Cost Analytics', icon: 'chart', title: 'Cost analytics', sub: 'Where the money goes, what is wasted, and where spend is heading.', tabs: [['aws', 'AWS costs'], ['waste', 'Waste'], ['forecast', 'Forecast'], ['focus', 'FOCUS export']], load: (t) => t === 'aws' ? loadAll(['/api/costs', '/api/cost-history']) : loadAll([{ waste: '/api/waste', forecast: '/api/forecast', focus: '/api/focus' }[t]]) },
   optimization: { label: 'Optimization', icon: 'zap', title: 'Optimization queue', sub: 'Deduplicated, explainable opportunities across AWS, Kubernetes and AI.', tabs: [['all', 'All'], ['aws', 'AWS'], ['kubernetes', 'Kubernetes'], ['ai', 'AI']], load: () => loadAll(['/api/recommendations']) },
   kubernetes: { label: 'Kubernetes', icon: 'cube', title: 'Kubernetes cost allocation', sub: 'Requests versus real usage, allocated to the namespaces and teams that create it.', tabs: [['overview', 'Overview'], ['workloads', 'Workloads'], ['namespaces', 'Namespaces'], ['nodes', 'Nodes']], load: (t) => loadAll([{ overview: '/api/kubernetes/overview', workloads: '/api/kubernetes/workloads', namespaces: '/api/kubernetes/namespaces', nodes: '/api/kubernetes/nodes' }[t]]) },
   ai: { label: 'AI Insights', icon: 'sparkles', title: 'AI inference economics', sub: 'Tokens, models and applications, tied back to cost and business units.', tabs: [['overview', 'Overview'], ['usage', 'Token usage'], ['models', 'Models'], ['applications', 'Applications'], ['anomalies', 'Anomalies'], ['unit', 'Unit economics']], load: (t) => t === 'overview' ? loadAll(['/api/ai/overview', '/api/ai/cost-history']) : loadAll([{ usage: '/api/ai/usage', models: '/api/ai/models', applications: '/api/ai/applications', anomalies: '/api/ai/anomalies', unit: '/api/ai/unit-economics' }[t]]) },

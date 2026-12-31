@@ -1,17 +1,22 @@
 {
+  "billing_period": "2026-11",
   "clusters": [
     {
-      "allocated_cost": 10560.0,
+      "allocated_cost": 1004.11,
       "cluster_id": "cluster-demo",
-      "efficiency": 82.2,
-      "monthly_cost": 12840.0,
+      "control_plane_cost": 73.0,
+      "control_plane_monthly": 73.0,
+      "efficiency": 45.4,
+      "idle_cost": 1133.33,
+      "monthly_cost": 2210.44,
       "name": "finops-demo",
-      "provider": "EKS-compatible",
+      "node_cost": 2137.44,
+      "provider": "Amazon EKS",
       "region": "us-east-1",
-      "unallocated_cost": 2280.0
+      "unallocated_cost": 1206.33
     }
   ],
-  "last_updated": "2026-11-12T03:59:56.479833+00:00",
+  "last_updated": "2026-12-01T00:00:00+00:00",
   "mode": "demo",
   "status": "ok",
   "warnings": []
