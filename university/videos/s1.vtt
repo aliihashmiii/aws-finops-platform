@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.284
+Welcome to A I S six oh one, lesson one. This course follows the AWS Certified AI
+
+2
+00:00:06.284 --> 00:00:12.800
+Business Strategist exam, A I B C zero one. Domain one is worth twenty four percent.
+
+3
+00:00:13.080 --> 00:00:17.595
+You don't need to build an engine to choose the right car. But you need to know the
+
+4
+00:00:17.595 --> 00:00:22.002
+difference between electric, hybrid and diesel. That's what this domain asks of a
+
+5
+00:00:22.002 --> 00:00:22.872
+business leader.
+
+6
+00:00:23.702 --> 00:00:28.929
+AI is the broad field of systems that do tasks needing human like intelligence.
+
+7
+00:00:29.209 --> 00:00:33.219
+Machine learning learns patterns from data instead of hand written rules.
+
+8
+00:00:33.499 --> 00:00:36.422
+Deep learning uses neural networks with many layers.
+
+9
+00:00:36.702 --> 00:00:42.565
+Generative AI creates new content, and usually runs on foundation models trained on
+
+10
+00:00:42.565 --> 00:00:45.107
+huge data and adapted to many tasks.
+
+11
+00:00:45.937 --> 00:00:51.185
+Prompt engineering. Better instructions and examples. No training cost and fast to
+
+12
+00:00:51.185 --> 00:00:51.633
+change.
+
+13
+00:00:51.913 --> 00:00:57.696
+Retrieval augmented generation. Fetch the right company documents when the question
+
+14
+00:00:57.696 --> 00:01:03.409
+arrives. Best when answers depend on private or changing knowledge. Amazon Bedrock
+
+15
+00:01:03.409 --> 00:01:06.335
+Knowledge Bases is the managed AWS option.
+
+16
+00:01:06.615 --> 00:01:11.436
+Fine tuning. Train the model further on your examples to change its style or
+
+17
+00:01:11.436 --> 00:01:16.257
+behavior. More cost and effort. Use it when prompting and RAG aren't enough.
+
+18
+00:01:17.087 --> 00:01:21.461
+The exam names recommendation engines and natural language processing,
+
+19
+00:01:21.741 --> 00:01:24.279
+computer vision and document extraction,
+
+20
+00:01:24.559 --> 00:01:26.757
+and AI for customer operations.
+
+21
+00:01:27.037 --> 00:01:32.460
+And remember, many problems don't need generative AI at all. A forecast or a simple
+
+22
+00:01:32.460 --> 00:01:35.335
+classifier can be cheaper and more reliable.
+
+23
+00:01:36.165 --> 00:01:38.960
+Hallucination. Confident, wrong answers.
+
+24
+00:01:39.240 --> 00:01:41.117
+Bias carried in from training data.
+
+25
+00:01:41.397 --> 00:01:44.384
+Drift, as the world changes and the model doesn't.
+
+26
+00:01:44.664 --> 00:01:48.035
+You handle these with human review, grounding and monitoring.
+
+27
+00:01:48.865 --> 00:01:51.766
+Here's a quick check. Pause the video if you need more time.
+
+28
+00:01:55.046 --> 00:02:00.316
+Retrieval augmented generation. It fetches the latest documents at question time,
+
+29
+00:02:00.316 --> 00:02:01.553
+without retraining.
+
+30
+00:02:02.383 --> 00:02:07.460
+To recap. Know the layers: AI, machine learning, deep learning, generative AI.
+
+31
+00:02:07.740 --> 00:02:11.559
+Adapt models with prompting first, then RAG, then fine tuning.
+
+32
+00:02:11.839 --> 00:02:14.441
+Not every problem needs generative AI.
+
+33
+00:02:14.721 --> 00:02:17.367
+Design for hallucination, bias and drift.
+
+34
+00:02:18.197 --> 00:02:23.281
+That's the video. Next, read the lesson and take the quiz. Up next: Domain 2:
+
+35
+00:02:23.281 --> 00:02:25.130
+Strategy and business value.

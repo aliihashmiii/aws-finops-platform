@@ -1,0 +1,109 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.645
+Welcome to A I F four oh one, lesson two.
+
+2
+00:00:02.925 --> 00:00:07.893
+In a shared flat, one electricity meter serves everyone. Without a fair rule, the
+
+3
+00:00:07.893 --> 00:00:12.923
+person whose name is on the bill pays for the whole flat. Shared AI infrastructure
+
+4
+00:00:12.923 --> 00:00:17.645
+has the same problem, and the platform team usually gets stuck with the bill.
+
+5
+00:00:18.475 --> 00:00:23.976
+Use separate API keys or projects for each application or team, where the provider
+
+6
+00:00:23.976 --> 00:00:25.451
+reports usage per key.
+
+7
+00:00:25.731 --> 00:00:31.387
+Use cloud tagging. On Amazon Bedrock, application inference profiles can carry cost
+
+8
+00:00:31.387 --> 00:00:34.862
+allocation tags, so usage shows up per application.
+
+9
+00:00:35.142 --> 00:00:40.006
+Use gateway telemetry. A model gateway logs tokens per request, with the
+
+10
+00:00:40.006 --> 00:00:44.870
+application, team and environment. That's often the most precise source.
+
+11
+00:00:45.700 --> 00:00:50.908
+Provisioned throughput, like Azure OpenAI provisioned throughput units or Bedrock
+
+12
+00:00:50.908 --> 00:00:56.180
+Provisioned Throughput, is a fixed hourly cost shared by everyone. Treat it like a
+
+13
+00:00:56.180 --> 00:01:01.580
+commitment. Split the used part by each team's share of tokens or requests, and show
+
+14
+00:01:01.580 --> 00:01:04.473
+the unused part separately as a central cost.
+
+15
+00:01:05.303 --> 00:01:07.266
+Telemetry tells you each team's share.
+
+16
+00:01:07.546 --> 00:01:09.466
+The invoice tells you the real total.
+
+17
+00:01:09.746 --> 00:01:12.946
+Scale the shares to the invoice every month, and show the gap.
+
+18
+00:01:13.226 --> 00:01:17.066
+A gap above a few percent means your telemetry is missing traffic.
+
+19
+00:01:17.896 --> 00:01:20.797
+Here's a quick check. Pause the video if you need more time.
+
+20
+00:01:24.077 --> 00:01:29.059
+Your telemetry is missing traffic. Find the calls that bypass the gateway before you
+
+21
+00:01:29.059 --> 00:01:30.008
+trust the split.
+
+22
+00:01:30.838 --> 00:01:36.065
+To recap. Use keys, projects, tags and gateway logs to allocate AI cost.
+
+23
+00:01:36.345 --> 00:01:38.947
+Treat provisioned capacity like a commitment.
+
+24
+00:01:39.227 --> 00:01:41.809
+Show unused capacity as a central cost.
+
+25
+00:01:42.089 --> 00:01:45.203
+And reconcile telemetry to the invoice every month.
+
+26
+00:01:46.033 --> 00:01:51.459
+That's the video. Next, read the lesson and take the quiz. Up next: Anomalies and
+
+27
+00:01:51.459 --> 00:01:52.732
+forecasting for AI.

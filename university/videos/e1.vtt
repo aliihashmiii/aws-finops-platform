@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.603
+Welcome to Eco five oh one, lesson one.
+
+2
+00:00:02.883 --> 00:00:07.986
+Before a diet, you step on the scale. Without that first number, you can never prove
+
+3
+00:00:07.986 --> 00:00:12.847
+the diet worked. AI business cases fail for the same reason: nobody measured the
+
+4
+00:00:12.847 --> 00:00:13.272
+before.
+
+5
+00:00:14.102 --> 00:00:20.091
+Before launch, record the current cost per unit, like handling cost per ticket, plus
+
+6
+00:00:20.091 --> 00:00:26.009
+volume, quality and cycle time. The AWS AI Business Strategist exam guide says this
+
+7
+00:00:26.009 --> 00:00:30.358
+directly: establish baseline metrics before you implement AI.
+
+8
+00:00:31.188 --> 00:00:36.735
+Return on investment is total benefit minus total cost, divided by total cost.
+
+9
+00:00:37.015 --> 00:00:41.921
+Payback period is the upfront investment divided by the monthly net benefit.
+
+10
+00:00:42.201 --> 00:00:47.385
+Use the same time horizon for benefit and cost, usually twelve to thirty six months.
+
+11
+00:00:47.665 --> 00:00:52.417
+And include the running costs: inference, infrastructure, evaluation, monitoring,
+
+12
+00:00:52.417 --> 00:00:54.236
+and the people who maintain it.
+
+13
+00:00:55.066 --> 00:00:58.330
+A support assistant costs sixty thousand dollars to build,
+
+14
+00:00:58.610 --> 00:01:00.850
+and eight thousand dollars a month to run.
+
+15
+00:01:01.130 --> 00:01:05.929
+It cuts handling cost from four dollars to three ten per ticket, on twenty thousand
+
+16
+00:01:05.929 --> 00:01:09.514
+tickets a month. That saves eighteen thousand dollars a month.
+
+17
+00:01:09.794 --> 00:01:13.463
+Net benefit is ten thousand a month, so payback is six months.
+
+18
+00:01:13.743 --> 00:01:18.882
+Over twenty four months, benefit is four hundred and thirty two thousand, cost is
+
+19
+00:01:18.882 --> 00:01:23.514
+two hundred and fifty two thousand, and ROI is about seventy one percent.
+
+20
+00:01:24.344 --> 00:01:28.440
+Tangible benefits are measurable in money, like lower handling cost,
+
+21
+00:01:28.720 --> 00:01:32.027
+revenue from better conversion, or hiring you avoided.
+
+22
+00:01:32.307 --> 00:01:37.107
+Intangible benefits are real but hard to price, like customer satisfaction,
+
+23
+00:01:37.387 --> 00:01:39.925
+employee experience and faster decisions.
+
+24
+00:01:40.205 --> 00:01:45.717
+Put tangible benefits in the ROI. List intangible ones next to it with the KPI
+
+25
+00:01:45.717 --> 00:01:49.251
+you'll track, instead of inventing a dollar value.
+
+26
+00:01:50.081 --> 00:01:52.982
+Here's a quick check. Pause the video if you need more time.
+
+27
+00:01:56.262 --> 00:01:59.910
+Five months. A hundred thousand divided by twenty thousand.
+
+28
+00:02:00.740 --> 00:02:03.364
+To recap. Measure the baseline before launch.
+
+29
+00:02:03.644 --> 00:02:06.951
+Compute ROI and payback over the same horizon.
+
+30
+00:02:07.231 --> 00:02:09.001
+Include running costs and people.
+
+31
+00:02:09.281 --> 00:02:14.615
+Tangible benefits go in the ROI, intangible ones beside it with a KPI.
+
+32
+00:02:15.445 --> 00:02:20.584
+That's the video. Next, read the lesson and take the quiz. Up next: Total cost of
+
+33
+00:02:20.584 --> 00:02:22.741
+ownership and build, buy, partner.

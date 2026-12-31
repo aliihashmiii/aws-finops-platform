@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.432
+Welcome to Fin three oh one, lesson three.
+
+2
+00:00:02.712 --> 00:00:07.523
+When you build a house, the floor plan decides most of your heating bill for the
+
+3
+00:00:07.523 --> 00:00:12.453
+next thirty years. Insulation later helps, but the big choices were made on paper.
+
+4
+00:00:12.453 --> 00:00:14.317
+Cloud architecture is the same.
+
+5
+00:00:15.147 --> 00:00:20.652
+The region, the data flow, the storage class, managed versus self run. These choices
+
+6
+00:00:20.652 --> 00:00:24.257
+lock in most of the cost before the workload ever runs.
+
+7
+00:00:24.537 --> 00:00:29.513
+That's why the Framework puts Architecting and Workload Placement inside Optimize,
+
+8
+00:00:29.513 --> 00:00:34.307
+and why the ownership principle says cost is a first class metric from day one.
+
+9
+00:00:35.137 --> 00:00:39.993
+Where does data cross a region or availability zone boundary, and how much? Data
+
+10
+00:00:39.993 --> 00:00:42.177
+transfer is often the surprise line.
+
+11
+00:00:42.457 --> 00:00:46.255
+Does it need to be always on, or can it run only when events arrive?
+
+12
+00:00:46.535 --> 00:00:52.130
+Which storage tier matches how often data is read? Lifecycle policies move cold data
+
+13
+00:00:52.130 --> 00:00:53.063
+automatically.
+
+14
+00:00:53.343 --> 00:00:58.761
+And for AI. Does this task need a frontier model, a small model, or no model at all?
+
+15
+00:00:59.591 --> 00:01:05.159
+A steady, predictable GPU workload might be cheaper on reserved capacity or owned
+
+16
+00:01:05.159 --> 00:01:05.778
+hardware.
+
+17
+00:01:06.058 --> 00:01:08.959
+A spiky one belongs on pay as you go pricing.
+
+18
+00:01:09.239 --> 00:01:11.586
+Steady work can safely commit for the term.
+
+19
+00:01:11.866 --> 00:01:14.255
+Spiky work should pay only for what runs.
+
+20
+00:01:14.535 --> 00:01:20.404
+Placement now spans public cloud, private cloud, data center, SaaS and AI APIs.
+
+21
+00:01:20.404 --> 00:01:23.005
+Decide by cost model, not by habit.
+
+22
+00:01:23.835 --> 00:01:26.736
+Here's a quick check. Pause the video if you need more time.
+
+23
+00:01:30.016 --> 00:01:35.195
+Because the design choices set most of a workload's lifetime cost, long before any
+
+24
+00:01:35.195 --> 00:01:36.459
+savings work starts.
+
+25
+00:01:37.289 --> 00:01:40.019
+To recap. Design decides most of the cost.
+
+26
+00:01:40.299 --> 00:01:44.886
+Watch data transfer, always on versus event driven, and storage tiers.
+
+27
+00:01:45.166 --> 00:01:48.153
+Ask whether an AI task needs a big model at all.
+
+28
+00:01:48.433 --> 00:01:51.121
+And place workloads by cost model, not habit.
+
+29
+00:01:51.951 --> 00:01:56.561
+That's the video. Next, read the lesson and take the quiz. You've reached the end of
+
+30
+00:01:56.561 --> 00:01:57.220
+this course.

@@ -1,0 +1,12 @@
+{
+ "transcript": [
+  "Welcome to A I F four oh one, lesson five. A bakery doesn't measure success in kilos of flour. It measures loaves sold. Tokens are the flour. The business buys resolved tickets, processed documents and minutes saved.",
+  "A good AI unit metric is something the product owner already reports, happens often, and changes when the AI changes. Examples: cost per resolved support conversation, cost per document extracted, cost per code review completed.",
+  "Count only successes. Cost per successful outcome is total cost divided by attempts times success rate. And when the AI fails and a person takes over, that person's cost goes in the total.",
+  "Model A costs point four cents per attempt and succeeds sixty two percent of the time. That's four dollars, plus three hundred and eighty fallbacks at a dollar twenty each. Four hundred and sixty dollars. Model B costs two cents per attempt and succeeds ninety four percent of the time. That's twenty dollars, plus sixty fallbacks. Ninety two dollars. The model that looked five times more expensive is five times cheaper per outcome.",
+  "When you compare models, run both on the same evaluation set, compute cost per successful outcome for each, and include latency if users feel it. That's the only fair basis for a routing decision.",
+  "Here's a quick check. Pause the video if you need more time. Because a lower success rate adds retries and human fallback, and those costs swamp the token savings.",
+  "To recap. Pick a unit the business already recognizes. Divide by successes, not attempts. Include the cost of human fallback. And compare models at equal quality."
+ ],
+ "seconds": 116.5
+}

@@ -1,0 +1,11 @@
+{
+ "transcript": [
+  "Welcome to A I F four oh one, lesson six. Good parents give a teenager a prepaid card, not a blank check and not a locked wallet. AI governance in FinOps works the same way. Keep experimenting cheap and fast, and stop runaway production cost.",
+  "Spend caps or quotas per key in sandbox and development. An approved model list, with a small model as the default, and a light review to use a frontier model in production. Required metadata on every request, like application, team and environment, through the gateway. A cost estimate in the design review for any feature that calls a model on every user action.",
+  "Following the central enablement principle, the central team owns provider contracts and committed spend agreements, provisioned capacity purchases, and the gateway itself. Product teams own prompt design and caching decisions, and model choice within the approved list, with their unit metric on a dashboard they check weekly.",
+  "Run a weekly AI cost review per product for the first months after launch. Once unit cost is stable, move to the normal monthly rhythm.",
+  "Here's a quick check. Pause the video if you need more time. The central team. Commitments are a rate decision, and rate is best centralized for scale.",
+  "To recap. Use caps in dev and an approved model list in production. Require metadata on every request. Centralize contracts and capacity, leave prompts and model choice to teams. Review weekly after launch, then monthly."
+ ],
+ "seconds": 102.7
+}

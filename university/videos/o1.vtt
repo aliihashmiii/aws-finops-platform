@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.432
+Welcome to Fin three oh one, lesson one.
+
+2
+00:00:02.712 --> 00:00:07.719
+Cutting your home electricity bill starts with turning off lights in empty rooms,
+
+3
+00:00:07.719 --> 00:00:12.725
+not buying a new fridge. Cloud usage works the same way. Start easy, and save the
+
+4
+00:00:12.725 --> 00:00:14.147
+big projects for later.
+
+5
+00:00:14.977 --> 00:00:21.935
+First, remove waste. Unattached disks, idle load balancers, old snapshots, unused
+
+6
+00:00:21.935 --> 00:00:28.980
+public IP addresses. On AWS, every public IPv4 address has a charge since February
+
+7
+00:00:28.980 --> 00:00:30.870
+2024, attached or not.
+
+8
+00:00:31.150 --> 00:00:36.035
+Second, schedule. Turn off non production environments outside working hours.
+
+9
+00:00:36.315 --> 00:00:41.393
+Third, rightsize. Match the size of machines and containers to what they really use.
+
+10
+00:00:41.673 --> 00:00:47.479
+Fourth, modernize. Newer instance types, managed services, serverless, or ARM chips
+
+11
+00:00:47.479 --> 00:00:51.187
+like Graviton. Bigger savings, more engineering work.
+
+12
+00:00:52.017 --> 00:00:57.374
+A week has one hundred and sixty eight hours. A dev environment that only runs fifty
+
+13
+00:00:57.374 --> 00:01:02.730
+of them cuts its compute cost by about seventy percent. That's often the easiest big
+
+14
+00:01:02.730 --> 00:01:03.751
+win you'll find.
+
+15
+00:01:04.581 --> 00:01:08.015
+Rightsizing to the average is a classic cause of outages.
+
+16
+00:01:08.295 --> 00:01:13.925
+Look at a sustained window, like p95 over at least two weeks, longer for monthly
+
+17
+00:01:13.925 --> 00:01:14.418
+cycles.
+
+18
+00:01:14.698 --> 00:01:16.127
+Add headroom for peaks.
+
+19
+00:01:16.407 --> 00:01:22.423
+And check memory as well as CPU. Low CPU alone doesn't prove a database is too big.
+
+20
+00:01:23.253 --> 00:01:28.246
+And sometimes the right answer is don't optimize. If the engineering time to save
+
+21
+00:01:28.246 --> 00:01:33.054
+two hundred dollars a month costs more than a year of that saving, skip it, or
+
+22
+00:01:33.054 --> 00:01:34.965
+bundle it into a bigger change.
+
+23
+00:01:35.795 --> 00:01:38.697
+Here's a quick check. Pause the video if you need more time.
+
+24
+00:01:41.977 --> 00:01:48.010
+Check a sustained p95 over a few weeks, and check memory. Databases are often memory
+
+25
+00:01:48.010 --> 00:01:48.441
+bound.
+
+26
+00:01:49.271 --> 00:01:53.068
+To recap. Remove waste, schedule, rightsize, then modernize.
+
+27
+00:01:53.348 --> 00:01:56.847
+Scheduling dev environments can save about seventy percent.
+
+28
+00:01:57.127 --> 00:02:00.732
+Rightsize with p95 and headroom, never the average.
+
+29
+00:02:01.012 --> 00:02:03.487
+And skip fixes that cost more than they save.
+
+30
+00:02:04.317 --> 00:02:08.840
+That's the video. Next, read the lesson and take the quiz. Up next: Rate
+
+31
+00:02:08.840 --> 00:02:11.165
+optimization and the commitment math.

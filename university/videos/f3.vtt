@@ -1,0 +1,113 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.368
+Welcome to FIN 101, lesson three.
+
+2
+00:00:02.648 --> 00:00:07.640
+Getting fit isn't one workout. You check your weight, change your habits, and keep
+
+3
+00:00:07.640 --> 00:00:12.753
+the routine going, again and again. FinOps has the same shape, and it has a maturity
+
+4
+00:00:12.753 --> 00:00:14.701
+model that people often misread.
+
+5
+00:00:15.531 --> 00:00:20.722
+Inform is visibility and allocation. You learn what you spend, on what, and who owns
+
+6
+00:00:20.722 --> 00:00:20.907
+it.
+
+7
+00:00:21.187 --> 00:00:25.625
+Optimize is finding savings and acting on them, in usage and in rate.
+
+8
+00:00:25.905 --> 00:00:30.321
+Operate builds the processes, governance and culture that keep it all running.
+
+9
+00:00:30.601 --> 00:00:34.953
+These phases are a loop, not a one time sequence. You go round and round.
+
+10
+00:00:35.783 --> 00:00:40.757
+Here's the subtle part. Your public cloud practice might be in Operate, while your
+
+11
+00:00:40.757 --> 00:00:43.548
+AI spending is still in Inform. That's normal.
+
+12
+00:00:44.378 --> 00:00:49.669
+The maturity model has three levels. Crawl is usually manual, partial and reactive.
+
+13
+00:00:49.949 --> 00:00:53.575
+Walk is repeatable, with defined owners and some automation.
+
+14
+00:00:53.855 --> 00:00:57.973
+Run is automated, widely adopted and measured against KPIs.
+
+15
+00:00:58.803 --> 00:01:02.493
+Maturity is rated per capability, not for the whole company.
+
+16
+00:01:02.773 --> 00:01:07.232
+So a team can be Run on allocation and Crawl on forecasting at the same time.
+
+17
+00:01:07.512 --> 00:01:11.459
+And you only grow a capability as far as business value justifies.
+
+18
+00:01:11.739 --> 00:01:16.826
+Saying we should be Run everywhere is wrong. Run on a capability that barely matters
+
+19
+00:01:16.826 --> 00:01:17.371
+is waste.
+
+20
+00:01:18.201 --> 00:01:21.102
+Here's a quick check. Pause the video if you need more time.
+
+21
+00:01:24.382 --> 00:01:29.305
+Each capability is rated on its own, and you mature it only where the business value
+
+22
+00:01:29.305 --> 00:01:29.481
+is.
+
+23
+00:01:30.311 --> 00:01:33.831
+To recap. Inform, Optimize and Operate is a loop.
+
+24
+00:01:34.111 --> 00:01:36.180
+Different scopes can be in different phases.
+
+25
+00:01:36.460 --> 00:01:38.764
+Maturity is rated per capability.
+
+26
+00:01:39.044 --> 00:01:40.687
+And Run everywhere is waste.
+
+27
+00:01:41.517 --> 00:01:47.399
+That's the video. Next, read the lesson and take the quiz. Up next: Domains and
+
+28
+00:01:47.399 --> 00:01:49.410
+capabilities, the 2026 map.

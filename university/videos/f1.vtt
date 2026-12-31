@@ -1,0 +1,173 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.221
+Hi Ali, and welcome to FIN 101, lesson one.
+
+2
+00:00:03.501 --> 00:00:08.338
+Picture your company's cloud bill as a restaurant tab that never closes. Everyone
+
+3
+00:00:08.338 --> 00:00:13.353
+keeps ordering, nobody sees the total, and the bill shows up at the end of the month
+
+4
+00:00:13.353 --> 00:00:14.189
+as a surprise.
+
+5
+00:00:14.469 --> 00:00:18.986
+FinOps is how a company stops being surprised, and starts deciding what that
+
+6
+00:00:18.986 --> 00:00:21.957
+spending is worth. Let's see what it really means.
+
+7
+00:00:22.787 --> 00:00:27.904
+The FinOps Foundation describes FinOps as an operating framework and a culture. It
+
+8
+00:00:27.904 --> 00:00:32.583
+helps a company get the most business value from cloud and technology, make
+
+9
+00:00:32.583 --> 00:00:37.699
+decisions quickly with good data, and hold people accountable for what they spend.
+
+10
+00:00:37.979 --> 00:00:43.334
+Notice one word that is missing. Savings. FinOps is not a cost cutting program.
+
+11
+00:00:44.164 --> 00:00:45.785
+Team A doubles its cloud bill.
+
+12
+00:00:46.065 --> 00:00:49.372
+But revenue per customer triples. That's good FinOps.
+
+13
+00:00:49.652 --> 00:00:51.892
+Team B cuts its bill by thirty percent.
+
+14
+00:00:52.172 --> 00:00:55.521
+And breaks a product launch on the way. That's bad FinOps.
+
+15
+00:00:55.801 --> 00:00:59.791
+The question is never just how much we spent. It's what did we get for it.
+
+16
+00:01:00.621 --> 00:01:05.079
+There are six principles. They're not in any special order, and they work as a set.
+
+17
+00:01:05.359 --> 00:01:10.217
+One. Teams need to collaborate. Finance, engineering, product and leaders work
+
+18
+00:01:10.217 --> 00:01:10.778
+together.
+
+19
+00:01:11.058 --> 00:01:16.371
+Two. Business value drives technology decisions. Look at cost per customer or per
+
+20
+00:01:16.371 --> 00:01:18.077
+order, not only the total.
+
+21
+00:01:18.357 --> 00:01:23.742
+Three. Everyone takes ownership for their own technology usage. Engineers own cost,
+
+22
+00:01:23.742 --> 00:01:26.143
+just like they own speed and quality.
+
+23
+00:01:26.423 --> 00:01:31.676
+Four. FinOps data should be accessible, timely and accurate. Share it as soon as it
+
+24
+00:01:31.676 --> 00:01:32.119
+exists.
+
+25
+00:01:32.399 --> 00:01:37.567
+Five. FinOps should be enabled centrally. A small central team sets things up and
+
+26
+00:01:37.567 --> 00:01:39.354
+buys discounts for everyone.
+
+27
+00:01:39.634 --> 00:01:45.095
+Six. Take advantage of the variable cost model. Buy just in time and plan in short
+
+28
+00:01:45.095 --> 00:01:47.293
+loops, not one giant yearly plan.
+
+29
+00:01:48.123 --> 00:01:53.182
+Principles three and five look like they fight each other. They don't. Engineers own
+
+30
+00:01:53.182 --> 00:01:56.315
+usage. How much they run, how big, and for how long.
+
+31
+00:01:56.595 --> 00:02:01.047
+The central team owns rate. That's the price you pay, through commitments,
+
+32
+00:02:01.047 --> 00:02:02.611
+negotiation and discounts.
+
+33
+00:02:02.891 --> 00:02:07.701
+Keep that split in your head. Exam questions love it, and real teams are organized
+
+34
+00:02:07.701 --> 00:02:08.288
+around it.
+
+35
+00:02:09.118 --> 00:02:12.019
+Here's a quick check. Pause the video if you need more time.
+
+36
+00:02:15.299 --> 00:02:20.696
+The answer is the baseline and the unit cost. A savings number with no baseline and
+
+37
+00:02:20.696 --> 00:02:23.427
+no unit metric is a receipt, not a result.
+
+38
+00:02:24.257 --> 00:02:28.033
+To recap. FinOps is about business value, not cost cutting.
+
+39
+00:02:28.313 --> 00:02:31.001
+There are six principles, and you use them together.
+
+40
+00:02:31.281 --> 00:02:34.609
+Engineers own usage, and the central team owns rate.
+
+41
+00:02:34.889 --> 00:02:37.833
+And always ask: compared to what, and per what unit.
+
+42
+00:02:38.663 --> 00:02:43.922
+That's the video. Next, read the lesson and take the quiz. Up next: Personas: who
+
+43
+00:02:43.922 --> 00:02:44.701
+does FinOps.

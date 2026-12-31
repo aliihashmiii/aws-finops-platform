@@ -1,0 +1,12 @@
+{
+ "transcript": [
+  "Welcome to Fin three oh one, lesson two. This one has the most useful formula in FinOps. A gym membership is cheaper per visit than paying at the door, but only if you actually go. Cloud commitments work exactly like that.",
+  "AWS says Compute Savings Plans save up to sixty six percent versus on demand. EC2 Instance Savings Plans and Reserved Instances save up to seventy two percent. And Spot saves up to ninety percent, for work that can be interrupted. Azure and Google Cloud have their own versions: reservations, savings plans, committed use discounts and spot machines.",
+  "Coverage is the share of eligible usage that ran at a discount. Utilization is the share of what you bought that you actually used. Low coverage means you're leaving savings on the table. Low utilization means you bought too much. Always report both.",
+  "Here's the rule. With a discount d, you pay one minus d of the on demand price for every committed hour, used or not. So the commitment wins when you use more than one minus d of it. A thirty percent discount breaks even at seventy percent utilization. A sixty percent discount breaks even at only forty percent. That's why deep discounts are attractive, and why the term length matters so much.",
+  "Mature teams layer it. A flexible commitment covers the steady floor. Spot takes work that can be interrupted. And on demand handles the spiky top. Commit to the floor, not the average.",
+  "Here's a quick check. Pause the video if you need more time. Sixty percent. One minus point four is point six.",
+  "To recap. On AWS you have Savings Plans, Reserved Instances and Spot. Report coverage and utilization together. Break even utilization is one minus the discount. And commit to the floor, not the average."
+ ],
+ "seconds": 126.0
+}

@@ -1,0 +1,12 @@
+{
+ "transcript": [
+  "Welcome to Green three five one, lesson two. You can cut a car's emissions three ways: drive less, drive a cleaner car, and avoid rush hour traffic. Cloud and AI carbon has the same three levers.",
+  "Use less. Every usage lever from Fin three oh one, removing waste, scheduling and rightsizing, cuts carbon too. Choose where. Grid carbon intensity varies widely by region. If data residency and latency allow, a lower carbon region can cut emissions sharply. Choose when. The grid gets cleaner and dirtier through the day. Batch jobs that can wait can run in cleaner hours. That's called carbon aware computing. Choose efficient hardware. Newer chips and ARM processors often do more work per watt.",
+  "To measure software, not just servers, the Green Software Foundation created the Software Carbon Intensity specification. It's now an ISO standard. E is the energy used. I is the carbon intensity of that energy. M is the embodied emissions of the hardware you used. And R is a functional unit, like per user or per transaction. Just like a FinOps unit metric, it rewards efficiency instead of punishing growth.",
+  "AI is energy hungry, and inference runs every time a user asks something. The cost levers are carbon levers too. Route simple tasks to smaller models. Trim context, and cache repeated prompt prefixes. Batch work that can wait. And stop runaway agent loops. Training is a one off burst. Inference is a running emission that grows with users.",
+  "Here's a line for leadership. Our AI emissions per resolved ticket fell forty percent while volume doubled. A carbon rate per outcome, beside the cost per outcome, is the honest way to report sustainable growth.",
+  "Here's a quick check. Pause the video if you need more time. Shift it to cleaner grid hours. That's time shifting, the heart of carbon aware computing.",
+  "To recap. Use less, choose where, choose when, and choose efficient hardware. SCI is a carbon rate per functional unit. AI cost levers are carbon levers too. Report carbon per outcome next to cost per outcome."
+ ],
+ "seconds": 146.6
+}

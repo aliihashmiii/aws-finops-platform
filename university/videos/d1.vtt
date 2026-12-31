@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.205
+Welcome to Fin two oh one, lesson one. This is where reports go right or wrong.
+
+2
+00:00:05.485 --> 00:00:10.373
+Think of a flight. There's the price on the website, the price after your company's
+
+3
+00:00:10.373 --> 00:00:15.260
+travel deal, what hit your card today, and the true cost per trip once you spread a
+
+4
+00:00:15.260 --> 00:00:20.148
+yearly pass across all your flights. Four numbers for one seat. Cloud billing works
+
+5
+00:00:20.148 --> 00:00:21.208
+exactly like that.
+
+6
+00:00:22.038 --> 00:00:26.642
+List cost is the public price times the quantity, before any discount. Use it to
+
+7
+00:00:26.642 --> 00:00:28.886
+show how much your discounts are worth.
+
+8
+00:00:29.166 --> 00:00:34.397
+Contracted cost is the price after negotiated rates, before commitment discounts.
+
+9
+00:00:34.397 --> 00:00:36.270
+Use it to measure a contract.
+
+10
+00:00:36.550 --> 00:00:41.521
+Billed cost is what's invoiced in that period. Use it to reconcile and pay the bill.
+
+11
+00:00:41.801 --> 00:00:47.321
+Effective cost is the amortized cost after every discount, with upfront fees spread
+
+12
+00:00:47.321 --> 00:00:52.642
+across the usage they cover. Use it for showback, chargeback, unit economics and
+
+13
+00:00:52.642 --> 00:00:53.107
+trends.
+
+14
+00:00:53.937 --> 00:00:59.194
+Here's the classic mistake. A team buys a one year commitment, all paid upfront, for
+
+15
+00:00:59.194 --> 00:01:02.385
+one hundred and twenty thousand dollars in January.
+
+16
+00:01:02.665 --> 00:01:05.417
+In billed cost, January shows a giant spike.
+
+17
+00:01:05.697 --> 00:01:08.449
+And the covered usage looks free for the rest of the year.
+
+18
+00:01:08.729 --> 00:01:12.463
+In effective cost, each month carries about ten thousand dollars.
+
+19
+00:01:12.743 --> 00:01:16.220
+And it lands on the resources that actually used the commitment.
+
+20
+00:01:16.500 --> 00:01:21.387
+If you charge teams on billed cost, the team that happened to own the purchase looks
+
+21
+00:01:21.387 --> 00:01:25.460
+reckless, and everyone else looks efficient. Charge on effective cost.
+
+22
+00:01:26.290 --> 00:01:31.605
+Commitment hours that nothing used still cost money. FOCUS marks used and unused
+
+23
+00:01:31.605 --> 00:01:37.053
+commitment, and the unused part belongs to the central rate owner, not to a random
+
+24
+00:01:37.053 --> 00:01:37.917
+product team.
+
+25
+00:01:38.747 --> 00:01:41.648
+Here's a quick check. Pause the video if you need more time.
+
+26
+00:01:44.928 --> 00:01:49.515
+Effective cost. It spreads upfront fees fairly over the usage they cover.
+
+27
+00:01:50.345 --> 00:01:54.697
+To recap. There are four costs: list, contracted, billed and effective.
+
+28
+00:01:54.977 --> 00:01:59.969
+Billed cost is for the invoice. Effective cost is for analysis and chargeback.
+
+29
+00:02:00.249 --> 00:02:02.595
+Upfront purchases distort billed cost.
+
+30
+00:02:02.875 --> 00:02:06.758
+And unused commitment is waste that belongs to the central team.
+
+31
+00:02:07.588 --> 00:02:12.544
+That's the video. Next, read the lesson and take the quiz. Up next: The FOCUS
+
+32
+00:02:12.544 --> 00:02:15.055
+datasets and the columns you use daily.

@@ -73,3 +73,4 @@ textarea,.search,.f input{width:100%;font:inherit;border:1px solid var(--line);b
 .tx{padding:12px 20px 18px}
 .tx summary{cursor:pointer;font-weight:600}
 .tx p{line-height:1.65;margin:10px 0}
+.auth-loading{color:#fff;font-weight:600}

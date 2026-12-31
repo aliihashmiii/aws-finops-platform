@@ -1,0 +1,12 @@
+{
+ "transcript": [
+  "Welcome to Fin two oh one, lesson three. Splitting a restaurant bill sounds easy until someone ordered the lobster and someone else only had water. Allocation is how you split the cloud bill fairly, in a way finance will sign.",
+  "First, hierarchy. Accounts, subscriptions or projects map to owners. Simple and complete, but coarse. Second, tags or labels on each resource. Precise, but you'll never reach a hundred percent, and some costs can't be tagged. Third, rules for shared costs, like support plans, platform clusters, data transfer or a shared AI gateway.",
+  "An even split is easy, but it punishes small teams. Fixed percentages are simple, but they drift out of date. A proportional split follows a driver, like CPU hours, requests or tokens. That's usually the fairest, because it moves when behavior moves.",
+  "Unallocated cost is a number, not a failure. Report it as its own line, with a target to shrink it. Never hide it by quietly spreading it around.",
+  "Showback reports cost to the owners. Then you fix the data until people trust it. Only then do you charge back, moving money between internal budgets. Charging back on data people don't trust creates arguments, not accountability.",
+  "Here's a quick check. Pause the video if you need more time. Proportional to a driver, like tokens or CPU hours, because it changes when behavior changes.",
+  "To recap. Allocation uses hierarchy, tags and shared cost rules. A proportional split is usually fairest. Show unallocated cost honestly. And do showback before chargeback."
+ ],
+ "seconds": 110.3
+}

@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.411
+Welcome to FIN 101, lesson four.
+
+2
+00:00:02.691 --> 00:00:07.440
+A city map has districts, and each district has streets. The FinOps Framework has
+
+3
+00:00:07.440 --> 00:00:12.073
+domains, which are the outcomes, and capabilities, which are how you get there.
+
+4
+00:00:12.073 --> 00:00:13.187
+Let's walk the map.
+
+5
+00:00:14.017 --> 00:00:16.769
+The first domain is Understand Usage and Cost.
+
+6
+00:00:17.049 --> 00:00:19.331
+The second is Quantify Business Value.
+
+7
+00:00:19.611 --> 00:00:21.979
+The third is Optimize Usage and Cost.
+
+8
+00:00:22.259 --> 00:00:24.926
+And the fourth is Manage the FinOps Practice.
+
+9
+00:00:25.206 --> 00:00:30.304
+Read it as a sentence. You understand spend, so you can quantify its value, so you
+
+10
+00:00:30.304 --> 00:00:33.163
+can optimize it, inside a practice you manage.
+
+11
+00:00:33.993 --> 00:00:37.193
+Understand has four capabilities. Data Ingestion.
+
+12
+00:00:37.473 --> 00:00:38.476
+Allocation.
+
+13
+00:00:38.756 --> 00:00:40.249
+Reporting and Analytics.
+
+14
+00:00:40.529 --> 00:00:42.065
+And Anomaly Management.
+
+15
+00:00:42.895 --> 00:00:45.775
+Quantify has five. Planning and Estimating.
+
+16
+00:00:46.055 --> 00:00:47.015
+Forecasting.
+
+17
+00:00:47.295 --> 00:00:48.127
+Budgeting.
+
+18
+00:00:48.407 --> 00:00:50.114
+KPIs and Benchmarking.
+
+19
+00:00:50.394 --> 00:00:51.781
+And Unit Economics.
+
+20
+00:00:52.611 --> 00:00:55.981
+Optimize has five. Architecting and Workload Placement.
+
+21
+00:00:56.261 --> 00:00:57.797
+Usage Optimization.
+
+22
+00:00:58.077 --> 00:00:59.464
+Rate Optimization.
+
+23
+00:00:59.744 --> 00:01:01.088
+Licensing and SaaS.
+
+24
+00:01:01.368 --> 00:01:02.563
+And Sustainability.
+
+25
+00:01:03.393 --> 00:01:07.318
+Manage the Practice is the biggest domain, with nine capabilities.
+
+26
+00:01:07.598 --> 00:01:13.135
+Executive Strategy Alignment, FinOps Practice Operations, and Governance, Policy and
+
+27
+00:01:13.135 --> 00:01:13.465
+Risk.
+
+28
+00:01:13.745 --> 00:01:19.355
+FinOps Education and Enablement, Invoicing and Chargeback, and FinOps Assessment.
+
+29
+00:01:19.635 --> 00:01:23.582
+And Automation, Tools and Services, and Intersecting Disciplines.
+
+30
+00:01:23.862 --> 00:01:29.084
+Here's a surprise. Invoicing and Chargeback lives in Manage the Practice, not in
+
+31
+00:01:29.084 --> 00:01:33.718
+Understand. Money moving between internal teams is a practice decision.
+
+32
+00:01:34.548 --> 00:01:37.449
+Here's a quick check. Pause the video if you need more time.
+
+33
+00:01:40.729 --> 00:01:46.148
+Manage the FinOps Practice. It surprises people, so it's a favorite exam question.
+
+34
+00:01:46.978 --> 00:01:51.309
+To recap. Domains are outcomes, and capabilities are how you reach them.
+
+35
+00:01:51.589 --> 00:01:55.877
+Understand, Quantify, Optimize, Manage. Read it as one sentence.
+
+36
+00:01:56.157 --> 00:01:58.439
+Chargeback sits in Manage the Practice.
+
+37
+00:01:58.719 --> 00:02:02.794
+Names change often, so use the current ones and credit finops dot org.
+
+38
+00:02:03.624 --> 00:02:08.683
+That's the video. Next, read the lesson and take the quiz. Up next: Scopes and
+
+39
+00:02:08.683 --> 00:02:10.109
+technology categories.

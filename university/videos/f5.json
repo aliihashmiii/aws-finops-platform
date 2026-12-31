@@ -1,0 +1,12 @@
+{
+ "transcript": [
+  "Welcome to FIN 101, lesson five. A family budget isn't just groceries. It's rent, phone plans, streaming, and the car, all serving one household. Modern products are the same. Their cost comes from many kinds of technology at once. That's why the Framework has scopes.",
+  "A FinOps scope is a defined segment of spending, across technology categories, lined up with a business construct like a product, a cost center or an environment. It guides how you apply FinOps to get the most value.",
+  "The technology categories today are AI, public cloud and private cloud, SaaS and licenses, data platforms and the data center. Each one has its own cost model, data sources, owners and KPIs.",
+  "Take a customer support product. It runs on cloud compute, uses a SaaS ticketing tool, calls an LLM for answers, and stores data in a warehouse. Without a scope, that's four reports owned by four teams. With a scope, it's one product, one total cost, one value story.",
+  "First, pick the business construct, such as the product. Second, list every technology category that feeds it. Third, choose the capabilities and maturity each category needs. AI might need anomaly alerts on day one, because token spend can spike in hours. Fourth, agree on one unit metric for the whole scope.",
+  "Here's a quick check. Pause the video if you need more time. To manage a product's total technology cost and value together, across every category that feeds it.",
+  "To recap. A scope ties spending to a business construct. There are seven technology categories, each with its own cost model. Scopes are how AI and SaaS join a FinOps practice. And each scope gets one unit metric."
+ ],
+ "seconds": 119.2
+}

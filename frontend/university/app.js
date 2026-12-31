@@ -73,7 +73,7 @@
   }
 
   async function boot() {
-    $("#app").innerHTML = `<div class="auth"><p class="muted">Opening your campus…</p></div>`;
+    $("#app").innerHTML = `<div class="auth"><p class="auth-loading">Opening your campus…</p></div>`;
     let status;
     try { status = await api("/status"); }
     catch (e) { $("#app").innerHTML = authShell(`<h1>Can't reach the campus</h1><p>${esc(e.message)}</p><p><button class="btn" onclick="location.reload()">Try again</button></p>`); return; }

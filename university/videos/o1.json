@@ -1,0 +1,12 @@
+{
+ "transcript": [
+  "Welcome to Fin three oh one, lesson one. Cutting your home electricity bill starts with turning off lights in empty rooms, not buying a new fridge. Cloud usage works the same way. Start easy, and save the big projects for later.",
+  "First, remove waste. Unattached disks, idle load balancers, old snapshots, unused public IP addresses. On AWS, every public IPv4 address has a charge since February 2024, attached or not. Second, schedule. Turn off non production environments outside working hours. Third, rightsize. Match the size of machines and containers to what they really use. Fourth, modernize. Newer instance types, managed services, serverless, or ARM chips like Graviton. Bigger savings, more engineering work.",
+  "A week has one hundred and sixty eight hours. A dev environment that only runs fifty of them cuts its compute cost by about seventy percent. That's often the easiest big win you'll find.",
+  "Rightsizing to the average is a classic cause of outages. Look at a sustained window, like p95 over at least two weeks, longer for monthly cycles. Add headroom for peaks. And check memory as well as CPU. Low CPU alone doesn't prove a database is too big.",
+  "And sometimes the right answer is don't optimize. If the engineering time to save two hundred dollars a month costs more than a year of that saving, skip it, or bundle it into a bigger change.",
+  "Here's a quick check. Pause the video if you need more time. Check a sustained p95 over a few weeks, and check memory. Databases are often memory bound.",
+  "To recap. Remove waste, schedule, rightsize, then modernize. Scheduling dev environments can save about seventy percent. Rightsize with p95 and headroom, never the average. And skip fixes that cost more than they save."
+ ],
+ "seconds": 131.4
+}
