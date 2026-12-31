@@ -130,7 +130,7 @@ In live mode the settings endpoint is read-only by default, because thresholds c
 **Sign-in.**
 
 - Only the address in `UNIVERSITY_EMAIL` (plus spellings in `UNIVERSITY_EMAIL_ALIASES`) can sign in. Nothing about the owner is in the code.
-- There is no default password. On the first visit, ask for a code, which is emailed through Resend to `UNIVERSITY_CODE_TO` (or the sign-in email), and use it to set your own password. "Forgot your password?" uses the same flow and signs out every other device. Once a password exists, "Email me a sign-in code instead" signs in with a one-time code and leaves the password and other devices as they are.
+- There is no default password. On the first visit, ask for a code, which is emailed through Resend to `UNIVERSITY_CODE_TO` (or the sign-in email), and use it to set your own password. "Forgot your password?" uses the same flow and signs out every other device. "Sign in with a code" is always offered too: it signs in with a one-time code and leaves any password and other devices as they are.
 - Codes are 6 digits, stored only as a hash, expire in 15 minutes, allow 5 tries and can be requested once a minute and 6 times an hour. Passwords are at least 12 characters and hashed with scrypt. Five wrong passwords pause sign-in for 15 minutes.
 - Sessions are HttpOnly, SameSite=Lax cookies signed with HMAC-SHA256 and last 30 days. Writes from another origin are refused.
 

@@ -42,12 +42,12 @@
 <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
 <button class="btn wide">Sign in</button></form><p class="auth-links"><a href="#" data-mode="quick">Email me a sign-in code instead</a> · <a href="#" data-mode="reset">Forgot your password?</a></p>`;
     if (mode === "quick") form = `<form id="f-code" data-next="quickcode"><label>Email<input name="email" type="email" autocomplete="username" required value="${esc(sessionStorage.getItem("apu-email") || "")}"></label>
-<button class="btn wide">Email me a sign-in code</button></form><p class="auth-links"><a href="#" data-mode="login">Back to sign in</a></p>`;
+<button class="btn wide">Email me a sign-in code</button></form><p class="auth-links"><a href="#" data-mode="${status.has_password ? "login" : "first"}">Back</a></p>`;
     if (mode === "quickcode") form = `<form id="f-quick"><input type="hidden" name="email" value="${esc(sessionStorage.getItem("apu-email") || "")}">
 <label>6 digit code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
-<button class="btn wide">Sign in</button></form><p class="auth-links"><a href="#" data-mode="quick">Send a new code</a> · <a href="#" data-mode="login">Use my password</a></p>`;
+<button class="btn wide">Sign in</button></form><p class="auth-links"><a href="#" data-mode="quick">Send a new code</a> · <a href="#" data-mode="${status.has_password ? "login" : "first"}">${status.has_password ? "Use my password" : "Set a password instead"}</a></p>`;
     if (mode === "first" || mode === "reset") form = `<form id="f-code"><label>Email<input name="email" type="email" autocomplete="username" required value="${esc(sessionStorage.getItem("apu-email") || "")}"></label>
-<button class="btn wide">Email me a code</button></form>${status.has_password ? `<p class="auth-links"><a href="#" data-mode="login">Back to sign in</a></p>` : ""}`;
+<button class="btn wide">Email me a code</button></form>${status.has_password ? `<p class="auth-links"><a href="#" data-mode="login">Back to sign in</a></p>` : `<p class="auth-links"><a href="#" data-mode="quick">Or sign in with a code for now, and set a password later</a></p>`}`;
     if (mode === "code") form = `<form id="f-set"><input type="hidden" name="email" value="${esc(sessionStorage.getItem("apu-email") || "")}">
 <label>6 digit code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
 <label>New password <small class="muted">(at least 12 characters)</small><input name="password" type="password" autocomplete="new-password" minlength="12" required></label>

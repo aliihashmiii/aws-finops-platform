@@ -266,17 +266,20 @@ def _use_code(code: str) -> None:
 
 
 def login_with_code(email: str, code: str) -> str:
-    """Sign in with an emailed code instead of the password, once a password exists.
+    """Sign in with an emailed code instead of a password.
 
-    This gives no more than the reset flow already does (a code holder can set a
-    new password), but keeps the password and other devices as they are.
+    This gives no more than the set-password and reset flows already do (a code
+    holder can set a new password), but leaves any password and other devices as
+    they are.
     """
     if not is_allowed(email):
         raise AuthError(400, "That code isn't right, or it has expired.")
-    account = get_store().get("account")
-    if not account or not account.get("password"):
-        raise AuthError(400, "Set your password first.")
     _use_code(code)
+    store = get_store()
+    account = store.get("account")
+    if not account:
+        account = {"version": 1, "failed": 0, "locked_until": 0}
+        store.put("account", account)
     return make_session(_norm(email), int(account.get("version", 0)))
 
 

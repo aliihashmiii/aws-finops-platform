@@ -202,11 +202,16 @@ def test_posters_captions_and_chapters_are_private(client, tmp_path, monkeypatch
     routes._content.cache_clear()
 
 
-def test_sign_in_with_a_code_once_a_password_exists(client):
+def test_sign_in_with_a_code(client):
     code = _code(client)
-    r = client.post("/api/university/login-code", json={"email": OWNER, "code": code})
-    assert r.status_code == 400 and "password first" in r.json()["detail"]
-    assert client.post("/api/university/set-password", json={"email": OWNER, "code": code, "password": PASSWORD}).status_code == 200
+    assert client.post("/api/university/login-code", json={"email": OWNER, "code": code}).status_code == 200
+    assert client.get("/api/university/status").json() | {"code_goes_to": ""} == {"configured": True, "has_password": False, "signed_in": True, "code_goes_to": ""}
+    client.post("/api/university/logout")
+    store = auth.get_store()
+    record = store.get("codes") or {}
+    record["sent"] = []
+    store.put("codes", record)
+    _set_up(client)
     client.post("/api/university/logout")
     assert client.get("/api/university/status").json()["signed_in"] is False
     auth._DEV_OUTBOX.clear()
