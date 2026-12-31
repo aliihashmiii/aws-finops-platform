@@ -1,129 +1,161 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:04.743
-Welcome to A I F four oh one, lesson four. These are the levers you'll pull most
+00:00:00.000 --> 00:00:04.505
+Welcome to A I F four oh one, lesson four. These are the levers you'll
 
 2
-00:00:04.743 --> 00:00:05.099
-often.
+00:00:04.505 --> 00:00:05.535
+pull most often.
 
 3
-00:00:05.379 --> 00:00:10.910
-Saving on a road trip means two things. Drive fewer miles, and pay less per mile. AI
+00:00:05.785 --> 00:00:07.897
+Saving on a road trip means two things.
 
 4
-00:00:10.910 --> 00:00:16.045
-is the same: workload levers use less, rate levers pay less for the same work.
+00:00:08.147 --> 00:00:09.405
+Drive fewer miles,
 
 5
-00:00:16.875 --> 00:00:22.563
-Model routing. Send easy tasks, like classification or extraction, to a small model,
+00:00:09.655 --> 00:00:14.463
+and pay less per mile. AI is the same. Workload levers use less. Rate
 
 6
-00:00:22.563 --> 00:00:26.219
-and hard ones to a frontier model. Test quality first.
+00:00:14.463 --> 00:00:16.833
+levers pay less for the same work.
 
 7
-00:00:26.499 --> 00:00:31.491
-Context discipline. Trim system prompts, summarize history, retrieve fewer and
+00:00:17.083 --> 00:00:21.736
+Model routing. Send easy tasks, like classification or extraction, to a
 
 8
-00:00:31.491 --> 00:00:32.579
-better documents.
+00:00:21.736 --> 00:00:26.128
+small model, and hard ones to a frontier model. Test quality first.
 
 9
-00:00:32.859 --> 00:00:36.123
-Output control. Structured output and length limits.
+00:00:26.378 --> 00:00:31.014
+Context discipline. Trim system prompts, summarize history, retrieve fewer
 
 10
-00:00:36.403 --> 00:00:41.520
-Fewer calls. Combine steps, stop agent loops early, and cache full answers to
+00:00:31.014 --> 00:00:32.330
+and better documents.
 
 11
-00:00:41.520 --> 00:00:42.782
-repeated questions.
+00:00:32.580 --> 00:00:35.780
+Output control. Structured output and length limits.
 
 12
-00:00:43.612 --> 00:00:49.190
-Batch processing. OpenAI's Batch API and Anthropic's Message Batches API are priced
+00:00:36.030 --> 00:00:41.135
+Fewer calls. Combine steps, stop agent loops early, and cache full answers
 
 13
-00:00:49.190 --> 00:00:52.551
-at half the standard rate, for work that can wait.
+00:00:41.135 --> 00:00:42.653
+to repeated questions.
 
 14
-00:00:52.831 --> 00:00:58.425
-Prompt caching. Anthropic prices cache reads at ten percent of the base input price,
+00:00:42.903 --> 00:00:47.649
+Batch processing. OpenAI's Batch API and Anthropic's Message Batches API
 
 15
-00:00:58.425 --> 00:01:03.887
-with a premium to write the cache. It pays when a long, identical prefix is reused
+00:00:47.649 --> 00:00:51.671
+are priced at half the standard rate, for work that can wait.
 
 16
-00:01:03.887 --> 00:01:04.287
-often.
+00:00:51.921 --> 00:00:56.436
+Prompt caching. Anthropic prices cache reads at ten percent of the base
 
 17
-00:01:04.567 --> 00:01:09.511
-Provisioned capacity pays off when traffic is steady and high. Use the break even
+00:00:56.436 --> 00:01:01.143
+input price, with a premium to write the cache. It pays when a long prefix
 
 18
-00:01:09.511 --> 00:01:11.159
-rule from Fin three oh one.
+00:01:01.143 --> 00:01:02.161
+is reused often.
 
 19
-00:01:11.439 --> 00:01:14.127
-And negotiated discounts, handled centrally.
+00:01:02.411 --> 00:01:06.504
+Provisioned capacity pays off when traffic is steady and high. Use the
 
 20
-00:01:14.957 --> 00:01:20.034
-Here's the trap. Levers stack, they don't add. Say routing cuts a thousand dollar
+00:01:06.504 --> 00:01:08.725
+break even rule from Fin three oh one.
 
 21
-00:01:20.034 --> 00:01:24.109
-workload by forty percent, and caching cuts it by thirty percent.
+00:01:08.975 --> 00:01:12.099
+And negotiated discounts, handled centrally.
 
 22
-00:01:24.389 --> 00:01:29.177
-What's left is point six times point seven, which is forty two percent. So the
+00:01:12.349 --> 00:01:14.717
+Here's the trap. Levers stack, they don't add.
 
 23
-00:01:29.177 --> 00:01:32.922
-saving is five hundred and eighty dollars, not seven hundred.
+00:01:14.967 --> 00:01:16.930
+Start with a thousand dollar workload.
 
 24
-00:01:33.752 --> 00:01:36.653
-Here's a quick check. Pause the video if you need more time.
+00:01:17.180 --> 00:01:19.868
+Routing cuts forty percent, leaving six hundred.
 
 25
-00:01:39.933 --> 00:01:44.875
-Six hundred dollars. What's left is point five times point eight, which is forty
+00:01:20.118 --> 00:01:23.677
+Caching cuts thirty percent of what's left, leaving four hundred and
 
 26
-00:01:44.875 --> 00:01:47.037
-percent, so you save sixty percent.
+00:01:23.677 --> 00:01:24.043
+twenty.
 
 27
-00:01:47.867 --> 00:01:53.350
-To recap. Workload levers use less: routing, context, output and fewer calls.
+00:01:24.293 --> 00:01:28.484
+So the saving is five hundred and eighty dollars, not seven hundred.
 
 28
-00:01:53.630 --> 00:01:58.153
-Rate levers pay less: batch, caching, provisioned capacity and discounts.
+00:01:28.734 --> 00:01:31.785
+Adding the percentages gives seven hundred. That's wrong.
 
 29
-00:01:58.433 --> 00:02:01.206
-Combine savings by multiplying what remains.
+00:01:32.035 --> 00:01:36.353
+Multiplying what remains gives five hundred and eighty. That's right.
 
 30
-00:02:01.486 --> 00:02:05.603
-And always check the provider's current pricing page before you quote a number.
+00:01:36.603 --> 00:01:39.099
+Quick check. Pause the video if you need more time.
 
 31
-00:02:06.433 --> 00:02:12.105
-That's the video. Next, read the lesson and take the quiz. Up next: Unit economics
+00:01:42.349 --> 00:01:47.085
+Six hundred dollars. What's left is point five times point eight, forty
 
 32
-00:02:12.105 --> 00:02:13.281
-for AI workloads.
+00:01:47.085 --> 00:01:49.420
+percent. So you save sixty percent.
+
+33
+00:01:49.670 --> 00:01:54.563
+To recap. Workload levers use less: routing, context, output and fewer
+
+34
+00:01:54.563 --> 00:01:54.982
+calls.
+
+35
+00:01:55.232 --> 00:01:59.563
+Rate levers pay less: batch, caching, provisioned capacity and discounts.
+
+36
+00:01:59.813 --> 00:02:02.501
+Combine savings by multiplying what remains.
+
+37
+00:02:02.751 --> 00:02:06.846
+And always check the provider's current pricing page before quoting a
+
+38
+00:02:06.846 --> 00:02:07.261
+number.
+
+39
+00:02:07.511 --> 00:02:12.179
+That's it for this video. Now try the quiz to lock it in. Up next: Unit
+
+40
+00:02:12.179 --> 00:02:13.954
+economics for AI workloads.

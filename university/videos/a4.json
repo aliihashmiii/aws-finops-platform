@@ -1,11 +1,57 @@
 {
  "transcript": [
-  "Welcome to A I F four oh one, lesson four. These are the levers you'll pull most often. Saving on a road trip means two things. Drive fewer miles, and pay less per mile. AI is the same: workload levers use less, rate levers pay less for the same work.",
+  "Welcome to A I F four oh one, lesson four. These are the levers you'll pull most often.",
+  "Saving on a road trip means two things. Drive fewer miles, and pay less per mile. AI is the same. Workload levers use less. Rate levers pay less for the same work.",
   "Model routing. Send easy tasks, like classification or extraction, to a small model, and hard ones to a frontier model. Test quality first. Context discipline. Trim system prompts, summarize history, retrieve fewer and better documents. Output control. Structured output and length limits. Fewer calls. Combine steps, stop agent loops early, and cache full answers to repeated questions.",
-  "Batch processing. OpenAI's Batch API and Anthropic's Message Batches API are priced at half the standard rate, for work that can wait. Prompt caching. Anthropic prices cache reads at ten percent of the base input price, with a premium to write the cache. It pays when a long, identical prefix is reused often. Provisioned capacity pays off when traffic is steady and high. Use the break even rule from Fin three oh one. And negotiated discounts, handled centrally.",
-  "Here's the trap. Levers stack, they don't add. Say routing cuts a thousand dollar workload by forty percent, and caching cuts it by thirty percent. What's left is point six times point seven, which is forty two percent. So the saving is five hundred and eighty dollars, not seven hundred.",
-  "Here's a quick check. Pause the video if you need more time. Six hundred dollars. What's left is point five times point eight, which is forty percent, so you save sixty percent.",
-  "To recap. Workload levers use less: routing, context, output and fewer calls. Rate levers pay less: batch, caching, provisioned capacity and discounts. Combine savings by multiplying what remains. And always check the provider's current pricing page before you quote a number."
+  "Batch processing. OpenAI's Batch API and Anthropic's Message Batches API are priced at half the standard rate, for work that can wait. Prompt caching. Anthropic prices cache reads at ten percent of the base input price, with a premium to write the cache. It pays when a long prefix is reused often. Provisioned capacity pays off when traffic is steady and high. Use the break even rule from Fin three oh one. And negotiated discounts, handled centrally.",
+  "Here's the trap. Levers stack, they don't add. Start with a thousand dollar workload. Routing cuts forty percent, leaving six hundred. Caching cuts thirty percent of what's left, leaving four hundred and twenty. So the saving is five hundred and eighty dollars, not seven hundred.",
+  "Adding the percentages gives seven hundred. That's wrong. Multiplying what remains gives five hundred and eighty. That's right.",
+  "Quick check. Pause the video if you need more time. Six hundred dollars. What's left is point five times point eight, forty percent. So you save sixty percent.",
+  "To recap. Workload levers use less: routing, context, output and fewer calls. Rate levers pay less: batch, caching, provisioned capacity and discounts. Combine savings by multiplying what remains. And always check the provider's current pricing page before quoting a number."
  ],
- "seconds": 133.6
+ "seconds": 134.2,
+ "chapters": [
+  {
+   "t": 0.0,
+   "title": "Introduction"
+  },
+  {
+   "t": 5.8,
+   "title": "Saving on a road trip"
+  },
+  {
+   "t": 17.1,
+   "title": "Workload levers: use less"
+  },
+  {
+   "t": 42.9,
+   "title": "Rate levers: pay less"
+  },
+  {
+   "t": 72.3,
+   "title": "A 1,000 dollar workload, two levers"
+  },
+  {
+   "t": 88.7,
+   "title": "The formula"
+  },
+  {
+   "t": 96.6,
+   "title": "Quick check"
+  },
+  {
+   "t": 109.7,
+   "title": "Recap"
+  },
+  {
+   "t": 127.5,
+   "title": "Wrap up"
+  }
+ ],
+ "takeaways": [
+  "Workload levers use less",
+  "Rate levers pay less",
+  "Multiply what remains",
+  "Check current prices before quoting"
+ ]
 }

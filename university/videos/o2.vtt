@@ -1,129 +1,141 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:05.453
-Welcome to Fin three oh one, lesson two. This one has the most useful formula in
+00:00:00.000 --> 00:00:04.982
+Welcome to Fin three oh one, lesson two. This one has the most useful
 
 2
-00:00:05.453 --> 00:00:05.931
-FinOps.
+00:00:04.982 --> 00:00:06.281
+formula in FinOps.
 
 3
-00:00:06.211 --> 00:00:10.875
-A gym membership is cheaper per visit than paying at the door, but only if you
+00:00:06.531 --> 00:00:09.774
+A gym membership is cheaper per visit than paying at the door,
 
 4
-00:00:10.875 --> 00:00:14.104
-actually go. Cloud commitments work exactly like that.
+00:00:10.024 --> 00:00:11.624
+but only if you actually go.
 
 5
-00:00:14.934 --> 00:00:20.459
-AWS says Compute Savings Plans save up to sixty six percent versus on demand.
+00:00:11.874 --> 00:00:16.314
+If you stay on the sofa, you paid for nothing. Cloud commitments work
 
 6
-00:00:20.739 --> 00:00:26.329
-EC2 Instance Savings Plans and Reserved Instances save up to seventy two percent.
+00:00:16.314 --> 00:00:17.473
+exactly like that.
 
 7
-00:00:26.609 --> 00:00:30.406
-And Spot saves up to ninety percent, for work that can be interrupted.
+00:00:17.723 --> 00:00:22.096
+AWS says Compute Savings Plans save up to sixty six percent.
 
 8
-00:00:30.686 --> 00:00:35.550
-Azure and Google Cloud have their own versions: reservations, savings plans,
+00:00:22.346 --> 00:00:27.003
+EC2 Instance Savings Plans and Reserved Instances, up to seventy two
 
 9
-00:00:35.550 --> 00:00:38.238
-committed use discounts and spot machines.
+00:00:27.003 --> 00:00:27.551
+percent.
 
 10
-00:00:39.068 --> 00:00:43.079
-Coverage is the share of eligible usage that ran at a discount.
+00:00:27.801 --> 00:00:31.364
+And Spot, for work that can be interrupted, up to ninety percent.
 
 11
-00:00:43.359 --> 00:00:47.156
-Utilization is the share of what you bought that you actually used.
+00:00:31.614 --> 00:00:36.210
+Azure and Google Cloud have their own versions: reservations, savings
 
 12
-00:00:47.436 --> 00:00:50.465
-Low coverage means you're leaving savings on the table.
+00:00:36.210 --> 00:00:39.474
+plans, committed use discounts and spot machines.
 
 13
-00:00:50.745 --> 00:00:53.241
-Low utilization means you bought too much.
+00:00:39.724 --> 00:00:43.607
+Coverage is the share of eligible usage that ran at a discount.
 
 14
-00:00:53.521 --> 00:00:54.993
-Always report both.
+00:00:43.857 --> 00:00:47.505
+Utilization is the share of what you bought that you actually used.
 
 15
-00:00:55.823 --> 00:01:01.052
-Here's the rule. With a discount d, you pay one minus d of the on demand price for
+00:00:47.755 --> 00:00:50.720
+Low coverage means you're leaving savings on the table.
 
 16
-00:01:01.052 --> 00:01:06.408
-every committed hour, used or not. So the commitment wins when you use more than one
+00:00:50.970 --> 00:00:55.182
+Low utilization means you bought too much. Always report both.
 
 17
-00:01:06.408 --> 00:01:07.301
-minus d of it.
+00:00:55.432 --> 00:00:59.886
+Here's the rule. With a discount d, you pay one minus d of the on demand
 
 18
-00:01:07.581 --> 00:01:12.407
-A thirty percent discount breaks even at seventy percent utilization. A sixty
+00:00:59.886 --> 00:01:04.341
+price for every committed hour, used or not. So the commitment wins when
 
 19
-00:01:12.407 --> 00:01:17.484
-percent discount breaks even at only forty percent. That's why deep discounts are
+00:01:04.341 --> 00:01:06.568
+you use more than one minus d of it.
 
 20
-00:01:17.484 --> 00:01:20.743
-attractive, and why the term length matters so much.
+00:01:06.818 --> 00:01:10.786
+A thirty percent discount breaks even at seventy percent utilization.
 
 21
-00:01:21.573 --> 00:01:25.797
-Mature teams layer it. A flexible commitment covers the steady floor.
+00:01:11.036 --> 00:01:14.556
+A sixty percent discount breaks even at only forty percent.
 
 22
-00:01:26.077 --> 00:01:28.211
-Spot takes work that can be interrupted.
+00:01:14.806 --> 00:01:19.198
+That's why deep discounts are attractive, and why the term length matters
 
 23
-00:01:28.491 --> 00:01:30.923
-And on demand handles the spiky top.
+00:01:19.198 --> 00:01:19.679
+so much.
 
 24
-00:01:31.203 --> 00:01:33.229
-Commit to the floor, not the average.
+00:01:19.929 --> 00:01:24.004
+Mature teams layer it. A flexible commitment covers the steady floor.
 
 25
-00:01:34.059 --> 00:01:36.961
-Here's a quick check. Pause the video if you need more time.
+00:01:24.254 --> 00:01:26.345
+Spot takes work that can be interrupted.
 
 26
-00:01:40.241 --> 00:01:43.547
-Sixty percent. One minus point four is point six.
+00:01:26.595 --> 00:01:28.899
+And on demand handles the spiky top.
 
 27
-00:01:44.377 --> 00:01:49.412
-To recap. On AWS you have Savings Plans, Reserved Instances and Spot.
+00:01:29.149 --> 00:01:31.633
+Commit to the floor, not the average.
 
 28
-00:01:49.692 --> 00:01:52.359
-Report coverage and utilization together.
+00:01:31.883 --> 00:01:34.379
+Quick check. Pause the video if you need more time.
 
 29
-00:01:52.639 --> 00:01:55.881
-Break even utilization is one minus the discount.
+00:01:37.629 --> 00:01:41.371
+Sixty percent. One minus point four is point six.
 
 30
-00:01:56.161 --> 00:01:58.359
-And commit to the floor, not the average.
+00:01:41.621 --> 00:01:46.592
+To recap. On AWS you have Savings Plans, Reserved Instances and Spot.
 
 31
-00:01:59.189 --> 00:02:04.478
-That's the video. Next, read the lesson and take the quiz. Up next: Architecting and
+00:01:46.842 --> 00:01:49.445
+Report coverage and utilization together.
 
 32
-00:02:04.478 --> 00:02:05.674
-workload placement.
+00:01:49.695 --> 00:01:52.895
+Break even utilization is one minus the discount.
+
+33
+00:01:53.145 --> 00:01:55.778
+And commit to the floor, not the average.
+
+34
+00:01:56.028 --> 00:02:00.073
+That's it for this video. Now try the quiz to lock it in. Up next:
+
+35
+00:02:00.073 --> 00:02:02.279
+Architecting and workload placement.

@@ -1,11 +1,52 @@
 {
  "transcript": [
-  "Welcome to Eco five oh one, lesson two. A cheap printer with expensive ink costs more over a year than a pricier printer with cheap ink. That's total cost of ownership, and AI hides a lot of ink.",
-  "Model costs. API tokens, or GPU hours for self hosted models, plus fine tuning and evaluation runs. Data. Preparation, labeling, storage, vector databases and pipelines. Platform. Gateways, observability, guardrails and security reviews. People and change. Engineers, product owners, human reviewers, staff training and process redesign. And exit. The cost of moving to another model or platform later.",
-  "Buy, as SaaS or embedded AI, when the use case is common and speed matters. The hidden cost: seat prices that grow with headcount, lock in, and less control of your data. Build on a managed platform when it's core to your product and needs your data and control. The hidden cost: ongoing maintenance, evaluation and talent. Partner when you need expertise you don't have yet, or a joint offering. The hidden cost: dependency, revenue share and coordination.",
+  "Welcome to Eco five oh one, lesson two.",
+  "A cheap printer looks like a bargain, until you buy the ink. Over a year, it costs more than a pricier printer with cheap ink. That's total cost of ownership, and AI hides a lot of ink.",
+  "Model costs. Tokens or GPU hours, plus fine tuning and evaluation runs. Data. Preparation, labeling, storage, vector databases and pipelines. Platform. Gateways, observability, guardrails and security reviews. People. Engineers, product owners and human reviewers. Change. Training staff and redesigning processes. And exit. The cost of switching models or platforms later. In this example, tokens are under a third of the real cost.",
+  "Buy, as SaaS or embedded AI, when the use case is common and speed matters. The hidden cost: seat prices that grow with headcount, and lock in. Build on a managed platform when it's core to your product and needs your data. The hidden cost: ongoing maintenance, evaluation and talent. Partner when you need expertise you don't have yet. The hidden cost: dependency and revenue share.",
   "The AI Business Strategist exam frames this as weighing budget, timelines, capabilities and vendor factors. In FinOps terms, compare the options on cost per successful outcome, over the same horizon, including people.",
-  "Here's a quick check. Pause the video if you need more time. Per seat costs that grow as headcount grows, plus lock in.",
+  "Quick check. Pause the video if you need more time. Per seat costs that grow with headcount, plus lock in.",
   "To recap. TCO is far more than tokens. Data, platform, people, change and exit all count. Build, buy and partner each hide a different cost. Compare them on cost per successful outcome."
  ],
- "seconds": 117.5
+ "seconds": 111.2,
+ "chapters": [
+  {
+   "t": 0.0,
+   "title": "Introduction"
+  },
+  {
+   "t": 3.3,
+   "title": "The printer and the ink"
+  },
+  {
+   "t": 15.2,
+   "title": "Illustrative first year TCO of an AI assistant"
+  },
+  {
+   "t": 44.8,
+   "title": "Buy, build or partner"
+  },
+  {
+   "t": 68.2,
+   "title": "Compare on cost per successful outcome"
+  },
+  {
+   "t": 82.8,
+   "title": "Quick check"
+  },
+  {
+   "t": 92.2,
+   "title": "Recap"
+  },
+  {
+   "t": 104.8,
+   "title": "Wrap up"
+  }
+ ],
+ "takeaways": [
+  "TCO is far more than tokens",
+  "Data, platform, people, change, exit",
+  "Each option hides a different cost",
+  "Compare on cost per success"
+ ]
 }

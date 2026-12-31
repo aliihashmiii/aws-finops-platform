@@ -1,12 +1,62 @@
 {
  "transcript": [
-  "Welcome to A I S six oh one, lesson one. This course follows the AWS Certified AI Business Strategist exam, A I B C zero one. Domain one is worth twenty four percent. You don't need to build an engine to choose the right car. But you need to know the difference between electric, hybrid and diesel. That's what this domain asks of a business leader.",
-  "AI is the broad field of systems that do tasks needing human like intelligence. Machine learning learns patterns from data instead of hand written rules. Deep learning uses neural networks with many layers. Generative AI creates new content, and usually runs on foundation models trained on huge data and adapted to many tasks.",
-  "Prompt engineering. Better instructions and examples. No training cost and fast to change. Retrieval augmented generation. Fetch the right company documents when the question arrives. Best when answers depend on private or changing knowledge. Amazon Bedrock Knowledge Bases is the managed AWS option. Fine tuning. Train the model further on your examples to change its style or behavior. More cost and effort. Use it when prompting and RAG aren't enough.",
-  "The exam names recommendation engines and natural language processing, computer vision and document extraction, and AI for customer operations. And remember, many problems don't need generative AI at all. A forecast or a simple classifier can be cheaper and more reliable.",
+  "Welcome to A I S six oh one, lesson one. This course follows the AWS Certified AI Business Strategist exam, A I B C zero one.",
+  "First, the shape of the exam. Domain one, AI fundamentals, is twenty four percent. Domain two, strategy and business value, is the biggest at twenty eight. Domain three, governance and responsible AI, twenty four. And domain four, readiness and scaling, twenty four.",
+  "You don't need to build an engine to choose the right car. But you need to know electric from hybrid from diesel. That's what this domain asks of a business leader.",
+  "AI is the broad field of systems that do tasks needing human like intelligence. Machine learning learns patterns from data instead of hand written rules. Deep learning uses neural networks with many layers. Generative AI creates new content, usually on foundation models trained on huge data.",
+  "Prompt engineering. Better instructions and examples. No training cost, fast to change. Retrieval augmented generation. Fetch the right company documents when the question arrives. Best when answers depend on private or changing knowledge. Amazon Bedrock Knowledge Bases is the managed AWS option. Fine tuning. Train the model further on your examples to change its style or behavior. More cost and effort.",
+  "The exam names recommendation engines, natural language processing, computer vision, document extraction, and AI for customer operations. Many problems don't need generative AI at all. A forecast or a classifier can be cheaper and more reliable.",
   "Hallucination. Confident, wrong answers. Bias carried in from training data. Drift, as the world changes and the model doesn't. You handle these with human review, grounding and monitoring.",
-  "Here's a quick check. Pause the video if you need more time. Retrieval augmented generation. It fetches the latest documents at question time, without retraining.",
-  "To recap. Know the layers: AI, machine learning, deep learning, generative AI. Adapt models with prompting first, then RAG, then fine tuning. Not every problem needs generative AI. Design for hallucination, bias and drift."
+  "Quick check. Pause the video if you need more time. Retrieval augmented generation. It fetches the latest documents at question time, without retraining.",
+  "To recap. Know the layers: AI, machine learning, deep learning, generative AI. Adapt with prompting first, then RAG, then fine tuning. Not every problem needs generative AI. Design for hallucination, bias and drift."
  ],
- "seconds": 145.4
+ "seconds": 147.3,
+ "chapters": [
+  {
+   "t": 0.0,
+   "title": "Introduction"
+  },
+  {
+   "t": 10.6,
+   "title": "AIB-C01 exam domains"
+  },
+  {
+   "t": 28.0,
+   "title": "Know the engine types"
+  },
+  {
+   "t": 37.1,
+   "title": "The layers of AI"
+  },
+  {
+   "t": 56.0,
+   "title": "Adapting a model, cheapest first"
+  },
+  {
+   "t": 83.2,
+   "title": "Solution types on the exam"
+  },
+  {
+   "t": 100.5,
+   "title": "Limits every leader designs for"
+  },
+  {
+   "t": 112.8,
+   "title": "Quick check"
+  },
+  {
+   "t": 125.6,
+   "title": "Recap"
+  },
+  {
+   "t": 140.3,
+   "title": "Wrap up"
+  }
+ ],
+ "takeaways": [
+  "AI, ML, deep learning, generative AI",
+  "Prompting, then RAG, then fine tuning",
+  "Not every problem needs generative AI",
+  "Design for hallucination, bias, drift"
+ ]
 }

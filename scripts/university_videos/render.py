@@ -524,7 +524,13 @@ def draw_donut(cv: Canvas, sc: Scene, shown: int, current: int, t: float) -> Non
     focus = items[current] if 0 <= current < len(items) else None
     if focus:
         d.text((cx, cy - 8), show_value(focus, unit), font=font("x", 44), fill=INK, anchor="mm")
-        d.text((cx, cy + 32), split_emoji(focus.text)[1][:22], font=font("m", 18), fill=MUTED, anchor="mm")
+        short = split_emoji(focus.text)[1].split(",")[0]
+        fnt, lines = fit(d, short, "m", 18, int(r * 1.0), 2, 13)
+        if len(lines) > 2:
+            lines = lines[:2]
+            lines[1] = lines[1].rstrip(" .") + "…"
+        for k, line in enumerate(lines):
+            d.text((cx, cy + 30 + k * 20), line, font=fnt, fill=MUTED, anchor="mm")
     y = cy - min(len(items), 6) * 40
     for i, item in enumerate(items):
         if i >= shown:

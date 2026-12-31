@@ -1,141 +1,185 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:05.038
-Welcome to A I S six oh one, lesson three. Domain three is worth twenty four
+00:00:00.000 --> 00:00:04.949
+Welcome to A I S six oh one, lesson three. Domain three is worth twenty
 
 2
-00:00:05.038 --> 00:00:05.568
-percent.
+00:00:04.949 --> 00:00:05.855
+four percent.
 
 3
-00:00:05.848 --> 00:00:11.177
-Cars have brakes so they can go fast safely. Governance is the brakes for AI. Done
+00:00:06.105 --> 00:00:07.214
+Cars have brakes,
 
 4
-00:00:11.177 --> 00:00:14.296
-well, it lets a company move faster, not slower.
+00:00:07.464 --> 00:00:09.064
+so they can go fast safely.
 
 5
-00:00:15.126 --> 00:00:21.142
-AWS describes responsible AI through core dimensions. Fairness and explainability,
+00:00:09.314 --> 00:00:14.355
+Governance is the brakes for AI. Done well, it lets a company move faster,
 
 6
-00:00:21.422 --> 00:00:23.555
-privacy and security, and safety,
+00:00:14.355 --> 00:00:15.105
+not slower.
 
 7
-00:00:23.835 --> 00:00:26.609
-controllability, and veracity and robustness,
+00:00:15.355 --> 00:00:19.984
+AWS describes responsible AI through core dimensions. Fairness,
 
 8
-00:00:26.889 --> 00:00:28.617
-governance and transparency.
+00:00:20.234 --> 00:00:21.365
+explainability,
 
 9
-00:00:28.897 --> 00:00:33.381
-The exam asks you to apply these when they trade off. For example, choosing a
+00:00:21.615 --> 00:00:23.108
+privacy and security,
 
 10
-00:00:33.381 --> 00:00:37.515
-slightly less accurate but more explainable model for credit decisions.
+00:00:23.358 --> 00:00:24.190
+safety,
 
 11
-00:00:38.345 --> 00:00:42.889
-A clear owner for every AI system, and an approval path before production.
+00:00:24.440 --> 00:00:25.528
+controllability,
 
 12
-00:00:43.169 --> 00:00:48.516
-Risk classification. Higher risk uses like hiring, lending and health get stricter
+00:00:25.778 --> 00:00:27.314
+veracity and robustness,
 
 13
-00:00:48.516 --> 00:00:48.972
-review.
+00:00:27.564 --> 00:00:28.396
+governance,
 
 14
-00:00:49.252 --> 00:00:55.454
-Regulatory awareness. Laws like the EU AI Act classify systems by risk and set
+00:00:28.646 --> 00:00:29.798
+and transparency.
 
 15
-00:00:55.454 --> 00:00:57.124
-obligations by class.
+00:00:30.048 --> 00:00:34.499
+The exam asks you to apply them when they trade off. For example, choosing
 
 16
-00:00:57.404 --> 00:01:02.033
-Human oversight. Know when a person must review or approve an AI output.
+00:00:34.499 --> 00:00:38.889
+a slightly less accurate but more explainable model for credit decisions.
 
 17
-00:01:02.863 --> 00:01:08.464
-The shared responsibility model applies to AI too. AWS secures the underlying
+00:00:39.139 --> 00:00:43.619
+A clear owner for every AI system, and an approval path before production.
 
 18
-00:01:08.464 --> 00:01:10.501
-infrastructure and services.
+00:00:43.869 --> 00:00:48.506
+Risk classification. Higher risk uses like hiring, lending and health get
 
 19
-00:01:10.781 --> 00:01:15.490
-You're responsible for your data, access, configuration, and how you use the
+00:00:48.506 --> 00:00:49.523
+stricter review.
 
 20
-00:01:15.490 --> 00:01:15.986
-outputs.
+00:00:49.773 --> 00:00:55.170
+Regulatory awareness. Laws like the EU AI Act classify systems by risk.
 
 21
-00:01:16.266 --> 00:01:21.593
-Amazon Bedrock Guardrails can filter harmful content, block denied topics, redact
+00:00:55.420 --> 00:01:00.485
+Human oversight. Know when a person must review or approve an AI output.
 
 22
-00:01:21.593 --> 00:01:26.591
-sensitive information and check answers against sources. You configure them.
+00:01:00.735 --> 00:01:05.388
+The shared responsibility model applies to AI too. AWS secures the
 
 23
-00:01:27.421 --> 00:01:29.661
-Data leakage and prompt injection.
+00:01:05.388 --> 00:01:08.138
+underlying infrastructure and services.
 
 24
-00:01:29.941 --> 00:01:31.669
-Inaccurate outputs and bias.
+00:01:08.388 --> 00:01:10.671
+You're responsible for your data and access,
 
 25
-00:01:31.949 --> 00:01:35.320
-Intellectual property exposure and vendor concentration.
+00:01:10.921 --> 00:01:13.502
+your configuration, and how you use outputs.
 
 26
-00:01:35.600 --> 00:01:40.955
-And runaway cost. As a FinOps practitioner, you add this one to every risk register.
+00:01:13.752 --> 00:01:18.874
+Amazon Bedrock Guardrails can filter harmful content, block denied topics,
 
 27
-00:01:41.785 --> 00:01:44.686
-Here's a quick check. Pause the video if you need more time.
+00:01:18.874 --> 00:01:23.719
+redact sensitive data and check answers against sources. You configure
 
 28
-00:01:47.966 --> 00:01:53.159
-The customer. AWS secures the infrastructure. You own your data, access,
+00:01:23.719 --> 00:01:24.065
+them.
 
 29
-00:01:53.159 --> 00:01:55.539
-configuration and use of outputs.
+00:01:24.315 --> 00:01:25.361
+Data leakage,
 
 30
-00:01:56.369 --> 00:02:01.383
-To recap. Know the responsible AI dimensions and apply them when they trade off.
+00:01:25.611 --> 00:01:26.720
+prompt injection,
 
 31
-00:02:01.663 --> 00:02:06.249
-Govern with owners, risk classes, regulatory awareness and human oversight.
+00:01:26.970 --> 00:01:28.186
+inaccurate outputs,
 
 32
-00:02:06.529 --> 00:02:08.940
-Shared responsibility applies to AI.
+00:01:28.436 --> 00:01:29.225
+bias,
 
 33
-00:02:09.220 --> 00:02:12.505
-And runaway cost belongs on every AI risk register.
+00:01:29.475 --> 00:01:31.267
+intellectual property exposure,
 
 34
-00:02:13.335 --> 00:02:18.263
-That's the video. Next, read the lesson and take the quiz. Up next: Domain 4:
+00:01:31.517 --> 00:01:32.883
+vendor concentration,
 
 35
-00:02:18.263 --> 00:02:20.439
-Readiness, leadership and scaling.
+00:01:33.133 --> 00:01:38.235
+and runaway cost. As a FinOps practitioner, you add that last one to every
+
+36
+00:01:38.235 --> 00:01:39.201
+risk register.
+
+37
+00:01:39.451 --> 00:01:41.947
+Quick check. Pause the video if you need more time.
+
+38
+00:01:45.197 --> 00:01:50.557
+The customer. AWS secures the infrastructure. You own your data, access,
+
+39
+00:01:50.557 --> 00:01:53.014
+configuration and use of outputs.
+
+40
+00:01:53.264 --> 00:01:57.389
+To recap. Know the responsible AI dimensions, and apply them when they
+
+41
+00:01:57.389 --> 00:01:57.979
+trade off.
+
+42
+00:01:58.229 --> 00:02:02.026
+Govern with owners, risk classes, regulation and human oversight.
+
+43
+00:02:02.276 --> 00:02:04.623
+Shared responsibility applies to AI.
+
+44
+00:02:04.873 --> 00:02:08.594
+And runaway cost belongs on every AI risk register.
+
+45
+00:02:08.844 --> 00:02:13.474
+That's it for this video. Now try the quiz to lock it in. Up next: Domain
+
+46
+00:02:13.474 --> 00:02:15.820
+4: Readiness, leadership and scaling.

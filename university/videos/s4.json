@@ -1,12 +1,57 @@
 {
  "transcript": [
-  "Welcome to A I S six oh one, lesson four, the last exam domain, worth twenty four percent. You don't run a marathon after one good jog. You check your fitness, train, and add distance step by step. Scaling AI works the same way.",
-  "The exam asks you to assess readiness across people, process, technology and governance. AWS's Cloud Adoption Framework organizes this into six perspectives. Business and People, Governance and Platform, Security and Operations. AWS also publishes a version of the framework specifically for AI, machine learning and generative AI.",
+  "Welcome to A I S six oh one, lesson four, the last exam domain, worth twenty four percent.",
+  "You don't run a marathon after one good jog. You check your fitness and add distance step by step, and only then race. Scaling AI works the same way.",
+  "The exam asks you to assess readiness across people, process, technology and governance. The AWS Cloud Adoption Framework organizes it into six perspectives. Business, People, Governance, Platform, Security, and Operations. AWS also publishes a version for AI, machine learning and generative AI.",
   "Before you promise an AI outcome, check the data foundations. Quality, availability, access and governance. Most failed pilots fail on data, not on the model.",
   "Build an AI center of excellence, with members from across the business. Train people for the new way of working. Communicate what changes for each role. Adoption is a people problem first.",
-  "Prove value in one process. Harden it, with security, cost controls and monitoring. Then expand, step by step. Track the unit metric at every step. If cost per outcome rises as you scale, stop and fix it before you go further.",
-  "Here's a quick check. Pause the video if you need more time. Marketing. The six are Business, People, Governance, Platform, Security and Operations.",
+  "Prove value in one process. Harden it, with security, cost controls and monitoring. Then expand, step by step. Track the unit metric at every step. If cost per outcome rises as you scale, stop and fix it first.",
+  "Quick check. Pause the video if you need more time. Marketing. The six are Business, People, Governance, Platform, Security and Operations.",
   "To recap. Assess readiness with the six CAF perspectives. Data foundations decide most pilots. A center of excellence and training lead the change. Prove, harden, expand, and watch unit cost all the way."
  ],
- "seconds": 111.2
+ "seconds": 106.4,
+ "chapters": [
+  {
+   "t": 0.0,
+   "title": "Introduction"
+  },
+  {
+   "t": 6.5,
+   "title": "Train before the marathon"
+  },
+  {
+   "t": 16.2,
+   "title": "Cloud Adoption Framework perspectives"
+  },
+  {
+   "t": 40.3,
+   "title": "is where most failed pilots fail, not the model"
+  },
+  {
+   "t": 51.2,
+   "title": "Leading the change"
+  },
+  {
+   "t": 63.0,
+   "title": "From pilot to scale"
+  },
+  {
+   "t": 77.2,
+   "title": "Quick check"
+  },
+  {
+   "t": 88.8,
+   "title": "Recap"
+  },
+  {
+   "t": 102.0,
+   "title": "Wrap up"
+  }
+ ],
+ "takeaways": [
+  "Six CAF perspectives",
+  "Data decides most pilots",
+  "Lead with a CoE and training",
+  "Prove, harden, expand"
+ ]
 }
