@@ -121,6 +121,8 @@ def _content() -> dict[str, Any]:
                 info = json.loads(extra.read_text("utf-8"))
                 lesson["transcript"] = info.get("transcript", [])
                 lesson["video_minutes"] = round(info.get("seconds", 0) / 60, 1)
+                lesson["chapters"] = info.get("chapters", [])
+                lesson["takeaways"] = info.get("takeaways", [])
     return data
 
 
@@ -159,6 +161,14 @@ async def captions(lesson_id: str, session: auth.Session = Depends(require_sessi
     if not _LESSON_ID.match(lesson_id) or not path.is_file():
         return JSONResponse({"detail": "Not found."}, status_code=404)
     return Response(path.read_text("utf-8"), media_type="text/vtt", headers={"Cache-Control": "private, max-age=3600"})
+
+
+@router.get("/poster/{lesson_id}")
+async def poster(lesson_id: str, session: auth.Session = Depends(require_session)):
+    path = VIDEO_DIR / f"{lesson_id}.jpg"
+    if not _LESSON_ID.match(lesson_id) or not path.is_file():
+        return JSONResponse({"detail": "Not found."}, status_code=404)
+    return Response(path.read_bytes(), media_type="image/jpeg", headers={"Cache-Control": "private, max-age=3600"})
 
 
 @router.get("/video/{lesson_id}")

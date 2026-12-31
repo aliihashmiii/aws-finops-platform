@@ -1,34 +1,45 @@
-# title | Exam domain one: AI fundamentals for decision makers
-> Welcome to A I S six oh one, lesson one. This course follows the AWS Certified AI Business Strategist exam, A I B C zero one. Domain one is worth twenty four percent.
-> You don't need to build an engine to choose the right car. But you need to know the difference between electric, hybrid and diesel. That's what this domain asks of a business leader.
+# title | Exam domain one: AI fundamentals for leaders | 🧠 🚗 🎓
+> Welcome to A I S six oh one, lesson one. This course follows the AWS Certified AI Business Strategist exam, A I B C zero one.
+# donut | AIB-C01 exam domains | %
+> First, the shape of the exam.
+- 🧠 Fundamentals = 24 :: Domain one, AI fundamentals, is twenty four percent.
+- 💎 Strategy and value = 28 :: Domain two, strategy and business value, is the biggest at twenty eight.
+- 🛡️ Governance = 24 :: Domain three, governance and responsible AI, twenty four.
+- 🚀 Readiness = 24 :: And domain four, readiness and scaling, twenty four.
+# scene | 🚗 🔋 ⛽ | Know the engine types
+> You don't need to build an engine to choose the right car.
+> But you need to know electric from hybrid from diesel.
+> That's what this domain asks of a business leader.
 # flow | The layers of AI
-- AI / tasks that need human like intelligence :: AI is the broad field of systems that do tasks needing human like intelligence.
-- Machine learning / learns patterns from data :: Machine learning learns patterns from data instead of hand written rules.
-- Deep learning / multi layer neural networks :: Deep learning uses neural networks with many layers.
-- Generative AI / creates new content :: Generative AI creates new content, and usually runs on foundation models trained on huge data and adapted to many tasks.
-# flow | Adapting a foundation model, cheapest first
-- Prompt engineering / better instructions and examples :: Prompt engineering. Better instructions and examples. No training cost and fast to change.
-- RAG / fetch your documents at question time :: Retrieval augmented generation. Fetch the right company documents when the question arrives. Best when answers depend on private or changing knowledge. Amazon Bedrock Knowledge Bases is the managed AWS option.
-- Fine tuning / train further on your examples :: Fine tuning. Train the model further on your examples to change its style or behavior. More cost and effort. Use it when prompting and RAG aren't enough.
-# points | Know the solution types
-- Recommendations and natural language processing :: The exam names recommendation engines and natural language processing,
-- Computer vision and document extraction :: computer vision and document extraction,
-- AI for customer operations :: and AI for customer operations.
-> And remember, many problems don't need generative AI at all. A forecast or a simple classifier can be cheaper and more reliable.
-# points | Limits every leader must design for
-- Hallucination: confident, wrong answers :: Hallucination. Confident, wrong answers.
-- Bias from training data :: Bias carried in from training data.
-- Drift as the world changes :: Drift, as the world changes and the model doesn't.
+- 🧠 AI / human like tasks :: AI is the broad field of systems that do tasks needing human like intelligence.
+- 📊 Machine learning / learns from data :: Machine learning learns patterns from data instead of hand written rules.
+- 🕸️ Deep learning / many layer networks :: Deep learning uses neural networks with many layers.
+- ✨ Generative AI / creates new content :: Generative AI creates new content, usually on foundation models trained on huge data.
+# flow | Adapting a model, cheapest first
+- ✍️ Prompting / better instructions :: Prompt engineering. Better instructions and examples. No training cost, fast to change.
+- 📚 RAG / fetch your documents :: Retrieval augmented generation. Fetch the right company documents when the question arrives. Best when answers depend on private or changing knowledge. Amazon Bedrock Knowledge Bases is the managed AWS option.
+- 🎛️ Fine tuning / train on your examples :: Fine tuning. Train the model further on your examples to change its style or behavior. More cost and effort.
+# cards | Solution types on the exam
+- 🛍️ Recommendations :: The exam names recommendation engines,
+- 💬 Language processing :: natural language processing,
+- 👁️ Computer vision :: computer vision,
+- 📄 Document extraction :: document extraction,
+- 🎧 Customer operations :: and AI for customer operations.
+> Many problems don't need generative AI at all. A forecast or a classifier can be cheaper and more reliable.
+# cards | Limits every leader designs for
+- 🌀 Hallucination :: Hallucination. Confident, wrong answers.
+- ⚖️ Bias :: Bias carried in from training data.
+- 🧭 Drift :: Drift, as the world changes and the model doesn't.
 > You handle these with human review, grounding and monitoring.
-# check | Answers depend on company documents that change weekly. Which approach fits best?
-o Fine tuning every week
+# check | Answers depend on documents that change weekly. Which approach fits best?
+o Fine tune every week
 * Retrieval augmented generation
 o A bigger model
 o No AI at all
 > Quick check. Answers depend on company documents that change every week. What fits best?
 ! Retrieval augmented generation. It fetches the latest documents at question time, without retraining.
 # recap
-- AI, ML, deep learning, generative AI :: To recap. Know the layers: AI, machine learning, deep learning, generative AI.
-- Prompting, then RAG, then fine tuning :: Adapt models with prompting first, then RAG, then fine tuning.
-- Not every problem needs generative AI :: Not every problem needs generative AI.
-- Design for hallucination, bias and drift :: Design for hallucination, bias and drift.
+- 🧠 AI, ML, deep learning, generative AI :: To recap. Know the layers: AI, machine learning, deep learning, generative AI.
+- 📚 Prompting, then RAG, then fine tuning :: Adapt with prompting first, then RAG, then fine tuning.
+- 📊 Not every problem needs generative AI :: Not every problem needs generative AI.
+- 🌀 Design for hallucination, bias, drift :: Design for hallucination, bias and drift.

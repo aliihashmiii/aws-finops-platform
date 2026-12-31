@@ -1,20 +1,32 @@
-# title | A five step method for any cost problem
+# title | A five step method for any cost problem | 🩺 🔎 📝
 > Welcome to the Master Studio, M S T seven oh one, lesson one.
-> A good doctor doesn't jump to a prescription. They ask questions, run tests, find the cause, weigh treatments, then recommend one. You'll work every FinOps case the same way.
+# scene | 🩺 🔬 💊 | Think like a doctor
+> A good doctor doesn't jump to a prescription.
+> They ask questions and run tests,
+> then recommend one treatment. You'll work every FinOps case the same way.
 # flow | The five steps
-- Frame / what decision, who, by when :: Frame. What decision is needed, by whom, and by when.
-- Measure / spend, unit metric, trend :: Measure. Current spend, the unit metric and the trend, using the right cost column.
-- Diagnose / volume, mix, rate or efficiency :: Diagnose. Which driver moved: volume, mix, rate or efficiency.
-- Options / two or three, combined correctly :: Options. Two or three choices, with savings combined correctly, risk and effort.
-- Recommend / one choice, owner, date, proof :: Recommend. One choice, the owner, the date, and the metric that will prove it worked.
-# points | The four drivers to diagnose
-- Volume: more of the same :: Volume means more of the same thing, like more users.
-- Mix: a different blend :: Mix means a different blend, like more traffic on an expensive model.
-- Rate: a different price :: Rate means a different price, like a discount that expired.
-- Efficiency: more or less resource per unit :: Efficiency means more or less resource per unit, like a prompt that doubled in length.
-# big | One page, one chart | if it doesn't fit, you haven't finished diagnosing
-> Here's the rule. If your recommendation doesn't fit on one page with one chart, you haven't finished diagnosing.
-# check | Your AI bill rose because traffic moved to a more expensive model. Which driver moved?
+- 🎯 Frame / decision, who, when :: Frame. What decision is needed, by whom, and by when.
+- 📏 Measure / spend, unit, trend :: Measure. Current spend, the unit metric and the trend, using the right cost column.
+- 🔎 Diagnose / what moved :: Diagnose. Which driver moved.
+- 🧩 Options / two or three :: Options. Two or three choices, with savings combined correctly, risk and effort.
+- ✅ Recommend / one, with owner :: Recommend. One choice, the owner, the date, and the metric that proves it worked.
+# cards | The four drivers to diagnose
+- 📦 Volume :: Volume. More of the same thing, like more users.
+- 🧺 Mix :: Mix. A different blend, like more traffic on an expensive model.
+- 🏷️ Rate :: Rate. A different price, like a discount that expired.
+- ⚙️ Efficiency :: Efficiency. More or less resource per unit, like a prompt that doubled in length.
+# bars | Why did the AI bill rise 4,000 dollars? | $
+> Here's a real diagnosis. The AI bill rose by four thousand dollars this month. Break it into drivers.
+- 📦 Volume = 1000 :: More users added a thousand.
+- 🧺 Mix = 2500 :: Traffic shifting to a pricier model added twenty five hundred. That's the big one.
+- 🏷️ Rate = 0 :: Rates didn't change.
+- ⚙️ Efficiency = 500 :: And longer prompts added five hundred.
+> Now you know where to act first: routing, not user growth.
+# scene | 📄 📊 ✅ | One page, one chart
+> Here's the rule.
+> If your recommendation doesn't fit on one page with one chart,
+> you haven't finished diagnosing.
+# check | The bill rose because traffic moved to a pricier model. Which driver moved?
 o Volume
 * Mix
 o Rate
@@ -22,7 +34,7 @@ o Efficiency
 > Quick check. Your AI bill rose because traffic shifted to a more expensive model. Which driver moved?
 ! Mix. The volume can be the same, but the blend got pricier.
 # recap
-- Frame, measure, diagnose, options, recommend :: To recap. Frame, measure, diagnose, options, recommend.
-- Diagnose volume, mix, rate or efficiency :: Diagnose volume, mix, rate or efficiency.
-- Recommend one choice with an owner and a date :: Recommend one choice with an owner, a date and a proof metric.
-- One page, one chart :: One page, one chart.
+- 🎯 Frame, measure, diagnose, options, recommend :: To recap. Frame, measure, diagnose, options, recommend.
+- 🔎 Volume, mix, rate, efficiency :: Diagnose volume, mix, rate or efficiency.
+- ✅ One choice, an owner, a date :: Recommend one choice with an owner, a date and a proof metric.
+- 📄 One page, one chart :: One page, one chart.

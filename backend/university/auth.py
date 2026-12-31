@@ -181,11 +181,13 @@ def read_session(token: str | None) -> Session | None:
 def send_code_email(code: str) -> None:
     to = code_recipient()
     key = os.environ.get("RESEND_API_KEY")
+    # Test mode: print the code to the server log instead of emailing it. Only for
+    # local runs and throwaway test deployments that use a test email address.
+    if os.environ.get("UNIVERSITY_DEV_CODES") == "1":
+        print(f"[university] sign-in code for {to}: {code}", file=sys.stderr)
+        _DEV_OUTBOX.append(code)
+        return
     if not key:
-        if os.environ.get("UNIVERSITY_DEV_CODES") == "1":
-            print(f"[university] sign-in code for {to}: {code}", file=sys.stderr)
-            _DEV_OUTBOX.append(code)
-            return
         raise AuthError(503, "Email is not set up yet, so a code can't be sent.")
     sender = os.environ.get("UNIVERSITY_EMAIL_FROM", "Ali Hashmi Personal University <onboarding@resend.dev>")
     text = (

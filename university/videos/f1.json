@@ -1,12 +1,57 @@
 {
  "transcript": [
-  "Hi Ali, and welcome to FIN 101, lesson one. Picture your company's cloud bill as a restaurant tab that never closes. Everyone keeps ordering, nobody sees the total, and the bill shows up at the end of the month as a surprise. FinOps is how a company stops being surprised, and starts deciding what that spending is worth. Let's see what it really means.",
-  "The FinOps Foundation describes FinOps as an operating framework and a culture. It helps a company get the most business value from cloud and technology, make decisions quickly with good data, and hold people accountable for what they spend. Notice one word that is missing. Savings. FinOps is not a cost cutting program.",
-  "Team A doubles its cloud bill. But revenue per customer triples. That's good FinOps. Team B cuts its bill by thirty percent. And breaks a product launch on the way. That's bad FinOps. The question is never just how much we spent. It's what did we get for it.",
-  "There are six principles. They're not in any special order, and they work as a set. One. Teams need to collaborate. Finance, engineering, product and leaders work together. Two. Business value drives technology decisions. Look at cost per customer or per order, not only the total. Three. Everyone takes ownership for their own technology usage. Engineers own cost, just like they own speed and quality. Four. FinOps data should be accessible, timely and accurate. Share it as soon as it exists. Five. FinOps should be enabled centrally. A small central team sets things up and buys discounts for everyone. Six. Take advantage of the variable cost model. Buy just in time and plan in short loops, not one giant yearly plan.",
+  "Hi Ali, welcome to Fin one oh one, lesson one. In the next few minutes you'll see what FinOps really is, the six principles behind it, and the one question that separates good FinOps from bad.",
+  "Picture your company's cloud bill as a restaurant tab that never closes. Everyone keeps ordering, and nobody sees the total. Then the bill lands at the end of the month, and everyone is shocked. FinOps is how a company stops being surprised, and starts deciding what that spending is worth.",
+  "The FinOps Foundation describes FinOps as an operating framework and a culture. Three ideas sit inside it. It gets the most business value from cloud and technology. It helps people make decisions quickly, with good data. And it makes engineering, finance and business teams accountable together. Notice one word that's missing. Savings. FinOps is not a cost cutting program.",
+  "Let's test that with two teams. Team A doubled its cloud bill. But revenue per customer tripled. That's good FinOps. Team B cut its bill by thirty percent. But it broke a product launch, and revenue per customer fell. That's bad FinOps. The question is never just how much did we spend. It's what did we get for it.",
+  "One. Teams need to collaborate. Finance, engineering, product and leaders work together. Two. Business value drives technology decisions. Look at cost per customer, not only the total. Three. Everyone takes ownership for their own technology usage. Engineers own cost, just like speed and quality. Four. FinOps data should be accessible, timely and accurate. Share it as soon as it exists. Five. FinOps should be enabled centrally. A small central team sets things up and buys discounts for everyone. Six. Take advantage of the variable cost model. Buy just in time, and plan in short loops.",
   "Principles three and five look like they fight each other. They don't. Engineers own usage. How much they run, how big, and for how long. The central team owns rate. That's the price you pay, through commitments, negotiation and discounts. Keep that split in your head. Exam questions love it, and real teams are organized around it.",
-  "Here's a quick check. Pause the video if you need more time. The answer is the baseline and the unit cost. A savings number with no baseline and no unit metric is a receipt, not a result.",
-  "To recap. FinOps is about business value, not cost cutting. There are six principles, and you use them together. Engineers own usage, and the central team owns rate. And always ask: compared to what, and per what unit."
+  "Quick check. Pause the video if you need more time. The baseline and the unit cost. A savings number with no baseline and no unit metric is a receipt, not a result.",
+  "To recap. FinOps is about business value, not cost cutting. There are six principles, and you use them together. Engineers own usage, and the central team owns rate. And always ask: compared to what, and per what unit?"
  ],
- "seconds": 165.0
+ "seconds": 165.6,
+ "chapters": [
+  {
+   "t": 0.0,
+   "title": "Introduction"
+  },
+  {
+   "t": 12.2,
+   "title": "The cloud bill nobody saw coming"
+  },
+  {
+   "t": 29.6,
+   "title": "FinOps in one sentence"
+  },
+  {
+   "t": 53.6,
+   "title": "Which team did better?"
+  },
+  {
+   "t": 73.0,
+   "title": "The six principles"
+  },
+  {
+   "t": 111.2,
+   "title": "The split behind most FinOps teams"
+  },
+  {
+   "t": 131.8,
+   "title": "Quick check"
+  },
+  {
+   "t": 145.3,
+   "title": "Recap"
+  },
+  {
+   "t": 159.3,
+   "title": "Wrap up"
+  }
+ ],
+ "takeaways": [
+  "FinOps is about value, not cost cutting",
+  "Six principles, used together",
+  "Engineers own usage, the center owns rate",
+  "Ask: compared to what, per what unit?"
+ ]
 }

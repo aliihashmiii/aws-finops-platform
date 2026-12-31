@@ -1,18 +1,23 @@
-# title | Turn what you learned into public proof of mastery
+# title | Turn what you learned into public proof | 🏆 👨‍🍳 📦
 > Welcome to the capstone, M S T seven oh one, lesson two.
-> A chef proves skill with a dish people can taste, not a list of recipes they've read. Your capstone is a method other people can use and check.
-# big | Nothing from any employer's confidential material | public pricing, public frameworks, synthetic data
-> One rule before anything else. Nothing in this capstone comes from any employer's confidential material. Use public pricing, public frameworks and synthetic data.
-# points | The brief
-- Three AI unit metrics for three use cases :: Define three AI unit metrics for support, document processing and coding assistance, with formulas that include fallback and non token costs.
-- A small synthetic dataset in FOCUS shape :: Build a small, synthetic dataset in FOCUS shape that shows how to compute them.
-- Add it to your aws-finops-platform repo :: Add the method to your aws finops platform repo as a new view or notebook, with tests.
-- A 1,500 word article with citations :: Write a fifteen hundred word article that explains the method and cites the FinOps Foundation, FOCUS and provider pricing pages.
-# points | Done means
-- Every number can be recomputed :: Every number can be recomputed from the dataset.
-- Stacked savings are multiplied, not added :: Stacked savings are combined by multiplying, not adding.
-- A stranger can follow the README :: And someone who never met you can follow the README and get the same result.
-# big | That's mastery you can show | not just mastery you can claim
+# scene | 📚 👨‍🍳 🍽️ | Proof you can taste
+> A chef doesn't prove skill with the recipes they've read.
+> They prove it in the kitchen,
+> with a dish people can taste. Your capstone is a method other people can use and check.
+# scene | 🔒 🌐 🧪 | Public sources only
+> One rule before anything else. Nothing in this capstone comes from any employer's confidential material.
+> Use public pricing, public frameworks,
+> and synthetic data.
+# cards | The brief
+- 🎧 Three unit metrics :: Define three AI unit metrics, for support, document processing and coding assistance, including fallback and non token costs.
+- 🗂️ A FOCUS shaped dataset :: Build a small, synthetic dataset in FOCUS shape that shows how to compute them.
+- 💻 Code with tests :: Add the method to your aws finops platform repo, as a new view or notebook, with tests.
+- ✍️ A 1,500 word article :: Write a fifteen hundred word article that explains it, and cites the FinOps Foundation, FOCUS and provider pricing pages.
+# cards | Done means
+- 🔁 Every number recomputes :: Every number can be recomputed from the dataset.
+- ✖️ Savings multiply :: Stacked savings are combined by multiplying, not adding.
+- 🧑‍🤝‍🧑 A stranger gets the same result :: And someone who never met you can follow the README and get the same result.
+# stat | 1 | public, checkable method that proves mastery | 🏆
 > When you finish, you'll have something few practitioners have. Public, checkable proof that you can build an AI unit economics method from scratch.
 # check | How should savings from two overlapping levers be combined?
 o Add them
@@ -22,7 +27,7 @@ o Average them
 > One last check. How do you combine savings from two overlapping levers?
 ! Multiply what remains after each lever. Adding them overstates the saving.
 # recap
-- Public sources and synthetic data only :: To recap. Use public sources and synthetic data only.
-- Three unit metrics, a FOCUS dataset, code and an article :: Ship three unit metrics, a FOCUS dataset, code with tests, and an article.
-- Everything recomputable :: Make everything recomputable.
-- Proof you can show :: And turn it into proof of mastery you can show.
+- 🌐 Public sources and synthetic data :: To recap. Use public sources and synthetic data only.
+- 🎧 Metrics, dataset, code, article :: Ship three unit metrics, a FOCUS dataset, code with tests, and an article.
+- 🔁 Everything recomputable :: Make everything recomputable.
+- 🏆 Proof you can show :: And turn it into proof of mastery you can show.

@@ -1,13 +1,62 @@
 {
  "transcript": [
-  "Welcome to FIN 101, lesson four. A city map has districts, and each district has streets. The FinOps Framework has domains, which are the outcomes, and capabilities, which are how you get there. Let's walk the map.",
-  "The first domain is Understand Usage and Cost. The second is Quantify Business Value. The third is Optimize Usage and Cost. And the fourth is Manage the FinOps Practice. Read it as a sentence. You understand spend, so you can quantify its value, so you can optimize it, inside a practice you manage.",
-  "Understand has four capabilities. Data Ingestion. Allocation. Reporting and Analytics. And Anomaly Management.",
-  "Quantify has five. Planning and Estimating. Forecasting. Budgeting. KPIs and Benchmarking. And Unit Economics.",
-  "Optimize has five. Architecting and Workload Placement. Usage Optimization. Rate Optimization. Licensing and SaaS. And Sustainability.",
-  "Manage the Practice is the biggest domain, with nine capabilities. Executive Strategy Alignment, FinOps Practice Operations, and Governance, Policy and Risk. FinOps Education and Enablement, Invoicing and Chargeback, and FinOps Assessment. And Automation, Tools and Services, and Intersecting Disciplines. Here's a surprise. Invoicing and Chargeback lives in Manage the Practice, not in Understand. Money moving between internal teams is a practice decision.",
-  "Here's a quick check. Pause the video if you need more time. Manage the FinOps Practice. It surprises people, so it's a favorite exam question.",
-  "To recap. Domains are outcomes, and capabilities are how you reach them. Understand, Quantify, Optimize, Manage. Read it as one sentence. Chargeback sits in Manage the Practice. Names change often, so use the current ones and credit finops dot org."
+  "Welcome to Fin one oh one, lesson four.",
+  "A city map has districts, and each district has streets. The FinOps Framework has domains, the outcomes, and capabilities, the streets that get you there. Let's walk the map.",
+  "You understand spend, so you can quantify its value, so you can optimize it, inside a practice you manage. Read the four domains as one sentence.",
+  "Understand has four capabilities. Data Ingestion, Allocation, Reporting and Analytics, and Anomaly Management.",
+  "Quantify has five. Planning and Estimating, Forecasting, Budgeting, KPIs and Benchmarking, and Unit Economics.",
+  "Optimize has five. Architecting and Workload Placement, Usage Optimization, Rate Optimization, Licensing and SaaS, and Sustainability.",
+  "Manage the Practice is the biggest domain, with nine capabilities. Here they are in three groups. Executive Strategy Alignment, FinOps Practice Operations, and Governance, Policy and Risk. FinOps Education and Enablement, Invoicing and Chargeback, and FinOps Assessment. Automation, Tools and Services, and Intersecting Disciplines. Here's a surprise. Invoicing and Chargeback lives in Manage the Practice, not in Understand. Money moving between teams is a practice decision.",
+  "Quick check. Pause the video if you need more time. Manage the FinOps Practice. It surprises people, so it's a favorite exam question.",
+  "To recap. Domains are outcomes, and capabilities are how you reach them. Understand, Quantify, Optimize, Manage. One sentence. Chargeback sits in Manage the Practice. Names change often, so use the current ones and credit finops dot org."
  ],
- "seconds": 130.4
+ "seconds": 116.3,
+ "chapters": [
+  {
+   "t": 0.0,
+   "title": "Introduction"
+  },
+  {
+   "t": 3.1,
+   "title": "Districts and streets"
+  },
+  {
+   "t": 13.6,
+   "title": "Four domains, one sentence"
+  },
+  {
+   "t": 23.5,
+   "title": "Understand Usage and Cost"
+  },
+  {
+   "t": 32.0,
+   "title": "Quantify Business Value"
+  },
+  {
+   "t": 41.3,
+   "title": "Optimize Usage and Cost"
+  },
+  {
+   "t": 51.6,
+   "title": "Manage the FinOps Practice"
+  },
+  {
+   "t": 82.5,
+   "title": "Quick check"
+  },
+  {
+   "t": 94.3,
+   "title": "Recap"
+  },
+  {
+   "t": 109.8,
+   "title": "Wrap up"
+  }
+ ],
+ "takeaways": [
+  "Domains are outcomes, capabilities are how",
+  "Understand, Quantify, Optimize, Manage",
+  "Chargeback sits in Manage the Practice",
+  "Use current names, credit finops.org"
+ ]
 }

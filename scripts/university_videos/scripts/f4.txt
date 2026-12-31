@@ -1,35 +1,37 @@
-# title | The 2026 map of what FinOps does
-> Welcome to FIN 101, lesson four.
-> A city map has districts, and each district has streets. The FinOps Framework has domains, which are the outcomes, and capabilities, which are how you get there. Let's walk the map.
-# flow | Read the four domains as one sentence
-- Understand / usage and cost :: The first domain is Understand Usage and Cost.
-- Quantify / business value :: The second is Quantify Business Value.
-- Optimize / usage and cost :: The third is Optimize Usage and Cost.
-- Manage / the FinOps practice :: And the fourth is Manage the FinOps Practice.
-> Read it as a sentence. You understand spend, so you can quantify its value, so you can optimize it, inside a practice you manage.
-# points | Understand Usage and Cost
-- Data Ingestion :: Understand has four capabilities. Data Ingestion.
-- Allocation :: Allocation.
-- Reporting and Analytics :: Reporting and Analytics.
-- Anomaly Management :: And Anomaly Management.
-# points | Quantify Business Value
-- Planning and Estimating :: Quantify has five. Planning and Estimating.
-- Forecasting :: Forecasting.
-- Budgeting :: Budgeting.
-- KPIs and Benchmarking :: KPIs and Benchmarking.
-- Unit Economics :: And Unit Economics.
-# points | Optimize Usage and Cost
-- Architecting and Workload Placement :: Optimize has five. Architecting and Workload Placement.
-- Usage Optimization :: Usage Optimization.
-- Rate Optimization :: Rate Optimization.
-- Licensing and SaaS :: Licensing and SaaS.
-- Sustainability :: And Sustainability.
-# points | Manage the FinOps Practice
-> Manage the Practice is the biggest domain, with nine capabilities.
-- Strategy alignment, practice operations, governance and policy :: Executive Strategy Alignment, FinOps Practice Operations, and Governance, Policy and Risk.
-- Education, invoicing and chargeback, assessment :: FinOps Education and Enablement, Invoicing and Chargeback, and FinOps Assessment.
-- Automation, tools and services, intersecting disciplines :: And Automation, Tools and Services, and Intersecting Disciplines.
-> Here's a surprise. Invoicing and Chargeback lives in Manage the Practice, not in Understand. Money moving between internal teams is a practice decision.
+# title | The 2026 map of what FinOps does | 🗺️ 🏙️ 🧭
+> Welcome to Fin one oh one, lesson four.
+# scene | 🏙️ 🛣️ 📍 | Districts and streets
+> A city map has districts, and each district has streets.
+> The FinOps Framework has domains, the outcomes,
+> and capabilities, the streets that get you there. Let's walk the map.
+# flow | Four domains, one sentence
+- 🔍 Understand / usage and cost :: You understand spend,
+- 💎 Quantify / business value :: so you can quantify its value,
+- 🛠️ Optimize / usage and cost :: so you can optimize it,
+- 🏛️ Manage / the FinOps practice :: inside a practice you manage. Read the four domains as one sentence.
+# cards | Understand Usage and Cost
+- 📥 Data Ingestion :: Understand has four capabilities. Data Ingestion,
+- 🏷️ Allocation :: Allocation,
+- 📊 Reporting and Analytics :: Reporting and Analytics,
+- 🚨 Anomaly Management :: and Anomaly Management.
+# cards | Quantify Business Value
+- 🗓️ Planning and Estimating :: Quantify has five. Planning and Estimating,
+- 📈 Forecasting :: Forecasting,
+- 💰 Budgeting :: Budgeting,
+- 🎯 KPIs and Benchmarking :: KPIs and Benchmarking,
+- 🧮 Unit Economics :: and Unit Economics.
+# cards | Optimize Usage and Cost
+- 🏗️ Architecting and Placement :: Optimize has five. Architecting and Workload Placement,
+- 📉 Usage Optimization :: Usage Optimization,
+- 🏷️ Rate Optimization :: Rate Optimization,
+- 📜 Licensing and SaaS :: Licensing and SaaS,
+- 🌱 Sustainability :: and Sustainability.
+# cards | Manage the FinOps Practice
+> Manage the Practice is the biggest domain, with nine capabilities. Here they are in three groups.
+- 🧭 Strategy, operations, governance :: Executive Strategy Alignment, FinOps Practice Operations, and Governance, Policy and Risk.
+- 🎓 Education, chargeback, assessment :: FinOps Education and Enablement, Invoicing and Chargeback, and FinOps Assessment.
+- 🤖 Automation, tools, other disciplines :: Automation, Tools and Services, and Intersecting Disciplines.
+> Here's a surprise. Invoicing and Chargeback lives in Manage the Practice, not in Understand. Money moving between teams is a practice decision.
 # check | Where does Invoicing and Chargeback sit?
 o Understand Usage and Cost
 o Quantify Business Value
@@ -38,7 +40,7 @@ o Optimize Usage and Cost
 > Quick check. Which domain holds Invoicing and Chargeback?
 ! Manage the FinOps Practice. It surprises people, so it's a favorite exam question.
 # recap
-- Domains are outcomes, capabilities are how :: To recap. Domains are outcomes, and capabilities are how you reach them.
-- Understand, Quantify, Optimize, Manage :: Understand, Quantify, Optimize, Manage. Read it as one sentence.
-- Chargeback sits in Manage the Practice :: Chargeback sits in Manage the Practice.
-- Use the current names and credit finops.org :: Names change often, so use the current ones and credit finops dot org.
+- 🗺️ Domains are outcomes, capabilities are how :: To recap. Domains are outcomes, and capabilities are how you reach them.
+- 🔁 Understand, Quantify, Optimize, Manage :: Understand, Quantify, Optimize, Manage. One sentence.
+- 💸 Chargeback sits in Manage the Practice :: Chargeback sits in Manage the Practice.
+- 🔗 Use current names, credit finops.org :: Names change often, so use the current ones and credit finops dot org.

@@ -1,28 +1,39 @@
-# title | Where the money in an AI product really goes
-> Welcome to A I F four oh one, lesson one. This is the course that makes you dangerous in AI cost conversations.
-> A taxi meter charges for distance and waiting time. An AI bill has its own meter, and it ticks in ways that surprise people.
-# big | 98 percent of FinOps teams now manage AI spend | up from 31 percent two years earlier, State of FinOps 2026
-> The FinOps Foundation cites the State of FinOps 2026. Ninety eight percent of respondents now manage AI spend, up from thirty one percent two years before. AI is core FinOps work now.
-# points | What drives the bill
-- Input tokens: prompt, history, retrieved documents :: Input tokens. The prompt, system instructions, conversation history and retrieved documents. Long contexts multiply this on every call.
-- Output tokens: usually priced several times higher :: Output tokens. What the model writes back. Most providers charge several times more for output, because the model generates it one token at a time.
-- Model choice: more than 10x price gaps :: Model choice. Price per million tokens can differ by more than ten times between a small model and a frontier model from the same provider.
-- Calls per task: agents make many calls :: Calls per task. Agents and chains make many calls to finish one job. Each call looks cheap, the task isn't.
-- Everything around the model :: And everything around the model. Embeddings, vector databases, guardrails, logging, evaluation, GPUs, and the people who run it.
+# title | Where the money in an AI product really goes | 🤖 🪙 🚕
+> Welcome to A I F four oh one, lesson one. This course makes you dangerous in AI cost conversations.
+# scene | 🚕 ⏱️ 🛣️ | Every bill has a meter
+> A taxi meter charges for distance,
+> and for waiting time.
+> An AI bill has its own meter, and it ticks in ways that surprise people.
+# bars | Teams that manage AI spend, State of FinOps | %
+> The FinOps Foundation cites the State of FinOps 2026.
+- 📅 Two years earlier = 31 :: Two years earlier, thirty one percent of respondents managed AI spend.
+- 📅 2026 = 98 :: In 2026, ninety eight percent. AI is core FinOps work now.
+# cards | What drives the bill
+- 📥 Input tokens :: Input tokens. The prompt, instructions, history and retrieved documents. Long contexts multiply this on every call.
+- 📤 Output tokens :: Output tokens. What the model writes back. Most providers charge several times more for output, because it's generated one token at a time.
+- 🧠 Model choice :: Model choice. Price per million tokens can differ by more than ten times between a small model and a frontier model.
+- 🔁 Calls per task :: Calls per task. Agents make many calls to finish one job. Each call looks cheap. The task isn't.
+- 🧰 Everything around it :: And everything around the model. Embeddings, vector databases, guardrails, logging, evaluation, GPUs and people.
+# donut | Where one support bot's AI cost really goes | %
+> Here's an illustrative support bot. Token cost is only part of the story.
+- 🪙 Model tokens = 55 :: Model tokens, a bit over half.
+- 🗄️ Vector database and retrieval = 15 :: Retrieval and the vector database.
+- 🛡️ Guardrails, logging, evaluation = 12 :: Guardrails, logging and evaluation runs.
+- 👩‍💻 People who run it = 18 :: And the people who maintain prompts, data and integrations.
+> Token cost alone usually understates the real cost of an AI product, sometimes by a lot.
 # flow | Three ways AI shows up on the bill
-- Direct API / billed by token :: Direct from a model provider, billed by the token.
-- Cloud platform / Bedrock, Azure OpenAI, Vertex AI :: Through a cloud platform like Amazon Bedrock, Azure OpenAI or Vertex AI, on your cloud invoice.
-- SaaS seats / AI built into tools :: And as seats or add ons inside SaaS tools.
-> You need all three for a complete picture. Token cost alone usually understates the real cost of an AI product, sometimes by a lot.
+- 🔌 Direct API / billed by token :: Direct from a model provider, billed by the token.
+- ☁️ Cloud platform / Bedrock, Azure, Vertex :: Through a cloud platform like Amazon Bedrock, Azure OpenAI or Vertex AI, on your cloud invoice.
+- 📦 SaaS seats / AI inside tools :: And as seats or add ons inside SaaS tools. You need all three for a complete picture.
 # check | Which number tells the business the most?
 o Cost per token
 o Cost per call
 * Cost per completed task
 o Total monthly AI bill
-> Quick check. When someone shows you an AI cost slide, which number tells the business the most?
+> Quick check. Someone shows you an AI cost slide. Which number tells the business the most?
 ! Cost per completed task. Tokens and calls are steps. The business pays for finished work.
 # recap
-- Input, output, model, calls, and everything around it :: To recap. AI cost is driven by input and output tokens, model choice, calls per task, and everything around the model.
-- Output tokens usually cost more :: Output tokens usually cost more than input.
-- Three billing routes: API, cloud platform, SaaS :: AI arrives through APIs, cloud platforms and SaaS seats.
-- Ask for cost per completed task :: Always ask for cost per completed task.
+- 🪙 Tokens, model, calls, and everything around :: To recap. AI cost is driven by tokens, model choice, calls per task, and everything around the model.
+- 📤 Output tokens usually cost more :: Output tokens usually cost more than input.
+- 🔌 Three routes: API, cloud, SaaS :: AI arrives through APIs, cloud platforms and SaaS seats.
+- ✅ Ask for cost per completed task :: Always ask for cost per completed task.

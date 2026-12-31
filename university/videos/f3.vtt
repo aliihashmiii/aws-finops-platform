@@ -1,113 +1,129 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:02.368
-Welcome to FIN 101, lesson three.
+00:00:00.000 --> 00:00:02.804
+Welcome to Fin one oh one, lesson three.
 
 2
-00:00:02.648 --> 00:00:07.640
-Getting fit isn't one workout. You check your weight, change your habits, and keep
+00:00:03.054 --> 00:00:04.910
+Getting fit isn't one workout.
 
 3
-00:00:07.640 --> 00:00:12.753
-the routine going, again and again. FinOps has the same shape, and it has a maturity
+00:00:05.160 --> 00:00:07.059
+You check your weight, change your habits,
 
 4
-00:00:12.753 --> 00:00:14.701
-model that people often misread.
+00:00:07.309 --> 00:00:12.054
+and keep the routine going, again and again. FinOps has the same shape.
 
 5
-00:00:15.531 --> 00:00:20.722
-Inform is visibility and allocation. You learn what you spend, on what, and who owns
+00:00:12.304 --> 00:00:16.604
+Inform is visibility and allocation. You learn what you spend, on what,
 
 6
-00:00:20.722 --> 00:00:20.907
-it.
+00:00:16.604 --> 00:00:17.573
+and who owns it.
 
 7
-00:00:21.187 --> 00:00:25.625
+00:00:17.823 --> 00:00:22.090
 Optimize is finding savings and acting on them, in usage and in rate.
 
 8
-00:00:25.905 --> 00:00:30.321
-Operate builds the processes, governance and culture that keep it all running.
+00:00:22.340 --> 00:00:26.308
+Operate builds the processes, governance and culture that keep it running.
 
 9
-00:00:30.601 --> 00:00:34.953
+00:00:26.558 --> 00:00:31.303
 These phases are a loop, not a one time sequence. You go round and round.
 
 10
-00:00:35.783 --> 00:00:40.757
-Here's the subtle part. Your public cloud practice might be in Operate, while your
+00:00:31.553 --> 00:00:35.363
+Here's the subtle part. Your public cloud practice might already be in
 
 11
-00:00:40.757 --> 00:00:43.548
-AI spending is still in Inform. That's normal.
+00:00:35.363 --> 00:00:35.799
+Operate,
 
 12
-00:00:44.378 --> 00:00:49.669
-The maturity model has three levels. Crawl is usually manual, partial and reactive.
+00:00:36.049 --> 00:00:40.346
+while your AI spending is still in Inform. That's completely normal.
 
 13
-00:00:49.949 --> 00:00:53.575
-Walk is repeatable, with defined owners and some automation.
+00:00:40.596 --> 00:00:45.211
+The maturity model has three levels. Crawl is usually manual, partial and
 
 14
-00:00:53.855 --> 00:00:57.973
-Run is automated, widely adopted and measured against KPIs.
+00:00:45.211 --> 00:00:45.780
+reactive.
 
 15
-00:00:58.803 --> 00:01:02.493
-Maturity is rated per capability, not for the whole company.
+00:00:46.030 --> 00:00:49.273
+Walk is repeatable, with clear owners and some automation.
 
 16
-00:01:02.773 --> 00:01:07.232
-So a team can be Run on allocation and Crawl on forecasting at the same time.
+00:00:49.523 --> 00:00:54.055
+Run is automated, widely adopted and measured against KPIs.
 
 17
-00:01:07.512 --> 00:01:11.459
-And you only grow a capability as far as business value justifies.
+00:00:54.305 --> 00:00:58.856
+Maturity is rated per capability, not for the whole company. Look at one
 
 18
-00:01:11.739 --> 00:01:16.826
-Saying we should be Run everywhere is wrong. Run on a capability that barely matters
+00:00:58.856 --> 00:00:59.489
+real team.
 
 19
-00:01:16.826 --> 00:01:17.371
-is waste.
+00:00:59.739 --> 00:01:02.789
+Their allocation is at Run, ninety percent automated.
 
 20
-00:01:18.201 --> 00:01:21.102
-Here's a quick check. Pause the video if you need more time.
+00:01:03.039 --> 00:01:04.746
+Their forecasting is still Crawl.
 
 21
-00:01:24.382 --> 00:01:29.305
-Each capability is rated on its own, and you mature it only where the business value
+00:01:04.996 --> 00:01:06.980
+And anomaly management is at Walk.
 
 22
-00:01:29.305 --> 00:01:29.481
-is.
+00:01:07.230 --> 00:01:11.926
+That's fine. You only grow a capability as far as its business value
 
 23
-00:01:30.311 --> 00:01:33.831
-To recap. Inform, Optimize and Operate is a loop.
+00:01:11.926 --> 00:01:14.343
+justifies. Run everywhere is waste.
 
 24
-00:01:34.111 --> 00:01:36.180
-Different scopes can be in different phases.
+00:01:14.593 --> 00:01:17.089
+Quick check. Pause the video if you need more time.
 
 25
-00:01:36.460 --> 00:01:38.764
-Maturity is rated per capability.
+00:01:20.339 --> 00:01:24.695
+Each capability is rated on its own, and you mature it only where the
 
 26
-00:01:39.044 --> 00:01:40.687
-And Run everywhere is waste.
+00:01:24.695 --> 00:01:25.831
+business value is.
 
 27
-00:01:41.517 --> 00:01:47.399
-That's the video. Next, read the lesson and take the quiz. Up next: Domains and
+00:01:26.081 --> 00:01:29.473
+To recap. Inform, Optimize and Operate is a loop.
 
 28
-00:01:47.399 --> 00:01:49.410
-capabilities, the 2026 map.
+00:01:29.723 --> 00:01:31.750
+Different scopes can be in different phases.
+
+29
+00:01:32.000 --> 00:01:34.240
+Maturity is rated per capability.
+
+30
+00:01:34.490 --> 00:01:36.590
+And Run everywhere is waste.
+
+31
+00:01:36.840 --> 00:01:42.192
+That's it for this video. Now try the quiz to lock it in. Up next: Domains
+
+32
+00:01:42.192 --> 00:01:44.435
+and capabilities, the 2026 map.
