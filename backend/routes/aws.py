@@ -2,7 +2,7 @@ import csv
 import io
 import json
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import Response
 
 from backend.api_state import get_service
@@ -46,7 +46,10 @@ def governance(service: FinOpsService = Depends(get_service)):
 
 @router.get("/recommendations/{recommendation_id}")
 def explain_recommendation(recommendation_id: str, service: FinOpsService = Depends(get_service)):
-    return service.explain(recommendation_id)
+    result = service.explain(recommendation_id)
+    if result["finding"] is None:
+        raise HTTPException(status_code=404, detail=f"No finding with id {recommendation_id}")
+    return result
 
 
 @router.get("/focus")

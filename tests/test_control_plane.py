@@ -86,6 +86,33 @@ def test_kubernetes_rightsizing_is_showback_and_node_removal_is_cash():
     assert total_savings(rightsizing) == 0
 
 
+def test_cash_total_ignores_showback_findings():
+    findings = service().all_findings()
+    assert total_savings(findings) == total_savings([f for f in findings if f["savings_basis"] == "cash"])
+
+
+def test_stacked_ai_levers_never_exceed_application_cost():
+    finops = service()
+    findings = finops._ai_findings()
+    for app in finops.ai_applications():
+        same = [f for f in findings if f["resource_id"] == app["application"] and f["estimated_monthly_savings"] > 0]
+        assert total_savings(same) <= app["cost"]
+        if len(same) > 1:
+            assert total_savings(same) < sum(f["estimated_monthly_savings"] for f in same)
+
+
+def test_commitment_advice_excludes_capacity_that_rightsizing_removes():
+    finops = service()
+    findings = finops.all_findings()
+    plan = next(f for f in findings if f["category"] == "commitment-coverage")
+    removable = sum(f["estimated_monthly_savings"] for f in findings if f["category"] in {"idle-instance", "node-consolidation"})
+    commitments = finops.aws["commitments"]
+    eligible = commitments["eligible_compute_monthly"] - removable
+    covered = commitments["current_coverage"] * commitments["eligible_compute_monthly"]
+    expected = (commitments["steady_baseline_share"] * 0.90 * eligible - covered) * 0.27
+    assert plan["estimated_monthly_savings"] == pytest.approx(expected, abs=0.05)
+
+
 def test_overlapping_ai_levers_combine_instead_of_stacking():
     ai = service()._ai_findings()
     support = [f for f in ai if f["resource_id"] == "Customer Support" and f["estimated_monthly_savings"] > 0]
@@ -289,3 +316,14 @@ def test_cli_json_report_matches_the_engine(tmp_path):
     report = json.loads(out.read_text())
     assert report["summary"]["total_monthly_spend"] == service().dashboard()["summary"]["total_monthly_spend"]
     assert report["waste"]["findings"]
+
+
+def test_every_cli_flag_runs_from_any_directory(tmp_path):
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    cli = Path(__file__).resolve().parents[1] / "finops.py"
+    for flags in (["--waste"], ["--visibility"], ["--forecast", "3"], [], ["--format", "json"]):
+        result = subprocess.run([sys.executable, str(cli), "--demo", *flags], capture_output=True, text=True, cwd=tmp_path)
+        assert result.returncode == 0, result.stdout + result.stderr

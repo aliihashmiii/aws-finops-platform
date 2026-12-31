@@ -185,13 +185,18 @@ class FinOpsService:
             settings = self._cfg("optimization")
             discount = float(settings.get("savings_plan_discount", 0.27))
             target_share = float(settings.get("target_baseline_coverage", 0.90))
-            eligible = float(commitments.get("eligible_compute_monthly", 0))
-            current = float(commitments.get("current_coverage", 0))
+            # Commit only to compute that survives usage optimization: spend that idle
+            # instance schedules and node consolidation would remove is taken out first.
+            gross_eligible = float(commitments.get("eligible_compute_monthly", 0))
+            removable = sum(f["estimated_monthly_savings"] for f in findings if f["category"] == "idle-instance")
+            removable += sum(float(n.get("monthly_cost", 0)) for n in self._removable_nodes()) if self._k8s_billed_in_aws() else 0.0
+            eligible = max(0.0, gross_eligible - removable)
+            current = float(commitments.get("current_coverage", 0)) * gross_eligible / eligible if eligible else 1.0
             target = float(commitments.get("steady_baseline_share", 0)) * target_share
             if target > current and eligible > 0:
                 added = (target - current) * eligible
                 savings = added * discount
-                findings.append(make_finding(platform="AWS", resource_id="compute-savings-plan", resource_type="Commitment", service="Savings Plans", category="commitment-coverage", issue=f"Compute Savings Plan coverage is {current:.0%} while about {commitments.get('steady_baseline_share', 0):.0%} of eligible compute runs around the clock.", recommendation=f"Commit to about ${added / 730:,.2f}/hour more of Compute Savings Plans, after rightsizing, to cover {target:.0%} of eligible spend.", savings=savings, confidence="Medium", priority="HIGH", risk="Medium", source="Cost Explorer coverage + utilization", explanation="This is rate optimization: the same usage at a lower price. Size the commitment to the steady baseline that remains after rightsizing, so you never pay for unused commitment. The discount rate is set in config.yaml; use your own quote.", calculation=f"({target:.0%} target - {current:.0%} current) x ${eligible:,.0f} eligible x {discount:.0%} discount = ${savings:,.2f}/month"))
+                findings.append(make_finding(platform="AWS", resource_id="compute-savings-plan", resource_type="Commitment", service="Savings Plans", category="commitment-coverage", issue=f"Compute Savings Plans cover {current:.0%} of the compute left after rightsizing, while about {commitments.get('steady_baseline_share', 0):.0%} of it runs around the clock.", recommendation=f"Commit to about ${added / 730:,.2f}/hour more of Compute Savings Plans, after rightsizing, to cover {target:.0%} of eligible spend.", savings=savings, confidence="Medium", priority="HIGH", risk="Medium", source="Cost Explorer coverage + utilization", explanation="This is rate optimization: the same usage at a lower price. Size the commitment to the steady baseline that remains after rightsizing, so you never pay for unused commitment. The discount rate is set in config.yaml; use your own quote.", calculation=f"(${gross_eligible:,.0f} eligible - ${removable:,.0f} removed by rightsizing) = ${eligible:,.0f}; ({target:.0%} target - {current:.0%} current coverage) x ${eligible:,.0f} x {discount:.0%} discount = ${savings:,.2f}/month"))
         return findings
 
     @staticmethod

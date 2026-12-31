@@ -5,7 +5,7 @@
     "AI \u00b7 model-routing": 1156.2,
     "AI \u00b7 output-length": 196.0,
     "AI \u00b7 prompt-caching": 488.67,
-    "AWS \u00b7 commitment-coverage": 1335.04,
+    "AWS \u00b7 commitment-coverage": 1154.45,
     "AWS \u00b7 gp3-migration": 10.0,
     "AWS \u00b7 idle-instance": 103.61999999999999,
     "AWS \u00b7 idle-rds": 24.82,
@@ -18,17 +18,17 @@
   "findings": [
     {
       "baseline_cost": null,
-      "calculation": "(65% target - 38% current) x $18,450 eligible x 27% discount = $1,335.04/month",
+      "calculation": "($18,450 eligible - $1,032 removed by rightsizing) = $17,418; (65% target - 40% current coverage) x $17,418 x 27% discount = $1,154.45/month",
       "category": "commitment-coverage",
       "confidence": "Medium",
-      "estimated_monthly_savings": 1335.04,
+      "estimated_monthly_savings": 1154.45,
       "explanation": "This is rate optimization: the same usage at a lower price. Size the commitment to the steady baseline that remains after rightsizing, so you never pay for unused commitment. The discount rate is set in config.yaml; use your own quote.",
       "id": "aws:compute-savings-plan:commitment-coverage",
-      "issue": "Compute Savings Plan coverage is 38% while about 72% of eligible compute runs around the clock.",
+      "issue": "Compute Savings Plans cover 40% of the compute left after rightsizing, while about 72% of it runs around the clock.",
       "overlap_group": null,
       "platform": "AWS",
       "priority": "HIGH",
-      "recommendation": "Commit to about $6.77/hour more of Compute Savings Plans, after rightsizing, to cover 65% of eligible spend.",
+      "recommendation": "Commit to about $5.86/hour more of Compute Savings Plans, after rightsizing, to cover 65% of eligible spend.",
       "resource_id": "compute-savings-plan",
       "resource_type": "Commitment",
       "risk": "Medium",
@@ -677,11 +677,11 @@
       "source": "EC2 DescribeSnapshots"
     }
   ],
-  "gross_waste": 4509.18,
+  "gross_waste": 4328.59,
   "last_updated": "2026-12-01T00:00:00+00:00",
   "mode": "demo",
   "showback_savings": 280.98,
   "status": "ok",
-  "total_waste": 4223.42,
+  "total_waste": 4042.83,
   "warnings": []
 }

@@ -35,3 +35,9 @@ def test_settings_are_read_only_when_the_owner_says_so(monkeypatch):
 def test_settings_validation_rejects_out_of_range_values(monkeypatch):
     monkeypatch.setenv("FINOPS_SETTINGS_WRITABLE", "true")
     assert client.patch("/api/settings", json={"safety_margin": 5}).status_code == 422
+
+
+def test_unknown_recommendation_returns_404():
+    assert client.get("/api/recommendations/does-not-exist").status_code == 404
+    first = client.get("/api/recommendations").json()["recommendations"][0]["id"]
+    assert client.get(f"/api/recommendations/{first}").status_code == 200

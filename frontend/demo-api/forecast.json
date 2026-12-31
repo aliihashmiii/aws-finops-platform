@@ -2,7 +2,7 @@
   "assumptions": {
     "adoption": 0.6,
     "fallback_growth_rate": 0.05,
-    "identified_savings": 4223.42,
+    "identified_savings": 4042.83,
     "ramp_months": 3,
     "upper_band": "baseline x (1 + 1.28 x volatility x sqrt(month)), about the 90th percentile"
   },
@@ -103,43 +103,43 @@
     {
       "baseline": 50209.22,
       "month": 1,
-      "optimized": 49364.53,
-      "realized_savings": 844.68,
+      "optimized": 49400.65,
+      "realized_savings": 808.57,
       "upper": 50867.5
     },
     {
       "baseline": 51159.61,
       "month": 2,
-      "optimized": 49470.24,
-      "realized_savings": 1689.37,
+      "optimized": 49542.48,
+      "realized_savings": 1617.13,
       "upper": 52108.19
     },
     {
       "baseline": 52127.99,
       "month": 3,
-      "optimized": 49593.94,
-      "realized_savings": 2534.05,
+      "optimized": 49702.29,
+      "realized_savings": 2425.7,
       "upper": 53311.75
     },
     {
       "baseline": 53114.71,
       "month": 4,
-      "optimized": 50580.65,
-      "realized_savings": 2534.05,
+      "optimized": 50689.01,
+      "realized_savings": 2425.7,
       "upper": 54507.46
     },
     {
       "baseline": 54120.1,
       "month": 5,
-      "optimized": 51586.04,
-      "realized_savings": 2534.05,
+      "optimized": 51694.4,
+      "realized_savings": 2425.7,
       "upper": 55706.72
     },
     {
       "baseline": 55144.52,
       "month": 6,
-      "optimized": 52610.46,
-      "realized_savings": 2534.05,
+      "optimized": 52718.82,
+      "realized_savings": 2425.7,
       "upper": 56915.48
     }
   ],
