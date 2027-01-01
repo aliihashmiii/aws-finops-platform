@@ -451,9 +451,9 @@ def mix_audio(tl: dict, scenes: list[Scene], work: Path, seed: int) -> Path:
           "deesser=i=0.35,acompressor=threshold=-20dB:ratio=2.6:attack=6:release=90:makeup=3dB,pan=stereo|c0=c0|c1=c0,asplit=2[v][vsc];"
           "[1:a]volume=-17dB[m];[m][vsc]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=600[md];"
           "[2:a]pan=stereo|c0=c0|c1=c0,volume=-2dB[fx];"
-          "[v][md][fx]amix=inputs=3:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[a]")
+          "[v][md][fx]amix=inputs=3:normalize=0,pan=mono|c0=0.5*c0+0.5*c1,loudnorm=I=-16:TP=-2.5:LRA=11[a]")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(work / "voice.wav"), "-i", str(work / "music.wav"), "-i", str(work / "sfx.wav"),
-                    "-filter_complex", fc, "-map", "[a]", "-c:a", "aac", "-b:a", "96k", "-ar", "48000", str(out)], check=True)
+                    "-filter_complex", fc, "-map", "[a]", "-c:a", "aac", "-b:a", "64k", "-ac", "1", "-ar", "48000", str(out)], check=True)
     return out
 
 
@@ -673,6 +673,24 @@ def render(lesson_id: str, models: Path, chrome: str | None, workers: int):
     print(f"{lesson_id}: {tl['duration']:.1f}s, {mp4.stat().st_size / 1e6:.1f} MB")
 
 
+def remix(lesson_id: str, models: Path):
+    """Rebuild only the sound track and put it under the existing picture (no frames are drawn)."""
+    mp4 = OUT / f"{lesson_id}.mp4"
+    tl, scenes = build_timeline(lesson_id, models)
+    have = float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "format=duration", "-of", "csv=p=0", str(mp4)],
+                                capture_output=True, text=True, check=True).stdout.strip())
+    if abs(have - tl["duration"]) > 0.25:
+        raise SystemExit(f"{lesson_id}: timeline is {tl['duration']:.2f}s but the video is {have:.2f}s, render it again instead")
+    with tempfile.TemporaryDirectory(prefix=f"uv_{lesson_id}_") as tmp:
+        work = Path(tmp)
+        seed = int(hashlib.sha1(lesson_id.encode()).hexdigest(), 16) % 1000
+        audio = mix_audio(tl, scenes, work, seed)
+        tmp_mp4 = work / "out.mp4"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(mp4), "-i", str(audio), "-map", "0:v", "-map", "1:a", "-c", "copy", "-shortest", "-movflags", "+faststart", str(tmp_mp4)], check=True)
+        tmp_mp4.replace(mp4)
+    print(f"{lesson_id}: new sound, {mp4.stat().st_size / 1e6:.1f} MB")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("lessons", nargs="*")
@@ -682,6 +700,7 @@ def main():
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--frames", action="store_true", help="lesson id then times: write stills to /tmp/uv-frames")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--audio-only", action="store_true", help="rebuild the sound track only and keep the existing picture")
     a = ap.parse_args()
     chrome = chrome_path(a.chrome)
     if a.check:
@@ -704,7 +723,10 @@ def main():
         return
     ids = [p.stem for p in sorted(SCRIPTS.glob("*.txt"))] if a.all else a.lessons
     for lid in ids:
-        render(lid, Path(a.models), chrome, a.workers)
+        if a.audio_only:
+            remix(lid, Path(a.models))
+        else:
+            render(lid, Path(a.models), chrome, a.workers)
 
 
 if __name__ == "__main__":
