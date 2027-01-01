@@ -1,161 +1,217 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:02.868
-Welcome to Fin two oh one, lesson three.
+00:00:00.650 --> 00:00:05.214
+Every day, Uber's shared big data platform runs about two million Hive queries.
 
 2
-00:00:03.118 --> 00:00:05.145
-Splitting a restaurant bill sounds easy,
+00:00:05.495 --> 00:00:09.533
+Plus half a million Presto queries, and four hundred thousand Spark apps.
 
 3
-00:00:05.395 --> 00:00:07.272
-until someone ordered the lobster,
+00:00:09.813 --> 00:00:11.526
+One platform. Many owners.
 
 4
-00:00:07.522 --> 00:00:09.378
-and someone else only had water.
+00:00:11.806 --> 00:00:15.165
+So who pays for each query? That question is allocation.
 
 5
-00:00:09.628 --> 00:00:14.185
-Allocation is how you split the cloud bill fairly, in a way finance will
+00:00:16.295 --> 00:00:20.218
+Fin two oh one, lesson three. Allocation that finance will sign.
 
 6
-00:00:14.185 --> 00:00:14.501
-sign.
+00:00:21.348 --> 00:00:24.416
+Allocation answers one question. Who owns this dollar?
 
 7
-00:00:14.751 --> 00:00:19.147
-First, hierarchy. Accounts, subscriptions or projects map to owners.
+00:00:24.416 --> 00:00:26.177
+You have three building blocks.
 
 8
-00:00:19.147 --> 00:00:21.215
-Simple and complete, but coarse.
+00:00:26.457 --> 00:00:30.399
+Hierarchy. Accounts, subscriptions or projects map to owners.
 
 9
-00:00:21.465 --> 00:00:26.151
-Second, tags or labels on each resource, like owner, environment and cost
+00:00:30.399 --> 00:00:32.467
+Simple and complete, but coarse.
 
 10
-00:00:26.151 --> 00:00:29.039
-center. Precise, but never a hundred percent.
+00:00:32.747 --> 00:00:38.596
+Tags and labels. Precise, but coverage is never 100%, and some costs can't be tagged
 
 11
-00:00:29.289 --> 00:00:34.314
-Third, rules for shared costs, like support plans, platform clusters, data
+00:00:38.596 --> 00:00:39.083
+at all.
 
 12
-00:00:34.314 --> 00:00:36.487
-transfer or a shared AI gateway.
+00:00:39.363 --> 00:00:44.757
+And shared cost splits. Rules for support plans, platform clusters, data transfer,
 
 13
-00:00:36.737 --> 00:00:41.142
-Here's a real choice. A shared Kubernetes cluster costs thirty thousand
+00:00:44.757 --> 00:00:46.335
+or a shared LLM gateway.
 
 14
-00:00:41.142 --> 00:00:44.801
-dollars a month, used by three teams. First, an even split.
+00:00:47.465 --> 00:00:52.736
+A proportional split charges each team its share of a driver, like CPU hours,
 
 15
-00:00:45.051 --> 00:00:46.950
-The checkout team pays ten thousand,
+00:00:52.736 --> 00:00:54.037
+requests or tokens.
 
 16
-00:00:47.200 --> 00:00:48.672
-search pays ten thousand,
+00:00:54.317 --> 00:00:59.841
+Imagine a nine thousand dollar shared cluster. Team A ran six hundred of a thousand
 
 17
-00:00:48.922 --> 00:00:53.966
-and a tiny lab team also pays ten thousand. That punishes the small team.
+00:00:59.841 --> 00:01:01.505
+CPU hours. Sixty percent.
 
 18
-00:00:54.216 --> 00:00:57.672
-Now split it in proportion to a driver, like CPU hours.
+00:01:01.785 --> 00:01:03.943
+So it pays five thousand four hundred dollars.
 
 19
-00:00:57.922 --> 00:01:01.229
-Checkout used sixty percent, so it pays eighteen thousand.
+00:01:04.223 --> 00:01:07.274
+If its usage drops next month, its share drops with it.
 
 20
-00:01:01.479 --> 00:01:04.764
-Search used thirty five percent, ten thousand five hundred.
+00:01:07.274 --> 00:01:09.271
+That's why it's usually the fairest.
 
 21
-00:01:05.014 --> 00:01:06.657
-And the lab pays fifteen hundred.
+00:01:10.401 --> 00:01:13.280
+Now watch one small team under all three methods.
 
 22
-00:01:06.907 --> 00:01:11.361
-A proportional split is usually fairest, because it moves when behavior
+00:01:13.280 --> 00:01:15.277
+It uses ten percent of the driver.
 
 23
-00:01:11.361 --> 00:01:11.737
-moves.
+00:01:15.557 --> 00:01:18.244
+An even split charges it three thousand dollars.
 
 24
-00:01:11.987 --> 00:01:16.695
-Unallocated cost is a number, not a failure. A practice that shows ninety
+00:01:18.244 --> 00:01:20.706
+A third of the bill, for a tenth of the use.
 
 25
-00:01:16.695 --> 00:01:21.338
-two percent allocated, eight percent unallocated and falling, earns more
+00:01:20.986 --> 00:01:24.659
+A fixed twenty percent, set last year, charges eighteen hundred.
 
 26
-00:01:21.338 --> 00:01:24.562
-trust than one that claims a fake hundred percent.
+00:01:24.659 --> 00:01:26.208
+It has drifted out of date.
 
 27
-00:01:24.812 --> 00:01:26.732
-Showback reports cost to the owners.
+00:01:26.488 --> 00:01:29.755
+Proportional charges nine hundred. Exactly its share.
 
 28
-00:01:26.982 --> 00:01:29.478
-Then you fix the data until people trust it.
+00:01:30.885 --> 00:01:35.319
+Some cost you can't attribute yet. Report it as its own line, with a target to
 
 29
-00:01:29.728 --> 00:01:33.525
-Only then do you charge back, moving money between internal budgets.
+00:01:35.319 --> 00:01:35.888
+shrink it.
 
 30
-00:01:33.775 --> 00:01:37.832
-Charging back on data people don't trust creates arguments, not
+00:01:36.168 --> 00:01:38.701
+A practice that shows ninety two percent allocated,
 
 31
-00:01:37.832 --> 00:01:38.798
-accountability.
+00:01:38.901 --> 00:01:40.934
+and eight percent unallocated and falling,
 
 32
-00:01:39.048 --> 00:01:41.544
-Quick check. Pause the video if you need more time.
+00:01:41.134 --> 00:01:44.208
+earns more trust than one that claims a hundred percent.
 
 33
-00:01:44.794 --> 00:01:49.817
-Proportional to a driver, like tokens or CPU hours, because it changes
+00:01:44.208 --> 00:01:45.581
+Never spread it silently.
 
 34
-00:01:49.817 --> 00:01:51.395
-when behavior changes.
+00:01:46.711 --> 00:01:49.158
+Start with showback. Report cost to owners.
 
 35
-00:01:51.645 --> 00:01:55.997
-To recap. Allocation uses hierarchy, tags and shared cost rules.
+00:01:49.438 --> 00:01:51.704
+Then fix the data, until people trust it.
 
 36
-00:01:56.247 --> 00:01:58.594
-A proportional split is usually fairest.
+00:01:51.984 --> 00:01:56.023
+Only then, charge back, and move real money between internal accounts.
 
 37
-00:01:58.844 --> 00:02:00.849
-Show unallocated cost honestly.
+00:01:56.303 --> 00:02:00.846
+Charge back on data people don't trust, and you get arguments, not accountability.
 
 38
-00:02:01.099 --> 00:02:03.541
-And do showback before chargeback.
+00:02:01.976 --> 00:02:05.277
+Here's how Uber does it, with a platform called Data Central.
 
 39
-00:02:03.791 --> 00:02:07.830
-That's it for this video, and for this course. Now try the quiz to lock it
+00:02:05.557 --> 00:02:10.930
+It tracks usage and cost for each owner, broken down by user, pipeline, application,
 
 40
-00:02:07.830 --> 00:02:07.993
-in.
+00:02:10.930 --> 00:02:12.145
+schedule and queue.
+
+41
+00:02:12.425 --> 00:02:16.776
+Instead of hard limits and budgets on teams, Uber chose high transparency.
+
+42
+00:02:17.056 --> 00:02:23.101
+And a tool called H D F S Red opens Jira tickets, asking owners to delete tables or
+
+43
+00:02:23.101 --> 00:02:24.776
+add time to live rules.
+
+44
+00:02:25.906 --> 00:02:31.382
+In Uber's own words. Attribution is critical in driving conservation, identification
+
+45
+00:02:31.382 --> 00:02:35.685
+of anti patterns, and driving critical cost reduction initiatives.
+
+46
+00:02:36.815 --> 00:02:39.760
+Quick check. A nine thousand dollar shared cost.
+
+47
+00:02:39.760 --> 00:02:44.730
+Team B ran thirty percent of the CPU hours. What does a proportional split charge
+
+48
+00:02:44.730 --> 00:02:44.914
+it?
+
+49
+00:02:49.694 --> 00:02:53.493
+Two thousand seven hundred dollars. Thirty percent of nine thousand.
+
+50
+00:02:54.623 --> 00:02:58.542
+To recap. Allocation answers one question. Who owns this dollar?
+
+51
+00:02:58.822 --> 00:03:01.956
+Combine hierarchy, tags and rules for shared cost.
+
+52
+00:03:02.236 --> 00:03:06.313
+Proportional splits are usually the fairest, because they move with behavior.
+
+53
+00:03:06.593 --> 00:03:09.594
+Show unallocated cost as its own line, and shrink it.
+
+54
+00:03:09.874 --> 00:03:14.574
+And like Uber, lead with transparency. Charge back once the data is trusted.

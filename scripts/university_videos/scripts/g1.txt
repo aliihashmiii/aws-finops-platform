@@ -1,40 +1,76 @@
-# title | Every cloud bill has a carbon shadow | 🌱 ☁️ 🏭
-> Welcome to Green three five one, lesson one. This course is for the GreenOps side of you.
-# scene | 📦 🚚 💨 | The hidden fuel
-> When you order a parcel,
-> the van's fuel isn't on your receipt,
-> but it was still burned for you. Cloud carbon is like that. It's real, and it hides behind the bill.
-# cards | GreenOps in one idea
-- 🔍 Visibility :: GreenOps takes the FinOps habits, visibility,
-- 🙋 Ownership :: ownership,
-- 🛠️ Optimization :: optimization,
-- 🔁 Steady rhythm :: and a steady rhythm, and applies them to carbon. The FinOps Framework already lists Sustainability as a capability in the Optimize domain.
-# flow | The three emission scopes
-- 🏭 Scope 1 / direct, you own it :: The Greenhouse Gas Protocol has three scopes. Scope one is direct emissions you own, like your own boilers and vehicles.
-- 🔌 Scope 2 / electricity you buy :: Scope two is electricity you buy for your own buildings and data centers.
-- 🔗 Scope 3 / your value chain :: Scope three is everything else in your value chain.
-> Public cloud emissions are the provider's scope one and two, but your scope three. Moving to the cloud moves emissions from your scope two to your scope three. It doesn't make them disappear.
-# bars | Same workload, two accounting methods | t
-> There are two ways to count electricity, and they can tell very different stories.
-- 📍 Location based = 120 :: Location based uses the average carbon of the local grid. Say a hundred and twenty tonnes.
-- 📜 Market based = 30 :: Market based reflects the renewable contracts and certificates the buyer holds. The same workload might show just thirty.
-> Always ask which method a report uses before you compare numbers.
-# cards | Where the data comes from
-- ☁️ AWS Carbon Footprint Tool :: Each big provider has a carbon tool. The AWS Customer Carbon Footprint Tool,
-- 🪟 Microsoft Emissions Dashboard :: the Microsoft Emissions Impact Dashboard,
-- 🔵 Google Cloud Carbon Footprint :: and Google Cloud Carbon Footprint. They differ in scopes, methods, detail and delay. Treat them like early billing data.
-# compare | Cost and carbon | 🤝 Move together | ↔️ Split apart
-- L: 🧟 Delete a zombie resource :: Cost and carbon usually move together, because both follow usage. Delete a zombie resource and you save both.
-- R: 🌍 Region choice :: They split on location. A cheap region can sit on a dirty grid, and a clean region can cost more. That trade off is where GreenOps judgment matters.
-# check | Your workload runs on a public cloud. Which scope are its emissions in for you?
+// GRN 351, lesson 1: Cloud carbon, scopes, methods and data
+== hook kicker="Etsy · 2020" icon="zap" stat="2.10 Wh" label="per vCPU hour: Etsy's own estimate of cloud server energy" chapter="Cold open" art="platform@0,0 w=6 d=5; server@0.6,0.6 h=2.6; server@1.8,0.6 h=2.2; server@3,0.6 h=1.8; turbine@4.7,1.2 h=3; bucket@1.6,3.6; tree@4.3,3.9; tree@5.3,3.3 k=0.8"
+> In 2020, Etsy's engineers wanted to know how much energy their cloud used.
+- Providers generally **did not disclose** energy use :: But cloud providers generally didn't disclose how much energy their services consumed.
+- So Etsy built its own factors: **Cloud Jewels** :: So Etsy built its own estimates, and called them Cloud Jewels.
+> About 2.1 watt hours per virtual CPU hour. So where do numbers like that come from?
+
+== title title="Cloud carbon: *scopes, methods and data*" sub="Where cloud emissions sit in your reporting, two ways to count them, and the data you can actually get" chapter="Introduction" art="platform@0,0 w=5 d=4; server@0.6,0.6 h=2.2; server@1.8,0.6 h=1.6; turbine@3.6,1 h=2.6; tree@1.4,3.1; tree@2.4,3.4 k=0.8"
+> G R N three fifty one, lesson one. Cloud carbon.
+
+== flow kicker="GreenOps" icon="leaf" title="The FinOps way of working, *applied to carbon*" chapter="GreenOps"
+> Every cloud bill has a shadow. The carbon emitted to power and build the machines behind it.
+- Visibility | See the carbon behind each workload | icon=eye :: GreenOps applies the FinOps way of working to that carbon. Visibility,
+- Ownership | Every emission has an owner | icon=user-cog :: ownership,
+- Optimization | Cut waste, and carbon with it | icon=recycle :: optimization,
+- Cadence | Review it on a steady rhythm | icon=refresh-cw :: and a steady cadence.
+> The FinOps Framework already includes Sustainability as a capability, in the Optimize Usage and Cost domain.
+
+== iso kicker="GHG Protocol scopes" icon="factory" title="On a public cloud, it is *your Scope 3*" chapter="Where carbon sits" art="platform@0,0 w=6 d=6; building@0.4,4.4 h=2.4; turbine@2.8,3 h=1.8; server@4.5,1.1 h=2; server@5.3,0.4 h=1.6" links='[[3,1]]'
+- Scope 1 | direct: your boilers, your vehicles | at=1 dx=-40 dy=-50 icon=flame :: The Greenhouse Gas Protocol sorts emissions into three scopes. Scope 1 is direct emissions you own, like your boilers and vehicles.
+- Scope 2 | electricity you buy | at=2 dx=0 dy=230 icon=zap :: Scope 2 is purchased electricity, for your own buildings and data centers.
+- Scope 3 | your cloud, in your value chain | at=3 dx=40 dy=-50 icon=cloud :: Scope 3 is everything else in your value chain. That's where your cloud lands. It's the provider's Scope 1 and 2, but your Scope 3.
+> Move a workload from your own data center to the cloud, and its emissions move from your Scope 2 to your Scope 3. They don't disappear.
+
+== split kicker="Two ways to count electricity" icon="scale" title="Location based or *market based*?" left="Location based" right="Market based" ltone="good" rtone="good" licon="map-pin" ricon="receipt-text" chapter="Two ways to count"
+- L: Average carbon intensity of the grid | icon=check :: Location based uses the average carbon intensity of the grid,
+- L: Where the electricity is actually used | icon=check :: where the electricity is used.
+- L: The same figure for everyone on that grid | icon=check ::
+- R: The energy contracts and certificates you hold | icon=check :: Market based reflects the energy contracts and certificates the buyer holds,
+- R: Such as renewable energy purchases | icon=check :: such as renewable energy purchases.
+- R: Can differ from one buyer to the next | icon=check ::
+> The same workload can show very different numbers under each. Before you compare two figures, always ask which method they use.
+
+== cards kicker="The data you can get" icon="chart-area" title="Each provider has a *carbon tool*" chapter="The data you can get"
+- AWS | Customer Carbon Footprint Tool | icon=cloud :: Each major provider offers a carbon footprint tool. AWS has the Customer Carbon Footprint Tool.
+- Microsoft | Emissions Impact Dashboard | icon=layout-dashboard :: Microsoft has the Emissions Impact Dashboard.
+- Google Cloud | Carbon Footprint | icon=leaf :: And Google Cloud has Carbon Footprint.
+> They differ in scopes covered, method, granularity and delay. Treat them like early billing data. Good for trends and ownership, not yet precise per resource.
+
+== case company="Etsy" year="2020" kind="Engineering blog" kindicon="newspaper" headline="Etsy turned vCPU hours and terabyte hours into *energy estimates*, and said what they left out." stat="1.52 Wh" statlabel="per terabyte hour of SSD storage, in Etsy's estimate" source="Cloud Jewels: Estimating kWh in the Cloud, Etsy Code as Craft" url="https://www.etsy.com/codeascraft/cloud-jewels-estimating-kwh-in-the-cloud" chapter="Inside real companies" art="platform@0,0 w=5 d=3; server@0.4,0.5 h=2.2; server@1.5,0.5 h=1.6; bucket@3,1.6; db@4.2,1.2"
+> Back to Etsy. Its Code as Craft blog published the method.
+- Server: **2.10 Wh** per vCPU hour :: For servers, 2.1 watt hours per virtual CPU hour.
+- Hard disk storage: **0.89 Wh** per TB hour :: For storage, 0.89 watt hours per terabyte hour on hard disks, and 1.52 on SSDs.
+- Rough by design: **networking and RAM** left out :: And it was clear about the limits. Networking and memory are left out, and the estimates are rough.
+
+== formula kicker="The method" icon="calculator" title="From usage to *carbon*" expr="[Carbon] = [Usage] × [Energy factor] × [Carbon intensity]" chapter="Inside real companies"
+> Here's the idea as a formula.
+- Usage: vCPU hours and TB hours, from your usage data :: Start with usage. vCPU hours and terabyte hours, from your usage data.
+- Energy factor: Etsy used **2.10 Wh** per vCPU hour :: Multiply by an energy factor, like Etsy's, to get energy.
+- Carbon intensity: and say **which method** you used :: Then multiply by the carbon intensity of that energy. And say which method you used, and what you left out.
+
+== split kicker="Practitioner lens" icon="git-branch" title="Cost and carbon move together, *until they split*" left="Move together" right="Split apart" ltone="good" rtone="bad" licon="git-merge" ricon="git-branch" chapter="Practitioner lens"
+- L: Both follow usage | icon=check :: Cost and carbon usually move together, because both follow usage.
+- L: Delete a zombie resource, and you save both | icon=check :: Delete a zombie resource, and you save both.
+- L: Schedule or rightsize, and both fall | icon=check ::
+- R: A cheap region can have a dirty grid | icon=circle-alert :: They split on location. A cheap region can have a dirty grid,
+- R: A clean region can cost more | icon=circle-alert :: and a clean region can cost more.
+- R: Here you weigh carbon against cost | icon=scale ::
+> That trade off is where GreenOps judgment matters.
+
+== check q="Your company runs a workload on a public cloud. Which scope are its emissions in, for your company?" think="4" chapter="Quick check"
 o Scope 1
 o Scope 2
 * Scope 3
-o They don't count
-> Quick check. Your workload runs on a public cloud. Which scope are its emissions in, for your company?
-! Scope three. They're the provider's scope one and two, and part of your value chain.
-# recap
-- 🌱 GreenOps brings FinOps habits to carbon :: To recap. GreenOps brings FinOps habits to carbon.
-- 🔗 Cloud emissions are your Scope 3 :: Cloud emissions are your scope three.
-- 📜 Location or market based? :: Check whether a report is location based or market based.
-- 🌍 Cost and carbon split on location :: Cost and carbon usually move together, and split on location.
+o They are not counted
+> Quick check. Your company runs a workload on a public cloud. Which scope are those emissions in, for you?
+! They are the provider's Scope 1 and 2, and your Scope 3, part of your value chain. :: Scope 3. The provider's Scope 1 and 2 are part of your value chain.
+
+== recap chapter="Recap"
+- GreenOps applies the FinOps way of working to carbon :: To recap. GreenOps applies the FinOps way of working to carbon.
+- Cloud emissions: the provider's Scope 1 and 2, your Scope 3 :: Cloud emissions are the provider's Scope 1 and 2, and your Scope 3.
+- Always ask: location based or market based? :: Always ask: location based, or market based?
+- Provider tools show trends, not precise per resource numbers :: Provider tools show trends, not precise numbers per resource.
+- Etsy: usage × energy factor, with the limits stated :: And like Etsy, estimate from usage, and state your limits.
+
+== outro

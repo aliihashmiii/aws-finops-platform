@@ -1,46 +1,68 @@
-# title | The 2026 map of what FinOps does | 🗺️ 🏙️ 🧭
-> Welcome to Fin one oh one, lesson four.
-# scene | 🏙️ 🛣️ 📍 | Districts and streets
-> A city map has districts, and each district has streets.
-> The FinOps Framework has domains, the outcomes,
-> and capabilities, the streets that get you there. Let's walk the map.
-# flow | Four domains, one sentence
-- 🔍 Understand / usage and cost :: You understand spend,
-- 💎 Quantify / business value :: so you can quantify its value,
-- 🛠️ Optimize / usage and cost :: so you can optimize it,
-- 🏛️ Manage / the FinOps practice :: inside a practice you manage. Read the four domains as one sentence.
-# cards | Understand Usage and Cost
-- 📥 Data Ingestion :: Understand has four capabilities. Data Ingestion,
-- 🏷️ Allocation :: Allocation,
-- 📊 Reporting and Analytics :: Reporting and Analytics,
-- 🚨 Anomaly Management :: and Anomaly Management.
-# cards | Quantify Business Value
-- 🗓️ Planning and Estimating :: Quantify has five. Planning and Estimating,
-- 📈 Forecasting :: Forecasting,
-- 💰 Budgeting :: Budgeting,
-- 🎯 KPIs and Benchmarking :: KPIs and Benchmarking,
-- 🧮 Unit Economics :: and Unit Economics.
-# cards | Optimize Usage and Cost
-- 🏗️ Architecting and Placement :: Optimize has five. Architecting and Workload Placement,
-- 📉 Usage Optimization :: Usage Optimization,
-- 🏷️ Rate Optimization :: Rate Optimization,
-- 📜 Licensing and SaaS :: Licensing and SaaS,
-- 🌱 Sustainability :: and Sustainability.
-# cards | Manage the FinOps Practice
-> Manage the Practice is the biggest domain, with nine capabilities. Here they are in three groups.
-- 🧭 Strategy, operations, governance :: Executive Strategy Alignment, FinOps Practice Operations, and Governance, Policy and Risk.
-- 🎓 Education, chargeback, assessment :: FinOps Education and Enablement, Invoicing and Chargeback, and FinOps Assessment.
-- 🤖 Automation, tools, other disciplines :: Automation, Tools and Services, and Intersecting Disciplines.
-> Here's a surprise. Invoicing and Chargeback lives in Manage the Practice, not in Understand. Money moving between teams is a practice decision.
-# check | Where does Invoicing and Chargeback sit?
-o Understand Usage and Cost
+// FIN 101, lesson 4: Domains and capabilities, the 2026 map
+// Capability counts per domain (4, 5, 5, 8 = 22) checked against https://www.finops.org/framework/domains/ on Jan 1, 2027.
+== hook kicker="New Relic · 2025" icon="trending-down" stat="60%" label="lower cloud production cost per GB, sustained for several quarters" chapter="Cold open" art="platform@0,0 w=6 d=5; server@0.6,0.6; server@1.8,0.6 h=2.6; db@3.8,1.3; monitor@3.2,3.0; coins@1.4,3.6 n=3; person@5.0,2.4 c=amber"
+> New Relic says it cut its cloud production cost per gigabyte by 60%, and held it there for several quarters.
+- Not one tool: **several FinOps capabilities** at once :: Not with one tool. With several FinOps capabilities, working at once.
+- Measured **per GB**, a unit cost, not the total bill :: And notice the unit. Per gigabyte, not the total bill.
+> Which capabilities? That's the map you'll learn now.
+
+== title title="Domains and capabilities, *the 2026 map*" sub="Four domains, the capabilities inside each, and the names that changed" chapter="Introduction" art="platform@0,0 w=5 d=4; monitor@0.4,0.5; db@3.6,1.0; server@2.2,2.2 h=1.6; coins@4.2,2.9 n=4; person@1.2,3.0 c=sky"
+> Fin one oh one, lesson four. Domains and capabilities.
+
+== flow kicker="Read it as one sentence" icon="route" title="Four domains, *one sentence*" chapter="The four domains"
+> Domains are the outcomes of a FinOps practice. Capabilities are how you get there. Read the four domains as one sentence.
+- Understand Usage & Cost | You understand spend | icon=eye :: You understand usage and cost,
+- Quantify Business Value | so you can quantify its value | icon=gauge :: so you can quantify its business value,
+- Optimize Usage & Cost | so you can optimize it | icon=sliders-horizontal :: so you can optimize it,
+- Manage the FinOps Practice | inside a practice you manage | icon=settings :: inside a practice you manage.
+
+== donut kicker="The current map" icon="chart-pie" title="Where the *22 capabilities* live" center="22" centerlabel="capabilities" chapter="The four domains"
+> The current map on finops.org has 22 capabilities across those four domains.
+- Understand Usage & Cost | value=4 show="4" :: Four in Understand. Data Ingestion, Allocation, Reporting and Analytics, and Anomaly Management.
+- Quantify Business Value | value=5 show="5" :: Five in Quantify. Planning and Estimating, Forecasting, Budgeting, KPIs and Benchmarking, and Unit Economics.
+- Optimize Usage & Cost | value=5 show="5" :: Five in Optimize, from Usage and Rate Optimization to Licensing and SaaS, and Sustainability.
+- Manage the FinOps Practice | value=8 show="8" :: And eight in Manage the Practice, the biggest domain.
+
+== cards kicker="Know the map" icon="target" title="Four placements *worth memorizing*" chapter="Know the map"
+> A few placements trip people up.
+- Invoicing & Chargeback | Manage the FinOps Practice, not Understand. Money moving between teams. | icon=receipt :: Invoicing and Chargeback sits in Manage the Practice, not in Understand. That surprises people.
+- Unit Economics | Quantify Business Value, with Forecasting and Budgeting | icon=calculator :: Unit Economics sits in Quantify Business Value.
+- Anomaly Management | Understand Usage & Cost, next to Allocation | icon=siren :: Anomaly Management sits in Understand.
+- Licensing & SaaS | Optimize Usage & Cost, with Rate Optimization | icon=key :: And Licensing and SaaS sits in Optimize.
+
+== split kicker="Watch the naming" icon="tags" title="Older names still circulate. *Use the current ones*" left="In older material" right="When you write or teach" ltone="bad" rtone="good" chapter="Know the map"
+- L: Cloud Policy & Governance :: The Framework is updated often. Older material uses names like Cloud Policy and Governance,
+- L: FinOps Tools & Services :: FinOps Tools and Services,
+- L: Workload Optimization :: or Workload Optimization.
+- R: Use the **current names** from finops.org :: When you write or teach, use the current names,
+- R: **Link the page** you are citing :: and link the page,
+- R: It is **CC BY 4.0**, so attribution is required :: because the Framework is published under a Creative Commons attribution license.
+
+== case company="New Relic" year="2025" kind="Company blog" kindicon="newspaper" headline="New Relic joined billing data to telemetry and ran *several capabilities at once*." stat="60%" statlabel="lower cloud production cost per GB, sustained for several quarters" source="When observability meets FinOps: How we engineered 60% cloud cost reduction at New Relic, New Relic Blog" url="https://newrelic.com/blog/observability/when-observability-meets-finops-how-we-engineered-60-cloud-cost-reduction-at-new-relic" chapter="Inside real companies"
+> Now put New Relic on the map. One caveat. It's the company's own blog, and the approach later became a product, so read it as a vendor story.
+- **Data Ingestion**: CPU, memory, I/O and egress tied to cost :: Data Ingestion. It tied CPU hours, memory, input and output, and egress to cloud cost.
+- **Allocation** to project, team and budget owners :: Allocation, to project, team and budget owners.
+- **Forecasting** the cost of changes before key deployments :: And Forecasting, the cost of changes before key deployments. Plus anomaly detection, and weekly rightsizing reviews.
+
+== case company="Palo Alto Networks" year="2024" kind="Co-written blog" kindicon="newspaper" headline="Palo Alto Networks built its own anomaly alerts, because the native tool *could not alert by application label*." stat="13 months" statlabel="of billing data per application, used to train an ARIMA+ model in BigQuery ML" source="To avoid 'bill shocks,' Palo Alto Networks deploys custom AI-powered cost anomaly detection, Google Cloud Blog" url="https://cloud.google.com/blog/topics/cost-management/palo-alto-networks-custom-cost-anomaly-detection-with-ai-bill-shocks" chapter="Inside real companies"
+> Palo Alto Networks shows one capability in depth. In a Google Cloud post co-written by its Cloud FinOps manager, it trained a model on the last 13 months of billing data for each application.
+- Alerts reach app teams in **Slack**, with SKUs and cost impact :: Alerts reach application teams in Slack, with the project, services, SKUs and cost impact.
+- A **blameless post mortem** is generated :: A blameless post mortem is generated.
+- One fix: **100 baseline BigQuery slots** on a 3 year commitment :: And one fix was a commitment. A hundred baseline BigQuery slots for three years, plus autoscaling. Anomaly Management, handing off to Rate Optimization.
+
+== check q="New Relic's weekly rightsizing reviews belong to which domain?" think="4" chapter="Quick check"
+o Understand Usage & Cost
 o Quantify Business Value
-o Optimize Usage and Cost
-* Manage the FinOps Practice
-> Quick check. Which domain holds Invoicing and Chargeback?
-! Manage the FinOps Practice. It surprises people, so it's a favorite exam question.
-# recap
-- 🗺️ Domains are outcomes, capabilities are how :: To recap. Domains are outcomes, and capabilities are how you reach them.
-- 🔁 Understand, Quantify, Optimize, Manage :: Understand, Quantify, Optimize, Manage. One sentence.
-- 💸 Chargeback sits in Manage the Practice :: Chargeback sits in Manage the Practice.
-- 🔗 Use current names, credit finops.org :: Names change often, so use the current ones and credit finops dot org.
+* Optimize Usage & Cost
+o Manage the FinOps Practice
+> Quick check. New Relic ran weekly rightsizing reviews. Which domain does that belong to?
+! Rightsizing is Usage Optimization, a capability in Optimize Usage & Cost. :: Optimize Usage and Cost. Rightsizing is Usage Optimization.
+
+== recap chapter="Recap"
+- Four domains: understand, quantify, optimize, manage :: To recap. Four domains. Understand, quantify, optimize, and manage.
+- Read them as one sentence, in that order :: Read them as one sentence, in that order.
+- Invoicing & Chargeback sits in *Manage the Practice* :: Invoicing and Chargeback sits in Manage the Practice.
+- Use the current names, and link the page you cite :: Use the current names, and link the page you cite.
+- New Relic and Palo Alto: capabilities work together :: And as New Relic and Palo Alto show, capabilities work together.
+
+== outro

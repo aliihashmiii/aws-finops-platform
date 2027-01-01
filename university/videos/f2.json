@@ -1,57 +1,70 @@
 {
  "transcript": [
-  "Welcome to Fin one oh one, lesson two. Today is about people.",
-  "Think of a hospital. The surgeon, the nurse, the pharmacist and the billing office all care for the same patient. Each one owns a different decision. FinOps works exactly the same way. The Framework calls these roles personas.",
-  "Core personas are always involved in a FinOps practice. There are six. The FinOps practitioner runs the practice. They build the reports, keep the rhythm going and connect everyone. Engineering designs, builds and runs the workloads. They own the usage decisions. Finance handles budgets, forecasts, accounting and chargeback. Leadership sets strategy and targets, sponsors the practice and settles hard trade offs. Procurement manages vendors, contracts and negotiated rates. And product owns the product's value, its roadmap and the unit metrics customers care about.",
-  "Allied personas support FinOps. Their work overlaps with it. IT asset management tracks what you own and license. IT financial management looks after the whole technology budget. IT service management runs the service desk and processes. And security and sustainability teams bring their own goals to every decision. The Framework covers this overlap in a capability called Intersecting Disciplines.",
-  "A savings recommendation goes to someone who can't act on it. A discount commitment is bought without checking engineering's roadmap. A forecast is built without product's launch plan. In each case the math was fine. The wrong person was in the room.",
-  "Here's the habit that fixes it. Whenever you design a process, write the owning persona next to every single step.",
-  "Quick check. Pause the video if you need more time. Engineering. A commitment only pays off if the workload is still there for the whole term, and engineering knows the roadmap.",
-  "To recap. Six core personas are always involved. Allied personas overlap with FinOps through Intersecting Disciplines. Most failures come from the wrong owner, not the wrong math. So name the persona for every step."
+  "In 2025, Duolingo wrote about a sudden, ten times spike in its OpenAI costs. It was tied to one category of Max users. And it was resolved in hours. The post that tells this story is really about one question. When cost moves, who does what? In other words, who does FinOps?",
+  "Fin one oh one, lesson two. Personas.",
+  "Six core personas are always engaged in a FinOps practice. The FinOps Practitioner runs the practice. Reporting, cadence, and connecting everyone else. Engineering designs, builds and runs workloads, and owns usage decisions. Finance owns budgeting, forecasting, accounting treatment and chargeback. Leadership sets strategy and targets, sponsors the practice, and resolves trade offs. Procurement owns vendor relationships, contracts and negotiated rates. And Product owns the product's value, its roadmap, and the unit metrics customers care about.",
+  "Then come the allied personas. They support the practice, and their work overlaps with it. I.T. asset management, I.T. financial management, and I.T. service management. Plus Security, and Sustainability. The Framework handles that overlap in a capability called Intersecting Disciplines.",
+  "Almost every FinOps failure is a persona failure. Here are the classic three. A recommendation goes to the wrong owner. A commitment is bought without engineering's roadmap. And a forecast is built without product's launch plan. Each fix is a named owner. Recommendations go to the team that owns the usage. Commitments are bought centrally, with engineering's roadmap. And finance builds the forecast, with product's launch plan. So when you design any process, write the persona next to every step.",
+  "Duolingo's post reads like a persona map. Engineering tags costs and ships the optimizations. Finance identifies spending trends. Product takes part in reverting costly changes. And a five person central team automates anomaly detection and reporting.",
+  "Each persona gets its own lens. In Duolingo's words, finance can think in terms of cost per DAU, session, or feature.",
+  "And the data is fresh. Duolingo tracks cost anomalies across more than 100 microservices, at hourly granularity. Named owners, plus hourly data. That's the setup where a ten times spike gets fixed in hours, not discovered at month end.",
+  "Quick check. A team wants to buy a three year commitment. Which two personas must be involved? Engineering, and the central FinOps or Procurement function. Rates are bought centrally, but only with engineering's roadmap.",
+  "To recap. Six core personas are always engaged. Allied personas support it, and the overlap lives in Intersecting Disciplines. Most FinOps failures are persona failures. So write the persona next to every step. And at Duolingo, engineers fix, finance reads trends, and product helps revert."
  ],
- "seconds": 135.7,
+ "seconds": 195.2,
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.35,
+   "title": "Cold open"
+  },
+  {
+   "t": 19.01,
    "title": "Introduction"
   },
   {
-   "t": 4.5,
-   "title": "Many roles, one patient"
+   "t": 23.61,
+   "title": "Core and allied"
   },
   {
-   "t": 18.8,
-   "title": "The six core personas"
+   "t": 78.5,
+   "title": "Why it matters"
   },
   {
-   "t": 54.4,
-   "title": "The allied personas"
+   "t": 108.48,
+   "title": "Inside real companies"
   },
   {
-   "t": 80.2,
-   "title": "Three classic people failures"
-  },
-  {
-   "t": 95.2,
-   "title": "Name the owner for every step"
-  },
-  {
-   "t": 102.4,
+   "t": 152.13,
    "title": "Quick check"
   },
   {
-   "t": 115.9,
+   "t": 170.57,
    "title": "Recap"
-  },
-  {
-   "t": 129.7,
-   "title": "Wrap up"
   }
  ],
  "takeaways": [
-  "Six core personas, always involved",
-  "Allied personas overlap with FinOps",
-  "Most failures are the wrong owner",
-  "Name the persona for every step"
- ]
+  "Six core personas are always engaged in the practice",
+  "Allied personas overlap in Intersecting Disciplines",
+  "Most FinOps failures are persona failures",
+  "Write the persona next to every step",
+  "Duolingo: engineers fix, finance reads trends, product reverts"
+ ],
+ "cases": [
+  {
+   "company": "Duolingo",
+   "year": "2025",
+   "kind": "Engineering blog",
+   "headline": "Duolingo spells out who does what in FinOps, persona by persona.",
+   "facts": [
+    "Engineering tags costs and ships optimizations",
+    "Finance identifies spending trends",
+    "Product takes part in reverting costly changes"
+   ],
+   "source": "What every engineer should know about FinOps, Duolingo Blog",
+   "url": "https://blog.duolingo.com/finops",
+   "t": 108.48
+  }
+ ],
+ "voice": "Kokoro af_heart",
+ "engine": "premium-v3"
 }

@@ -1,161 +1,209 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:04.255
-Welcome to Fin one oh one, lesson two. Today is about people.
+00:00:00.650 --> 00:00:06.389
+In 2025, Duolingo wrote about a sudden, ten times spike in its OpenAI costs.
 
 2
-00:00:04.505 --> 00:00:08.269
-Think of a hospital. The surgeon, the nurse, the pharmacist and the
+00:00:06.669 --> 00:00:09.060
+It was tied to one category of Max users.
 
 3
-00:00:08.269 --> 00:00:10.798
-billing office all care for the same patient.
+00:00:09.340 --> 00:00:10.877
+And it was resolved in hours.
 
 4
-00:00:11.048 --> 00:00:12.947
-Each one owns a different decision.
+00:00:11.157 --> 00:00:14.629
+The post that tells this story is really about one question.
 
 5
-00:00:13.197 --> 00:00:17.898
-FinOps works exactly the same way. The Framework calls these roles
+00:00:14.629 --> 00:00:18.332
+When cost moves, who does what? In other words, who does FinOps?
 
 6
-00:00:17.898 --> 00:00:18.539
-personas.
+00:00:19.462 --> 00:00:21.821
+Fin one oh one, lesson two. Personas.
 
 7
-00:00:18.789 --> 00:00:23.120
-Core personas are always involved in a FinOps practice. There are six.
+00:00:24.062 --> 00:00:27.819
+Six core personas are always engaged in a FinOps practice.
 
 8
-00:00:23.370 --> 00:00:27.428
-The FinOps practitioner runs the practice. They build the reports, keep
+00:00:28.099 --> 00:00:32.654
+The FinOps Practitioner runs the practice. Reporting, cadence, and connecting
 
 9
-00:00:27.428 --> 00:00:29.599
-the rhythm going and connect everyone.
+00:00:32.654 --> 00:00:33.482
+everyone else.
 
 10
-00:00:29.849 --> 00:00:34.049
-Engineering designs, builds and runs the workloads. They own the usage
+00:00:33.762 --> 00:00:38.322
+Engineering designs, builds and runs workloads, and owns usage decisions.
 
 11
-00:00:34.049 --> 00:00:34.649
-decisions.
+00:00:38.602 --> 00:00:42.956
+Finance owns budgeting, forecasting, accounting treatment and chargeback.
 
 12
-00:00:34.899 --> 00:00:38.739
-Finance handles budgets, forecasts, accounting and chargeback.
+00:00:43.236 --> 00:00:47.852
+Leadership sets strategy and targets, sponsors the practice, and resolves trade
 
 13
-00:00:38.989 --> 00:00:43.185
-Leadership sets strategy and targets, sponsors the practice and settles
+00:00:47.852 --> 00:00:48.144
+offs.
 
 14
-00:00:43.185 --> 00:00:44.131
-hard trade offs.
+00:00:48.424 --> 00:00:52.648
+Procurement owns vendor relationships, contracts and negotiated rates.
 
 15
-00:00:44.381 --> 00:00:48.050
-Procurement manages vendors, contracts and negotiated rates.
+00:00:52.928 --> 00:00:57.631
+And Product owns the product's value, its roadmap, and the unit metrics customers
 
 16
-00:00:48.300 --> 00:00:52.771
-And product owns the product's value, its roadmap and the unit metrics
+00:00:57.631 --> 00:00:58.269
+care about.
 
 17
-00:00:52.771 --> 00:00:54.112
-customers care about.
+00:00:59.399 --> 00:01:03.738
+Then come the allied personas. They support the practice, and their work overlaps
 
 18
-00:00:54.362 --> 00:00:58.031
-Allied personas support FinOps. Their work overlaps with it.
+00:01:03.738 --> 00:01:04.167
+with it.
 
 19
-00:00:58.281 --> 00:01:01.481
-IT asset management tracks what you own and license.
+00:01:04.447 --> 00:01:06.204
+I.T. asset management,
 
 20
-00:01:01.731 --> 00:01:05.763
-IT financial management looks after the whole technology budget.
+00:01:06.404 --> 00:01:08.322
+I.T. financial management,
 
 21
-00:01:06.013 --> 00:01:09.789
-IT service management runs the service desk and processes.
+00:01:08.522 --> 00:01:10.586
+and I.T. service management.
 
 22
-00:01:10.039 --> 00:01:14.033
-And security and sustainability teams bring their own goals to every
+00:01:10.866 --> 00:01:12.873
+Plus Security, and Sustainability.
 
 23
-00:01:14.033 --> 00:01:14.562
-decision.
+00:01:13.153 --> 00:01:17.817
+The Framework handles that overlap in a capability called Intersecting Disciplines.
 
 24
-00:01:14.812 --> 00:01:19.200
-The Framework covers this overlap in a capability called Intersecting
+00:01:18.947 --> 00:01:21.823
+Almost every FinOps failure is a persona failure.
 
 25
-00:01:19.200 --> 00:01:19.963
-Disciplines.
+00:01:21.823 --> 00:01:23.407
+Here are the classic three.
 
 26
-00:01:20.213 --> 00:01:23.754
-A savings recommendation goes to someone who can't act on it.
+00:01:23.687 --> 00:01:25.870
+A recommendation goes to the wrong owner.
 
 27
-00:01:24.004 --> 00:01:27.673
-A discount commitment is bought without checking engineering's roadmap.
+00:01:26.150 --> 00:01:28.903
+A commitment is bought without engineering's roadmap.
 
 28
-00:01:27.923 --> 00:01:30.569
-A forecast is built without product's launch plan.
+00:01:29.183 --> 00:01:31.813
+And a forecast is built without product's launch plan.
 
 29
-00:01:30.819 --> 00:01:34.945
-In each case the math was fine. The wrong person was in the room.
+00:01:32.093 --> 00:01:36.884
+Each fix is a named owner. Recommendations go to the team that owns the usage.
 
 30
-00:01:35.195 --> 00:01:39.646
-Here's the habit that fixes it. Whenever you design a process, write the
+00:01:37.164 --> 00:01:40.248
+Commitments are bought centrally, with engineering's roadmap.
 
 31
-00:01:39.646 --> 00:01:42.181
-owning persona next to every single step.
+00:01:40.528 --> 00:01:43.711
+And finance builds the forecast, with product's launch plan.
 
 32
-00:01:42.431 --> 00:01:44.927
-Quick check. Pause the video if you need more time.
+00:01:43.991 --> 00:01:47.796
+So when you design any process, write the persona next to every step.
 
 33
-00:01:48.177 --> 00:01:52.625
-Engineering. A commitment only pays off if the workload is still there for
+00:01:48.926 --> 00:01:51.578
+Duolingo's post reads like a persona map.
 
 34
-00:01:52.625 --> 00:01:55.631
-the whole term, and engineering knows the roadmap.
+00:01:51.858 --> 00:01:54.928
+Engineering tags costs and ships the optimizations.
 
 35
-00:01:55.881 --> 00:01:59.060
-To recap. Six core personas are always involved.
+00:01:55.208 --> 00:01:57.163
+Finance identifies spending trends.
 
 36
-00:01:59.310 --> 00:02:03.385
-Allied personas overlap with FinOps through Intersecting Disciplines.
+00:01:57.443 --> 00:02:00.569
+Product takes part in reverting costly changes.
 
 37
-00:02:03.635 --> 00:02:06.728
-Most failures come from the wrong owner, not the wrong math.
+00:02:00.569 --> 00:02:05.423
+And a five person central team automates anomaly detection and reporting.
 
 38
-00:02:06.978 --> 00:02:09.419
-So name the persona for every step.
+00:02:06.553 --> 00:02:12.448
+Each persona gets its own lens. In Duolingo's words, finance can think in terms of
 
 39
-00:02:09.669 --> 00:02:14.098
-That's it for this video. Now try the quiz to lock it in. Up next: Phases
+00:02:12.448 --> 00:02:14.892
+cost per DAU, session, or feature.
 
 40
-00:02:14.098 --> 00:02:15.493
-and the maturity model.
+00:02:16.022 --> 00:02:21.190
+And the data is fresh. Duolingo tracks cost anomalies across more than 100
+
+41
+00:02:21.190 --> 00:02:23.774
+microservices, at hourly granularity.
+
+42
+00:02:24.054 --> 00:02:29.125
+Named owners, plus hourly data. That's the setup where a ten times spike gets fixed
+
+43
+00:02:29.125 --> 00:02:31.447
+in hours, not discovered at month end.
+
+44
+00:02:32.577 --> 00:02:35.801
+Quick check. A team wants to buy a three year commitment.
+
+45
+00:02:35.801 --> 00:02:37.838
+Which two personas must be involved?
+
+46
+00:02:42.618 --> 00:02:46.137
+Engineering, and the central FinOps or Procurement function.
+
+47
+00:02:46.137 --> 00:02:49.891
+Rates are bought centrally, but only with engineering's roadmap.
+
+48
+00:02:51.021 --> 00:02:54.081
+To recap. Six core personas are always engaged.
+
+49
+00:02:54.361 --> 00:02:58.870
+Allied personas support it, and the overlap lives in Intersecting Disciplines.
+
+50
+00:02:59.150 --> 00:03:01.633
+Most FinOps failures are persona failures.
+
+51
+00:03:01.913 --> 00:03:03.886
+So write the persona next to every step.
+
+52
+00:03:04.166 --> 00:03:09.143
+And at Duolingo, engineers fix, finance reads trends, and product helps revert.

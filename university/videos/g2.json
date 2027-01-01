@@ -1,57 +1,87 @@
 {
  "transcript": [
-  "Welcome to Green three five one, lesson two.",
-  "You can cut a car's emissions three ways. Drive less, or switch to a cleaner ride, and avoid rush hour traffic. Cloud and AI carbon has the same levers.",
-  "Use less. Removing waste, scheduling and rightsizing all cut carbon too. Choose where. Grid carbon varies widely by region. If residency and latency allow, a lower carbon region can cut emissions sharply. Choose when. The grid gets cleaner and dirtier through the day. Batch jobs can run in cleaner hours. That's carbon aware computing. Choose efficient hardware. Newer chips and ARM processors often do more work per watt.",
-  "To measure software, not just servers, the Green Software Foundation created the Software Carbon Intensity specification. It's now an ISO standard. E is the energy used. I is the carbon intensity of that energy. M is the embodied emissions of the hardware share you used. And R is a functional unit, like per user or per transaction. Like a FinOps unit metric, it rewards efficiency instead of punishing growth.",
-  "AI is energy hungry, and inference runs every time a user asks something. The cost levers are carbon levers too. Route simple tasks to smaller models. Trim context, and cache repeated prompt prefixes. Batch work that can wait. And stop runaway agent loops. Training is a one off burst. Inference is a running emission that grows with users.",
-  "Here's a line for leadership. Our AI emissions per resolved ticket fell forty percent while volume doubled. A carbon rate per outcome, beside cost per outcome, is the honest way to report sustainable growth.",
-  "Quick check. Pause the video if you need more time. Shift it to cleaner grid hours. That's time shifting, the heart of carbon aware computing.",
-  "To recap. Use less, choose where, choose when, and pick efficient hardware. SCI is a carbon rate per functional unit. AI cost levers are carbon levers too. Report carbon per outcome next to cost per outcome."
+  "In its 2024 environmental report, Google said its total emissions rose 13% in a single year. The main driver was data center energy. And Google says its data centers are about 1.8 times as energy efficient as a typical enterprise one. So efficiency per unit was high, and the total still rose. When demand grows faster than efficiency, you need every lever.",
+  "G R N three fifty one, lesson two. Cutting carbon and cost together.",
+  "Every usage lever from Fin three oh one cuts carbon too. Remove waste, schedule, rightsize. Choose where. Grid intensity varies widely by region. Where residency and latency allow, a lower carbon region can cut emissions sharply. Choose when. Grid intensity changes through the day. And choose efficient hardware. Newer chip generations and ARM based processors often do more work per watt.",
+  "Picture carbon intensity across one example day. It rises and falls with the grid's mix. When the grid is cleaner, run the work that can wait. And keep flexible jobs away from the peak. That's carbon aware, or time shifted, computing.",
+  "The Green Software Foundation's SCI specification, now an ISO standard, gives you a rate instead of a total. E is the energy used. I is the carbon intensity of that energy, location based. M is the embodied emissions of the hardware share you used. And R is a functional unit. Per user, per API call, per transaction. Like a FinOps unit metric, it rewards efficiency instead of punishing growth.",
+  "AI is energy hungry. Training a large model is a one off burst. Inference runs every time a user asks something. It's a running cost, and a running emission, that grows with users.",
+  "The cost levers from A I F four oh one are carbon levers too. Route simple tasks to a smaller model. Trim the context. Cache repeated prefixes. Batch work that can wait. And stop runaway agent loops.",
+  "Back to Google. Here's what its 2024 report says. Total emissions rose 13% year over year, primarily driven by increased data center energy consumption. Even with data centers about 1.8 times as energy efficient as a typical enterprise data center. Per unit efficiency doesn't cap the total. GreenOps needs absolute targets too.",
+  "And here's a lever that cut cost and carbon at once. In 2016, DeepMind said its AI cut the energy Google data centers use for cooling by 40%. That's cooling energy only. Across the facility, it equalled a 15% reduction in PUE overhead. Less energy means a smaller bill and fewer emissions, at the same time.",
+  "Quick check. A nightly batch job has no deadline before eight in the morning. Which carbon lever fits best? Shift it to cleaner grid hours. That's time shifting.",
+  "To recap. Use less, then choose where, when, and what hardware. SCI is a rate, not a total. AI inference is a running cost, and a running emission. Smaller models, trimmed context, caching and batching cut both. And as Google shows, better efficiency doesn't stop the total rising."
  ],
- "seconds": 135.0,
+ "seconds": 209.9,
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.35,
+   "title": "Cold open"
+  },
+  {
+   "t": 25.47,
    "title": "Introduction"
   },
   {
-   "t": 3.3,
-   "title": "Three ways to cut a car's emissions"
+   "t": 31.03,
+   "title": "Four carbon levers"
   },
   {
-   "t": 13.4,
-   "title": "Levers that cut carbon"
+   "t": 73.03,
+   "title": "The SCI rate"
   },
   {
-   "t": 41.8,
-   "title": "The formula"
-  },
-  {
-   "t": 68.9,
+   "t": 99.35,
    "title": "GreenOps for AI"
   },
   {
-   "t": 91.7,
-   "title": "AI emissions per resolved ticket, while volume doubled"
+   "t": 125.77,
+   "title": "Inside real companies"
   },
   {
-   "t": 105.6,
+   "t": 172.13,
    "title": "Quick check"
   },
   {
-   "t": 117.0,
+   "t": 186.86,
    "title": "Recap"
-  },
-  {
-   "t": 130.6,
-   "title": "Wrap up"
   }
  ],
  "takeaways": [
-  "Use less, choose where and when",
-  "SCI is carbon per functional unit",
-  "AI cost levers are carbon levers",
-  "Report carbon per outcome"
- ]
+  "Use less, then choose where, when and what hardware",
+  "SCI = ((E × I) + M) per R: a rate, not a total",
+  "AI inference is a running cost and a running emission",
+  "Smaller models, trimmed context, caching and batching cut both",
+  "Google: better efficiency did not stop the total rising"
+ ],
+ "cases": [
+  {
+   "company": "Google",
+   "year": "2024",
+   "kind": "Environmental report",
+   "headline": "Google's data centers got more efficient, yet its total emissions still rose.",
+   "facts": [
+    "Main driver: increased data center energy consumption",
+    "Data centers about 1.8x as efficient as a typical enterprise one"
+   ],
+   "source": "Our 2024 Environmental Report, Google Blog (The Keyword)",
+   "url": "https://blog.google/outreach-initiatives/sustainability/2024-environmental-report/",
+   "t": 125.77
+  },
+  {
+   "company": "Google DeepMind",
+   "year": "2016",
+   "kind": "Engineering blog",
+   "headline": "Machine learning cut the energy Google data centres use for cooling by 40%.",
+   "facts": [
+    "Cooling energy only, not total energy",
+    "Equal to a 15% cut in overall PUE overhead"
+   ],
+   "source": "DeepMind AI Reduces Google Data Centre Cooling Bill by 40%, Google DeepMind Blog",
+   "url": "https://deepmind.google/blog/deepmind-ai-reduces-google-data-centre-cooling-bill-by-40/",
+   "t": 149.73
+  }
+ ],
+ "voice": "Kokoro af_heart",
+ "engine": "premium-v3"
 }

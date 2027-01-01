@@ -1,57 +1,93 @@
 {
  "transcript": [
-  "Welcome to A I F four oh one, lesson five.",
-  "A bakery buys flour, bakes loaves, and measures success in loaves sold, not kilos of flour. Tokens are the flour. The business buys resolved tickets, processed documents and minutes saved.",
-  "A good AI unit metric is something the product owner already reports, happens often, and changes when the AI changes. Like cost per resolved conversation, cost per document extracted, or cost per code review.",
-  "Count only successes. And when the AI fails and a person takes over, that person's cost goes in the total.",
-  "Let's compare two models on a thousand attempts. Model A costs four dollars in tokens. Cheap. Model B costs twenty dollars. Five times more. But model A only succeeds sixty two percent of the time. Three hundred and eighty humans step in at a dollar twenty each. Four hundred and sixty dollars in total. Model B succeeds ninety four percent of the time. Only sixty fallbacks. Ninety two dollars. The model that looked five times more expensive is five times cheaper per outcome.",
-  "When you compare models, run both on the same evaluation set, compute cost per successful outcome for each, and include latency if users feel it. That's the only fair basis for a routing decision.",
-  "Quick check. Pause the video if you need more time. A lower success rate adds retries and human fallback, and those costs swamp the token savings.",
-  "To recap. Pick a unit the business already recognizes. Divide by successes, not attempts. Include the cost of human fallback. And compare models at equal quality."
+  "In February 2025, Duolingo reported its last quarter of 2024. Gross margin fell to 71.9%. Its AI tier, Duolingo Max, had reached five percent of paid subscribers by year end. And the letter cited increased generative AI costs. Popular AI features cost money every single time they're used. So how do you know each use pays?",
+  "A I F four oh one, lesson five. Unit economics for AI workloads.",
+  "Cost per token is how you're billed. It's not what the business buys. The bill counts tokens, API calls, and a monthly invoice. The business buys resolved tickets, processed documents, qualified leads and minutes saved.",
+  "A good AI unit passes three tests. The product owner already reports it. It happens often. And it moves when the AI changes. Cost per resolved conversation. Cost per document extracted. Cost per code review completed.",
+  "Now count only what worked. Cost per success is total cost, divided by attempts times the success rate. Failed attempts still cost money. So divide by the successes only. And when a person has to finish the job, add that cost to the total. Fifty dollars across a thousand attempts, at eighty percent success, is six and a quarter cents per success.",
+  "Now compare two models on the same job. Model A costs four tenths of a cent a call, and succeeds sixty two percent of the time. Four dollars of calls, plus three hundred and eighty fallbacks at a dollar twenty. Four hundred and sixty dollars. Model B costs five times more per call, and succeeds ninety four percent of the time. Twenty dollars, plus sixty fallbacks. Ninety two dollars. Per outcome, the expensive model is five times cheaper.",
+  "Vendors already sell in business units. Intercom charges ninety nine cents per outcome for its Fin AI agent. An outcome counts when the customer confirms the answer worked, or leaves without asking for more help. It becomes final forty eight hours after Fin's first answer. And it charges at most one per conversation. A written definition, a time window, and no double counting. Borrow that for your own unit.",
+  "So how do you pick between models? Hold quality constant. Run both on the same evaluation set. Compute cost per successful outcome for each, fallback included. Add latency, if users feel it. Only then make the routing decision.",
+  "Now back to Duolingo, through this lens. Its letter says subscription margins fell on increased generative AI costs, due to the increased adoption of Duolingo Max. Lower advertising margin played a part too. Each AI user carries a real cost. Unless price per user grows faster than inference cost per user, success shrinks the margin.",
+  "Quick check. Which is the strongest unit metric for a support bot? Cost per resolved conversation, fallback included. It's what the business buys.",
+  "To recap. The business buys outcomes, not tokens. A good unit is reported, frequent, and moves with the AI. Divide total cost by successes only. Add the human fallback. A cheap model can cost five times more. And compare models on the same eval set, at equal quality."
  ],
- "seconds": 111.1,
+ "seconds": 209.0,
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.35,
+   "title": "Cold open"
+  },
+  {
+   "t": 24.31,
    "title": "Introduction"
   },
   {
-   "t": 3.4,
-   "title": "Flour versus loaves"
+   "t": 29.8,
+   "title": "Pick the unit"
   },
   {
-   "t": 16.6,
-   "title": "A good AI unit metric"
+   "t": 59.04,
+   "title": "Count only successes"
   },
   {
-   "t": 31.3,
-   "title": "The formula"
+   "t": 108.97,
+   "title": "Inside real companies"
   },
   {
-   "t": 38.6,
-   "title": "1,000 support attempts: cost per outcome"
+   "t": 135.09,
+   "title": "Compare models"
   },
   {
-   "t": 68.4,
-   "title": "A fair model comparison"
+   "t": 150.07,
+   "title": "Inside real companies"
   },
   {
-   "t": 81.0,
+   "t": 171.54,
    "title": "Quick check"
   },
   {
-   "t": 93.1,
+   "t": 185.4,
    "title": "Recap"
-  },
-  {
-   "t": 104.1,
-   "title": "Wrap up"
   }
  ],
  "takeaways": [
-  "Pick a unit the business knows",
-  "Divide by successes",
-  "Include human fallback",
-  "Compare at equal quality"
- ]
+  "The business buys outcomes, not tokens",
+  "A good unit is reported, frequent, and moves with the AI",
+  "Cost per success = total cost ÷ (attempts × success rate)",
+  "Add the human fallback. A cheap model can cost 5x more",
+  "Compare models on the same eval set, at equal quality"
+ ],
+ "cases": [
+  {
+   "company": "Intercom",
+   "year": "2026",
+   "kind": "Pricing docs",
+   "headline": "Intercom prices its Fin AI agent per outcome, and charges only when one happens.",
+   "facts": [
+    "Resolved: the customer confirms, or leaves without asking for more",
+    "Final 48 hours after Fin's first answer",
+    "At most one outcome charged per conversation"
+   ],
+   "source": "Fin AI Agent pricing, Intercom Help Center",
+   "url": "https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-pricing",
+   "t": 108.97
+  },
+  {
+   "company": "Duolingo",
+   "year": "2025",
+   "kind": "SEC filing",
+   "headline": "As more learners adopted its AI tier, subscription margins fell on generative AI costs.",
+   "facts": [
+    "Lower subscription margins from increased generative AI costs",
+    "Driven by the increased adoption of Duolingo Max",
+    "Lower advertising gross margin was a second cause"
+   ],
+   "source": "Duolingo Q4 and FY 2024 Shareholder Letter (Exhibit to Form 8-K), via SEC EDGAR",
+   "url": "https://www.sec.gov/Archives/edgar/data/1562088/000156208825000039/q4fy24duolingo12-31x24shar.htm",
+   "t": 150.07
+  }
+ ],
+ "voice": "Kokoro af_heart",
+ "engine": "premium-v3"
 }

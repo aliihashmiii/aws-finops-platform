@@ -1,40 +1,65 @@
-# title | One product, many kinds of technology spend | 🧩 🏠 💡
-> Welcome to Fin one oh one, lesson five.
-# scene | 🏠 📱 📺 🚗 | One household, many bills
-> A family budget isn't just groceries.
-> It's rent, phone plans,
-> streaming,
-> and the car, all serving one household. Modern products are the same.
-# cards | The technology categories
-> Every product now pulls from several technology categories.
-- 🤖 AI :: AI,
-- ☁️ Public Cloud :: public cloud,
-- 🏢 Private Cloud :: private cloud,
-- 📦 SaaS :: SaaS,
-- 🔑 Licenses :: licenses,
-- 🗄️ Data Platform :: data platforms,
-- 🏭 Data Center :: and the data center. Each has its own cost model, data sources, owners and KPIs.
-# donut | A support product's monthly cost | $
-> Let's look at a real example. A customer support product costs forty thousand dollars a month, across four bills.
-- ☁️ Cloud compute = 18000 :: Cloud compute runs the app. Eighteen thousand.
-- 📦 Ticketing SaaS = 9000 :: The SaaS ticketing tool. Nine thousand.
-- 🤖 LLM calls = 8000 :: The AI model answering questions. Eight thousand.
-- 🗄️ Data warehouse = 5000 :: And the data warehouse for reporting. Five thousand.
-> Without a scope, that's four reports owned by four teams. With a scope, it's one product, one total, one value story.
-# flow | How to apply a scope
-- 🎯 Pick / the business construct :: First, pick the business construct, such as the product.
-- 📋 List / every category feeding it :: Second, list every technology category that feeds it.
-- 🎚️ Choose / capabilities per category :: Third, choose the capabilities each category needs. AI might need anomaly alerts on day one, because token spend can spike in hours.
-- 📏 Agree / one unit metric :: Fourth, agree on one unit metric for the whole scope, like cost per resolved ticket.
-# check | Why do scopes exist?
-o To replace cost allocation tags
-* To manage a product's total technology cost and value across categories
-o To make cloud bills smaller
-o To avoid using FOCUS
-> Quick check. Why does the Framework have scopes?
-! To manage a product's total technology cost and value together, across every category that feeds it.
-# recap
-- 🧩 A scope ties spend to a business construct :: To recap. A scope ties spending to a business construct.
-- 🗂️ Seven technology categories :: There are seven technology categories, each with its own cost model.
-- 🤖 Scopes bring AI and SaaS into FinOps :: Scopes are how AI and SaaS join a FinOps practice.
-- 📏 One unit metric per scope :: And each scope gets one unit metric.
+// FIN 101, lesson 5: Scopes and technology categories
+== hook kicker="Dropbox · 2018" icon="trending-up" stat="67%" label="gross margin in 2017, up from 33% in 2015" chapter="Cold open" art="platform@0,0 w=6 d=5; building@0.5,0.5 h=3.2; server@2.4,0.5; server@3.5,0.5 h=2.6; server@4.6,0.5 h=1.8; db@3.2,2.9; coins@1.3,3.7 n=4; coins@2.2,4.0 n=7; coins@4.6,3.6 n=9"
+> Dropbox's gross margin went from 33% in 2015 to 67% in 2017.
+- Mostly from **Infrastructure Optimization** :: Its IPO filing credits mainly one thing, Infrastructure Optimization, plus revenue growth.
+- Most user data moved into **its own data centers** :: It moved most user data off a third party provider, into its own co-location data centers.
+> Not public cloud, and still FinOps. Because scope is bigger than the cloud bill.
+
+== title title="Scopes and *technology categories*" sub="How one product's cloud, SaaS, AI and data bills become one managed scope" chapter="Introduction" art="platform@0,0 w=5 d=4; server@0.4,0.5; monitor@1.8,0.4; tokens@3.0,1.6 n=3; db@1.4,2.8; building@3.3,2.4 h=1.8"
+> Fin one oh one, lesson five. Scopes and technology categories.
+
+== formula kicker="The definition" icon="book-open" title="What a *FinOps Scope* is" expr="[FinOps Scope] = [technology categories] + [a business construct]" chapter="Scopes"
+> A FinOps Scope is a defined segment of spending, across technology categories, aligned to a business construct. It guides how FinOps is applied to maximize value.
+- Categories: AI, Public Cloud, SaaS, Data Platform, Private Cloud, Licenses, Data Center :: The categories today are AI, Public Cloud, SaaS, Data Platform, Private Cloud, Licenses, and Data Center. Each has its own cost model, data, personas and KPIs.
+- Construct: a product, a cost center, an environment, or a custom one :: The construct is a product, a cost center, an environment, or a custom one.
+- Result: one view of **total cost and value** for that construct :: The result is one view of total technology cost and value.
+
+== iso kicker="A customer support product" icon="boxes" title="One product, *four bills*" chapter="Scopes" art="platform@0,0 w=7 d=6; server@0.5,3.0 h=1.8; monitor@3.5,0.3; tokens@1.5,5.2 n=4; db@5.6,3.0; building@3.0,2.6 h=2.0" links='[[1,5],[2,5],[3,5],[4,5]]'
+> Early FinOps was cloud FinOps. But picture a customer support product today.
+- Public cloud compute | the app servers | at=1 dx=-600 dy=-4 icon=server :: It runs on public cloud compute,
+- SaaS ticketing tool | a subscription | at=2 dx=600 dy=-4 icon=ticket :: uses a SaaS ticketing tool,
+- LLM API calls | AI, billed per token | at=3 dx=-600 dy=-4 icon=brain-circuit :: makes LLM API calls,
+- Data warehouse | the data platform | at=4 dx=600 dy=-4 icon=database :: and reads from a data warehouse.
+> Four bills, often four reports owned by four teams. A scope manages that product's total cost and value together.
+
+== flow kicker="Applying it" icon="list-checks" title="Build a scope in *four steps*" chapter="Scopes"
+- Pick the construct | Product, cost center, environment, or custom | icon=target :: To build one, first pick the business construct.
+- List every category | Everything that feeds it | icon=layers :: Then list every technology category that feeds it.
+- Set capabilities per category | AI may need Anomaly Management at Walk on day one | icon=sliders-horizontal :: For each category, decide the capabilities and maturity you need. AI might need Anomaly Management at Walk on day one, because token spend can spike in hours.
+- Agree one unit metric | One number for the whole scope | icon=ruler :: And agree one unit metric for the whole scope.
+
+== case company="Dropbox" year="2018" kind="SEC filing" kindicon="landmark" headline="Dropbox moved most user data off a third party provider, into *its own co-location data centers*." stat="$92,500,000" statlabel="less paid to its third party datacenter provider in 2016" source="Dropbox, Inc. Form S-1 Registration Statement (2018), MD&A, Infrastructure Optimization" url="https://www.sec.gov/Archives/edgar/data/1467623/000119312518055809/d451946ds1.htm" chapter="Inside real companies"
+> Back to Dropbox. Its S-1 shows a data center scope managed like any other spend.
+- Offset by **$53.0 million** more in depreciation, facilities and support :: In 2016, it paid 92.5 million dollars less to its provider, offset by 53 million more in depreciation, facilities and support for its own infrastructure.
+- Net: a **$39.5 million** decrease in 2016 :: A net decrease of 39.5 million dollars.
+- 2017: a further **$35.1 million** decrease :: Then in 2017, a further 35.1 million decrease. The migration finished in the fourth quarter of 2016.
+
+== bars kicker="Dropbox gross margin" icon="chart-column" title="Managing the *whole* infrastructure bill" unit="%" note="The filing credits mainly Infrastructure Optimization, plus revenue growth." chapter="Inside real companies"
+> And here's what it did to gross margin.
+- 2015 | value=33 :: Thirty three percent in 2015,
+- 2016 | value=54 :: fifty four in 2016,
+- 2017 | value=67 :: and sixty seven in 2017.
+> Owned data centers, depreciation and co-location leases are technology spend. Manage and compare them the same way.
+
+== case company="Duolingo" year="2025" kind="SEC filing" kindicon="landmark" headline="AI is now a cost of goods line: generative AI costs moved *Duolingo's gross margin*." stat="71.1%" statlabel="total gross margin in Q1 2025, down from 73.0% in Q1 2024" source="Duolingo Q1 2025 Shareholder Letter (Exhibit 99.2), SEC filing" url="https://www.sec.gov/Archives/edgar/data/1562088/000156208825000098/q1fy25duolingo3-31x25share.htm" chapter="Inside real companies"
+> Now the AI category. Remember Duolingo from lesson two?
+- Mainly from **increased generative AI costs**, as Duolingo Max expanded :: In Q1 2025, its gross margin fell, mainly due to increased generative AI costs from expanding Duolingo Max.
+- The decline was closer to **200 basis points** :: The decline was closer to 200 basis points,
+- Better than the roughly **300 basis points** it had anticipated :: better than the roughly 300 the company had anticipated. AI spend belongs inside the scope.
+
+== check q="Which of these is a technology category in the current Framework?" think="4" chapter="Quick check"
+o Kubernetes
+* AI
+o Serverless
+o Spot
+> Quick check. Which of these is a technology category in the current Framework?
+! AI sits alongside Public Cloud, SaaS, Data Platform, Private Cloud, Licenses and Data Center. :: AI. The others are technologies or pricing models, not categories.
+
+== recap chapter="Recap"
+- A scope is spend across categories, tied to a *business construct* :: To recap. A scope is spend across technology categories, tied to a business construct.
+- Seven categories today, each with its own cost model and KPIs :: There are seven categories today, each with its own cost model and KPIs.
+- One product, many bills: manage them as one scope :: One product can have many bills. Manage them as one scope.
+- Agree one unit metric for the whole scope :: Agree one unit metric for the whole scope.
+- Dropbox and Duolingo: data centers and AI move margins too :: And as Dropbox and Duolingo show, data centers and AI move margins too.
+
+== outro

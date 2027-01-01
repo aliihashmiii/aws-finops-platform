@@ -1,45 +1,67 @@
-# title | Exam domain one: AI fundamentals for leaders | 🧠 🚗 🎓
-> Welcome to A I S six oh one, lesson one. This course follows the AWS Certified AI Business Strategist exam, A I B C zero one.
-# donut | AIB-C01 exam domains | %
-> First, the shape of the exam.
-- 🧠 Fundamentals = 24 :: Domain one, AI fundamentals, is twenty four percent.
-- 💎 Strategy and value = 28 :: Domain two, strategy and business value, is the biggest at twenty eight.
-- 🛡️ Governance = 24 :: Domain three, governance and responsible AI, twenty four.
-- 🚀 Readiness = 24 :: And domain four, readiness and scaling, twenty four.
-# scene | 🚗 🔋 ⛽ | Know the engine types
-> You don't need to build an engine to choose the right car.
-> But you need to know electric from hybrid from diesel.
-> That's what this domain asks of a business leader.
-# flow | The layers of AI
-- 🧠 AI / human like tasks :: AI is the broad field of systems that do tasks needing human like intelligence.
-- 📊 Machine learning / learns from data :: Machine learning learns patterns from data instead of hand written rules.
-- 🕸️ Deep learning / many layer networks :: Deep learning uses neural networks with many layers.
-- ✨ Generative AI / creates new content :: Generative AI creates new content, usually on foundation models trained on huge data.
-# flow | Adapting a model, cheapest first
-- ✍️ Prompting / better instructions :: Prompt engineering. Better instructions and examples. No training cost, fast to change.
-- 📚 RAG / fetch your documents :: Retrieval augmented generation. Fetch the right company documents when the question arrives. Best when answers depend on private or changing knowledge. Amazon Bedrock Knowledge Bases is the managed AWS option.
-- 🎛️ Fine tuning / train on your examples :: Fine tuning. Train the model further on your examples to change its style or behavior. More cost and effort.
-# cards | Solution types on the exam
-- 🛍️ Recommendations :: The exam names recommendation engines,
-- 💬 Language processing :: natural language processing,
-- 👁️ Computer vision :: computer vision,
-- 📄 Document extraction :: document extraction,
-- 🎧 Customer operations :: and AI for customer operations.
-> Many problems don't need generative AI at all. A forecast or a classifier can be cheaper and more reliable.
-# cards | Limits every leader designs for
-- 🌀 Hallucination :: Hallucination. Confident, wrong answers.
-- ⚖️ Bias :: Bias carried in from training data.
-- 🧭 Drift :: Drift, as the world changes and the model doesn't.
-> You handle these with human review, grounding and monitoring.
-# check | Answers depend on documents that change weekly. Which approach fits best?
-o Fine tune every week
-* Retrieval augmented generation
-o A bigger model
-o No AI at all
-> Quick check. Answers depend on company documents that change every week. What fits best?
-! Retrieval augmented generation. It fetches the latest documents at question time, without retraining.
-# recap
-- 🧠 AI, ML, deep learning, generative AI :: To recap. Know the layers: AI, machine learning, deep learning, generative AI.
-- 📚 Prompting, then RAG, then fine tuning :: Adapt with prompting first, then RAG, then fine tuning.
-- 📊 Not every problem needs generative AI :: Not every problem needs generative AI.
-- 🌀 Design for hallucination, bias, drift :: Design for hallucination, bias and drift.
+// AIS 601, lesson 1: Domain 1, AI fundamentals for decision makers
+== hook kicker="Netflix · 2015" icon="film" stat="80%" label="of hours streamed on Netflix were shaped by its recommender" chapter="Cold open" art="platform@0,0 w=6 d=5; monitor@0.6,0.7; server@3.3,0.5 h=2.6; server@4.5,0.5 h=1.8; person@1.3,3.7 c=sky; person@2.4,4.1 c=teal; person@3.6,3.9 c=coral; db@5,3.4"
+> About 80% of the hours people stream on Netflix are shaped by one system, its recommender.
+- The other 20% comes from **search** :: The rest comes from search.
+- Worth more than **$1 billion a year**, Netflix estimates :: And Netflix put a price on it. More than a billion dollars a year.
+> That was 2015, long before generative AI went mainstream. Machine learning, aimed at one business problem.
+
+== title title="AI fundamentals for *decision makers*" sub="The four layers of AI, three ways to adapt a model, and when you need no generative AI at all" chapter="Introduction" art="platform@0,0 w=5 d=4; chip@0.5,0.7; tokens@2.7,0.9 n=4; db@1.3,3; monitor@3,2.3"
+> A I S six oh one, lesson one. AI fundamentals for decision makers.
+
+== cards kicker="Know the layers" icon="layers" title="Four layers, each *inside the last*" chapter="The layers"
+- AI | Systems that do tasks needing human like intelligence | icon=brain :: AI is the broad field. Systems that do tasks needing human like intelligence.
+- Machine learning | Learns patterns from data, not hand written rules | icon=chart-spline :: Machine learning learns patterns from data, instead of following hand written rules.
+- Deep learning | Neural networks with many layers | icon=network :: Deep learning uses neural networks with many layers.
+- Generative AI | Creates new text, images and code | icon=sparkles :: And generative AI creates new content. It usually runs on foundation models, trained on huge data and adapted to many tasks.
+
+== iso kicker="Data types" icon="database" title="The *data type* shapes the solution" chapter="The layers" art="platform@0,0 w=8 d=4; db@1.3,2; invoice@3.3,1.2; bucket@5.2,2.4; gpu@6.1,0.4" links='[[3,4]]'
+- Structured | rows and columns | at=1 dx=-200 dy=-10 icon=database :: Structured data lives in rows and columns.
+- Unstructured | text, images, audio, video | at=3 dx=30 dy=-80 icon=files :: Unstructured data is text, images, audio and video. And it's most of what a company holds.
+- Generative AI | made it far easier to use | at=4 dx=60 dy=-60 icon=sparkles :: Generative AI made that messy majority far easier to use. So always ask what kind of data a problem runs on.
+
+== flow kicker="Adapting a foundation model" icon="sliders-horizontal" title="Three ways to adapt a model, *cheapest first*" chapter="Adapting a model"
+- Prompt engineering | Better instructions and examples. No training cost, fast to change. | icon=text-cursor-input :: Start with prompt engineering. Better instructions and examples. No training cost, and fast to change.
+- RAG | Fetch your documents at query time and hand them to the model. | icon=file-search :: Next, retrieval augmented generation. Fetch the right company documents at query time, and give them to the model. Best when answers depend on private or changing knowledge. On AWS, the managed option is Amazon Bedrock Knowledge Bases.
+- Fine tuning | Train further on your examples to change style or behavior. | icon=wrench :: Last, fine tuning. Train the model further on your own examples. It costs more, so use it when prompting and RAG aren't enough.
+
+== cards kicker="Limits to design for" icon="triangle-alert" title="Three ways a model *lets you down*" chapter="Adapting a model"
+- Hallucination | Confident output that is simply not true | icon=ghost :: Hallucination. Confident output that simply isn't true.
+- Bias | Patterns copied from the training data | icon=scale :: Bias, copied from the training data.
+- Drift | The world changes, the model does not | icon=trending-up-down :: And drift, when the world moves on and the model doesn't.
+> Your answer as a leader: human review, grounding, and monitoring.
+
+== split kicker="Solution types" icon="split" title="Not every problem needs *generative AI*" left="A forecast or a classifier" right="Generative AI" ltone="good" rtone="good" licon="chart-line" ricon="sparkles"
+> The exam names solution types. Recommendation engines, language processing, computer vision, document extraction, and AI for customer operations.
+- L: Forecast next month's demand | icon=check :: But many problems need no generative AI at all. A forecast or a classifier can be cheaper and more reliable.
+- L: Route a support ticket to the right team | icon=check ::
+- L: Recommend the next title to watch | icon=check ::
+- R: Draft a reply to a customer | icon=check :: Save generative AI for work that creates something new,
+- R: Summarize a long report | icon=check ::
+- R: Answer from your own policy documents | icon=check :: or answers grounded in your own documents.
+
+== case company="Netflix" year="2015" kind="Journal article" kindicon="book-open" headline="Netflix judged its recommender by what it did for the business: *fewer cancellations*." stat="$1,000,000,000" statlabel="more than this saved per year, Netflix estimates, by reducing churn" source="The Netflix Recommender System: Algorithms, Business Value, and Innovation, ACM Transactions on MIS, 2015" url="https://dl.acm.org/doi/10.1145/2843948" chapter="Inside real companies" art="platform@0,0 w=5 d=3; monitor@0.4,0.6; person@2.6,1.6 c=sky; person@3.4,2.2 c=coral; coins@4.3,1 n=6"
+> Back to Netflix. Two of its leaders wrote up the numbers in an ACM journal.
+- Recommender shapes about **80%** of hours streamed, search the other **20%** :: The recommender shapes about eighty percent of hours streamed.
+- Personalization and recommendations cut churn by **several points** :: Together with personalization, it cut churn, people cancelling, by several percentage points.
+- Tracked **take rate** and **effective catalog size** as business metrics :: And they tracked business metrics, like take rate, the share of recommendations that lead to a play.
+
+== quote kicker="In their words" text="We think the combined effect of personalization and recommendations save us more than $1B per year." who="Carlos A. Gomez-Uribe and Neil Hunt, Netflix" source="ACM Transactions on MIS, 2015" chapter="Inside real companies"
+> In their own words. We think the combined effect of personalization and recommendations save us more than $1 billion per year.
+> That's the habit the exam wants. Turn a model into a business outcome, then into dollars.
+
+== check q="Answers must come from internal policy documents that change monthly. Best first approach?" think="4" chapter="Quick check"
+o Fine tuning every month
+* RAG over the documents
+o Train a new model
+o Prompting with no data
+> Quick check. Answers must come from policy documents that change every month. What do you try first?
+! RAG grounds answers in current private documents, with no retraining. :: RAG. It grounds answers in the current documents, with no retraining.
+
+== recap chapter="Recap"
+- Generative AI sits inside deep learning, ML and AI :: To recap. Generative AI sits inside deep learning, inside machine learning, inside AI.
+- Adapt cheapest first: prompting, then RAG, then fine tuning :: Adapt cheapest first. Prompting, then RAG, then fine tuning.
+- Many problems need a forecast or a classifier, not generative AI :: Many problems need a forecast or a classifier, not generative AI.
+- Design for hallucination, bias and drift :: Design for hallucination, bias and drift.
+- Netflix: judge a model by its business outcome :: And like Netflix, judge a model by its business outcome.
+
+== outro

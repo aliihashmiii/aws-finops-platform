@@ -1,161 +1,205 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:05.132
-Welcome to A I S six oh one, lesson two. Domain two is the biggest on the
+00:00:00.650 --> 00:00:06.864
+By June 2024, 98% of Morgan Stanley's Financial Advisor teams had adopted its
 
 2
-00:00:05.132 --> 00:00:07.241
-exam, at twenty eight percent.
+00:00:06.864 --> 00:00:08.801
+generative AI assistant.
 
 3
-00:00:07.491 --> 00:00:09.902
-A smart investor doesn't buy every stock.
+00:00:09.081 --> 00:00:12.029
+It had been fully rolled out in September 2023.
 
 4
-00:00:10.152 --> 00:00:11.667
-They pick a few and track them,
+00:00:12.309 --> 00:00:15.193
+And then the firm launched its next tool, for meeting notes.
 
 5
-00:00:11.917 --> 00:00:16.747
-and sell the losers early. AI use cases deserve the same discipline.
+00:00:15.473 --> 00:00:19.376
+How do you decide which AI idea goes first, and which one comes next?
 
 6
-00:00:16.997 --> 00:00:19.259
-Score each candidate on business value,
+00:00:20.506 --> 00:00:24.271
+A I S six oh one, lesson two. Strategy and business value.
 
 7
-00:00:19.509 --> 00:00:22.623
-feasibility, meaning data, skills and integration,
+00:00:25.401 --> 00:00:29.230
+This domain is the largest part of the exam, at twenty eight percent.
 
 8
-00:00:22.873 --> 00:00:23.513
-risk,
+00:00:31.010 --> 00:00:33.023
+The other three are twenty four percent each.
 
 9
-00:00:23.763 --> 00:00:24.915
-strategic fit,
+00:00:33.303 --> 00:00:38.361
+It asks three things. Align AI with business goals, measure the value, and use AI
 
 10
-00:00:25.165 --> 00:00:27.853
-and, as the exam guide adds, sustainability.
+00:00:38.361 --> 00:00:39.984
+for competitive advantage.
 
 11
-00:00:28.103 --> 00:00:33.188
-Start with high value, high feasibility cases. Later, use the same scores
+00:00:41.114 --> 00:00:43.396
+Score every candidate on business value,
 
 12
-00:00:33.188 --> 00:00:36.113
-to decide whether to scale, pause or stop.
+00:00:43.596 --> 00:00:46.607
+feasibility, meaning data, skills and integration,
 
 13
-00:00:36.363 --> 00:00:39.051
-Here's a quick scoring example, out of twenty five.
+00:00:46.807 --> 00:00:47.319
+risk,
 
 14
-00:00:39.301 --> 00:00:42.095
-A support assistant scores twenty one. Start here.
+00:00:47.519 --> 00:00:51.436
+and strategic fit. The exam guide also names sustainability.
 
 15
-00:00:42.345 --> 00:00:45.332
-Invoice extraction scores eighteen. Next in line.
+00:00:51.716 --> 00:00:53.985
+Start with high value, high feasibility.
 
 16
-00:00:45.582 --> 00:00:49.026
-An AI ad generator scores nine. Park it.
+00:00:55.115 --> 00:00:58.846
+Imagine three ideas, each scored one to five on those four things.
 
 17
-00:00:49.276 --> 00:00:52.156
-Track tangible KPIs, like cost reduction,
+00:00:59.126 --> 00:01:02.537
+A meeting notes assistant scores seventeen. It goes first.
 
 18
-00:00:52.406 --> 00:00:53.601
-and revenue growth.
+00:01:02.817 --> 00:01:05.312
+Contract search scores fourteen. It's next.
 
 19
-00:00:53.851 --> 00:00:56.837
-And intangible ones, like customer satisfaction,
+00:01:05.592 --> 00:01:08.586
+A custom model from scratch scores seven. It waits.
 
 20
-00:00:57.087 --> 00:01:02.447
-and employee experience. Set a baseline first, and compute ROI with every
+00:01:08.866 --> 00:01:12.818
+Keep those scores. Later, they tell you whether to scale, pause, or stop.
 
 21
-00:01:02.447 --> 00:01:03.475
-cost included.
+00:01:13.948 --> 00:01:16.219
+Then define your KPIs, before launch.
 
 22
-00:01:03.725 --> 00:01:07.352
-Efficiency gains are valuable, but competitors can copy them.
+00:01:16.499 --> 00:01:19.698
+Tangible ones, like cost reduction and revenue growth.
 
 23
-00:01:07.602 --> 00:01:08.605
-Unique data,
+00:01:19.978 --> 00:01:22.797
+Intangible ones, like customer satisfaction.
 
 24
-00:01:08.855 --> 00:01:10.519
-a better customer experience,
+00:01:23.077 --> 00:01:27.603
+Set the baseline before launch, not after. And count all the costs, not just the
 
 25
-00:01:10.769 --> 00:01:15.109
-or a new business model are hard to copy. That's real advantage.
+00:01:27.603 --> 00:01:28.226
+model bill.
 
 26
-00:01:15.359 --> 00:01:19.433
-Know the pricing shapes. Consumption based, per token or request.
+00:01:29.356 --> 00:01:33.932
+Ask whether AI improves something competitors can copy easily, like efficiency.
 
 27
-00:01:19.683 --> 00:01:22.883
-Capacity based, like provisioned throughput or instances.
+00:01:34.962 --> 00:01:38.069
+Or whether it builds something hard to copy. Unique data,
 
 28
-00:01:23.133 --> 00:01:24.200
-And seat based.
+00:01:38.269 --> 00:01:39.921
+a better customer experience,
 
 29
-00:01:24.450 --> 00:01:29.941
-Also know that AWS Pricing Calculator and Cost Explorer support planning,
+00:01:40.121 --> 00:01:41.432
+or a new business model.
 
 30
-00:01:29.941 --> 00:01:35.356
-Savings Plans reduce rates, and AWS Marketplace supports buy and partner
+00:01:41.712 --> 00:01:45.942
+Then match the investment to your industry's maturity and competitive pressure.
 
 31
-00:01:35.356 --> 00:01:35.958
-choices.
+00:01:47.072 --> 00:01:51.273
+Know the pricing shapes. Consumption based, per token or per request.
 
 32
-00:01:36.208 --> 00:01:38.704
-Quick check. Pause the video if you need more time.
+00:01:51.553 --> 00:01:56.274
+Capacity based, like provisioned throughput. You pay for the capacity every hour,
 
 33
-00:01:41.954 --> 00:01:47.216
-Pause scaling and fix the unit cost first. Scale, pause or stop is a call
+00:01:56.274 --> 00:01:56.973
+used or not.
 
 34
-00:01:47.216 --> 00:01:50.027
-the exam expects you to make with data.
+00:01:57.253 --> 00:01:58.667
+And seat based, per user.
 
 35
-00:01:50.277 --> 00:01:54.117
-To recap. Prioritize on value, feasibility, risk and fit.
+00:01:58.947 --> 00:02:03.045
+To plan, use AWS Pricing Calculator and Cost Explorer.
 
 36
-00:01:54.367 --> 00:01:58.037
-Set a baseline, track KPIs and compute a full ROI.
+00:02:03.045 --> 00:02:08.964
+Savings Plans lower rates, and AWS Marketplace covers buy and partner choices.
 
 37
-00:01:58.287 --> 00:02:01.017
-Hard to copy advantage beats easy efficiency.
+00:02:10.094 --> 00:02:14.807
+Back to Morgan Stanley. Its June 2024 press release shows the pattern.
 
 38
-00:02:01.267 --> 00:02:04.413
-Know consumption, capacity and seat pricing.
+00:02:15.087 --> 00:02:18.493
+The assistant was fully rolled out in September 2023.
 
 39
-00:02:04.663 --> 00:02:09.614
-That's it for this video. Now try the quiz to lock it in. Up next: Domain
+00:02:18.493 --> 00:02:22.798
+Nine months later, the firm reported ninety eight percent adoption.
 
 40
-00:02:09.614 --> 00:02:11.852
-3: Governance and responsible AI.
+00:02:23.078 --> 00:02:27.930
+Then came Debrief. With client consent, it takes meeting notes, summarizes them,
+
+41
+00:02:27.930 --> 00:02:31.690
+drafts the follow up email, and saves the notes to Salesforce.
+
+42
+00:02:31.970 --> 00:02:36.593
+One advisor quoted in the release says it saves about half an hour per meeting.
+
+43
+00:02:36.593 --> 00:02:39.461
+That's one person's view, not a firm wide figure.
+
+44
+00:02:40.591 --> 00:02:45.137
+Quick check. After three months, a pilot shows low value and low feasibility.
+
+45
+00:02:45.137 --> 00:02:46.613
+What's the expected call?
+
+46
+00:02:51.393 --> 00:02:53.771
+Pause or terminate it. The scores decide.
+
+47
+00:02:54.901 --> 00:02:58.421
+To recap. Domain two is the largest, at twenty eight percent.
+
+48
+00:02:58.701 --> 00:03:01.794
+Score ideas on value, feasibility, risk and fit.
+
+49
+00:03:02.074 --> 00:03:04.659
+Set KPIs and a baseline before launch.
+
+50
+00:03:04.939 --> 00:03:08.171
+Know the pricing shapes: consumption, capacity and seat.
+
+51
+00:03:08.451 --> 00:03:12.353
+And like Morgan Stanley, prove adoption, then add the next use case.

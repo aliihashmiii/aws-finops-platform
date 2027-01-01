@@ -1,36 +1,75 @@
-# title | The business doesn't buy tokens | 🍞 🎯 🧮
-> Welcome to A I F four oh one, lesson five.
-# scene | 🌾 🍞 🛍️ | Flour versus loaves
-> A bakery buys flour,
-> bakes loaves,
-> and measures success in loaves sold, not kilos of flour. Tokens are the flour. The business buys resolved tickets, processed documents and minutes saved.
-# cards | A good AI unit metric
-- 📋 Already reported :: A good AI unit metric is something the product owner already reports,
-- 🔁 Happens often :: happens often,
-- 🎚️ Moves when the AI changes :: and changes when the AI changes.
-> Like cost per resolved conversation, cost per document extracted, or cost per code review.
-# formula | Cost per success = total cost ÷ (attempts × success rate) | Count only successes, and add the human fallback cost
-> Count only successes. And when the AI fails and a person takes over, that person's cost goes in the total.
-# bars | 1,000 support attempts: cost per outcome | $
-> Let's compare two models on a thousand attempts.
-- 🐣 Model A tokens = 4 :: Model A costs four dollars in tokens. Cheap.
-- 🦅 Model B tokens = 20 :: Model B costs twenty dollars. Five times more.
-- 🐣 Model A with fallback = 460 :: But model A only succeeds sixty two percent of the time. Three hundred and eighty humans step in at a dollar twenty each. Four hundred and sixty dollars in total.
-- 🦅 Model B with fallback = 92 :: Model B succeeds ninety four percent of the time. Only sixty fallbacks. Ninety two dollars.
-> The model that looked five times more expensive is five times cheaper per outcome.
-# cards | A fair model comparison
-- 🧪 Same test set :: When you compare models, run both on the same evaluation set,
-- ✅ Cost per success :: compute cost per successful outcome for each,
-- ⏱️ Latency if users feel it :: and include latency if users feel it. That's the only fair basis for a routing decision.
-# check | How can a cheaper model cost more per outcome?
-o Cheaper models use more GPUs
-* Lower success rates add retries and human fallback
-o Cheaper models are billed per seat
-o It can't, cheaper is always cheaper
-> Quick check. How can a cheaper model end up costing more per outcome?
-! A lower success rate adds retries and human fallback, and those costs swamp the token savings.
-# recap
-- 🍞 Pick a unit the business knows :: To recap. Pick a unit the business already recognizes.
-- ✅ Divide by successes :: Divide by successes, not attempts.
-- 🙋 Include human fallback :: Include the cost of human fallback.
-- 🧪 Compare at equal quality :: And compare models at equal quality.
+// AIF 401, lesson 5: Unit economics for AI workloads
+== hook kicker="Duolingo · 2025" icon="trending-down" stat="71.9%" label="Duolingo's gross margin in Q4 2024, down about 120 basis points in a year" chapter="Cold open" art="platform@0,0 w=6 d=5; person@0.7,0.9 c=teal; person@1.5,1.3 c=sky; person@0.8,2.1 c=amber; gpu@2.9,0.9; tokens@2.9,3.2 n=4; coins@5,1.3 n=5; coins@5.2,3.4 n=2"
+> In February 2025, Duolingo reported its last quarter of 2024. Gross margin fell to 71.9%.
+- AI tier **Duolingo Max**: 5% of paid subscribers :: Its AI tier, Duolingo Max, had reached five percent of paid subscribers by year end.
+- Cited: increased **generative AI costs** :: And the letter cited increased generative AI costs.
+> Popular AI features cost money every single time they're used. So how do you know each use pays?
+
+== title title="Unit economics for *AI workloads*" sub="Pick a unit the business recognizes, count only successes, and compare models at equal quality" chapter="Introduction" art="platform@0,0 w=5 d=4; tokens@0.5,0.7 n=3; gpu@2.6,0.6; invoice@0.8,2.2; coins@3.8,2.6 n=6"
+> A I F four oh one, lesson five. Unit economics for AI workloads.
+
+== split kicker="Billing unit versus business unit" icon="scale" title="The business doesn't buy *tokens*" left="What the bill counts" right="What the business buys" ltone="bad" rtone="good" licon="receipt" ricon="target" chapter="Pick the unit"
+> Cost per token is how you're billed. It's not what the business buys.
+- L: Cost per million tokens :: The bill counts tokens,
+- L: Cost per API call :: API calls,
+- L: The monthly provider invoice :: and a monthly invoice.
+- R: Resolved support tickets :: The business buys resolved tickets,
+- R: Documents processed :: processed documents,
+- R: Qualified leads and minutes saved :: qualified leads and minutes saved.
+
+== cards kicker="Pick the unit" icon="ruler" title="Three tests for a *good AI unit*" chapter="Pick the unit"
+> A good AI unit passes three tests.
+- Already reported | The product owner tracks it today | icon=presentation :: The product owner already reports it.
+- Happens often | Enough volume to see a trend week to week | icon=repeat :: It happens often.
+- Moves with the AI | It changes when the model or the prompt changes | icon=activity :: And it moves when the AI changes.
+> Cost per resolved conversation. Cost per document extracted. Cost per code review completed.
+
+== formula kicker="Count only successes" icon="calculator" title="Cost per *successful* outcome" expr="[Cost per success] = [Total cost] ÷ [Attempts × success rate]" chapter="Count only successes"
+> Now count only what worked. Cost per success is total cost, divided by attempts times the success rate.
+- Failed attempts still cost money, so divide by the successes only :: Failed attempts still cost money. So divide by the successes only.
+- Add the **human fallback** to the total cost :: And when a person has to finish the job, add that cost to the total.
+- $50 ÷ (1,000 × 80%) = **$0.0625** per success :: Fifty dollars across a thousand attempts, at eighty percent success, is six and a quarter cents per success.
+
+== bars kicker="Example: per 1,000 attempts, fallback at $1.20 each" icon="chart-column" title="The cheap model costs *five times more*" pre="$" hl="1" note="Per outcome, the pricier model wins." notepos="tr" chapter="Count only successes"
+> Now compare two models on the same job.
+- Model A: $0.004 a call, 62% success | value=460 icon=cpu :: Model A costs four tenths of a cent a call, and succeeds sixty two percent of the time. Four dollars of calls, plus three hundred and eighty fallbacks at a dollar twenty. Four hundred and sixty dollars.
+- Model B: $0.020 a call, 94% success | value=92 icon=brain :: Model B costs five times more per call, and succeeds ninety four percent of the time. Twenty dollars, plus sixty fallbacks. Ninety two dollars.
+> Per outcome, the expensive model is five times cheaper.
+
+== case company="Intercom" year="2026" kind="Pricing docs" kindicon="book-open" headline="Intercom prices its Fin AI agent *per outcome*, and charges only when one happens." stat="$0.99" statlabel="per outcome for Fin over chat and email" source="Fin AI Agent pricing, Intercom Help Center" url="https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-pricing" art="platform@0,0 w=5 d=3; monitor@0.4,0.5; person@2.4,0.9 c=teal; person@3,1.4 c=sky; coins@4.1,2.2 n=4" chapter="Inside real companies"
+> Vendors already sell in business units. Intercom charges ninety nine cents per outcome for its Fin AI agent.
+- Resolved: the customer **confirms**, or leaves without asking for more :: An outcome counts when the customer confirms the answer worked, or leaves without asking for more help.
+- Final **48 hours** after Fin's first answer :: It becomes final forty eight hours after Fin's first answer.
+- At most **one outcome** charged per conversation :: And it charges at most one per conversation.
+> A written definition, a time window, and no double counting. Borrow that for your own unit.
+
+== flow kicker="Quality adjusted comparison" icon="scale" title="Compare models at *equal quality*" chapter="Compare models"
+> So how do you pick between models? Hold quality constant.
+- Same eval set | Run both models on identical test cases | icon=clipboard-check :: Run both on the same evaluation set.
+- Cost per success | Retries and human fallback included | icon=calculator :: Compute cost per successful outcome for each, fallback included.
+- Add latency | If users feel the wait, count it | icon=timer :: Add latency, if users feel it.
+- Then route | The only fair basis for a routing decision | icon=route :: Only then make the routing decision.
+
+== case company="Duolingo" year="2025" kind="SEC filing" kindicon="landmark" headline="As more learners adopted its AI tier, *subscription margins fell* on generative AI costs." stat="71.9%" statlabel="Q4 2024 gross margin, down about 120 basis points year over year" source="Duolingo Q4 and FY 2024 Shareholder Letter (Exhibit to Form 8-K), via SEC EDGAR" url="https://www.sec.gov/Archives/edgar/data/1562088/000156208825000039/q4fy24duolingo12-31x24shar.htm" art="platform@0,0 w=5 d=3; person@0.5,0.6 c=teal; person@1.2,1 c=amber; gpu@2.4,0.5; coins@4,2.1 n=3" chapter="Inside real companies"
+> Now back to Duolingo, through this lens.
+- Lower subscription margins from **increased generative AI costs** :: Its letter says subscription margins fell on increased generative AI costs,
+- Driven by the **increased adoption** of Duolingo Max :: due to the increased adoption of Duolingo Max.
+- Lower **advertising** gross margin was a second cause :: Lower advertising margin played a part too.
+> Each AI user carries a real cost. Unless price per user grows faster than inference cost per user, success shrinks the margin.
+
+== check q="Which is the strongest AI unit metric for a support bot?" think="4" chapter="Quick check"
+o Cost per million tokens
+o Cost per API call
+* Cost per resolved conversation, with fallback
+o The monthly provider invoice
+> Quick check. Which is the strongest unit metric for a support bot?
+! It is a business outcome, it is reported already, and it moves when the AI changes. :: Cost per resolved conversation, fallback included. It's what the business buys.
+
+== recap chapter="Recap"
+- The business buys outcomes, not tokens :: To recap. The business buys outcomes, not tokens.
+- A good unit is reported, frequent, and moves with the AI :: A good unit is reported, frequent, and moves with the AI.
+- Cost per success = total cost ÷ (attempts × success rate) :: Divide total cost by successes only.
+- Add the human fallback. A cheap model can cost 5x more :: Add the human fallback. A cheap model can cost five times more.
+- Compare models on the same eval set, at equal quality :: And compare models on the same eval set, at equal quality.
+
+== outro

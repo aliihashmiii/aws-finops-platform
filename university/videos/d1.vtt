@@ -1,153 +1,237 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:05.050
-Welcome to Fin two oh one, lesson one. This is where reports go right or
+00:00:00.650 --> 00:00:05.289
+In 2022, Instacart paid Snowflake about 51 million dollars.
 
 2
-00:00:05.050 --> 00:00:05.471
-wrong.
+00:00:05.569 --> 00:00:06.908
+That's the cash out the door.
 
 3
-00:00:05.721 --> 00:00:08.217
-Think of a flight. There's the price on the website,
+00:00:07.188 --> 00:00:10.910
+But the expense for what it actually used that year was 28 million.
 
 4
-00:00:08.467 --> 00:00:10.813
-the price after your company's travel deal,
+00:00:11.190 --> 00:00:14.545
+Same vendor, same year, two numbers. So which one is the cost?
 
 5
-00:00:11.063 --> 00:00:12.386
-what hit your card today,
+00:00:15.675 --> 00:00:19.595
+Fin two oh one, lesson one. Four ways to say what something cost.
 
 6
-00:00:12.636 --> 00:00:17.095
-and the true cost per trip once you spread a yearly pass across all your
+00:00:20.725 --> 00:00:23.643
+One line of usage can have four different costs.
 
 7
-00:00:17.095 --> 00:00:20.005
-flights. Cloud billing works exactly like that.
+00:00:23.643 --> 00:00:28.687
+FOCUS gives each one a column, and using the wrong one is the most common reporting
 
 8
-00:00:20.255 --> 00:00:23.754
-Here's one hour of a server, in the four FOCUS cost columns.
+00:00:28.687 --> 00:00:29.781
+mistake in FinOps.
 
 9
-00:00:24.004 --> 00:00:28.142
-List cost is the public price, before any discount. One dollar. Use it to
+00:00:30.061 --> 00:00:33.920
+List cost is the public price times quantity, before any discount.
 
 10
-00:00:28.142 --> 00:00:30.127
-show what your discounts are worth.
+00:00:33.920 --> 00:00:38.305
+Compare it with effective cost, and the gap is the value of your discounts.
 
 11
-00:00:30.377 --> 00:00:34.971
-Contracted cost is after negotiated rates. Eighty five cents. Use it to
+00:00:38.585 --> 00:00:43.065
+Contracted cost applies negotiated rates, but not commitment discounts.
 
 12
-00:00:34.971 --> 00:00:36.201
-measure a contract.
+00:00:43.065 --> 00:00:44.516
+It measures a contract.
 
 13
-00:00:36.451 --> 00:00:40.313
-Billed cost is what the invoice says this month. Zero, because the
+00:00:44.796 --> 00:00:48.965
+Billed cost is what's invoiced in that period, upfront fees included.
 
 14
-00:00:40.313 --> 00:00:42.595
-commitment was paid upfront in January.
+00:00:48.965 --> 00:00:50.355
+It reconciles the bill.
 
 15
-00:00:42.845 --> 00:00:47.751
-Effective cost spreads every upfront fee across the usage it covers. Sixty
+00:00:50.635 --> 00:00:55.848
+And effective cost is amortized, with commitment fees spread across the usage they
 
 16
-00:00:47.751 --> 00:00:52.590
-two cents. That's the true cost, and the one for showback, chargeback and
+00:00:55.848 --> 00:01:00.044
+cover. Use it for showback, chargeback, unit economics and trends.
 
 17
-00:00:52.590 --> 00:00:53.585
-unit economics.
+00:01:01.174 --> 00:01:07.346
+Here's the trap. A team buys a one year, all upfront commitment for $120,000 in
 
 18
-00:00:53.835 --> 00:00:57.828
-Here's the classic mistake. A team buys a one year commitment, all
+00:01:07.346 --> 00:01:07.971
+January.
 
 19
-00:00:57.828 --> 00:01:01.579
-upfront, for a hundred and twenty thousand dollars in January.
+00:01:08.251 --> 00:01:12.169
+In billed cost, January shows a $120,000 spike.
 
 20
-00:01:01.829 --> 00:01:04.538
-In billed cost, January shows a giant spike.
+00:01:12.449 --> 00:01:15.281
+And for the rest of the year, the covered usage looks free.
 
 21
-00:01:04.788 --> 00:01:06.431
-And the rest of the year looks free.
+00:01:16.411 --> 00:01:19.514
+Effective cost spreads that fee across the usage it covers.
 
 22
-00:01:06.681 --> 00:01:10.329
-In effective cost, January carries about ten thousand dollars,
+00:01:19.794 --> 00:01:22.202
+Each month carries roughly $10,000,
 
 23
-00:01:10.579 --> 00:01:13.907
-and so does every other month, on the resources that used it.
+00:01:22.402 --> 00:01:24.712
+against the resources that used the commitment.
 
 24
-00:01:14.157 --> 00:01:18.578
-Charge teams on billed cost and the buyer looks reckless while everyone
+00:01:24.992 --> 00:01:26.935
+So charge teams on effective cost.
 
 25
-00:01:18.578 --> 00:01:21.505
-else looks efficient. Charge on effective cost.
+00:01:28.065 --> 00:01:31.484
+Charge on billed cost, and the January buyer looks reckless.
 
 26
-00:01:21.755 --> 00:01:24.528
-Commitment hours that nothing used still cost money.
+00:01:31.764 --> 00:01:33.183
+Everyone else looks efficient.
 
 27
-00:01:24.778 --> 00:01:27.146
-FOCUS marks used and unused commitment,
+00:01:33.463 --> 00:01:35.371
+Unit costs swing with payment timing.
 
 28
-00:01:27.396 --> 00:01:31.956
-and the unused part belongs to the central rate owner, not to a random
+00:01:35.651 --> 00:01:38.761
+Charge on effective cost, and each month carries its share.
 
 29
-00:01:31.956 --> 00:01:32.803
-product team.
+00:01:39.041 --> 00:01:41.676
+Cost lands on the teams that used the commitment.
 
 30
-00:01:33.053 --> 00:01:35.549
-Quick check. Pause the video if you need more time.
+00:01:41.956 --> 00:01:43.355
+And trends stay comparable.
 
 31
-00:01:38.799 --> 00:01:43.715
-Effective cost. It spreads upfront fees fairly over the usage they cover.
+00:01:44.485 --> 00:01:49.732
+Now the real thing. Instacart's 2023 IPO prospectus spells it out.
 
 32
-00:01:43.965 --> 00:01:48.103
-To recap. There are four costs: list, contracted, billed and effective.
+00:01:50.012 --> 00:01:56.548
+Payments to Snowflake climbed from about 13 million dollars in 2020 to 51 million in
 
 33
-00:01:48.353 --> 00:01:52.577
-Billed cost is for the invoice. Effective cost is for analysis and
+00:01:56.548 --> 00:01:56.937
+2022.
 
 34
-00:01:52.577 --> 00:01:53.281
-chargeback.
+00:01:57.217 --> 00:02:02.021
+The filing says those payments generally represent prepayments for future services,
 
 35
-00:01:53.531 --> 00:01:55.835
-Upfront purchases distort billed cost.
+00:02:02.021 --> 00:02:03.931
+spanning multiple fiscal periods.
 
 36
-00:01:56.085 --> 00:02:00.404
-And unused commitment is waste that belongs to the central team.
+00:02:04.211 --> 00:02:10.769
+But the expense for actual usage was 28 million dollars, in each of 2021 and 2022.
 
 37
-00:02:00.654 --> 00:02:05.043
-That's it for this video. Now try the quiz to lock it in. Up next: The
+00:02:11.899 --> 00:02:13.782
+Side by side, it looks like this.
 
 38
-00:02:05.043 --> 00:02:07.865
-FOCUS datasets and the columns you use daily.
+00:02:14.062 --> 00:02:18.244
+In 2021, payments and usage were both about 28 million.
+
+39
+00:02:19.274 --> 00:02:22.395
+In 2022, Instacart paid 51 million,
+
+40
+00:02:22.595 --> 00:02:23.908
+but used 28 million.
+
+41
+00:02:24.188 --> 00:02:28.143
+And it expected to pay only about 15 million in 2023.
+
+42
+00:02:28.423 --> 00:02:31.672
+Billed and effective, almost two times apart in the same year.
+
+43
+00:02:32.802 --> 00:02:36.699
+One more trap. Imagine a fifth of that commitment's hours go unused.
+
+44
+00:02:36.979 --> 00:02:39.598
+The used part is charged to the teams that used it.
+
+45
+00:02:39.878 --> 00:02:44.619
+The unused part still costs money. FOCUS marks it in the commitment discount
+
+46
+00:02:44.619 --> 00:02:47.488
+columns, with a status for used versus unused.
+
+47
+00:02:47.768 --> 00:02:52.684
+That's real waste, and it belongs to the central rate optimization owner, not to a
+
+48
+00:02:52.684 --> 00:02:53.883
+random product team.
+
+49
+00:02:55.013 --> 00:02:59.112
+Quick check. One huge spike, then near zero compute for eleven months.
+
+50
+00:02:59.112 --> 00:03:00.810
+What's the most likely cause?
+
+51
+00:03:05.590 --> 00:03:08.667
+Reporting on billed cost, with an all upfront commitment.
+
+52
+00:03:08.667 --> 00:03:10.449
+The whole fee lands in one month.
+
+53
+00:03:11.579 --> 00:03:14.746
+To recap. List, contracted, billed and effective.
+
+54
+00:03:14.746 --> 00:03:16.168
+Four costs, four jobs.
+
+55
+00:03:16.448 --> 00:03:20.772
+Billed cost reconciles the invoice. Effective cost drives chargeback.
+
+56
+00:03:21.052 --> 00:03:24.772
+List cost minus effective cost is the value of your discounts.
+
+57
+00:03:25.052 --> 00:03:28.210
+Unused commitment cost is real waste, owned centrally.
+
+58
+00:03:28.490 --> 00:03:33.286
+And remember Instacart. $51 million paid, $28 million used.
+
+59
+00:03:33.286 --> 00:03:35.725
+Always say which one you mean.

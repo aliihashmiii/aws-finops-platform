@@ -1,36 +1,70 @@
-# title | A loop you run forever, not a ladder you climb once | 🔁 🐢 🏃
-> Welcome to Fin one oh one, lesson three.
-# scene | ⚖️ 🥗 🏋️ | Like staying fit
-> Getting fit isn't one workout.
-> You check your weight, change your habits,
-> and keep the routine going, again and again. FinOps has the same shape.
-# flow | The FinOps lifecycle
-- 🔍 Inform / see spend and owners :: Inform is visibility and allocation. You learn what you spend, on what, and who owns it.
-- 🛠️ Optimize / act on usage and rate :: Optimize is finding savings and acting on them, in usage and in rate.
-- ⚙️ Operate / process and culture :: Operate builds the processes, governance and culture that keep it running.
-> These phases are a loop, not a one time sequence. You go round and round.
-# compare | Same company, different phases | ☁️ Public cloud | 🤖 AI spend
-- L: ⚙️ Already in Operate :: Here's the subtle part. Your public cloud practice might already be in Operate,
-- R: 🔍 Still in Inform :: while your AI spending is still in Inform. That's completely normal.
-# flow | The maturity model
-- 🐢 Crawl / manual, partial, reactive :: The maturity model has three levels. Crawl is usually manual, partial and reactive.
-- 🚶 Walk / repeatable, clear owners :: Walk is repeatable, with clear owners and some automation.
-- 🏃 Run / automated, measured by KPIs :: Run is automated, widely adopted and measured against KPIs.
-# bars | One team, different maturity per capability | %
-> Maturity is rated per capability, not for the whole company. Look at one real team.
-- 🏷️ Allocation = 90% :: Their allocation is at Run, ninety percent automated.
-- 📈 Forecasting = 30% :: Their forecasting is still Crawl.
-- 🚨 Anomalies = 60% :: And anomaly management is at Walk.
-> That's fine. You only grow a capability as far as its business value justifies. Run everywhere is waste.
-# check | Which statement about Crawl, Walk, Run is true?
-o The whole company gets one level
-o Every capability should reach Run
-* Each capability is rated on its own, and you mature where the value is
-o Crawl means you are failing
-> Quick check. Which statement about Crawl, Walk and Run is true?
-! Each capability is rated on its own, and you mature it only where the business value is.
-# recap
-- 🔁 Inform, Optimize, Operate is a loop :: To recap. Inform, Optimize and Operate is a loop.
-- 🧭 Scopes can sit in different phases :: Different scopes can be in different phases.
-- 📏 Maturity is rated per capability :: Maturity is rated per capability.
-- 🚫 Run everywhere is waste :: And Run everywhere is waste.
+// FIN 101, lesson 3: Phases and the maturity model
+== hook kicker="Airbnb · 2021" icon="trending-down" stat="$63,500,000" label="year over year drop in hosting costs, over nine months" chapter="Cold open" art="platform@0,0 w=6 d=5; monitor@0.5,0.6; building@3.7,0.5 h=3; coins@1.1,3.0 n=8; coins@2.1,3.5 n=6; coins@3.1,3.9 n=4; coins@4.1,4.3 n=2; person@4.9,2.7 c=amber"
+> Airbnb's engineering blog reported a $63.5 million drop in hosting costs, year over year, over nine months.
+- It contributed to a **26%** decline in cost of revenue :: It contributed to a 26% decline in cost of revenue.
+- And it began with **measuring**, not cutting :: And it didn't begin with cutting. It began with measuring.
+> Measure, act, then make it stick. That's the loop in this lesson.
+
+== title title="Phases and the *maturity model*" sub="Inform, Optimize, Operate as a loop, and Crawl, Walk, Run, one capability at a time" chapter="Introduction" art="platform@0,0 w=5 d=4; monitor@0.4,0.6; server@3.4,0.6 h=2; coins@3.9,2.6 n=5; person@1.4,2.8 c=teal; person@2.5,3.2 c=amber"
+> Fin one oh one, lesson three. Phases and the maturity model.
+
+== iso kicker="The three phases" icon="refresh-cw" title="A loop, *not a ladder*" chapter="The phases" art="platform@0,0 w=7 d=6; monitor@1.0,1.6; server@4.8,1.2 h=2; coins@5.9,2.9 n=5; building@2.4,4.6 h=2.4; person@4.1,5.3 c=amber; person@5.3,4.5 c=teal" links='[[1,2],[2,4],[4,1]]'
+> FinOps has three phases.
+- Inform | visibility and allocation | at=1 dx=-600 dy=-4 icon=eye :: Inform is visibility and allocation. What you spend, on what, and who owns it.
+- Optimize | act on usage and rate | at=2 dx=600 dy=-4 icon=sliders-horizontal :: Optimize is finding and acting on opportunities, in usage and in rate.
+- Operate | processes, governance, culture | at=4 dx=-600 dy=-4 icon=settings :: Operate is the processes, governance and culture that keep it running.
+> It's a loop, not a one time sequence. And each scope moves at its own pace. Your public cloud practice can be in Operate while your AI spend is still in Inform.
+
+== cards kicker="Crawl, Walk, Run" icon="trending-up" title="Maturity is rated *per capability*" chapter="Maturity"
+> The maturity model rates each capability, not the whole organization. Here's a rough rule.
+- Crawl | Manual, partial and reactive | icon=sprout :: Crawl is usually manual, partial, and reactive.
+- Walk | Repeatable, with defined owners and some automation | icon=route :: Walk is repeatable, with defined owners and some automation.
+- Run | Automated, broadly adopted, measured against KPIs | icon=rocket :: Run is automated, broadly adopted, and measured against KPIs.
+> For the specific measures, use the official capability pages.
+
+== bars kicker="Example: one team, three levels" icon="chart-bar" title="Run on one capability, *Crawl on another*" h="1" hl="0" note="Normal and healthy. Grow each capability only as far as value justifies." notepos="br" chapter="Maturity"
+> So one team can look like this.
+- Allocation | value=3 show="Run" icon=split :: Run on allocation,
+- Anomaly Management | value=2 show="Walk" icon=siren :: Walk on anomaly management,
+- Forecasting | value=1 show="Crawl" icon=chart-line :: and Crawl on forecasting.
+> That's normal. The model says start small, and grow a capability only as far as business value justifies.
+
+== split kicker="The common trap" icon="triangle-alert" title="Run everywhere is a *trap*" left="We should be Run everywhere" right="Mature where the value is" ltone="bad" rtone="good" chapter="Maturity"
+- L: One maturity score for the **whole organization** :: The common trap is saying, we should be Run everywhere.
+- L: Run on a capability that **barely matters** :: But Run on a capability that barely matters to your business
+- L: Effort spent where there is **little value** :: is effort spent where there's little value. That's waste.
+- R: Rate **each capability** on its own :: Instead, rate each capability on its own.
+- R: One level up where it **creates the most value** :: Find the one where moving up a level creates the most value.
+- R: The Framework says it plainly: **mature where the value is** :: The Framework is explicit. You mature where the value is.
+
+== case company="Airbnb" year="2021" kind="Engineering blog" kindicon="book-open" headline="Airbnb measured first, optimized second, then made cost *a standing process*." stat="$63,500,000" statlabel="year over year decrease in hosting costs, nine months ended Sept. 30, per the post" source="Our Journey Towards Cloud Efficiency, The Airbnb Tech Blog" url="https://medium.com/airbnb-engineering/our-journey-towards-cloud-efficiency-9c02ba04ade8" chapter="Inside real companies"
+> Airbnb's own write up follows the loop almost exactly.
+- Tracked a monthly **Cost of Infrastructure** :: It started by tracking a monthly Cost of Infrastructure, and attributing spend to teams.
+- Then **3 year convertible Savings Plans** and waste removal :: Then it optimized. Three year convertible Savings Plans, storage and compute waste removal, and Kubernetes autoscaling.
+- Next: **AWS Cost champions** in every product org :: And the next step, AWS Cost champions across all product development organizations.
+
+== flow kicker="Airbnb's workstreams, mapped" icon="workflow" title="Three workstreams, *three phases*" chapter="Inside real companies"
+> Now look at the names of its three workstreams.
+- Measurement & Accountability | Monthly cost, attributed to teams. That's **Inform**. | icon=eye :: Measurement and Accountability. That's Inform.
+- Cost Efficiency | Savings Plans, waste removal, autoscaling. That's **Optimize**. | icon=sliders-horizontal :: Cost Efficiency. That's Optimize.
+- Process & Governance | Cost champions in every product org. That's **Operate**. | icon=shield-check :: And Process and Governance. That's Operate.
+
+== quote kicker="In Airbnb's words" text="You cannot improve what you do not measure, so we started tracking our monthly “Cost of Infrastructure”." who="The Airbnb Tech Blog" source="Our Journey Towards Cloud Efficiency, 2021" chapter="Inside real companies"
+> In the team's own words. You cannot improve what you do not measure.
+
+== check q="Your public cloud practice is in Operate. AI spend just started. What's true?" think="4" chapter="Quick check"
+o AI must wait until cloud finishes the loop
+* AI can sit in Inform while cloud is in Operate
+o The whole company moves phases together
+o AI skips straight to Operate
+> Quick check. Your public cloud practice is in Operate, and AI spend just started. What's true?
+! The phases are a continuous loop, and each scope can sit in a different phase at the same time. :: AI can sit in Inform while cloud is in Operate. Each scope runs its own loop.
+
+== recap chapter="Recap"
+- Inform, Optimize, Operate is a *loop*, not a one time sequence :: To recap. Inform, Optimize and Operate is a loop, not a one time sequence.
+- Each scope can sit in a different phase at once :: Each scope can sit in a different phase at once.
+- Maturity is rated per capability: Crawl, Walk, Run :: Maturity is rated per capability. Crawl, Walk, Run.
+- Mature where the value is, not everywhere :: Mature where the value is, not everywhere.
+- Airbnb: measure first, then act, then govern with champions :: And like Airbnb, measure first, then act, then govern.
+
+== outro

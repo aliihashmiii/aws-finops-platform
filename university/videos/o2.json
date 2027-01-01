@@ -1,57 +1,85 @@
 {
  "transcript": [
-  "Welcome to Fin three oh one, lesson two. This one has the most useful formula in FinOps.",
-  "A gym membership is cheaper per visit than paying at the door, but only if you actually go. If you stay on the sofa, you paid for nothing. Cloud commitments work exactly like that.",
-  "AWS says Compute Savings Plans save up to sixty six percent. EC2 Instance Savings Plans and Reserved Instances, up to seventy two percent. And Spot, for work that can be interrupted, up to ninety percent. Azure and Google Cloud have their own versions: reservations, savings plans, committed use discounts and spot machines.",
-  "Coverage is the share of eligible usage that ran at a discount. Utilization is the share of what you bought that you actually used. Low coverage means you're leaving savings on the table. Low utilization means you bought too much. Always report both.",
-  "Here's the rule. With a discount d, you pay one minus d of the on demand price for every committed hour, used or not. So the commitment wins when you use more than one minus d of it. A thirty percent discount breaks even at seventy percent utilization. A sixty percent discount breaks even at only forty percent. That's why deep discounts are attractive, and why the term length matters so much.",
-  "Mature teams layer it. A flexible commitment covers the steady floor. Spot takes work that can be interrupted. And on demand handles the spiky top. Commit to the floor, not the average.",
-  "Quick check. Pause the video if you need more time. Sixty percent. One minus point four is point six.",
-  "To recap. On AWS you have Savings Plans, Reserved Instances and Spot. Report coverage and utilization together. Break even utilization is one minus the discount. And commit to the floor, not the average."
+  "In 2017, just before it went public, Snap signed two enormous promises. Two billion dollars to Google Cloud. And one billion to AWS. Use the capacity or not, the money was owed. So why sign? Because of one simple piece of math.",
+  "Fin three oh one, lesson two. Rate optimization.",
+  "Usage optimization asks, do we need this? Rate optimization asks, for what we do need, are we paying the best price? Savings Plans. You commit to a dollar amount of compute per hour. AWS says up to sixty six percent off, and it follows you across instance types. Reserved Instances. You commit to one machine family in one region. Less flexible, so up to seventy two percent off. And Spot. Spare capacity at up to ninety percent off, but it can be taken back with a two minute warning.",
+  "Mature teams stack all three. Picture your usage across a week. The floor, the capacity you run every single hour, gets a commitment. The middle layer, work that can be interrupted, goes to Spot. And the peaks stay On Demand. Paying full price for a short spike beats committing to capacity you'll only use twice a year.",
+  "Here's the rule. With a commitment, you pay for every hour, used or not. So what matters is how much you'll really use. With thirty percent off, you pay seventy percent every hour. So it wins above seventy percent use. With sixty percent off, it wins at just forty percent. That's why deep discounts tempt people. But the term matters more than the discount. Three years is a long time to be sure.",
+  "Once you commit, watch two numbers. Coverage: how much of your usage ran at a discount. And utilization: how much of what you bought was actually used. Ninety five percent coverage with sixty percent utilization? You bought too much. One number alone will fool you.",
+  "Back to Snap. Its filings show exactly how these deals are built. With Google Cloud, at least four hundred million dollars a year, for five years. With AWS, one billion dollars over the same stretch. And miss a year's minimum, and Snap pays the difference. That's utilization risk, written into a contract.",
+  "And look at the shape of the AWS promise. Fifty million in year one, rising to three hundred and fifty million by year five. Commit to what you're sure you'll need, and let the floor grow with the business.",
+  "Lyft's 2019 filing tells the same story. Three hundred million dollars with AWS over three years, at least eighty million each year. Up from a hundred and fifty million just a year earlier. As confidence grew, so did the commitment. And again, fall short, and it may have to pay the difference.",
+  "Quick check. A commitment gives forty percent off. Above what utilization does it win? Sixty percent. One minus the discount.",
+  "To recap. Commitments and Spot lower the price, not the usage. Commit to the floor, use Spot for interruptible work, and keep peaks On Demand. A commitment wins once utilization beats one minus the discount. Report coverage and utilization together. And as Snap and Lyft show, a missed minimum still gets paid."
  ],
- "seconds": 122.5,
+ "seconds": 203.4,
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.35,
+   "title": "Cold open"
+  },
+  {
+   "t": 16.49,
    "title": "Introduction"
   },
   {
-   "t": 6.5,
-   "title": "The gym membership"
+   "t": 21.09,
+   "title": "The three levers"
   },
   {
-   "t": 17.7,
-   "title": "Maximum discount versus on demand, on AWS"
+   "t": 71.85,
+   "title": "The break even rule"
   },
   {
-   "t": 39.7,
-   "title": "Two numbers, never one"
+   "t": 112.44,
+   "title": "Inside real companies"
   },
   {
-   "t": 55.4,
-   "title": "The formula"
-  },
-  {
-   "t": 79.9,
-   "title": "Layer your coverage"
-  },
-  {
-   "t": 91.9,
+   "t": 165.05,
    "title": "Quick check"
   },
   {
-   "t": 101.6,
+   "t": 178.09,
    "title": "Recap"
-  },
-  {
-   "t": 116.0,
-   "title": "Wrap up"
   }
  ],
  "takeaways": [
-  "Savings Plans, RIs and Spot",
-  "Report coverage and utilization",
-  "Break even = 1 minus the discount",
-  "Commit to the floor"
- ]
+  "Commitments and Spot lower the price, not the usage",
+  "Stack them: commit to the floor, Spot the interruptible, On Demand the peaks",
+  "Break even utilization = 1 − the discount",
+  "Report coverage and utilization together",
+  "Snap and Lyft: a missed minimum still gets paid"
+ ],
+ "cases": [
+  {
+   "company": "Snap Inc.",
+   "year": "2017",
+   "kind": "SEC filings",
+   "headline": "Snap locked in cloud capacity for five years, with yearly minimums it must pay even if unused.",
+   "facts": [
+    "Google Cloud: at least $400 million a year for five years",
+    "AWS: $1 billion between January 2017 and December 2021",
+    "Miss a year's minimum and Snap pays the difference"
+   ],
+   "source": "Snap Inc. Form 10-Q, quarter ended March 31, 2017 (commitments note), and Form S-1",
+   "url": "https://www.sec.gov/Archives/edgar/data/1564408/000156459017010357/snap-10q_20170331.htm",
+   "t": 112.44
+  },
+  {
+   "company": "Lyft",
+   "year": "2019",
+   "kind": "SEC filing",
+   "headline": "As its usage became predictable, Lyft doubled its AWS promise and accepted a hard yearly floor.",
+   "facts": [
+    "At least $80 million in each of the three years",
+    "Up from $150 million in its March 2018 agreement",
+    "Fall short, and Lyft may be required to pay the difference"
+   ],
+   "source": "Lyft, Inc. Form S-1 Registration Statement, 2019",
+   "url": "https://www.sec.gov/Archives/edgar/data/1759509/000119312519059849/d633517ds1.htm",
+   "t": 146.5
+  }
+ ],
+ "voice": "Kokoro af_heart",
+ "engine": "premium-v3"
 }

@@ -1,52 +1,80 @@
 {
  "transcript": [
-  "Welcome to Fin one oh one, lesson five.",
-  "A family budget isn't just groceries. It's rent, phone plans, streaming, and the car, all serving one household. Modern products are the same.",
-  "Every product now pulls from several technology categories. AI, public cloud, private cloud, SaaS, licenses, data platforms, and the data center. Each has its own cost model, data sources, owners and KPIs.",
-  "Let's look at a real example. A customer support product costs forty thousand dollars a month, across four bills. Cloud compute runs the app. Eighteen thousand. The SaaS ticketing tool. Nine thousand. The AI model answering questions. Eight thousand. And the data warehouse for reporting. Five thousand. Without a scope, that's four reports owned by four teams. With a scope, it's one product, one total, one value story.",
-  "First, pick the business construct, such as the product. Second, list every technology category that feeds it. Third, choose the capabilities each category needs. AI might need anomaly alerts on day one, because token spend can spike in hours. Fourth, agree on one unit metric for the whole scope, like cost per resolved ticket.",
-  "Quick check. Pause the video if you need more time. To manage a product's total technology cost and value together, across every category that feeds it.",
-  "To recap. A scope ties spending to a business construct. There are seven technology categories, each with its own cost model. Scopes are how AI and SaaS join a FinOps practice. And each scope gets one unit metric."
+  "Dropbox's gross margin went from 33% in 2015 to 67% in 2017. Its IPO filing credits mainly one thing, Infrastructure Optimization, plus revenue growth. It moved most user data off a third party provider, into its own co-location data centers. Not public cloud, and still FinOps. Because scope is bigger than the cloud bill.",
+  "Fin one oh one, lesson five. Scopes and technology categories.",
+  "A FinOps Scope is a defined segment of spending, across technology categories, aligned to a business construct. It guides how FinOps is applied to maximize value. The categories today are AI, Public Cloud, SaaS, Data Platform, Private Cloud, Licenses, and Data Center. Each has its own cost model, data, personas and KPIs. The construct is a product, a cost center, an environment, or a custom one. The result is one view of total technology cost and value.",
+  "Early FinOps was cloud FinOps. But picture a customer support product today. It runs on public cloud compute, uses a SaaS ticketing tool, makes LLM API calls, and reads from a data warehouse. Four bills, often four reports owned by four teams. A scope manages that product's total cost and value together.",
+  "To build one, first pick the business construct. Then list every technology category that feeds it. For each category, decide the capabilities and maturity you need. AI might need Anomaly Management at Walk on day one, because token spend can spike in hours. And agree one unit metric for the whole scope.",
+  "Back to Dropbox. Its S-1 shows a data center scope managed like any other spend. In 2016, it paid 92.5 million dollars less to its provider, offset by 53 million more in depreciation, facilities and support for its own infrastructure. A net decrease of 39.5 million dollars. Then in 2017, a further 35.1 million decrease. The migration finished in the fourth quarter of 2016.",
+  "And here's what it did to gross margin. Thirty three percent in 2015, fifty four in 2016, and sixty seven in 2017. Owned data centers, depreciation and co-location leases are technology spend. Manage and compare them the same way.",
+  "Now the AI category. Remember Duolingo from lesson two? In Q1 2025, its gross margin fell, mainly due to increased generative AI costs from expanding Duolingo Max. The decline was closer to 200 basis points, better than the roughly 300 the company had anticipated. AI spend belongs inside the scope.",
+  "Quick check. Which of these is a technology category in the current Framework? AI. The others are technologies or pricing models, not categories.",
+  "To recap. A scope is spend across technology categories, tied to a business construct. There are seven categories today, each with its own cost model and KPIs. One product can have many bills. Manage them as one scope. Agree one unit metric for the whole scope. And as Dropbox and Duolingo show, data centers and AI move margins too."
  ],
- "seconds": 107.6,
+ "seconds": 212.5,
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.35,
+   "title": "Cold open"
+  },
+  {
+   "t": 25.29,
    "title": "Introduction"
   },
   {
-   "t": 3.2,
-   "title": "One household, many bills"
+   "t": 30.56,
+   "title": "Scopes"
   },
   {
-   "t": 13.0,
-   "title": "The technology categories"
+   "t": 102.44,
+   "title": "Inside real companies"
   },
   {
-   "t": 30.0,
-   "title": "A support product's monthly cost"
-  },
-  {
-   "t": 56.6,
-   "title": "How to apply a scope"
-  },
-  {
-   "t": 77.4,
+   "t": 170.86,
    "title": "Quick check"
   },
   {
-   "t": 89.6,
+   "t": 185.07,
    "title": "Recap"
-  },
-  {
-   "t": 103.2,
-   "title": "Wrap up"
   }
  ],
  "takeaways": [
-  "A scope ties spend to a business construct",
-  "Seven technology categories",
-  "Scopes bring AI and SaaS into FinOps",
-  "One unit metric per scope"
- ]
+  "A scope is spend across categories, tied to a business construct",
+  "Seven categories today, each with its own cost model and KPIs",
+  "One product, many bills: manage them as one scope",
+  "Agree one unit metric for the whole scope",
+  "Dropbox and Duolingo: data centers and AI move margins too"
+ ],
+ "cases": [
+  {
+   "company": "Dropbox",
+   "year": "2018",
+   "kind": "SEC filing",
+   "headline": "Dropbox moved most user data off a third party provider, into its own co-location data centers.",
+   "facts": [
+    "Offset by $53.0 million more in depreciation, facilities and support",
+    "Net: a $39.5 million decrease in 2016",
+    "2017: a further $35.1 million decrease"
+   ],
+   "source": "Dropbox, Inc. Form S-1 Registration Statement (2018), MD&A, Infrastructure Optimization",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467623/000119312518055809/d451946ds1.htm",
+   "t": 102.44
+  },
+  {
+   "company": "Duolingo",
+   "year": "2025",
+   "kind": "SEC filing",
+   "headline": "AI is now a cost of goods line: generative AI costs moved Duolingo's gross margin.",
+   "facts": [
+    "Mainly from increased generative AI costs, as Duolingo Max expanded",
+    "The decline was closer to 200 basis points",
+    "Better than the roughly 300 basis points it had anticipated"
+   ],
+   "source": "Duolingo Q1 2025 Shareholder Letter (Exhibit 99.2), SEC filing",
+   "url": "https://www.sec.gov/Archives/edgar/data/1562088/000156208825000098/q1fy25duolingo3-31x25share.htm",
+   "t": 148.82
+  }
+ ],
+ "voice": "Kokoro af_heart",
+ "engine": "premium-v3"
 }

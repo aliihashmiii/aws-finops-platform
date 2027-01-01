@@ -1,41 +1,69 @@
-# title | Prove the value, or lose the funding | 📈 ⚖️ 💼
-> Welcome to Eco five oh one, lesson one.
-# scene | ⚖️ 🥗 📉 | Step on the scale first
-> Before a diet, you step on the scale.
-> Then you change what you eat.
-> Without that first number, you can never prove the diet worked. AI business cases fail for the same reason. Nobody measured the before.
-# cards | Measure the baseline before launch
-> The AWS AI Business Strategist exam guide says it directly: establish baseline metrics before you implement AI. Measure four things.
-- 💵 Cost per unit :: The cost per unit, like handling cost per ticket.
-- 📦 Volume :: The volume.
-- ⭐ Quality :: The quality.
-- ⏱️ Cycle time :: And the cycle time.
-# formula | ROI = (benefit − cost) ÷ cost | Payback = upfront investment ÷ monthly net benefit
-> Two formulas do most of the work. Use the same time horizon for both, usually twelve to thirty six months, and include running costs and people.
-# flow | A support assistant, worked example
-- 🏗️ Build / 60,000 dollars :: A support assistant costs sixty thousand dollars to build,
-- ⚙️ Run / 8,000 a month :: and eight thousand dollars a month to run.
-- 💰 Saves / 18,000 a month :: It cuts handling cost from four dollars to three ten per ticket, on twenty thousand tickets. That saves eighteen thousand a month.
-- ⏳ Payback / 6 months :: Net benefit is ten thousand a month, so payback is six months.
-# bars | Over 24 months | $
-- 💰 Benefit = 432000 :: Over twenty four months, the benefit is four hundred and thirty two thousand dollars.
-- 💸 Cost = 252000 :: The total cost is two hundred and fifty two thousand.
-- 📈 Net return = 180000 :: The net return is a hundred and eighty thousand. Divide by the cost, and ROI is about seventy one percent.
-# compare | Two kinds of benefit | 💵 Tangible | 😊 Intangible
-- L: 📉 Lower handling cost :: Tangible benefits are measured in money, like lower handling cost,
-- L: 🛒 Revenue lift, avoided hiring :: revenue lift, or hiring you avoided.
-- R: 😊 Customer satisfaction :: Intangible benefits are real but hard to price, like customer satisfaction,
-- R: 🧑‍💼 Employee experience :: and employee experience.
-> Put tangible benefits in the ROI. List intangible ones beside it with the KPI you'll track, instead of inventing a dollar value.
-# check | A project costs 100,000 dollars upfront and nets 20,000 a month. Payback?
-o 2 months
-* 5 months
+// AIE 501, lesson 1: Building an AI business case
+== hook kicker="Klarna · 2024" icon="message-circle" stat="$40,000,000" label="profit improvement Klarna estimated its AI assistant would drive in 2024" chapter="Cold open" art="platform@0,0 w=6 d=5; monitor@0.6,0.8; person@2.5,1 c=sky; person@3.2,1.4 c=teal; gpu@3.8,3.2; coins@1.1,3.4 n=7; coins@2.1,3.8 n=5; invoice@4.6,0.8"
+> In February 2024, one month after launch, Klarna put numbers on its AI assistant.
+- **2.3 million** conversations in month one :: 2.3 million conversations in its first month.
+- The work of **700** full time agents :: The equivalent work of seven hundred full time agents.
+> And an estimated forty million dollars of profit improvement in 2024. Estimated. Hold on to that word.
+
+== title title="Building an *AI business case*" sub="Baseline first, then ROI and payback, with tangible and intangible benefits kept apart" chapter="Introduction" art="platform@0,0 w=5 d=4; invoice@0.5,0.6; monitor@2.6,0.8; coins@3.9,2.4 n=6; coins@3.2,3 n=3"
+> Eco five oh one, lesson one. Building an AI business case.
+
+== cards kicker="Baseline first" icon="ruler" title="Measure the *before*, or you can't prove the after" chapter="The baseline"
+> You can't prove AI changed anything without a measured before state. AWS's exam guide for AI business strategists says it directly: establish baseline metrics before you implement.
+- Cost per unit | For example, handling cost per ticket | icon=receipt :: Record cost per unit, like handling cost per ticket.
+- Volume | How many units you handle each month | icon=chart-column :: Volume.
+- Quality | Accuracy, satisfaction, repeat contacts | icon=badge-check :: Quality.
+- Cycle time | How long one unit takes today | icon=timer :: And cycle time.
+
+== formula kicker="The core formulas" icon="calculator" title="ROI and *payback*" expr="[ROI] = [Total benefit − total cost] ÷ [Total cost]" chapter="ROI and payback"
+> Two formulas carry most business cases. ROI is total benefit minus total cost, over total cost.
+- Payback = upfront investment ÷ monthly net benefit :: Payback is the upfront investment, divided by the monthly net benefit.
+- Same horizon for benefit and cost, usually **12 to 36 months** :: Use the same time horizon for both sides, usually 12 to 36 months.
+- Count every running cost, not just the build :: And count every running cost, not just the build.
+
+== iso kicker="The costs after launch" icon="receipt" title="The build is only the *first bill*" art="platform@0,0 w=8 d=5; gpu@0.8,1; server@3.4,0.8 h=2; monitor@5.6,1.2; person@2,3.6 c=amber; person@2.7,3.9 c=sky; tokens@5.2,3.8 n=3" chapter="ROI and payback"
+> Weak business cases count the build and forget the run.
+- Inference | every call, every month | at=1 dx=-170 dy=-10 icon=cpu :: Inference.
+- Infrastructure | hosting and data | at=2 dx=40 dy=-70 icon=server :: Infrastructure.
+- Evaluation and monitoring | quality and cost checks | at=3 dx=170 dy=10 icon=activity :: Evaluation and monitoring.
+- People | prompts, data, integrations | at=4 dx=-80 dy=190 icon=users :: And the people who maintain prompts, data and integrations. All of it goes in the cost.
+
+== line kicker="Worked example: a support assistant" icon="chart-line" title="Payback in *six months*" points="-60,-50,-40,-30,-20,-10,0,10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180" xlabels="Month 0,,,,,,6,,,,,,12,,,,,,18,,,,,,24" min="-90" max="210" drawat="0.6" drawdur="3" chapter="Worked example"
+> Here's a worked example. A support assistant costs sixty thousand dollars to build, and eight thousand a month to run. It cuts handling cost from four dollars to three dollars ten, on twenty thousand tickets a month. That saves eighteen thousand a month.
+- Build **$60,000**. Net benefit **$10,000** a month | at=0 dy=-120 :: So the net benefit is ten thousand dollars a month.
+- Payback at **month 6** | at=6 dy=100 :: Payback lands at month six.
+- Month 24: benefit $432,000, cost $252,000, ROI about **71%** | at=24 dy=200 :: Over 24 months, benefit is four hundred thirty two thousand, and cost is two hundred fifty two thousand. ROI of about seventy one percent.
+
+== split kicker="Two kinds of benefit" icon="scale" title="Price the *tangible*. Track the intangible." left="Tangible: goes in the ROI" right="Intangible: tracked beside it" ltone="good" rtone="good" licon="banknote" ricon="activity" chapter="Benefits"
+> Now split the benefits.
+- L: Lower handling cost :: Tangible benefits are measurable in money. Lower handling cost,
+- L: Revenue from conversion lift :: revenue from conversion lift,
+- L: Avoided hiring :: and avoided hiring.
+- R: Customer satisfaction :: Intangible ones are real, but harder to price. Customer satisfaction,
+- R: Employee experience :: employee experience,
+- R: Faster decisions :: faster decisions.
+> Put tangible benefits in the ROI. List the intangibles beside it, each with the KPI you'll track. Don't invent a dollar value.
+
+== case company="Klarna" year="2024" kind="Press release" kindicon="newspaper" headline="One month in, Klarna's OpenAI powered assistant handled *two thirds of its customer service chats*." stat="$40,000,000" statlabel="estimated profit improvement in 2024, Klarna's own February 2024 estimate" source="Klarna AI assistant handles two-thirds of customer service chats in its first month, Klarna press release" url="https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/" art="platform@0,0 w=5 d=3; monitor@0.4,0.5; person@2.3,0.8 c=sky; person@3,1.3 c=teal; coins@4.1,2.2 n=5" chapter="Inside real companies"
+> Back to Klarna. Read its release like a business case.
+- Errands resolved in **under 2 minutes**, versus 11 before :: Cycle time. Errands resolved in under two minutes, versus eleven before.
+- **25%** drop in repeat inquiries :: Quality. Repeat inquiries down twenty five percent.
+- Customer satisfaction **on par** with human agents :: Customer satisfaction on par with human agents.
+> And the forty million dollars is Klarna's own estimate, made one month in. A strong case labels its dollar figure as an estimate, then checks it against the baseline later.
+
+== check q="Build cost $60k, net monthly benefit $10k. What is the payback period?" think="4" chapter="Quick check"
+o 3 months
+* 6 months
 o 10 months
-o 20 months
-> Quick check. A project costs a hundred thousand dollars upfront and nets twenty thousand a month. What's the payback period?
-! Five months. A hundred thousand divided by twenty thousand.
-# recap
-- ⚖️ Baseline before launch :: To recap. Measure the baseline before launch.
-- 🧮 ROI and payback, same horizon :: Compute ROI and payback over the same horizon.
-- 👩‍💻 Include running and people costs :: Include running costs and people.
-- 💵 Tangible in ROI, intangible beside it :: Tangible benefits go in the ROI, intangible ones beside it with a KPI.
+o 12 months
+> Quick check. It costs sixty thousand dollars to build, and nets ten thousand a month. What's the payback period?
+! Payback = 60,000 ÷ 10,000 = 6 months. :: Six months. Sixty thousand, divided by ten thousand.
+
+== recap chapter="Recap"
+- Measure the baseline before launch :: To recap. Measure the baseline before launch.
+- ROI = (benefit − cost) ÷ cost, over one horizon :: ROI is benefit minus cost, over cost, on one time horizon.
+- Payback = upfront investment ÷ monthly net benefit :: Payback is the upfront cost over the monthly net benefit.
+- Count run costs: inference, evaluation, monitoring, people :: Count every running cost, people included.
+- Tangible in the ROI. Intangible tracked with its own KPI :: And keep intangibles out of the ROI, each with its own KPI.
+
+== outro

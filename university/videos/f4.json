@@ -1,62 +1,84 @@
 {
  "transcript": [
-  "Welcome to Fin one oh one, lesson four.",
-  "A city map has districts, and each district has streets. The FinOps Framework has domains, the outcomes, and capabilities, the streets that get you there. Let's walk the map.",
-  "You understand spend, so you can quantify its value, so you can optimize it, inside a practice you manage. Read the four domains as one sentence.",
-  "Understand has four capabilities. Data Ingestion, Allocation, Reporting and Analytics, and Anomaly Management.",
-  "Quantify has five. Planning and Estimating, Forecasting, Budgeting, KPIs and Benchmarking, and Unit Economics.",
-  "Optimize has five. Architecting and Workload Placement, Usage Optimization, Rate Optimization, Licensing and SaaS, and Sustainability.",
-  "Manage the Practice is the biggest domain, with nine capabilities. Here they are in three groups. Executive Strategy Alignment, FinOps Practice Operations, and Governance, Policy and Risk. FinOps Education and Enablement, Invoicing and Chargeback, and FinOps Assessment. Automation, Tools and Services, and Intersecting Disciplines. Here's a surprise. Invoicing and Chargeback lives in Manage the Practice, not in Understand. Money moving between teams is a practice decision.",
-  "Quick check. Pause the video if you need more time. Manage the FinOps Practice. It surprises people, so it's a favorite exam question.",
-  "To recap. Domains are outcomes, and capabilities are how you reach them. Understand, Quantify, Optimize, Manage. One sentence. Chargeback sits in Manage the Practice. Names change often, so use the current ones and credit finops dot org."
+  "New Relic says it cut its cloud production cost per gigabyte by 60%, and held it there for several quarters. Not with one tool. With several FinOps capabilities, working at once. And notice the unit. Per gigabyte, not the total bill. Which capabilities? That's the map you'll learn now.",
+  "Fin one oh one, lesson four. Domains and capabilities.",
+  "Domains are the outcomes of a FinOps practice. Capabilities are how you get there. Read the four domains as one sentence. You understand usage and cost, so you can quantify its business value, so you can optimize it, inside a practice you manage.",
+  "The current map on finops.org has 22 capabilities across those four domains. Four in Understand. Data Ingestion, Allocation, Reporting and Analytics, and Anomaly Management. Five in Quantify. Planning and Estimating, Forecasting, Budgeting, KPIs and Benchmarking, and Unit Economics. Five in Optimize, from Usage and Rate Optimization to Licensing and SaaS, and Sustainability. And eight in Manage the Practice, the biggest domain.",
+  "A few placements trip people up. Invoicing and Chargeback sits in Manage the Practice, not in Understand. That surprises people. Unit Economics sits in Quantify Business Value. Anomaly Management sits in Understand. And Licensing and SaaS sits in Optimize.",
+  "The Framework is updated often. Older material uses names like Cloud Policy and Governance, FinOps Tools and Services, or Workload Optimization. When you write or teach, use the current names, and link the page, because the Framework is published under a Creative Commons attribution license.",
+  "Now put New Relic on the map. One caveat. It's the company's own blog, and the approach later became a product, so read it as a vendor story. Data Ingestion. It tied CPU hours, memory, input and output, and egress to cloud cost. Allocation, to project, team and budget owners. And Forecasting, the cost of changes before key deployments. Plus anomaly detection, and weekly rightsizing reviews.",
+  "Palo Alto Networks shows one capability in depth. In a Google Cloud post co-written by its Cloud FinOps manager, it trained a model on the last 13 months of billing data for each application. Alerts reach application teams in Slack, with the project, services, SKUs and cost impact. A blameless post mortem is generated. And one fix was a commitment. A hundred baseline BigQuery slots for three years, plus autoscaling. Anomaly Management, handing off to Rate Optimization.",
+  "Quick check. New Relic ran weekly rightsizing reviews. Which domain does that belong to? Optimize Usage and Cost. Rightsizing is Usage Optimization.",
+  "To recap. Four domains. Understand, quantify, optimize, and manage. Read them as one sentence, in that order. Invoicing and Chargeback sits in Manage the Practice. Use the current names, and link the page you cite. And as New Relic and Palo Alto show, capabilities work together."
  ],
- "seconds": 116.3,
+ "seconds": 202.6,
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.35,
+   "title": "Cold open"
+  },
+  {
+   "t": 18.31,
    "title": "Introduction"
   },
   {
-   "t": 3.1,
-   "title": "Districts and streets"
+   "t": 22.91,
+   "title": "The four domains"
   },
   {
-   "t": 13.6,
-   "title": "Four domains, one sentence"
+   "t": 68.12,
+   "title": "Know the map"
   },
   {
-   "t": 23.5,
-   "title": "Understand Usage and Cost"
+   "t": 104.43,
+   "title": "Inside real companies"
   },
   {
-   "t": 32.0,
-   "title": "Quantify Business Value"
-  },
-  {
-   "t": 41.3,
-   "title": "Optimize Usage and Cost"
-  },
-  {
-   "t": 51.6,
-   "title": "Manage the FinOps Practice"
-  },
-  {
-   "t": 82.5,
+   "t": 163.4,
    "title": "Quick check"
   },
   {
-   "t": 94.3,
+   "t": 178.53,
    "title": "Recap"
-  },
-  {
-   "t": 109.8,
-   "title": "Wrap up"
   }
  ],
  "takeaways": [
-  "Domains are outcomes, capabilities are how",
-  "Understand, Quantify, Optimize, Manage",
-  "Chargeback sits in Manage the Practice",
-  "Use current names, credit finops.org"
- ]
+  "Four domains: understand, quantify, optimize, manage",
+  "Read them as one sentence, in that order",
+  "Invoicing & Chargeback sits in Manage the Practice",
+  "Use the current names, and link the page you cite",
+  "New Relic and Palo Alto: capabilities work together"
+ ],
+ "cases": [
+  {
+   "company": "New Relic",
+   "year": "2025",
+   "kind": "Company blog",
+   "headline": "New Relic joined billing data to telemetry and ran several capabilities at once.",
+   "facts": [
+    "Data Ingestion: CPU, memory, I/O and egress tied to cost",
+    "Allocation to project, team and budget owners",
+    "Forecasting the cost of changes before key deployments"
+   ],
+   "source": "When observability meets FinOps: How we engineered 60% cloud cost reduction at New Relic, New Relic Blog",
+   "url": "https://newrelic.com/blog/observability/when-observability-meets-finops-how-we-engineered-60-cloud-cost-reduction-at-new-relic",
+   "t": 104.43
+  },
+  {
+   "company": "Palo Alto Networks",
+   "year": "2024",
+   "kind": "Co-written blog",
+   "headline": "Palo Alto Networks built its own anomaly alerts, because the native tool could not alert by application label.",
+   "facts": [
+    "Alerts reach app teams in Slack, with SKUs and cost impact",
+    "A blameless post mortem is generated",
+    "One fix: 100 baseline BigQuery slots on a 3 year commitment"
+   ],
+   "source": "To avoid 'bill shocks,' Palo Alto Networks deploys custom AI-powered cost anomaly detection, Google Cloud Blog",
+   "url": "https://cloud.google.com/blog/topics/cost-management/palo-alto-networks-custom-cost-anomaly-detection-with-ai-bill-shocks",
+   "t": 131.06
+  }
+ ],
+ "voice": "Kokoro af_heart",
+ "engine": "premium-v3"
 }

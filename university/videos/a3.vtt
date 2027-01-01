@@ -1,137 +1,209 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:03.103
-Welcome to A I F four oh one, lesson three.
+00:00:00.650 --> 00:00:05.004
+Every quarter, Snap forecasts its infrastructure cost for each daily user.
 
 2
-00:00:03.353 --> 00:00:05.379
-A dripping tap wastes water slowly.
+00:00:05.004 --> 00:00:06.887
+Then it reports the real number.
 
 3
-00:00:05.629 --> 00:00:07.784
-A burst pipe floods the kitchen in an hour.
+00:00:07.167 --> 00:00:11.978
+For the third quarter of 2024, it expected eighty three to eighty five cents.
 
 4
-00:00:08.034 --> 00:00:12.804
-Classic cloud waste is the drip. AI cost spikes are the burst pipe, and
+00:00:12.258 --> 00:00:16.463
+It landed at eighty four cents, while ML and AI investment ramped up.
 
 5
-00:00:12.804 --> 00:00:15.425
-monthly reviews find them far too late.
+00:00:16.743 --> 00:00:19.928
+Here's how to catch AI spend moving, and predict where it goes.
 
 6
-00:00:15.675 --> 00:00:18.853
-A prompt change doubles the context length on every call.
+00:00:21.058 --> 00:00:25.370
+A I F four oh one, lesson three. Anomalies and forecasting for AI.
 
 7
-00:00:19.103 --> 00:00:21.173
-A retry loop goes wild overnight.
+00:00:26.500 --> 00:00:30.297
+Cloud waste usually leaks slowly. AI spend can jump overnight.
 
 8
-00:00:21.423 --> 00:00:24.269
-A new feature ships to every user at once.
+00:00:30.577 --> 00:00:33.868
+A prompt change doubles the context on every single call.
 
 9
-00:00:24.519 --> 00:00:26.674
-Here's what that looks like on a daily chart.
+00:00:34.148 --> 00:00:35.592
+A retry loop goes wild.
 
 10
-00:00:26.924 --> 00:00:28.993
-Monday, a hundred and twenty dollars.
+00:00:35.872 --> 00:00:38.258
+Or a new feature ships to every user at once.
 
 11
-00:00:29.243 --> 00:00:30.587
-Tuesday, about the same.
+00:00:38.538 --> 00:00:41.263
+By the monthly review, that money is already spent.
 
 12
-00:00:30.837 --> 00:00:31.797
-Wednesday too.
+00:00:42.393 --> 00:00:46.824
+So watch the right signal. Picture one app's tokens per request, across a day.
 
 13
-00:00:32.047 --> 00:00:35.674
-Thursday, a retry loop starts. Six hundred and ten dollars.
+00:00:47.104 --> 00:00:49.203
+At ten in the morning, a prompt change ships.
 
 14
-00:00:35.924 --> 00:00:40.395
-A monthly review would see this in four weeks. A daily alert sees it the
+00:00:49.483 --> 00:00:53.172
+Tokens per request double, and a rate alert fires within the hour.
 
 15
-00:00:40.395 --> 00:00:41.203
-same morning.
+00:00:53.452 --> 00:00:57.591
+The company total barely moves. This app hides among the others.
 
 16
-00:00:41.453 --> 00:00:45.719
-Watch daily or even hourly cost per application, not only the total.
+00:00:57.591 --> 00:01:03.022
+So watch cost per application, hourly, and alert on rates: tokens per request, calls
 
 17
-00:00:45.969 --> 00:00:50.108
-Alert on rates: tokens per request, calls per task, cost per user.
+00:01:03.022 --> 00:01:04.574
+per task, cost per user.
 
 18
-00:00:50.358 --> 00:00:54.911
-Set hard spend caps or quotas per key for sandbox and development.
+00:01:05.704 --> 00:01:11.373
+In 2025, Cursor moved its Pro plan from request limits to usage based pricing.
 
 19
-00:00:55.161 --> 00:00:59.375
-A trend line on last year's AI bill is almost useless, because the
+00:01:11.653 --> 00:01:16.806
+Users hit charges they didn't expect. Cursor apologized, and offered refunds for
 
 20
-00:00:59.375 --> 00:01:03.781
-business keeps changing the drivers. Forecast as a product of drivers
+00:01:16.806 --> 00:01:20.412
+unexpected usage between June sixteenth and July fourth.
 
 21
-00:01:03.781 --> 00:01:04.292
-instead.
+00:01:20.692 --> 00:01:24.739
+It pointed users to a spend limit, for anything beyond the included amount.
 
 22
-00:01:04.542 --> 00:01:06.739
-What if adoption doubles? Cost doubles.
+00:01:25.019 --> 00:01:27.122
+And it made usage visible on the dashboard.
 
 23
-00:01:06.989 --> 00:01:10.872
-What if sixty percent of traffic moves to a cheaper model? A big drop.
+00:01:27.402 --> 00:01:31.294
+Visibility and hard caps must ship with the pricing, not after.
 
 24
-00:01:11.122 --> 00:01:15.649
-What if the provider halves prices? Careful. Total spend often rises,
+00:01:31.294 --> 00:01:35.308
+So set spend caps or quotas per key, at least outside production.
 
 25
-00:01:15.649 --> 00:01:19.323
-because cheaper calls make new use cases worth building.
+00:01:36.438 --> 00:01:39.766
+A trend line on last year's AI bill is almost useless.
 
 26
-00:01:19.573 --> 00:01:22.069
-Quick check. Pause the video if you need more time.
+00:01:39.766 --> 00:01:43.771
+The business keeps changing the drivers. So forecast the drivers.
 
 27
-00:01:25.319 --> 00:01:29.927
-Because the drivers keep changing. More users, more calls per task, new
+00:01:44.051 --> 00:01:49.439
+Users, times tasks per user, times calls per task, times tokens per call, times the
 
 28
-00:01:29.927 --> 00:01:32.134
-models. Forecast from the drivers.
+00:01:49.439 --> 00:01:50.478
+price per token.
 
 29
-00:01:32.384 --> 00:01:34.965
-To recap. AI cost can spike in hours.
+00:01:50.758 --> 00:01:55.736
+Imagine ten thousand users, twenty tasks each a month, three calls per task, two
 
 30
-00:01:35.215 --> 00:01:38.074
-Alert on rates per application, not just totals.
+00:01:55.736 --> 00:01:59.470
+thousand tokens per call, at two dollars per million tokens.
 
 31
-00:01:38.324 --> 00:01:40.948
-Forecast from drivers, then build scenarios.
+00:01:59.750 --> 00:02:02.122
+That's two thousand four hundred dollars a month.
 
 32
-00:01:41.198 --> 00:01:44.279
-And remember, price cuts can raise total spend.
+00:02:02.122 --> 00:02:04.156
+And you know exactly which lever moves it.
 
 33
-00:01:44.529 --> 00:01:49.328
-That's it for this video. Now try the quiz to lock it in. Up next: AI rate
+00:02:05.286 --> 00:02:06.556
+Now build scenarios.
 
 34
-00:01:49.328 --> 00:01:51.015
-and workload optimization.
+00:02:06.836 --> 00:02:09.160
+The base case, $2,400.
+
+35
+00:02:09.440 --> 00:02:11.495
+Adoption doubles, and so does the bill.
+
+36
+00:02:11.775 --> 00:02:17.569
+Move sixty percent of traffic to a model a quarter of the price: $1,320.
+
+37
+00:02:17.849 --> 00:02:22.672
+And if the provider halves its price? Cheaper calls make new uses worth building.
+
+38
+00:02:22.672 --> 00:02:25.232
+If usage triples, you spend more, not less.
+
+39
+00:02:26.362 --> 00:02:28.806
+Back to Snap. This is a mature forecast.
+
+40
+00:02:29.086 --> 00:02:32.966
+Eighty four cents per daily user, up from eighty one the quarter before.
+
+41
+00:02:33.246 --> 00:02:38.774
+Cost of revenue rose sixteen percent, led by infrastructure, in large part the ML
+
+42
+00:02:38.774 --> 00:02:39.593
+and AI ramp.
+
+43
+00:02:39.873 --> 00:02:43.699
+And for the next quarter, it expected to land nearer the top of its range.
+
+44
+00:02:43.979 --> 00:02:47.929
+A unit rate, a range, and a named driver. That's the shape to copy.
+
+45
+00:02:49.059 --> 00:02:51.545
+Quick check. A provider halves its token price.
+
+46
+00:02:51.545 --> 00:02:53.291
+What should your forecast assume?
+
+47
+00:02:58.071 --> 00:03:02.998
+Spend may stay flat, or even rise. Model it as a scenario, not a clean saving.
+
+48
+00:03:04.128 --> 00:03:07.950
+To recap. AI spend can jump in hours, so watch each app hourly.
+
+49
+00:03:08.230 --> 00:03:10.075
+Alert on rates, not just totals.
+
+50
+00:03:10.355 --> 00:03:12.909
+Cap spend per key, at least outside production.
+
+51
+00:03:13.189 --> 00:03:15.426
+Forecast from drivers, not trend lines.
+
+52
+00:03:15.706 --> 00:03:19.167
+And plan scenarios, including a price cut that raises spend.

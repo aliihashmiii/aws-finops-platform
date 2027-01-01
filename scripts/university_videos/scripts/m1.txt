@@ -1,40 +1,72 @@
-# title | A five step method for any cost problem | 🩺 🔎 📝
-> Welcome to the Master Studio, M S T seven oh one, lesson one.
-# scene | 🩺 🔬 💊 | Think like a doctor
-> A good doctor doesn't jump to a prescription.
-> They ask questions and run tests,
-> then recommend one treatment. You'll work every FinOps case the same way.
-# flow | The five steps
-- 🎯 Frame / decision, who, when :: Frame. What decision is needed, by whom, and by when.
-- 📏 Measure / spend, unit, trend :: Measure. Current spend, the unit metric and the trend, using the right cost column.
-- 🔎 Diagnose / what moved :: Diagnose. Which driver moved.
-- 🧩 Options / two or three :: Options. Two or three choices, with savings combined correctly, risk and effort.
-- ✅ Recommend / one, with owner :: Recommend. One choice, the owner, the date, and the metric that proves it worked.
-# cards | The four drivers to diagnose
-- 📦 Volume :: Volume. More of the same thing, like more users.
-- 🧺 Mix :: Mix. A different blend, like more traffic on an expensive model.
-- 🏷️ Rate :: Rate. A different price, like a discount that expired.
-- ⚙️ Efficiency :: Efficiency. More or less resource per unit, like a prompt that doubled in length.
-# bars | Why did the AI bill rise 4,000 dollars? | $
-> Here's a real diagnosis. The AI bill rose by four thousand dollars this month. Break it into drivers.
-- 📦 Volume = 1000 :: More users added a thousand.
-- 🧺 Mix = 2500 :: Traffic shifting to a pricier model added twenty five hundred. That's the big one.
-- 🏷️ Rate = 0 :: Rates didn't change.
-- ⚙️ Efficiency = 500 :: And longer prompts added five hundred.
-> Now you know where to act first: routing, not user growth.
-# scene | 📄 📊 ✅ | One page, one chart
-> Here's the rule.
-> If your recommendation doesn't fit on one page with one chart,
-> you haven't finished diagnosing.
-# check | The bill rose because traffic moved to a pricier model. Which driver moved?
+// MST 701, lesson 1: How to work a FinOps case
+== hook kicker="Canva · 2023" icon="hard-drive" stat="$3,600,000" label="a year saved on storage, after Canva first spent over $1.6 million to get there" chapter="Cold open" art="platform@0,0 w=6 d=5; bucket@1,1.2; bucket@2.6,1; bucket@1.6,2.8 c=sky; db@4.4,1.4; coins@3.6,3.8 n=7; coins@4.8,3.4 n=5"
+> In 2023, Canva's engineers shared a storage decision that saves about 3.6 million dollars a year.
+- More than **230 PB** in Amazon S3 :: It started with more than 230 petabytes in Amazon S3.
+- First, a one off cost of over **$1.6 million** :: And to get that saving, they first had to spend over 1.6 million dollars.
+> Would you have signed off? This lesson gives you a method to decide, and to defend it.
+
+== title title="How to work a *FinOps case*" sub="Five steps from a messy cost problem to a one page recommendation leaders act on" chapter="Introduction" art="platform@0,0 w=5 d=4; invoice@0.5,0.6; monitor@2.8,0.8; person@1.4,3 c=amber; coins@3.6,2.8 n=5"
+> M S T seven oh one, lesson one. How to work a FinOps case.
+
+== flow kicker="The case method" icon="route" title="Five steps, *every time*" chapter="The five steps"
+- Frame | What decision, by whom, by when | icon=crosshair :: Every case follows the same five steps. Frame. What decision is needed, by whom, by when.
+- Measure | Spend, unit metric and trend | icon=ruler :: Measure. Current spend, the unit metric and its trend, from the right cost column.
+- Diagnose | Which driver moved | icon=scan-search :: Diagnose. Which driver moved.
+- Options | Two or three, with savings, risk, effort | icon=split :: Options. Two or three choices, each with savings, risk and effort.
+- Recommend | One choice, owner, date, metric | icon=badge-check :: And recommend. One choice, the owner, the date, and the metric that will prove it worked.
+
+== cards kicker="Diagnose" icon="scan-search" title="Which driver *moved*?" chapter="The five steps"
+- Volume | More usage: users, requests, data | icon=trending-up :: When spend moves, one of four drivers moved. Volume, more usage.
+- Mix | A shift in what you use | icon=shuffle :: Mix, a shift in what you use.
+- Rate | The price per unit changed | icon=tag :: Rate, the price per unit changed, like an expiring commitment.
+- Efficiency | Resource used per unit of work | icon=gauge :: Or efficiency, how much resource each unit of work takes.
+> Name the driver before you pick a fix.
+
+== formula kicker="Options" icon="calculator" title="Combine savings the *right way*" expr="[Combined] = 1 − ( 1 − [a] ) × ( 1 − [b] )" chapter="Options and the answer"
+> When you stack two options, don't add their savings.
+- Rightsizing saves **30%**, a commitment saves **20%** :: Imagine rightsizing saves thirty percent, and a commitment saves twenty.
+- 1 − 0.7 × 0.8 = 0.44 :: The commitment discounts what's left after rightsizing. One minus point seven times point eight.
+- Combined: **44%**, not 50% :: So the combined saving is forty four percent, not fifty.
+
+== split kicker="Recommend" icon="badge-check" title="A recommendation leaders *can act on*" left="A list of ideas" right="A recommendation" ltone="bad" rtone="good" chapter="Options and the answer"
+- L: Several options, no choice :: A list of ideas isn't a recommendation.
+- L: No owner, no date ::
+- L: No way to prove it worked ::
+- R: One choice :: Give one choice,
+- R: One owner and one date :: one owner, one date,
+- R: The metric that proves it worked :: and the metric that will prove it worked.
+> And the one page rule. If it doesn't fit on one page with one chart, you haven't finished diagnosing.
+
+== case company="Canva" year="2023" kind="Engineering blog" kindicon="newspaper" headline="Canva spent money to save money, with a *decision rule* and a payback it could show." stat="$300,000" statlabel="saved per month, about $3.6 million a year" source="How Canva saves millions annually in Amazon S3 costs, Canva Engineering Blog" url="https://www.canva.dev/blog/engineering/optimising-s3-savings/" chapter="Inside real companies" art="platform@0,0 w=5 d=3; bucket@0.8,1; bucket@2.2,0.8; bucket@3.6,1.6 c=sky; coins@2,2.4 n=4"
+> Back to Canva. Its engineering blog reads like a worked case.
+- Baseline: more than **230 PB** in Amazon S3 :: The baseline. More than 230 petabytes in S3, with the largest bucket alone at 45 petabytes.
+- One off cost: over **$1.6 million** to move about **80 billion** objects :: The option had a real price. Over 1.6 million dollars, one off, to move about 80 billion objects.
+- **Positive ROI** after only a few months :: And the result. Roughly 300 thousand dollars a month, with positive ROI after only a few months.
+
+== iso kicker="Canva, step by step" icon="route" title="The case method, *in the wild*" chapter="Inside real companies" art="platform@0,0 w=6 d=6; bucket@1,5; monitor@2.2,3.4; box@4,2 w=0.8 d=0.8 h=0.8 c=amber; bucket@5.5,0.5 c=sky" links='[[1,4]]'
+- Measure | 230 PB, largest bucket 45 PB | at=1 dx=0 dy=-70 icon=ruler :: Here's how it maps to the five steps. Measure, bucket by bucket.
+- Diagnose | access analysis, per bucket | at=2 dx=0 dy=210 icon=scan-search :: Diagnose. They turned on S3 Storage Class Analysis for each bucket, and found user content is mostly accessed soon after it's created.
+- Decide | objects of 400 KB or more first | at=3 dx=0 dy=-70 icon=filter :: Decide, with a rule. Transition fees are charged per object, so buckets with an average object size of 400 kilobytes or more went first.
+- Act | about 130 PB to a colder tier | at=4 dx=20 dy=165 icon=snowflake :: Act. Lifecycle policies moved about 130 petabytes to S3 Glacier Instant Retrieval.
+
+== bars kicker="Canva's payback" icon="chart-column" title="Spend once, *save every month*" pre="$" unit="M" note="Payback in a few months, as Canva reports." notepos="tl" chapter="Inside real companies"
+- One off transition cost | value=1.6 show="$1.6M+" icon=receipt :: Spend once, over 1.6 million dollars.
+- Saving per year | value=3.6 icon=piggy-bank :: Save about 3.6 million, every year.
+> That's a case you can put on one page, with one chart.
+
+== check q="Spend rose 20% with flat usage volume and no new services. Which driver most likely moved?" think="4" chapter="Quick check"
 o Volume
-* Mix
-o Rate
-o Efficiency
-> Quick check. Your AI bill rose because traffic shifted to a more expensive model. Which driver moved?
-! Mix. The volume can be the same, but the blend got pricier.
-# recap
-- 🎯 Frame, measure, diagnose, options, recommend :: To recap. Frame, measure, diagnose, options, recommend.
-- 🔎 Volume, mix, rate, efficiency :: Diagnose volume, mix, rate or efficiency.
-- ✅ One choice, an owner, a date :: Recommend one choice with an owner, a date and a proof metric.
-- 📄 One page, one chart :: One page, one chart.
+* Rate or mix
+o Nothing
+o Currency
+> Quick check. Spend rose twenty percent. Usage volume is flat, with no new services. Which driver moved?
+! Flat volume and no new services point to price changes, expiring commitments or a shift in mix. :: Rate or mix. Think price changes, an expiring commitment, or a shift in mix.
+
+== recap chapter="Recap"
+- Frame, measure, diagnose, options, recommend :: To recap. Frame, measure, diagnose, options, recommend.
+- Name the driver: volume, mix, rate or efficiency :: Name the driver. Volume, mix, rate or efficiency.
+- Stack savings by multiplying, never by adding :: Stack savings by multiplying, never by adding.
+- One choice, one owner, one date, one metric :: Recommend one choice, with one owner, one date and one metric.
+- Canva: a decision rule and a payback, on one page :: And like Canva, show the decision rule and the payback.
+
+== outro

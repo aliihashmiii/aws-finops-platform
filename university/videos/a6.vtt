@@ -1,125 +1,221 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:03.188
-Welcome to A I F four oh one, lesson six.
+00:00:00.650 --> 00:00:04.481
+At Uber, large language model calls go through one place.
 
 2
-00:00:03.438 --> 00:00:05.934
-Good parents give a teenager a prepaid card.
+00:00:04.481 --> 00:00:05.624
+A gen AI gateway.
 
 3
-00:00:06.184 --> 00:00:07.336
-Not a blank check,
+00:00:05.904 --> 00:00:07.586
+It serves close to thirty teams,
 
 4
-00:00:07.586 --> 00:00:12.600
-and not a locked wallet. AI governance in FinOps works the same way. Keep
+00:00:07.786 --> 00:00:09.685
+and over sixty distinct use cases.
 
 5
-00:00:12.600 --> 00:00:16.790
-experiments cheap and fast, and stop runaway production cost.
+00:00:09.965 --> 00:00:13.008
+That gateway is where governance actually happens.
 
 6
-00:00:17.040 --> 00:00:20.411
-Spend caps or quotas per key in sandbox and development.
+00:00:13.008 --> 00:00:15.321
+Not in a policy document nobody reads.
 
 7
-00:00:20.661 --> 00:00:24.594
-An approved model list, with a small model as the default, and a light
+00:00:16.451 --> 00:00:21.058
+A I F four oh one, lesson six. AI policy, governance and the practice.
 
 8
-00:00:24.594 --> 00:00:26.954
-review for a frontier model in production.
+00:00:22.188 --> 00:00:25.887
+In FinOps terms, AI governance is about spending decisions.
 
 9
-00:00:27.204 --> 00:00:31.033
-Required metadata on every request, like application, team and
+00:00:25.887 --> 00:00:30.964
+The goal is to keep experiments cheap and fast, and stop runaway production cost.
 
 10
-00:00:31.033 --> 00:00:33.071
-environment, through the gateway.
+00:00:31.244 --> 00:00:34.750
+Spend caps or quotas per key, in sandbox and development.
 
 11
-00:00:33.321 --> 00:00:38.150
-A cost estimate in the design review for any feature that calls a model on
+00:00:35.030 --> 00:00:39.699
+An approved model list, with a small model as the default, and a light review to use
 
 12
-00:00:38.150 --> 00:00:39.325
-every user action.
+00:00:39.699 --> 00:00:41.422
+a frontier model in production.
 
 13
-00:00:39.575 --> 00:00:43.719
-Following the central enablement principle, the central team owns provider
+00:00:41.702 --> 00:00:46.223
+Required metadata on every request: application, team, environment.
 
 14
-00:00:43.719 --> 00:00:45.399
-contracts and committed spend,
+00:00:46.503 --> 00:00:51.015
+And a cost estimate in the design review, for any feature that calls a model on
 
 15
-00:00:45.649 --> 00:00:48.145
-provisioned capacity, and the gateway itself.
+00:00:51.015 --> 00:00:52.043
+every user action.
 
 16
-00:00:48.395 --> 00:00:50.848
-Product teams own prompt design and caching,
+00:00:53.173 --> 00:00:56.259
+Guardrails work best when they're built in, not written down.
 
 17
-00:00:51.098 --> 00:00:55.112
-and model choice within the approved list, with their unit metric on a
+00:00:56.539 --> 00:00:59.039
+Product teams don't call providers directly.
 
 18
-00:00:55.112 --> 00:00:56.718
-dashboard they check weekly.
+00:00:59.319 --> 00:01:03.820
+They call one gateway, which stamps the metadata, enforces the caps, and keeps the
 
 19
-00:00:56.968 --> 00:01:01.448
-Run a weekly AI cost review per product for the first months after launch.
+00:01:03.820 --> 00:01:04.094
+logs.
 
 20
-00:01:01.698 --> 00:01:03.767
-Watch the unit cost until it settles.
+00:01:04.374 --> 00:01:06.429
+The gateway talks to the model providers.
 
 21
-00:01:04.017 --> 00:01:06.565
-Then move to the normal monthly rhythm.
+00:01:06.709 --> 00:01:09.649
+So the easiest way to build is also the governed way.
 
 22
-00:01:06.815 --> 00:01:09.311
-Quick check. Pause the video if you need more time.
+00:01:10.779 --> 00:01:14.672
+Back to Uber. Its engineering blog describes how the gateway works.
 
 23
-00:01:12.561 --> 00:01:16.905
-The central team. Commitments are a rate decision, and rate is best
+00:01:14.952 --> 00:01:19.529
+Audit logs support cost attribution, security audits and quality evaluation.
 
 24
-00:01:16.905 --> 00:01:18.331
-centralized for scale.
+00:01:19.809 --> 00:01:25.704
+Usage and budgeting are centralized across teams, for OpenAI, Vertex AI and Uber's
 
 25
-00:01:18.581 --> 00:01:22.314
-To recap. Caps in dev, and an approved model list in production.
+00:01:25.704 --> 00:01:26.998
+own hosted models.
 
 26
-00:01:22.564 --> 00:01:24.761
-Require metadata on every request.
+00:01:27.278 --> 00:01:32.110
+And before a team gets access, the engineering security team reviews its use case.
 
 27
-00:01:25.011 --> 00:01:29.305
-Centralize contracts and capacity. Leave prompts and model choice to
+00:01:32.390 --> 00:01:35.195
+One place that enforces the rules for every team.
 
 28
-00:01:29.305 --> 00:01:29.683
-teams.
+00:01:36.325 --> 00:01:40.234
+So what belongs in the center? Follow the central enablement principle.
 
 29
-00:01:29.933 --> 00:01:32.823
-Review weekly after launch, then monthly.
+00:01:40.514 --> 00:01:43.936
+The central team owns provider contracts and committed spend,
 
 30
-00:01:33.073 --> 00:01:37.112
-That's it for this video, and for this course. Now try the quiz to lock it
+00:01:44.136 --> 00:01:45.990
+provisioned capacity purchases,
 
 31
-00:01:37.112 --> 00:01:37.275
-in.
+00:01:46.190 --> 00:01:47.432
+and the gateway itself.
+
+32
+00:01:47.712 --> 00:01:49.550
+Product teams keep prompt design,
+
+33
+00:01:49.750 --> 00:01:51.628
+model choice within the approved list,
+
+34
+00:01:51.828 --> 00:01:55.622
+and caching, with their unit metric on a dashboard they check every week.
+
+35
+00:01:56.752 --> 00:02:01.025
+Grab built the same pattern. Over three hundred use cases run through its AI
+
+36
+00:02:01.025 --> 00:02:01.474
+gateway.
+
+37
+00:02:01.754 --> 00:02:05.360
+More than three thousand employees requested exploration keys.
+
+38
+00:02:05.640 --> 00:02:10.472
+The gateway prices each request, rolls cost up per service for showback, and alerts
+
+39
+00:02:10.472 --> 00:02:12.918
+when a service crosses its cost threshold.
+
+40
+00:02:13.198 --> 00:02:18.377
+And every new use case needs a mini R F C and a checklist, reviewed by the platform
+
+41
+00:02:18.377 --> 00:02:18.689
+team.
+
+42
+00:02:18.969 --> 00:02:21.220
+Easy to start. Visible as it grows.
+
+43
+00:02:22.350 --> 00:02:23.298
+Last, the rhythm.
+
+44
+00:02:23.578 --> 00:02:25.001
+When an AI feature launches,
+
+45
+00:02:25.201 --> 00:02:28.234
+review its cost weekly, per product, for the first months.
+
+46
+00:02:28.514 --> 00:02:30.064
+Once its unit cost is stable,
+
+47
+00:02:30.264 --> 00:02:32.306
+move it to the normal monthly cadence.
+
+48
+00:02:33.436 --> 00:02:36.729
+Quick check. Which decision should usually stay with the product team?
+
+49
+00:02:41.509 --> 00:02:45.423
+Prompt design and model choice. Usage decisions sit at the edge.
+
+50
+00:02:45.423 --> 00:02:48.236
+Rate and platform decisions sit in the center.
+
+51
+00:02:49.366 --> 00:02:53.676
+To recap. AI governance, in FinOps terms, means spending decisions.
+
+52
+00:02:53.956 --> 00:02:58.875
+Cap keys, approve models, require metadata, and price features in design review.
+
+53
+00:02:59.155 --> 00:03:00.926
+Put the guardrails in one gateway.
+
+54
+00:03:01.206 --> 00:03:05.579
+Centralize contracts and capacity. Teams own prompts and model choice.
+
+55
+00:03:05.859 --> 00:03:09.690
+Review weekly after launch, then monthly once unit cost is stable.

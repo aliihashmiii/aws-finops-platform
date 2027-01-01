@@ -1,37 +1,75 @@
-# title | Use less, then pay less, and add savings right | 🛣️ ⛽ 🧮
-> Welcome to A I F four oh one, lesson four. These are the levers you'll pull most often.
-# scene | 🚗 🛣️ ⛽ | Saving on a road trip
-> Saving on a road trip means two things.
-> Drive fewer miles,
-> and pay less per mile. AI is the same. Workload levers use less. Rate levers pay less for the same work.
-# cards | Workload levers: use less
-- 🔀 Model routing :: Model routing. Send easy tasks, like classification or extraction, to a small model, and hard ones to a frontier model. Test quality first.
-- ✂️ Context discipline :: Context discipline. Trim system prompts, summarize history, retrieve fewer and better documents.
-- 📏 Output control :: Output control. Structured output and length limits.
-- 🛑 Fewer calls :: Fewer calls. Combine steps, stop agent loops early, and cache full answers to repeated questions.
-# cards | Rate levers: pay less
-- 📦 Batch: 50% off :: Batch processing. OpenAI's Batch API and Anthropic's Message Batches API are priced at half the standard rate, for work that can wait.
-- 🗂️ Prompt caching :: Prompt caching. Anthropic prices cache reads at ten percent of the base input price, with a premium to write the cache. It pays when a long prefix is reused often.
-- 🏭 Provisioned capacity :: Provisioned capacity pays off when traffic is steady and high. Use the break even rule from Fin three oh one.
-- 🤝 Negotiated discounts :: And negotiated discounts, handled centrally.
-# bars | A 1,000 dollar workload, two levers | $
-> Here's the trap. Levers stack, they don't add.
-- 🏁 Starting cost = 1000 :: Start with a thousand dollar workload.
-- 🔀 After routing, minus 40% = 600 :: Routing cuts forty percent, leaving six hundred.
-- 🗂️ After caching, minus 30% = 420 :: Caching cuts thirty percent of what's left, leaving four hundred and twenty.
-> So the saving is five hundred and eighty dollars, not seven hundred.
-# formula | Saving = cost × (1 − remaining₁ × remaining₂) | 1,000 × (1 − 0.6 × 0.7) = 580
-- ❌ Adding: 40% + 30% = 700 :: Adding the percentages gives seven hundred. That's wrong.
-- ✅ Multiplying: 1,000 − 420 = 580 :: Multiplying what remains gives five hundred and eighty. That's right.
-# check | Routing saves 50% and caching 20% on a 1,000 dollar workload. Combined saving?
-o 700 dollars
-* 600 dollars
-o 500 dollars
-o 200 dollars
-> Quick check. On a thousand dollar workload, routing saves fifty percent and caching saves twenty percent. What's the combined saving?
-! Six hundred dollars. What's left is point five times point eight, forty percent. So you save sixty percent.
-# recap
-- ✂️ Workload levers use less :: To recap. Workload levers use less: routing, context, output and fewer calls.
-- 🏷️ Rate levers pay less :: Rate levers pay less: batch, caching, provisioned capacity and discounts.
-- 🧮 Multiply what remains :: Combine savings by multiplying what remains.
-- 🔎 Check current prices before quoting :: And always check the provider's current pricing page before quoting a number.
+// AIF 401, lesson 4: AI rate and workload optimization
+== hook kicker="Anthropic · 2024" icon="database-zap" stat="90%" label="lower cost for long prompts, when the repeated part is read from a cache" chapter="Cold open" art="platform@0,0 w=6 d=5; gpu@0.6,0.7; tokens@2.7,0.8 n=4; db@4.6,1.5; server@3.4,3.1; coins@1,3.5 n=3; coins@2,3.9 n=2"
+> In 2024, Anthropic launched prompt caching for Claude. It said caching can cut costs by up to ninety percent for long prompts.
+- Latency down by up to **85%** :: And latency by up to eighty five percent.
+- **Notion** uses it to make Notion AI faster and cheaper :: Notion adopted it, to make Notion AI faster and cheaper.
+> Same model, a much smaller bill. That's what the right lever does.
+
+== title title="AI rate and *workload* optimization" sub="Routing, context, batch, caching and capacity, and why savings stack but never add" chapter="Introduction" art="platform@0,0 w=5 d=4; chip@0.5,0.6; gpu@2.4,0.6; tokens@1,2.6 n=3; coins@3.8,2.6 n=5"
+> A I F four oh one, lesson four. AI rate and workload optimization.
+
+== split kicker="Two families of levers" icon="scale" title="Use less, or *pay less* for the same work" left="Workload: use less" right="Rate: pay less" ltone="good" rtone="good" licon="scissors" ricon="badge-percent" chapter="The levers"
+> Every AI saving comes from one of two families.
+- L: **Routing**: a small model for simple tasks :: Workload levers make you use less. Routing sends simple tasks to a small model.
+- L: **Context**: trim prompts, summarize history :: Context discipline trims prompts, summarizes history, and retrieves fewer, better documents.
+- L: **Output**: structured, with length limits :: Output control sets structure and length limits.
+- L: **Fewer calls**: stop agent loops early :: And fewer calls: combine steps, and stop agent loops early.
+- R: **Batch**: half price for work that can wait :: Rate levers make you pay less for the same work. Batch.
+- R: **Caching**: repeated prefixes, steep discount :: Caching.
+- R: **Provisioned capacity** for steady traffic :: Provisioned capacity.
+- R: **Negotiated discounts**, held centrally :: And negotiated discounts.
+
+== iso kicker="Model routing" icon="route" title="Send each task to the *cheapest model that passes*" art="platform@0,0 w=8 d=5; tokens@0.4,2.2 n=3; server@3.4,2 h=2.2; chip@6,0.6; gpu@5.8,3.4" links='[[1,2],[2,3],[2,4]]' chapter="The levers"
+> Routing is often the biggest workload lever.
+- Requests | every task, easy or hard | at=1 dx=-140 dy=-30 icon=inbox :: Requests come in.
+- Router | checks the task type | at=2 dx=30 dy=-80 icon=route :: A router checks what kind of task each one is.
+- Small model | classification, extraction | at=3 dx=40 dy=-50 icon=cpu :: Simple work, like classification or extraction, goes to a small, cheap model.
+- Frontier model | only the hard tasks | at=4 dx=200 dy=60 icon=brain :: Only the hard tasks reach the frontier model.
+> But validate quality on a test set first. A cheap wrong answer is not a saving.
+
+== case company="Anthropic" year="2024" kind="Company article" kindicon="newspaper" headline="Prompt caching bills the stable part of a prompt with a *write premium and a read discount*." stat="10%" statlabel="of the base input price, for cache reads" source="Prompt caching with Claude, Anthropic (claude.com resources)" url="https://claude.com/resources/articles/prompt-caching" art="platform@0,0 w=5 d=3; db@0.9,1.2; tokens@2,0.6 n=4; server@3.6,0.6 h=1.8; person@2.6,2.3 c=amber" chapter="Inside real companies"
+> Here's how Anthropic prices it. Tokens read from the cache cost ten percent of the normal input price.
+- Cache writes cost **25% more** than base input :: Writing them into the cache costs twenty five percent more.
+- Time to first token: **11.5s to 2.4s** :: In its chat with a book example, a hundred thousand token prompt got its first token in 2.4 seconds, instead of 11.5.
+- **Notion** uses it for a faster, cheaper Notion AI :: And Notion says it uses caching to make Notion AI faster and cheaper.
+
+== bars kicker="Price per input token, standard = 100" icon="chart-column" title="Caching wins on *reads*" note="Pays when one long prefix is read many times." notepos="tr" hl="2" chapter="Inside real companies"
+> Picture the three prices.
+- Standard input | value=100 icon=file-text :: Standard input, a hundred.
+- Cache write | value=125 icon=database :: A cache write, a hundred and twenty five.
+- Cache read | value=10 icon=database-zap :: A cache read, just ten.
+> Write a long prefix once, then read it ten times. You pay two hundred and twenty five, instead of eleven hundred.
+
+== case company="OpenAI" year="2024" kind="Official docs" kindicon="book-open" headline="The Batch API runs jobs at *half price*, for work that can wait up to 24 hours." stat="50%" statlabel="cost discount compared to synchronous APIs" source="Batch API, OpenAI developer documentation" url="https://developers.openai.com/api/docs/guides/batch" art="platform@0,0 w=5 d=3; invoice@0.4,0.6; invoice@1.2,0.9; server@2.8,0.5; coins@4,2 n=4" chapter="Inside real companies"
+> The batch lever is even simpler. OpenAI's Batch API gives a fifty percent discount against its live APIs.
+- Results within a **24 hour** completion window :: You wait up to twenty four hours for results.
+- Batch jobs **don't count** toward standard rate limits :: And batch jobs don't count toward your standard rate limits.
+> Anthropic's Message Batches are also priced at half, and Bedrock prices batch below on demand for supported models. Evals, backfills, last night's tickets. If it can wait, batch it.
+
+== cards kicker="Rate levers that live centrally" icon="landmark" title="Capacity and contracts, *handled centrally*" chapter="Capacity and overlap"
+- Provisioned capacity | Pays when traffic is steady and high enough to keep it busy | icon=server-cog :: Provisioned capacity pays when traffic is steady, and high enough to keep it busy. Use the break even rule from Fin three oh one.
+- Negotiated discounts | Committed spend agreements, handled by a central team | icon=handshake :: Committed spend agreements are negotiated centrally.
+- Check the pricing page | AI prices change often. Confirm before you quote a number | icon=search :: And always check the provider's current pricing page before you quote a number.
+
+== formula kicker="The overlap warning" icon="triangle-alert" title="Savings *stack*, they don't add" expr="[Left to pay] = [Cost] × [(1 − routing)] × [(1 − caching)]" chapter="Capacity and overlap"
+> One last trap. Levers stack. They don't add.
+- Routing cuts a $1,000 workload by 40%. Caching cuts it by 30% :: Say routing cuts a thousand dollar workload by forty percent, and caching cuts it by thirty.
+- Left to pay: $1,000 × 0.6 × 0.7 = **$420** :: Caching only discounts what routing left. A thousand, times 0.6, times 0.7, is four hundred and twenty.
+- Combined saving: **$580**, not $700 :: So the saving is five hundred and eighty dollars, not seven hundred.
+
+== check q="Which workload suits batch pricing best?" think="4" chapter="Quick check"
+o A live chat reply
+* Nightly classification of yesterday's tickets
+o A voice assistant
+o A fraud check at checkout
+> Quick check. Which of these suits batch pricing best?
+! Batch trades latency for a lower price, so it fits work that can wait. :: Nightly classification. It can wait, so it can run at half price.
+
+== recap chapter="Recap"
+- Workload levers use less. Rate levers pay less for the same work :: To recap. Workload levers use less. Rate levers pay less for the same work.
+- Route simple tasks to a small model, after a quality test :: Route simple tasks to a small model, after a quality test.
+- Batch what can wait. Cache long prefixes that repeat :: Batch what can wait, and cache long prefixes that repeat.
+- Provisioned capacity needs steady, high traffic :: Buy capacity only for steady, high traffic.
+- Savings multiply: $1,000 × 0.6 × 0.7, not a simple sum :: And remember, savings multiply. They never simply add.
+
+== outro

@@ -1,145 +1,209 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:04.837
-Welcome to A I S six oh one, lesson four, the last exam domain, worth
+00:00:00.650 --> 00:00:06.307
+In late 2021, Zillow wrote down about 304 million dollars of homes it had bought for
 
 2
-00:00:04.837 --> 00:00:06.239
-twenty four percent.
+00:00:06.307 --> 00:00:09.203
+more than it now expected to sell them for.
 
 3
-00:00:06.489 --> 00:00:09.027
-You don't run a marathon after one good jog.
+00:00:09.483 --> 00:00:14.168
+Its home buying business depended on forecasting prices three to six months ahead.
 
 4
-00:00:09.277 --> 00:00:11.944
-You check your fitness and add distance step by step,
+00:00:14.448 --> 00:00:19.055
+Prices proved far less predictable than Zillow expected, and it shut the business
 
 5
-00:00:12.194 --> 00:00:15.958
-and only then race. Scaling AI works the same way.
+00:00:19.055 --> 00:00:19.339
+down.
 
 6
-00:00:16.208 --> 00:00:21.222
-The exam asks you to assess readiness across people, process, technology
+00:00:19.619 --> 00:00:22.967
+Readiness means knowing when you're ready to scale, and when to stop.
 
 7
-00:00:21.222 --> 00:00:26.097
-and governance. The AWS Cloud Adoption Framework organizes it into six
+00:00:24.097 --> 00:00:28.198
+A I S six oh one, lesson four. Readiness, leadership and scaling.
 
 8
-00:00:26.097 --> 00:00:27.003
-perspectives.
+00:00:29.328 --> 00:00:34.460
+The exam asks you to assess readiness across people, process, technology and
 
 9
-00:00:27.253 --> 00:00:28.042
-Business,
+00:00:34.460 --> 00:00:39.592
+governance. The AWS Cloud Adoption Framework sorts it into six perspectives.
 
 10
-00:00:28.292 --> 00:00:29.039
-People,
+00:00:39.872 --> 00:00:41.480
+Business, People, Governance,
 
 11
-00:00:29.289 --> 00:00:30.121
-Governance,
+00:00:41.680 --> 00:00:43.765
+Platform, Security, and Operations.
 
 12
-00:00:30.371 --> 00:00:31.267
-Platform,
+00:00:44.045 --> 00:00:49.506
+And AWS publishes a version of CAF just for AI, ML and generative AI.
 
 13
-00:00:31.517 --> 00:00:32.477
-Security,
+00:00:50.636 --> 00:00:52.399
+The wrong order is, pick a model,
 
 14
-00:00:32.727 --> 00:00:38.839
-and Operations. AWS also publishes a version for AI, machine learning and
+00:00:52.599 --> 00:00:53.653
+promise an outcome,
 
 15
-00:00:38.839 --> 00:00:40.011
-generative AI.
+00:00:53.853 --> 00:00:55.711
+then discover the data isn't ready.
 
 16
-00:00:40.261 --> 00:00:45.042
-Before you promise an AI outcome, check the data foundations. Quality,
+00:00:55.991 --> 00:00:59.065
+The right order is to check the data first. Its quality,
 
 17
-00:00:45.042 --> 00:00:50.027
-availability, access and governance. Most failed pilots fail on data, not
+00:00:59.265 --> 00:01:00.872
+its availability and access,
 
 18
-00:00:50.027 --> 00:00:50.915
-on the model.
+00:01:01.072 --> 00:01:02.083
+and its governance.
 
 19
-00:00:51.165 --> 00:00:55.091
-Build an AI center of excellence, with members from across the business.
+00:01:02.363 --> 00:01:05.191
+Most failed pilots fail on data, not on the model.
 
 20
-00:00:55.341 --> 00:00:57.367
-Train people for the new way of working.
+00:01:06.321 --> 00:01:09.749
+Build an AI center of excellence, with cross functional members.
 
 21
-00:00:57.617 --> 00:01:02.292
-Communicate what changes for each role. Adoption is a people problem
+00:01:10.029 --> 00:01:11.904
+Train people for the new way of working.
 
 22
-00:01:02.292 --> 00:01:02.704
-first.
+00:01:12.184 --> 00:01:14.304
+And tell each role what changes for them.
 
 23
-00:01:02.954 --> 00:01:04.682
-Prove value in one process.
+00:01:15.434 --> 00:01:18.981
+Scale iteratively. First, prove value in one process.
 
 24
-00:01:04.932 --> 00:01:08.111
-Harden it, with security, cost controls and monitoring.
+00:01:19.261 --> 00:01:22.347
+Then harden it. Security, cost controls, monitoring.
 
 25
-00:01:08.361 --> 00:01:10.025
-Then expand, step by step.
+00:01:22.627 --> 00:01:23.485
+Then expand.
 
 26
-00:01:10.275 --> 00:01:14.953
-Track the unit metric at every step. If cost per outcome rises as you
+00:01:23.765 --> 00:01:28.630
+And track the unit metric at every step. If cost per outcome rises as you scale,
 
 27
-00:01:14.953 --> 00:01:16.919
-scale, stop and fix it first.
+00:01:28.630 --> 00:01:31.062
+stop and fix it before you expand again.
 
 28
-00:01:17.169 --> 00:01:19.665
-Quick check. Pause the video if you need more time.
+00:01:32.192 --> 00:01:36.256
+Back to Zillow. Its November 2021 documents tell the story.
 
 29
-00:01:22.915 --> 00:01:27.590
-Marketing. The six are Business, People, Governance, Platform, Security
+00:01:36.536 --> 00:01:40.495
+The business needed accurate home price forecasts, three to six months out.
 
 30
-00:01:27.590 --> 00:01:28.577
-and Operations.
+00:01:40.775 --> 00:01:45.157
+It had bought homes above what it could now expect to sell them for.
 
 31
-00:01:28.827 --> 00:01:32.091
-To recap. Assess readiness with the six CAF perspectives.
+00:01:45.157 --> 00:01:48.766
+The third quarter write-down came to about $304 million.
 
 32
-00:01:32.341 --> 00:01:34.773
-Data foundations decide most pilots.
+00:01:49.046 --> 00:01:52.989
+It expected 240 to 265 million dollars more in losses.
 
 33
-00:01:35.023 --> 00:01:37.669
-A center of excellence and training lead the change.
+00:01:52.989 --> 00:01:57.662
+And winding down meant cutting about a quarter of its workforce.
 
 34
-00:01:37.919 --> 00:01:41.747
-Prove, harden, expand, and watch unit cost all the way.
+00:01:58.792 --> 00:02:03.792
+Zillow had set public guardrails. Unit economics within two hundred basis points of
 
 35
-00:01:41.997 --> 00:01:46.036
-That's it for this video, and for this course. Now try the quiz to lock it
+00:02:03.792 --> 00:02:05.117
+breakeven, either way.
 
 36
-00:01:46.036 --> 00:01:46.199
-in.
+00:02:05.397 --> 00:02:08.581
+In one quarter, they swung about twelve hundred basis points.
+
+37
+00:02:08.861 --> 00:02:11.139
+Far outside the limit. So Zillow stopped.
+
+38
+00:02:12.269 --> 00:02:17.806
+Now the opposite approach. In OpenAI's own case study, Morgan Stanley scaled only
+
+39
+00:02:17.806 --> 00:02:18.763
+after testing.
+
+40
+00:02:19.043 --> 00:02:22.058
+Its assistant answers from a hundred thousand documents.
+
+41
+00:02:22.338 --> 00:02:25.922
+Every use case was tested with evals before deployment.
+
+42
+00:02:25.922 --> 00:02:29.116
+Advisors and prompt engineers graded the answers.
+
+43
+00:02:29.396 --> 00:02:32.812
+And sample questions ran as regression tests every day.
+
+44
+00:02:32.812 --> 00:02:36.166
+Over ninety eight percent of advisor teams now use it.
+
+45
+00:02:37.296 --> 00:02:41.359
+Quick check. Cost per outcome rises as a pilot spreads to more teams.
+
+46
+00:02:41.359 --> 00:02:42.242
+What do you do?
+
+47
+00:02:47.022 --> 00:02:49.856
+Pause the expansion, and fix the cost driver first.
+
+48
+00:02:50.986 --> 00:02:54.749
+To recap. Assess readiness across the six CAF perspectives.
+
+49
+00:02:55.029 --> 00:02:57.297
+Check the data before you promise an outcome.
+
+50
+00:02:57.577 --> 00:02:59.803
+Adoption is a people problem first.
+
+51
+00:03:00.083 --> 00:03:03.203
+Prove, harden, expand, and track cost per outcome.
+
+52
+00:03:03.483 --> 00:03:06.924
+Zillow broke its guardrails. Morgan Stanley tested first.

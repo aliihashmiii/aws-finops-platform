@@ -1,129 +1,213 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:04.084
-Welcome to the capstone, M S T seven oh one, lesson two.
+00:00:00.650 --> 00:00:05.765
+Intercom charges $0.99 for each outcome its Fin AI agent delivers.
 
 2
-00:00:04.334 --> 00:00:07.299
-A chef doesn't prove skill with the recipes they've read.
+00:00:05.765 --> 00:00:06.850
+And only then.
 
 3
-00:00:07.549 --> 00:00:08.979
-They prove it in the kitchen,
+00:00:07.130 --> 00:00:11.087
+Its help center says, you will never be charged for an outcome that didn't happen.
 
 4
-00:00:09.229 --> 00:00:13.862
-with a dish people can taste. Your capstone is a method other people can
+00:00:11.367 --> 00:00:15.737
+That only works because Intercom wrote down exactly what counts as an outcome.
 
 5
-00:00:13.862 --> 00:00:14.763
-use and check.
+00:00:16.017 --> 00:00:19.304
+That's a unit economics standard. Your capstone builds one.
 
 6
-00:00:15.013 --> 00:00:19.087
-One rule before anything else. Nothing in this capstone comes from any
+00:00:20.434 --> 00:00:23.337
+M S T seven oh one, lesson two. Your capstone.
 
 7
-00:00:19.087 --> 00:00:21.008
-employer's confidential material.
+00:00:25.034 --> 00:00:29.096
+Nothing in it should come from any employer's confidential material.
 
 8
-00:00:21.258 --> 00:00:23.519
-Use public pricing, public frameworks,
+00:00:29.096 --> 00:00:30.589
+No internal cost exports,
 
 9
-00:00:23.769 --> 00:00:25.485
-and synthetic data.
+00:00:30.789 --> 00:00:32.083
+no client invoices,
 
 10
-00:00:25.735 --> 00:00:30.621
-Define three AI unit metrics, for support, document processing and coding
+00:00:32.283 --> 00:00:34.256
+no screenshots of internal tools.
 
 11
-00:00:30.621 --> 00:00:34.034
-assistance, including fallback and non token costs.
+00:00:34.536 --> 00:00:35.760
+Use public pricing,
 
 12
-00:00:34.284 --> 00:00:38.397
-Build a small, synthetic dataset in FOCUS shape that shows how to compute
+00:00:35.960 --> 00:00:36.984
+public frameworks,
 
 13
-00:00:38.397 --> 00:00:38.679
-them.
+00:00:37.184 --> 00:00:38.303
+and synthetic data.
 
 14
-00:00:38.929 --> 00:00:42.686
-Add the method to your aws finops platform repo, as a new view or
+00:00:39.433 --> 00:00:43.714
+First, define three AI unit metrics for three common use cases.
 
 15
-00:00:42.686 --> 00:00:43.899
-notebook, with tests.
+00:00:43.714 --> 00:00:46.704
+Support, say cost per resolved conversation.
 
 16
-00:00:44.149 --> 00:00:48.652
-Write a fifteen hundred word article that explains it, and cites the
+00:00:46.984 --> 00:00:49.731
+Document processing, cost per processed document.
 
 17
-00:00:48.652 --> 00:00:52.095
-FinOps Foundation, FOCUS and provider pricing pages.
+00:00:50.011 --> 00:00:52.999
+And coding assistance, maybe cost per accepted change.
 
 18
-00:00:52.345 --> 00:00:54.947
-Every number can be recomputed from the dataset.
+00:00:53.279 --> 00:00:58.221
+The names are yours. But every formula must include fallback and non token costs.
 
 19
-00:00:55.197 --> 00:00:58.376
-Stacked savings are combined by multiplying, not adding.
+00:00:59.351 --> 00:01:01.398
+Imagine one month of a support bot.
 
 20
-00:00:58.626 --> 00:01:02.735
-And someone who never met you can follow the README and get the same
+00:01:01.678 --> 00:01:06.741
+A thousand dollars of tokens. Four hundred for human fallback, when the bot hands
 
 21
-00:01:02.735 --> 00:01:03.158
-result.
+00:01:06.741 --> 00:01:09.179
+off. Six hundred for hosting and tools.
 
 22
-00:01:03.408 --> 00:01:07.697
-When you finish, you'll have something few practitioners have. Public,
+00:01:09.459 --> 00:01:13.749
+Two thousand dollars, over two thousand five hundred resolved conversations.
 
 23
-00:01:07.697 --> 00:01:11.802
-checkable proof that you can build an AI unit economics method from
+00:01:14.029 --> 00:01:18.153
+That's eighty cents per outcome. Count tokens alone, and you'd report forty.
 
 24
-00:01:11.802 --> 00:01:12.292
-scratch.
+00:01:19.283 --> 00:01:22.478
+Then ship four things. The three metrics and their formulas.
 
 25
-00:01:12.542 --> 00:01:15.038
-Quick check. Pause the video if you need more time.
+00:01:22.758 --> 00:01:25.751
+A small open dataset, synthetic, in FOCUS shape.
 
 26
-00:01:18.288 --> 00:01:23.161
-Multiply what remains after each lever. Adding them overstates the saving.
+00:01:26.031 --> 00:01:31.488
+The method in your AWS FinOps Platform repo, as a view or notebook, with tests.
 
 27
-00:01:23.411 --> 00:01:26.846
-To recap. Use public sources and synthetic data only.
+00:01:31.768 --> 00:01:36.956
+And a fifteen hundred word article, citing the FinOps Foundation, FOCUS and provider
 
 28
-00:01:27.096 --> 00:01:31.661
-Ship three unit metrics, a FOCUS dataset, code with tests, and an article.
+00:01:36.956 --> 00:01:37.821
+pricing pages.
 
 29
-00:01:31.911 --> 00:01:33.618
-Make everything recomputable.
+00:01:38.951 --> 00:01:43.013
+Done means three things. Every number can be recomputed from the dataset.
 
 30
-00:01:33.868 --> 00:01:36.651
-And turn it into proof of mastery you can show.
+00:01:43.293 --> 00:01:45.852
+Stacked savings are combined multiplicatively.
 
 31
-00:01:36.901 --> 00:01:40.940
-That's it for this video, and for this course. Now try the quiz to lock it
+00:01:46.132 --> 00:01:50.109
+And someone who never met you can follow the README and get the same result.
 
 32
-00:01:40.940 --> 00:01:41.103
-in.
+00:01:51.239 --> 00:01:56.933
+Back to Intercom. Its pricing article, current as of January 2027, is a ready
+
+33
+00:01:56.933 --> 00:01:57.599
+template.
+
+34
+00:01:57.879 --> 00:02:02.427
+Ninety nine cents per outcome on chat and email, a dollar ninety nine for voice.
+
+35
+00:02:02.707 --> 00:02:07.451
+A resolution counts when the customer confirms the answer helped, or leaves without
+
+36
+00:02:07.451 --> 00:02:08.365
+asking for more.
+
+37
+00:02:08.645 --> 00:02:12.263
+It becomes final forty eight hours after Fin's first answer.
+
+38
+00:02:12.263 --> 00:02:15.398
+And at most one outcome is charged per conversation.
+
+39
+00:02:16.528 --> 00:02:19.688
+Character.AI, in 2024, shows the roll up.
+
+40
+00:02:19.968 --> 00:02:23.968
+It said it served its traffic at less than one cent per hour of conversation.
+
+41
+00:02:24.248 --> 00:02:30.029
+Then an illustration. A hundred million daily users, one hour a day, at a cent an
+
+42
+00:02:30.029 --> 00:02:32.599
+hour, is 365 million dollars a year.
+
+43
+00:02:32.879 --> 00:02:38.611
+On leading commercial APIs, it says, a competitor would spend at least 4.75 billion.
+
+44
+00:02:38.891 --> 00:02:44.164
+One caveat. These are the company's own 2024 figures, and a low unit cost alone
+
+45
+00:02:44.164 --> 00:02:45.766
+doesn't make a business.
+
+46
+00:02:46.896 --> 00:02:51.318
+Quick check. Forty percent from rightsizing, then fifty percent off what's left.
+
+47
+00:02:51.318 --> 00:02:52.811
+What's the combined saving?
+
+48
+00:02:57.591 --> 00:03:01.146
+Seventy percent. One minus point six times point five.
+
+49
+00:03:02.276 --> 00:03:07.328
+To recap. Public work uses public pricing, public frameworks and synthetic data.
+
+50
+00:03:07.608 --> 00:03:11.345
+Define three unit metrics, with fallback and non token costs.
+
+51
+00:03:11.625 --> 00:03:15.433
+Ship a FOCUS shaped dataset, tested code, and a cited article.
+
+52
+00:03:15.713 --> 00:03:18.992
+Done means recomputable, multiplied, and reproducible.
+
+53
+00:03:19.272 --> 00:03:23.939
+And like Intercom, define the outcome, the window, and one charge per conversation.

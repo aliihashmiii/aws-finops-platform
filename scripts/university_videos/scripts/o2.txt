@@ -1,38 +1,70 @@
-# title | Pay less for the same usage | 🏷️ 🏋️ 🧮
-> Welcome to Fin three oh one, lesson two. This one has the most useful formula in FinOps.
-# scene | 🏋️ 🎟️ 🛋️ | The gym membership
-> A gym membership is cheaper per visit than paying at the door,
-> but only if you actually go.
-> If you stay on the sofa, you paid for nothing. Cloud commitments work exactly like that.
-# bars | Maximum discount versus on demand, on AWS | %
-- 💪 Compute Savings Plans = 66 :: AWS says Compute Savings Plans save up to sixty six percent.
-- 🖥️ EC2 Instance SP and RIs = 72 :: EC2 Instance Savings Plans and Reserved Instances, up to seventy two percent.
-- ⚡ Spot = 90 :: And Spot, for work that can be interrupted, up to ninety percent.
-> Azure and Google Cloud have their own versions: reservations, savings plans, committed use discounts and spot machines.
-# compare | Two numbers, never one | 📦 Coverage | 🎯 Utilization
-- L: 📦 Share of usage on a discount :: Coverage is the share of eligible usage that ran at a discount.
-- R: 🎯 Share of commitment actually used :: Utilization is the share of what you bought that you actually used.
-- L: 💸 Low means money left on the table :: Low coverage means you're leaving savings on the table.
-- R: 🗑️ Low means you over bought :: Low utilization means you bought too much. Always report both.
-# formula | Break even utilization = 1 − discount | You pay for every committed hour, used or not
-> Here's the rule. With a discount d, you pay one minus d of the on demand price for every committed hour, used or not. So the commitment wins when you use more than one minus d of it.
-- 30% off → break even at 70% used :: A thirty percent discount breaks even at seventy percent utilization.
-- 60% off → break even at 40% used :: A sixty percent discount breaks even at only forty percent.
-> That's why deep discounts are attractive, and why the term length matters so much.
-# flow | Layer your coverage
-- 🧱 Commitment / the steady floor :: Mature teams layer it. A flexible commitment covers the steady floor.
-- ⚡ Spot / interruptible work :: Spot takes work that can be interrupted.
-- 🌊 On demand / the spiky top :: And on demand handles the spiky top.
-> Commit to the floor, not the average.
-# check | A commitment gives a 40 percent discount. What utilization breaks even?
-o 40 percent
-* 60 percent
-o 80 percent
-o 100 percent
-> Quick check. A commitment gives a forty percent discount. What utilization do you need to break even?
-! Sixty percent. One minus point four is point six.
-# recap
-- 🏷️ Savings Plans, RIs and Spot :: To recap. On AWS you have Savings Plans, Reserved Instances and Spot.
-- 📦 Report coverage and utilization :: Report coverage and utilization together.
-- 🧮 Break even = 1 minus the discount :: Break even utilization is one minus the discount.
-- 🧱 Commit to the floor :: And commit to the floor, not the average.
+// FIN 301, lesson 2: Rate optimization and the commitment math
+== hook kicker="Snap Inc. · 2017" icon="lock" stat="$3,000,000,000" label="promised to two cloud providers, right before its IPO" chapter="Cold open" art="platform@0,0 w=6 d=5; server@0.6,0.6; server@1.8,0.6 h=2.6; server@3,0.6; lock@4.3,2.6; coins@1.3,3.6 n=7; coins@2.5,3.9 n=5; coins@3.6,4.1 n=9"
+> In 2017, just before it went public, Snap signed two enormous promises.
+- Two billion dollars to **Google Cloud** :: Two billion dollars to Google Cloud.
+- One billion dollars to **AWS** :: And one billion to AWS.
+> Use the capacity or not, the money was owed. So why sign? Because of one simple piece of math.
+
+== title title="Rate optimization and the *commitment math*" sub="Savings Plans, Reserved Instances, Spot, and the one rule that tells you when a commitment pays" chapter="Introduction" art="platform@0,0 w=5 d=4; invoice@0.5,0.6; coins@3.2,1.2 n=6; coins@3.9,2.2 n=4; lock@2.6,2.8"
+> Fin three oh one, lesson two. Rate optimization.
+
+== cards kicker="Same usage, lower price" icon="badge-percent" title="Three ways to pay *less per hour*" chapter="The three levers"
+> Usage optimization asks, do we need this? Rate optimization asks, for what we do need, are we paying the best price?
+- Savings Plans | Commit to dollars per hour, for one or three years. Follows you across instance types. | icon=calendar-clock big=66% :: Savings Plans. You commit to a dollar amount of compute per hour. AWS says up to sixty six percent off, and it follows you across instance types.
+- Reserved Instances | Commit to a specific family in a region. Less flexible, deeper discount. | icon=lock big=72% :: Reserved Instances. You commit to one machine family in one region. Less flexible, so up to seventy two percent off.
+- Spot | Spare capacity. AWS can take it back with two minutes' warning. | icon=zap big=90% :: And Spot. Spare capacity at up to ninety percent off, but it can be taken back with a two minute warning.
+
+== layers kicker="Layering" icon="layers" title="Commit to the *floor*, not the average" points="52,50,49,51,60,72,84,95,88,80,86,100,92,74,64,58,54,51,50,52,63,78,70,55" cuts="48,70" max="108" xlabels="Mon,,,,,,,,,,,,,,,,,,,,,,,Sun" chapter="The three levers"
+> Mature teams stack all three. Picture your usage across a week.
+- Savings Plan | the floor you run every hour | band=0 :: The floor, the capacity you run every single hour, gets a commitment.
+- Spot | interruptible batch and test work | band=1 :: The middle layer, work that can be interrupted, goes to Spot.
+- On Demand | the unpredictable peaks | band=2 :: And the peaks stay On Demand. Paying full price for a short spike beats committing to capacity you'll only use twice a year.
+
+== formula kicker="The break even rule" icon="calculator" title="When does a commitment *win*?" expr="[Break even utilization] = 1 − [discount]" chapter="The break even rule"
+> Here's the rule. With a commitment, you pay for every hour, used or not. So what matters is how much you'll really use.
+- 30% discount → it wins once you use more than **70%** of the hours :: With thirty percent off, you pay seventy percent every hour. So it wins above seventy percent use.
+- 60% discount → it wins at just **40%** of the hours :: With sixty percent off, it wins at just forty percent. That's why deep discounts tempt people.
+- Then ask: will this usage still exist for the *whole term*? :: But the term matters more than the discount. Three years is a long time to be sure.
+
+== cards kicker="Report two numbers" icon="gauge" title="Coverage and utilization, *always together*" chapter="The break even rule"
+- Coverage | Share of eligible usage that ran at a discount | icon=chart-pie big=95% :: Once you commit, watch two numbers. Coverage: how much of your usage ran at a discount.
+- Utilization | Share of the commitment you bought that was used | icon=gauge big=60% :: And utilization: how much of what you bought was actually used.
+> Ninety five percent coverage with sixty percent utilization? You bought too much. One number alone will fool you.
+
+== case company="Snap Inc." year="2017" kind="SEC filings" kindicon="landmark" headline="Snap locked in cloud capacity for five years, with *yearly minimums it must pay even if unused*." stat="$1,000,000,000" statlabel="committed to AWS for 2017 to 2021, on top of $2 billion with Google Cloud" source="Snap Inc. Form 10-Q, quarter ended March 31, 2017 (commitments note), and Form S-1" url="https://www.sec.gov/Archives/edgar/data/1564408/000156459017010357/snap-10q_20170331.htm" chapter="Inside real companies"
+> Back to Snap. Its filings show exactly how these deals are built.
+- Google Cloud: at least **$400 million a year** for five years :: With Google Cloud, at least four hundred million dollars a year, for five years.
+- AWS: **$1 billion** between January 2017 and December 2021 :: With AWS, one billion dollars over the same stretch.
+- Miss a year's minimum and Snap **pays the difference** :: And miss a year's minimum, and Snap pays the difference. That's utilization risk, written into a contract.
+
+== bars kicker="Snap's AWS commitment, by year" icon="chart-column" title="A promise that *ramps* with expected growth" pre="$" unit="M" note="A rising floor, matched to the growth Snap expected, not to today's usage." chapter="Inside real companies"
+> And look at the shape of the AWS promise.
+- 2017 | value=50 :: Fifty million in year one,
+- 2018 | value=125 ::
+- 2019 | value=200 ::
+- 2020 | value=275 ::
+- 2021 | value=350 :: rising to three hundred and fifty million by year five.
+> Commit to what you're sure you'll need, and let the floor grow with the business.
+
+== case company="Lyft" year="2019" kind="SEC filing" kindicon="landmark" headline="As its usage became predictable, Lyft doubled its AWS promise and accepted a *hard yearly floor*." stat="$300,000,000" statlabel="minimum AWS spend, January 2019 to December 2021" source="Lyft, Inc. Form S-1 Registration Statement, 2019" url="https://www.sec.gov/Archives/edgar/data/1759509/000119312519059849/d633517ds1.htm" chapter="Inside real companies"
+> Lyft's 2019 filing tells the same story.
+- At least **$80 million** in each of the three years :: Three hundred million dollars with AWS over three years, at least eighty million each year.
+- Up from **$150 million** in its March 2018 agreement :: Up from a hundred and fifty million just a year earlier. As confidence grew, so did the commitment.
+- Fall short, and Lyft **may be required to pay the difference** :: And again, fall short, and it may have to pay the difference.
+
+== check q="A commitment gives 40% off On Demand. Above what utilization does it beat On Demand?" think="4" chapter="Quick check"
+o 40%
+o 50%
+* 60%
+o 70%
+> Quick check. A commitment gives forty percent off. Above what utilization does it win?
+! Break even = 1 − discount. 1 − 0.40 = 0.60, so it wins above 60% utilization. :: Sixty percent. One minus the discount.
+
+== recap chapter="Recap"
+- Commitments and Spot lower the *price*, not the usage :: To recap. Commitments and Spot lower the price, not the usage.
+- Stack them: commit to the floor, Spot the interruptible, On Demand the peaks :: Commit to the floor, use Spot for interruptible work, and keep peaks On Demand.
+- Break even utilization = 1 − the discount :: A commitment wins once utilization beats one minus the discount.
+- Report coverage and utilization together :: Report coverage and utilization together.
+- Snap and Lyft: a missed minimum still gets paid :: And as Snap and Lyft show, a missed minimum still gets paid.
+
+== outro

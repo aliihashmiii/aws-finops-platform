@@ -1,36 +1,73 @@
-# title | One line of usage, four different prices | 🧾 💳 ✈️
-> Welcome to Fin two oh one, lesson one. This is where reports go right or wrong.
-# scene | 🌐 🤝 💳 🎟️ | One seat, four prices
-> Think of a flight. There's the price on the website,
-> the price after your company's travel deal,
-> what hit your card today,
-> and the true cost per trip once you spread a yearly pass across all your flights. Cloud billing works exactly like that.
-# bars | One hour of compute, four costs | $
-> Here's one hour of a server, in the four FOCUS cost columns.
-- 🏷️ List cost = 1.00 :: List cost is the public price, before any discount. One dollar. Use it to show what your discounts are worth.
-- 🤝 Contracted cost = 0.85 :: Contracted cost is after negotiated rates. Eighty five cents. Use it to measure a contract.
-- 🧾 Billed cost = 0.00 :: Billed cost is what the invoice says this month. Zero, because the commitment was paid upfront in January.
-- ⚖️ Effective cost = 0.62 :: Effective cost spreads every upfront fee across the usage it covers. Sixty two cents. That's the true cost, and the one for showback, chargeback and unit economics.
-# bars | The amortization trap: a 120,000 dollar upfront commitment | $
-> Here's the classic mistake. A team buys a one year commitment, all upfront, for a hundred and twenty thousand dollars in January.
-- 🧾 January billed = 120000 :: In billed cost, January shows a giant spike.
-- 🧾 February billed = 0 :: And the rest of the year looks free.
-- ⚖️ January effective = 10000 :: In effective cost, January carries about ten thousand dollars,
-- ⚖️ February effective = 10000 :: and so does every other month, on the resources that used it.
-> Charge teams on billed cost and the buyer looks reckless while everyone else looks efficient. Charge on effective cost.
-# scene | ⏰ 🗑️ 🏛️ | Unused commitment is central waste
-> Commitment hours that nothing used still cost money.
-> FOCUS marks used and unused commitment,
-> and the unused part belongs to the central rate owner, not to a random product team.
-# check | Which column should you use to charge teams for their usage?
-o ListCost
-o BilledCost
-* EffectiveCost
-o ContractedCost
-> Quick check. Which column should you use for chargeback?
-! Effective cost. It spreads upfront fees fairly over the usage they cover.
-# recap
-- 🏷️ List, contracted, billed, effective :: To recap. There are four costs: list, contracted, billed and effective.
-- 🧾 Billed for the invoice, effective for analysis :: Billed cost is for the invoice. Effective cost is for analysis and chargeback.
-- 📅 Upfront purchases distort billed cost :: Upfront purchases distort billed cost.
-- 🏛️ Unused commitment is central waste :: And unused commitment is waste that belongs to the central team.
+// FIN 201, lesson 1: Four ways to say what something cost
+== hook kicker="Instacart · 2023" icon="receipt" stat="$51,000,000" label="paid to Snowflake in 2022, while the usage expense that year was $28 million" chapter="Cold open" art="platform@0,0 w=6 d=5; db@1.1,1.3; db@2.5,0.9; server@4.4,0.5 h=1.8; invoice@3.3,2.3; coins@0.9,3.5 n=9; coins@1.9,3.9 n=5"
+> In 2022, Instacart paid Snowflake about 51 million dollars.
+- Cash paid: about **$51 million** :: That's the cash out the door.
+- Usage expense: **$28 million** :: But the expense for what it actually used that year was 28 million.
+> Same vendor, same year, two numbers. So which one is the cost?
+
+== title title="Four ways to say *what something cost*" sub="List, contracted, billed and effective cost in FOCUS, and the amortization trap" chapter="Introduction" art="platform@0,0 w=5 d=4; invoice@0.4,0.5; coins@3.0,0.9 n=7; coins@3.8,1.8 n=4; lock@2.2,2.6; db@1.0,3.1"
+> Fin two oh one, lesson one. Four ways to say what something cost.
+
+== cards kicker="One usage line, four costs" icon="layers" title="Four FOCUS cost columns, *four jobs*" chapter="The four costs"
+> One line of usage can have four different costs. FOCUS gives each one a column, and using the wrong one is the most common reporting mistake in FinOps.
+- ListCost | Public price times quantity, before any discount | icon=tag :: List cost is the public price times quantity, before any discount. Compare it with effective cost, and the gap is the value of your discounts.
+- ContractedCost | After negotiated rates, before commitment discounts | icon=handshake :: Contracted cost applies negotiated rates, but not commitment discounts. It measures a contract.
+- BilledCost | What is invoiced in that period, upfront fees included | icon=receipt :: Billed cost is what's invoiced in that period, upfront fees included. It reconciles the bill.
+- EffectiveCost | Amortized, after all discounts, fees spread over usage | icon=scale :: And effective cost is amortized, with commitment fees spread across the usage they cover. Use it for showback, chargeback, unit economics and trends.
+
+== line kicker="The amortization trap" icon="chart-line" title="A $120,000 commitment, seen as *BilledCost*" points="120,0,0,0,0,0,0,0,0,0,0,0" xlabels="Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" min="0" max="135" chapter="The amortization trap"
+> Here's the trap. A team buys a one year, all upfront commitment for $120,000 in January.
+- January carries the whole **$120,000** | at=0 :: In billed cost, January shows a $120,000 spike.
+- Then the covered usage looks **free** | at=6 :: And for the rest of the year, the covered usage looks free.
+
+== formula kicker="Amortization" icon="calculator" title="The same fee, as *EffectiveCost*" expr="[Monthly EffectiveCost] = [$120,000] ÷ [12 months]" chapter="The amortization trap"
+> Effective cost spreads that fee across the usage it covers.
+- Roughly **$10,000** lands in each month :: Each month carries roughly $10,000,
+- Against the resources that **used the commitment** :: against the resources that used the commitment.
+- So charge teams on **EffectiveCost** :: So charge teams on effective cost.
+
+== split kicker="Why it matters" icon="scale" title="Same commitment, *two stories*" left="Chargeback on BilledCost" right="Chargeback on EffectiveCost" ltone="bad" rtone="good" chapter="The amortization trap"
+- L: January's owner looks **reckless** :: Charge on billed cost, and the January buyer looks reckless.
+- L: Everyone else looks **efficient** :: Everyone else looks efficient.
+- L: Unit costs swing with **payment timing** :: Unit costs swing with payment timing.
+- R: Each month carries about **$10,000** :: Charge on effective cost, and each month carries its share.
+- R: Cost lands on the teams that **used it** :: Cost lands on the teams that used the commitment.
+- R: Trends and unit economics stay **comparable** :: And trends stay comparable.
+
+== case company="Instacart (Maplebear)" year="2023" kind="SEC filing" kindicon="landmark" headline="Instacart's cash payments to Snowflake ran *far ahead of its usage*." stat="$51,000,000" statlabel="paid to Snowflake in 2022, against $28 million of usage expense" source="Maplebear Inc. (Instacart) Prospectus, Form 424B4 (2023), Relationship with Snowflake Inc." url="https://sec.gov/Archives/edgar/data/1579091/000119312523237900/d55348d424b4.htm" chapter="Inside real companies"
+> Now the real thing. Instacart's 2023 IPO prospectus spells it out.
+- Paid about **$13M**, **$28M**, then **$51M** (2020 to 2022) :: Payments to Snowflake climbed from about 13 million dollars in 2020 to 51 million in 2022.
+- Mostly **prepayments** for future services :: The filing says those payments generally represent prepayments for future services, spanning multiple fiscal periods.
+- Usage expense: **$28M** in both 2021 and 2022 :: But the expense for actual usage was 28 million dollars, in each of 2021 and 2022.
+
+== bars kicker="Instacart and Snowflake" icon="chart-column" title="Cash paid vs *cost of usage*" pre="$" unit="M" note="Billed is cash. Effective is usage. Always say which one you mean." notepos="tl" chapter="Inside real companies"
+> Side by side, it looks like this.
+- 2021 paid | value=28 c=gold icon=receipt :: In 2021, payments and usage were both about 28 million.
+- 2021 used | value=28 c=teal icon=gauge ::
+- 2022 paid | value=51 c=gold icon=receipt :: In 2022, Instacart paid 51 million,
+- 2022 used | value=28 c=teal icon=gauge :: but used 28 million.
+- 2023 paid, expected | value=15 c=gold icon=calendar :: And it expected to pay only about 15 million in 2023.
+> Billed and effective, almost two times apart in the same year.
+
+== donut kicker="Example: a fifth goes unused" icon="chart-pie" title="Unused hours still *cost money*" center="$120,000" centerlabel="one year commitment" chapter="Unused commitments"
+> One more trap. Imagine a fifth of that commitment's hours go unused.
+- Used: charged to the teams that used it | value=80 show="80%" c=teal :: The used part is charged to the teams that used it.
+- Unused: real waste, owned centrally | value=20 show="20%" c=coral :: The unused part still costs money. FOCUS marks it in the commitment discount columns, with a status for used versus unused.
+> That's real waste, and it belongs to the central rate optimization owner, not to a random product team.
+
+== check q="One huge cost spike, then near zero compute for eleven months. Most likely cause?" think="4" chapter="Quick check"
+o An anomaly
+* BilledCost reporting with an all upfront commitment
+o Missing tags
+o Spot interruptions
+> Quick check. One huge spike, then near zero compute for eleven months. What's the most likely cause?
+! All upfront fees are billed once, so BilledCost puts the whole fee in one month. :: Reporting on billed cost, with an all upfront commitment. The whole fee lands in one month.
+
+== recap chapter="Recap"
+- List, contracted, billed, effective: four costs, four jobs :: To recap. List, contracted, billed and effective. Four costs, four jobs.
+- BilledCost pays the invoice, *EffectiveCost* drives chargeback :: Billed cost reconciles the invoice. Effective cost drives chargeback.
+- ListCost minus EffectiveCost is the value of your discounts :: List cost minus effective cost is the value of your discounts.
+- Unused commitment cost is real waste, owned centrally :: Unused commitment cost is real waste, owned centrally.
+- Instacart: $51M paid, $28M used. Say which one you mean :: And remember Instacart. $51 million paid, $28 million used. Always say which one you mean.
+
+== outro

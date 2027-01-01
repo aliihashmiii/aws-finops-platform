@@ -1,177 +1,213 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:05.702
-Welcome to A I S six oh one, lesson one. This course follows the AWS
+00:00:00.650 --> 00:00:05.569
+About 80% of the hours people stream on Netflix are shaped by one system, its
 
 2
-00:00:05.702 --> 00:00:10.399
-Certified AI Business Strategist exam, A I B C zero one.
+00:00:05.569 --> 00:00:06.335
+recommender.
 
 3
-00:00:10.649 --> 00:00:12.355
-First, the shape of the exam.
+00:00:06.615 --> 00:00:07.916
+The rest comes from search.
 
 4
-00:00:12.605 --> 00:00:15.741
-Domain one, AI fundamentals, is twenty four percent.
+00:00:08.196 --> 00:00:11.708
+And Netflix put a price on it. More than a billion dollars a year.
 
 5
-00:00:15.991 --> 00:00:20.215
-Domain two, strategy and business value, is the biggest at twenty eight.
+00:00:11.988 --> 00:00:15.674
+That was 2015, long before generative AI went mainstream.
 
 6
-00:00:20.465 --> 00:00:24.071
-Domain three, governance and responsible AI, twenty four.
+00:00:15.674 --> 00:00:18.778
+Machine learning, aimed at one business problem.
 
 7
-00:00:24.321 --> 00:00:27.701
-And domain four, readiness and scaling, twenty four.
+00:00:19.908 --> 00:00:24.295
+A I S six oh one, lesson one. AI fundamentals for decision makers.
 
 8
-00:00:27.951 --> 00:00:30.681
-You don't need to build an engine to choose the right car.
+00:00:25.425 --> 00:00:30.316
+AI is the broad field. Systems that do tasks needing human like intelligence.
 
 9
-00:00:30.931 --> 00:00:33.577
-But you need to know electric from hybrid from diesel.
+00:00:30.596 --> 00:00:34.987
+Machine learning learns patterns from data, instead of following hand written rules.
 
 10
-00:00:33.827 --> 00:00:36.823
-That's what this domain asks of a business leader.
-
-11
-00:00:37.073 --> 00:00:41.215
-AI is the broad field of systems that do tasks needing human like
-
-12
-00:00:41.215 --> 00:00:42.043
-intelligence.
-
-13
-00:00:42.293 --> 00:00:46.240
-Machine learning learns patterns from data instead of hand written rules.
-
-14
-00:00:46.490 --> 00:00:49.327
+00:00:35.267 --> 00:00:38.058
 Deep learning uses neural networks with many layers.
 
+11
+00:00:38.338 --> 00:00:43.850
+And generative AI creates new content. It usually runs on foundation models, trained
+
+12
+00:00:43.850 --> 00:00:46.409
+on huge data and adapted to many tasks.
+
+13
+00:00:47.539 --> 00:00:50.138
+Structured data lives in rows and columns.
+
+14
+00:00:50.418 --> 00:00:53.633
+Unstructured data is text, images, audio and video.
+
 15
-00:00:49.577 --> 00:00:55.036
-Generative AI creates new content, usually on foundation models trained on
+00:00:53.633 --> 00:00:56.028
+And it's most of what a company holds.
 
 16
-00:00:55.036 --> 00:00:55.773
-huge data.
+00:00:56.308 --> 00:01:00.007
+Generative AI made that messy majority far easier to use.
 
 17
-00:00:56.023 --> 00:01:00.462
-Prompt engineering. Better instructions and examples. No training cost,
+00:01:00.007 --> 00:01:03.252
+So always ask what kind of data a problem runs on.
 
 18
-00:01:00.462 --> 00:01:01.399
-fast to change.
+00:01:04.382 --> 00:01:08.277
+Start with prompt engineering. Better instructions and examples.
 
 19
-00:01:01.649 --> 00:01:06.637
-Retrieval augmented generation. Fetch the right company documents when the
+00:01:08.277 --> 00:01:10.530
+No training cost, and fast to change.
 
 20
-00:01:06.637 --> 00:01:11.018
-question arrives. Best when answers depend on private or changing
+00:01:10.810 --> 00:01:16.163
+Next, retrieval augmented generation. Fetch the right company documents at query
 
 21
-00:01:11.018 --> 00:01:15.601
-knowledge. Amazon Bedrock Knowledge Bases is the managed AWS option.
+00:01:16.163 --> 00:01:21.583
+time, and give them to the model. Best when answers depend on private or changing
 
 22
-00:01:15.851 --> 00:01:20.690
-Fine tuning. Train the model further on your examples to change its style
+00:01:21.583 --> 00:01:26.401
+knowledge. On AWS, the managed option is Amazon Bedrock Knowledge Bases.
 
 23
-00:01:20.690 --> 00:01:22.943
-or behavior. More cost and effort.
+00:01:26.681 --> 00:01:30.671
+Last, fine tuning. Train the model further on your own examples.
 
 24
-00:01:23.193 --> 00:01:25.540
-The exam names recommendation engines,
+00:01:30.671 --> 00:01:34.536
+It costs more, so use it when prompting and RAG aren't enough.
 
 25
-00:01:25.790 --> 00:01:27.390
-natural language processing,
+00:01:35.666 --> 00:01:39.018
+Hallucination. Confident output that simply isn't true.
 
 26
-00:01:27.640 --> 00:01:28.685
-computer vision,
+00:01:39.298 --> 00:01:41.141
+Bias, copied from the training data.
 
 27
-00:01:28.935 --> 00:01:30.322
-document extraction,
+00:01:41.421 --> 00:01:44.310
+And drift, when the world moves on and the model doesn't.
 
 28
-00:01:30.572 --> 00:01:32.641
-and AI for customer operations.
+00:01:44.590 --> 00:01:48.195
+Your answer as a leader: human review, grounding, and monitoring.
 
 29
-00:01:32.891 --> 00:01:37.981
-Many problems don't need generative AI at all. A forecast or a classifier
+00:01:49.325 --> 00:01:54.940
+The exam names solution types. Recommendation engines, language processing, computer
 
 30
-00:01:37.981 --> 00:01:40.282
-can be cheaper and more reliable.
+00:01:54.940 --> 00:01:58.950
+vision, document extraction, and AI for customer operations.
 
 31
-00:01:40.532 --> 00:01:43.177
-Hallucination. Confident, wrong answers.
+00:01:59.230 --> 00:02:02.158
+But many problems need no generative AI at all.
 
 32
-00:01:43.427 --> 00:01:45.262
-Bias carried in from training data.
+00:02:02.158 --> 00:02:05.896
+A forecast or a classifier can be cheaper and more reliable.
 
 33
-00:01:45.512 --> 00:01:48.477
-Drift, as the world changes and the model doesn't.
+00:02:07.676 --> 00:02:10.783
+Save generative AI for work that creates something new,
 
 34
-00:01:48.727 --> 00:01:52.513
-You handle these with human review, grounding and monitoring.
+00:02:11.733 --> 00:02:14.066
+or answers grounded in your own documents.
 
 35
-00:01:52.763 --> 00:01:55.259
-Quick check. Pause the video if you need more time.
+00:02:15.196 --> 00:02:19.469
+Back to Netflix. Two of its leaders wrote up the numbers in an ACM journal.
 
 36
-00:01:58.509 --> 00:02:03.006
-Retrieval augmented generation. It fetches the latest documents at
+00:02:19.749 --> 00:02:22.777
+The recommender shapes about eighty percent of hours streamed.
 
 37
-00:02:03.006 --> 00:02:05.323
-question time, without retraining.
+00:02:23.057 --> 00:02:27.499
+Together with personalization, it cut churn, people cancelling, by several
 
 38
-00:02:05.573 --> 00:02:10.309
-To recap. Know the layers: AI, machine learning, deep learning, generative
+00:02:27.499 --> 00:02:28.580
+percentage points.
 
 39
-00:02:10.309 --> 00:02:10.501
-AI.
+00:02:28.860 --> 00:02:33.058
+And they tracked business metrics, like take rate, the share of recommendations that
 
 40
-00:02:10.751 --> 00:02:13.887
-Adapt with prompting first, then RAG, then fine tuning.
+00:02:33.058 --> 00:02:33.807
+lead to a play.
 
 41
-00:02:14.137 --> 00:02:16.655
-Not every problem needs generative AI.
+00:02:34.937 --> 00:02:39.352
+In their own words. We think the combined effect of personalization and
 
 42
-00:02:16.905 --> 00:02:20.050
-Design for hallucination, bias and drift.
+00:02:39.352 --> 00:02:42.709
+recommendations save us more than $1 billion per year.
 
 43
-00:02:20.300 --> 00:02:25.047
-That's it for this video. Now try the quiz to lock it in. Up next: Domain
+00:02:42.989 --> 00:02:47.650
+That's the habit the exam wants. Turn a model into a business outcome, then into
 
 44
-00:02:25.047 --> 00:02:27.063
-2: Strategy and business value.
+00:02:47.650 --> 00:02:48.116
+dollars.
+
+45
+00:02:49.246 --> 00:02:53.522
+Quick check. Answers must come from policy documents that change every month.
+
+46
+00:02:53.522 --> 00:02:54.744
+What do you try first?
+
+47
+00:02:59.524 --> 00:03:03.523
+RAG. It grounds answers in the current documents, with no retraining.
+
+48
+00:03:04.653 --> 00:03:10.002
+To recap. Generative AI sits inside deep learning, inside machine learning, inside
+
+49
+00:03:10.002 --> 00:03:10.198
+AI.
+
+50
+00:03:10.478 --> 00:03:14.490
+Adapt cheapest first. Prompting, then RAG, then fine tuning.
+
+51
+00:03:14.770 --> 00:03:18.738
+Many problems need a forecast or a classifier, not generative AI.
+
+52
+00:03:19.018 --> 00:03:21.601
+Design for hallucination, bias and drift.
+
+53
+00:03:21.881 --> 00:03:25.048
+And like Netflix, judge a model by its business outcome.

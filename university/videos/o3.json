@@ -1,52 +1,93 @@
 {
  "transcript": [
-  "Welcome to Fin three oh one, lesson three.",
-  "When you build a house, the floor plan decides most of your heating bill for thirty years. Insulation later helps, but the big choices were made on paper. Cloud architecture is the same.",
-  "The region, the data flow, the storage class, and managed versus self run. These choices lock in most of the cost before anything runs. That's why the Framework puts Architecting and Workload Placement inside Optimize, and why cost is a first class metric from day one.",
-  "Where does data cross a region or zone boundary, and how much? Data transfer is often the surprise line. Does it need to be always on, or can it run only when events arrive? Which storage tier matches how often data is read? Lifecycle policies move cold data automatically. And for AI, does this task need a frontier model, a small model, or no model at all?",
-  "A steady, predictable GPU workload might be cheaper on reserved capacity or owned hardware. A spiky one belongs on pay as you go pricing. Steady work can safely commit for the term. Spiky work should pay only for what runs. Placement now spans public cloud, private cloud, data center, SaaS and AI APIs. Decide by cost model, not by habit.",
-  "Quick check. Pause the video if you need more time. Because design choices set most of a workload's lifetime cost, long before any savings work starts.",
-  "To recap. Design decides most of the cost. Watch data transfer, and always on versus event driven. Ask whether an AI task needs a big model at all. And place workloads by cost model, not habit."
+  "In 2023, a Prime Video team rebuilt one video monitoring tool. It moved from Step Functions orchestrating Lambda functions, to a single process running on E C S and E C two. As reported by Info Q, that service's cost fell ninety percent. Same cloud. Different architecture.",
+  "Fin three oh one, lesson three. Architecting and workload placement.",
+  "Most of a workload's lifetime cost is decided before it ever runs. The region. The data flow. The storage class. Managed, or self run. That's why the FinOps Framework puts Architecting and Workload Placement inside Optimize. Cost is a first class metric from the start.",
+  "The first design question. Where does data cross a region or availability zone boundary, and how much? Picture two regions. Every arrow between them is data transfer. It's often the surprise line on the bill.",
+  "Does the workload need to be always on, or can it be event driven? Which storage tier matches the access pattern? Lifecycle policies move cold data for you, automatically. And for AI. Does this task need a frontier model, a small model, or no model at all?",
+  "Back to Prime Video, as Info Q reported it. The first design used Step Functions to run several Lambda functions, with a high volume of reads and writes to S three. It supported only about five percent of the expected load. So the team rebuilt it as one process on E C S and E C two. Serverless isn't always cheaper at high, steady throughput. And remember, the ninety percent is for this one service.",
+  "Placement now spans public cloud, private cloud, data center, SaaS and AI APIs. A steady, predictable GPU workload might be cheaper on reserved capacity or owned hardware, once you've run a TCO comparison. A spiky one belongs on consumption pricing, so you pay only while it runs. The variable cost principle says it plainly. Decide by cost model, not habit.",
+  "Now a steady workload. 37signals, the company behind Basecamp and HEY. It moved compute off AWS onto its own Dell servers. Its CTO puts the saving at almost two million dollars a year. Storage came later. It still kept almost ten petabytes in S three, well over a million dollars a year, with its own exit planned. The projected total is well over ten million dollars over five years.",
+  "Here's the shape of it. The old cloud run rate, three point two million a year. The 2024 cloud bill, one point three million. And the hardware, about seven hundred thousand, paid once. Steady, predictable load is where owning can win.",
+  "Quick check. A GPU workload runs twenty four hours a day, for three years. What's the best candidate? Committed capacity, or owned hardware, after a TCO check.",
+  "To recap. Most lifetime cost is decided before a workload runs. Watch every arrow that crosses a region or zone. Match the storage tier and the model size to the real need. Steady loads, commit or own. Spiky loads, pay for consumption. And as Prime Video and 37signals show, architecture moves the bill."
  ],
- "seconds": 109.3,
+ "seconds": 207.3,
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.35,
+   "title": "Cold open"
+  },
+  {
+   "t": 19.42,
    "title": "Introduction"
   },
   {
-   "t": 3.1,
-   "title": "The floor plan decides the heating bill"
+   "t": 24.54,
+   "title": "Design sets the cost"
   },
   {
-   "t": 14.6,
-   "title": "Choices that lock in cost"
+   "t": 42.48,
+   "title": "Design questions"
   },
   {
-   "t": 32.8,
-   "title": "Questions that change the bill"
+   "t": 73.47,
+   "title": "Inside real companies"
   },
   {
-   "t": 55.7,
-   "title": "Workload placement"
+   "t": 99.11,
+   "title": "Placement"
   },
   {
-   "t": 79.2,
+   "t": 123.8,
+   "title": "Inside real companies"
+  },
+  {
+   "t": 166.08,
    "title": "Quick check"
   },
   {
-   "t": 91.8,
+   "t": 181.41,
    "title": "Recap"
-  },
-  {
-   "t": 104.9,
-   "title": "Wrap up"
   }
  ],
  "takeaways": [
-  "Design decides most of the cost",
-  "Watch data transfer and uptime",
-  "Ask if AI needs a big model at all",
-  "Place by cost model, not habit"
- ]
+  "Most lifetime cost is decided before a workload runs",
+  "Watch every arrow that crosses a region or zone",
+  "Match storage tier and model size to the real need",
+  "Steady loads: commit or own. Spiky loads: consumption",
+  "Prime Video and 37signals: architecture moved the bill"
+ ],
+ "cases": [
+  {
+   "company": "Amazon Prime Video",
+   "year": "2023",
+   "kind": "News report",
+   "headline": "A Prime Video team moved one monitoring service off serverless and cut its cost 90%.",
+   "facts": [
+    "Step Functions ran several Lambda functions, with heavy S3 traffic",
+    "It supported only about 5% of the expected load",
+    "Rebuilt as one process on ECS and EC2"
+   ],
+   "source": "Prime Video Switched from Serverless to EC2 and ECS to Save Costs, InfoQ",
+   "url": "https://infoq.com/news/2023/05/prime-ec2-ecs-saves-costs",
+   "t": 73.47
+  },
+  {
+   "company": "37signals",
+   "year": "2024",
+   "kind": "CTO's blog",
+   "headline": "37signals left AWS compute for owned Dell servers and cut its cloud bill from $3.2M to $1.3M a year.",
+   "facts": [
+    "Saving of almost $2 million a year",
+    "Still almost 10 PB in S3, well over $1M a year",
+    "Projected: well over $10M saved over five years"
+   ],
+   "source": "Our cloud-exit savings will now top ten million over five years, David Heinemeier Hansson, HEY World",
+   "url": "https://world.hey.com/dhh/our-cloud-exit-savings-will-now-top-ten-million-over-five-years-c7d9b5bd",
+   "t": 123.8
+  }
+ ],
+ "voice": "Kokoro af_heart",
+ "engine": "premium-v3"
 }

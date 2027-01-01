@@ -1,153 +1,225 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:02.996
-Welcome to Eco five oh one, lesson one.
+00:00:00.650 --> 00:00:06.213
+In February 2024, one month after launch, Klarna put numbers on its AI assistant.
 
 2
-00:00:03.246 --> 00:00:05.230
-Before a diet, you step on the scale.
+00:00:06.493 --> 00:00:09.530
+2.3 million conversations in its first month.
 
 3
-00:00:05.480 --> 00:00:06.931
-Then you change what you eat.
+00:00:09.810 --> 00:00:12.937
+The equivalent work of seven hundred full time agents.
 
 4
-00:00:07.181 --> 00:00:11.451
-Without that first number, you can never prove the diet worked. AI
+00:00:13.217 --> 00:00:17.863
+And an estimated forty million dollars of profit improvement in 2024.
 
 5
-00:00:11.451 --> 00:00:15.851
-business cases fail for the same reason. Nobody measured the before.
+00:00:17.863 --> 00:00:20.018
+Estimated. Hold on to that word.
 
 6
-00:00:16.101 --> 00:00:21.147
-The AWS AI Business Strategist exam guide says it directly: establish
+00:00:21.148 --> 00:00:24.940
+Eco five oh one, lesson one. Building an AI business case.
 
 7
-00:00:21.147 --> 00:00:25.680
-baseline metrics before you implement AI. Measure four things.
+00:00:26.070 --> 00:00:30.460
+You can't prove AI changed anything without a measured before state.
 
 8
-00:00:25.930 --> 00:00:28.746
-The cost per unit, like handling cost per ticket.
+00:00:30.460 --> 00:00:35.689
+AWS's exam guide for AI business strategists says it directly: establish baseline
 
 9
-00:00:28.996 --> 00:00:29.913
-The volume.
+00:00:35.689 --> 00:00:37.561
+metrics before you implement.
 
 10
-00:00:30.163 --> 00:00:31.017
-The quality.
+00:00:37.841 --> 00:00:40.880
+Record cost per unit, like handling cost per ticket.
 
 11
-00:00:31.267 --> 00:00:32.919
-And the cycle time.
+00:00:41.160 --> 00:00:41.806
+Volume.
 
 12
-00:00:33.169 --> 00:00:37.620
-Two formulas do most of the work. Use the same time horizon for both,
+00:00:42.086 --> 00:00:42.697
+Quality.
 
 13
-00:00:37.620 --> 00:00:42.394
-usually twelve to thirty six months, and include running costs and people.
+00:00:42.977 --> 00:00:43.985
+And cycle time.
 
 14
-00:00:42.644 --> 00:00:45.801
-A support assistant costs sixty thousand dollars to build,
+00:00:45.115 --> 00:00:51.099
+Two formulas carry most business cases. ROI is total benefit minus total cost, over
 
 15
-00:00:46.051 --> 00:00:48.249
-and eight thousand dollars a month to run.
+00:00:51.099 --> 00:00:51.892
+total cost.
 
 16
-00:00:48.499 --> 00:00:52.757
-It cuts handling cost from four dollars to three ten per ticket, on twenty
+00:00:52.172 --> 00:00:56.344
+Payback is the upfront investment, divided by the monthly net benefit.
 
 17
-00:00:52.757 --> 00:00:55.923
-thousand tickets. That saves eighteen thousand a month.
+00:00:56.624 --> 00:01:01.250
+Use the same time horizon for both sides, usually 12 to 36 months.
 
 18
-00:00:56.173 --> 00:01:00.235
-Net benefit is ten thousand a month, so payback is six months.
+00:01:01.530 --> 00:01:04.082
+And count every running cost, not just the build.
 
 19
-00:01:00.485 --> 00:01:04.042
-Over twenty four months, the benefit is four hundred and thirty two
+00:01:05.212 --> 00:01:08.095
+Weak business cases count the build and forget the run.
 
 20
-00:01:04.042 --> 00:01:04.944
-thousand dollars.
+00:01:08.375 --> 00:01:09.077
+Inference.
 
 21
-00:01:05.194 --> 00:01:08.159
-The total cost is two hundred and fifty two thousand.
+00:01:09.357 --> 00:01:10.246
+Infrastructure.
 
 22
-00:01:08.409 --> 00:01:13.477
-The net return is a hundred and eighty thousand. Divide by the cost, and
+00:01:10.526 --> 00:01:12.135
+Evaluation and monitoring.
 
 23
-00:01:13.477 --> 00:01:15.800
-ROI is about seventy one percent.
+00:01:12.415 --> 00:01:15.822
+And the people who maintain prompts, data and integrations.
 
 24
-00:01:16.050 --> 00:01:19.890
-Tangible benefits are measured in money, like lower handling cost,
+00:01:15.822 --> 00:01:17.382
+All of it goes in the cost.
 
 25
-00:01:20.140 --> 00:01:22.295
-revenue lift, or hiring you avoided.
+00:01:18.512 --> 00:01:23.414
+Here's a worked example. A support assistant costs sixty thousand dollars to build,
 
 26
-00:01:22.545 --> 00:01:26.431
-Intangible benefits are real but hard to price, like customer
+00:01:23.414 --> 00:01:28.317
+and eight thousand a month to run. It cuts handling cost from four dollars to three
 
 27
-00:01:26.431 --> 00:01:27.259
-satisfaction,
+00:01:28.317 --> 00:01:31.152
+dollars ten, on twenty thousand tickets a month.
 
 28
-00:01:27.509 --> 00:01:28.960
-and employee experience.
+00:01:31.152 --> 00:01:33.338
+That saves eighteen thousand a month.
 
 29
-00:01:29.210 --> 00:01:34.586
-Put tangible benefits in the ROI. List intangible ones beside it with the
+00:01:33.618 --> 00:01:36.177
+So the net benefit is ten thousand dollars a month.
 
 30
-00:01:34.586 --> 00:01:38.563
-KPI you'll track, instead of inventing a dollar value.
+00:01:36.457 --> 00:01:37.933
+Payback lands at month six.
 
 31
-00:01:38.813 --> 00:01:41.309
-Quick check. Pause the video if you need more time.
+00:01:38.213 --> 00:01:43.953
+Over 24 months, benefit is four hundred thirty two thousand, and cost is two hundred
 
 32
-00:01:44.559 --> 00:01:48.601
-Five months. A hundred thousand divided by twenty thousand.
+00:01:43.953 --> 00:01:47.574
+fifty two thousand. ROI of about seventy one percent.
 
 33
-00:01:48.851 --> 00:01:51.432
-To recap. Measure the baseline before launch.
+00:01:48.704 --> 00:01:49.976
+Now split the benefits.
 
 34
-00:01:51.682 --> 00:01:54.861
-Compute ROI and payback over the same horizon.
+00:01:50.256 --> 00:01:54.080
+Tangible benefits are measurable in money. Lower handling cost,
 
 35
-00:01:55.111 --> 00:01:56.839
-Include running costs and people.
+00:01:54.280 --> 00:01:55.910
+revenue from conversion lift,
 
 36
-00:01:57.089 --> 00:02:02.837
-Tangible benefits go in the ROI, intangible ones beside it with a KPI.
+00:01:56.110 --> 00:01:57.243
+and avoided hiring.
 
 37
-00:02:03.087 --> 00:02:07.573
-That's it for this video. Now try the quiz to lock it in. Up next: Total
+00:01:57.523 --> 00:02:01.967
+Intangible ones are real, but harder to price. Customer satisfaction,
 
 38
-00:02:07.573 --> 00:02:10.191
-cost of ownership and build, buy, partner.
+00:02:02.167 --> 00:02:03.425
+employee experience,
+
+39
+00:02:03.625 --> 00:02:04.623
+faster decisions.
+
+40
+00:02:04.903 --> 00:02:10.667
+Put tangible benefits in the ROI. List the intangibles beside it, each with the KPI
+
+41
+00:02:10.667 --> 00:02:13.584
+you'll track. Don't invent a dollar value.
+
+42
+00:02:14.714 --> 00:02:17.553
+Back to Klarna. Read its release like a business case.
+
+43
+00:02:17.833 --> 00:02:22.221
+Cycle time. Errands resolved in under two minutes, versus eleven before.
+
+44
+00:02:22.501 --> 00:02:25.231
+Quality. Repeat inquiries down twenty five percent.
+
+45
+00:02:25.511 --> 00:02:28.475
+Customer satisfaction on par with human agents.
+
+46
+00:02:28.755 --> 00:02:33.048
+And the forty million dollars is Klarna's own estimate, made one month in.
+
+47
+00:02:33.048 --> 00:02:37.746
+A strong case labels its dollar figure as an estimate, then checks it against the
+
+48
+00:02:37.746 --> 00:02:38.617
+baseline later.
+
+49
+00:02:39.747 --> 00:02:43.964
+Quick check. It costs sixty thousand dollars to build, and nets ten thousand a
+
+50
+00:02:43.964 --> 00:02:45.748
+month. What's the payback period?
+
+51
+00:02:50.528 --> 00:02:53.935
+Six months. Sixty thousand, divided by ten thousand.
+
+52
+00:02:55.065 --> 00:02:57.615
+To recap. Measure the baseline before launch.
+
+53
+00:02:57.895 --> 00:03:02.284
+ROI is benefit minus cost, over cost, on one time horizon.
+
+54
+00:03:02.564 --> 00:03:05.685
+Payback is the upfront cost over the monthly net benefit.
+
+55
+00:03:05.965 --> 00:03:08.297
+Count every running cost, people included.
+
+56
+00:03:08.577 --> 00:03:12.578
+And keep intangibles out of the ROI, each with its own KPI.

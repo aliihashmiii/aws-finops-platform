@@ -1,35 +1,72 @@
-# title | Most of the cost is decided before anything runs | 🏗️ 🏠 📐
-> Welcome to Fin three oh one, lesson three.
-# scene | 📐 🏠 🔥 | The floor plan decides the heating bill
-> When you build a house, the floor plan decides most of your heating bill for thirty years.
-> Insulation later helps,
-> but the big choices were made on paper. Cloud architecture is the same.
-# cards | Choices that lock in cost
-- 🌍 Region :: The region,
-- 🔀 Data flow :: the data flow,
-- 🗄️ Storage class :: the storage class,
-- 🛠️ Managed or self run :: and managed versus self run. These choices lock in most of the cost before anything runs.
-> That's why the Framework puts Architecting and Workload Placement inside Optimize, and why cost is a first class metric from day one.
-# cards | Questions that change the bill
-- 🌉 Does data cross regions? :: Where does data cross a region or zone boundary, and how much? Data transfer is often the surprise line.
-- ⏰ Always on, or event driven? :: Does it need to be always on, or can it run only when events arrive?
-- 🧊 Which storage tier fits? :: Which storage tier matches how often data is read? Lifecycle policies move cold data automatically.
-- 🤖 Big model, small model, or none? :: And for AI, does this task need a frontier model, a small model, or no model at all?
-# compare | Workload placement | 📈 Steady and predictable | 🎢 Spiky and uncertain
-- L: 🏭 Reserved or owned capacity :: A steady, predictable GPU workload might be cheaper on reserved capacity or owned hardware.
-- R: ☁️ Pay as you go :: A spiky one belongs on pay as you go pricing.
-- L: 📝 Commit for the term :: Steady work can safely commit for the term.
-- R: ⏱️ Pay only for what runs :: Spiky work should pay only for what runs.
-> Placement now spans public cloud, private cloud, data center, SaaS and AI APIs. Decide by cost model, not by habit.
-# check | Why does the Framework put architecture inside Optimize?
-o Because architects own the budget
-* Because design choices set most of the lifetime cost
-o Because it only matters after launch
-o Because it replaces rate optimization
-> Quick check. Why is architecture part of Optimize?
-! Because design choices set most of a workload's lifetime cost, long before any savings work starts.
-# recap
-- 📐 Design decides most of the cost :: To recap. Design decides most of the cost.
-- 🌉 Watch data transfer and uptime :: Watch data transfer, and always on versus event driven.
-- 🤖 Ask if AI needs a big model at all :: Ask whether an AI task needs a big model at all.
-- ⚖️ Place by cost model, not habit :: And place workloads by cost model, not habit.
+// FIN 301, lesson 3: Architecting and workload placement
+== hook kicker="Amazon Prime Video · 2023" icon="video" stat="90%" label="lower cost for one monitoring service, after a redesign" chapter="Cold open" art="platform@0,0 w=6 d=5; server@0.8,0.8 h=2.6; cloud@3.8,1.2 z=2.8 r=0.8; bucket@1.4,3.5; box@3.6,3.3 w=1 d=1 h=0.6 c=violet; coins@4.9,2.4 n=4"
+> In 2023, a Prime Video team rebuilt one video monitoring tool.
+- From **Step Functions and Lambda** :: It moved from Step Functions orchestrating Lambda functions,
+- To **one process on ECS and EC2** :: to a single process running on E C S and E C two.
+> As reported by Info Q, that service's cost fell ninety percent. Same cloud. Different architecture.
+
+== title title="Architecting and *workload placement*" sub="Why design decides most of the cost, and where each workload belongs" chapter="Introduction" art="platform@0,0 w=5 d=4; building@0.5,0.5 h=2.4; cloud@3.1,1 z=2.4 r=0.7; server@3.4,2.4; gpu@1.5,2.5"
+> Fin three oh one, lesson three. Architecting and workload placement.
+
+== stat kicker="Design sets the bill" icon="blocks" stat="4 choices" label="set most of a workload's lifetime cost, before it runs" sub="Region, data flow, storage class, and managed versus self run" chapter="Design sets the cost" art="platform@0,0 w=10 d=6; server@1,1; server@2.2,1 h=2.6; db@5,1.6; bucket@7.4,1.6; gpu@3.6,3.8; building@7.6,3.8 h=2"
+> Most of a workload's lifetime cost is decided before it ever runs.
+> The region. The data flow. The storage class. Managed, or self run.
+> That's why the FinOps Framework puts Architecting and Workload Placement inside Optimize. Cost is a first class metric from the start.
+
+== iso kicker="The surprise line" icon="route" title="Follow every arrow that *crosses a boundary*" chapter="Design questions" art="platform@0,0 w=7 d=7; server@0.8,4.6 h=2.4; db@1.8,5.8; server@4.6,0.8 h=2.4; db@5.8,1.8; coins@3.6,3.6 n=5" links='[[1,3],[2,4]]'
+> The first design question. Where does data cross a region or availability zone boundary, and how much?
+- Region A | at=1 dy=-60 icon=map-pin :: Picture two regions.
+- Region B | at=3 dy=-60 icon=map-pin ::
+- Data transfer | often the surprise line | at=5 dy=105 icon=coins :: Every arrow between them is data transfer. It's often the surprise line on the bill.
+
+== cards kicker="Three more design questions" icon="lightbulb" title="Questions that *change the bill*" chapter="Design questions"
+- Always on, or event driven? | Pay for every hour, or only when work arrives | icon=power big=24/7? :: Does the workload need to be always on, or can it be event driven?
+- Which storage tier? | Match the access pattern. Lifecycle policies move cold data | icon=archive big=Cold? :: Which storage tier matches the access pattern? Lifecycle policies move cold data for you, automatically.
+- Which model, if any? | A frontier model, a small model, or no model at all | icon=brain big=Frontier? :: And for AI. Does this task need a frontier model, a small model, or no model at all?
+
+== case company="Amazon Prime Video" year="2023" kind="News report" kindicon="newspaper" headline="A Prime Video team moved one monitoring service off serverless and *cut its cost 90%*." stat="90%" statlabel="lower cost for this one service, not for all of Prime Video" source="Prime Video Switched from Serverless to EC2 and ECS to Save Costs, InfoQ" url="https://infoq.com/news/2023/05/prime-ec2-ecs-saves-costs" chapter="Inside real companies"
+> Back to Prime Video, as Info Q reported it.
+- Step Functions ran several **Lambda** functions, with heavy **S3** traffic :: The first design used Step Functions to run several Lambda functions, with a high volume of reads and writes to S three.
+- It supported only about **5%** of the expected load :: It supported only about five percent of the expected load.
+- Rebuilt as **one process** on ECS and EC2 :: So the team rebuilt it as one process on E C S and E C two.
+> Serverless isn't always cheaper at high, steady throughput. And remember, the ninety percent is for this one service.
+
+== split kicker="Placement" icon="scale" title="Decide by *cost model*, not habit" left="Steady and predictable" ltone="good" licon="lock" right="Spiky" rtone="good" ricon="zap" chapter="Placement"
+> Placement now spans public cloud, private cloud, data center, SaaS and AI APIs.
+- L: A steady GPU workload, 24 hours a day :: A steady, predictable GPU workload
+- L: Reserved capacity, or owned hardware :: might be cheaper on reserved capacity or owned hardware,
+- L: Decided after a TCO comparison :: once you've run a TCO comparison.
+- R: Bursts, then quiet weeks :: A spiky one
+- R: Consumption pricing :: belongs on consumption pricing,
+- R: Pay only while it runs :: so you pay only while it runs.
+> The variable cost principle says it plainly. Decide by cost model, not habit.
+
+== case company="37signals" year="2024" kind="CTO's blog" kindicon="file-text" headline="37signals left AWS compute for owned Dell servers and cut its cloud bill from *$3.2M to $1.3M a year*." stat="$1,300,000" statlabel="2024 cloud bill, down from a $3.2 million a year run rate" source="Our cloud-exit savings will now top ten million over five years, David Heinemeier Hansson, HEY World" url="https://world.hey.com/dhh/our-cloud-exit-savings-will-now-top-ten-million-over-five-years-c7d9b5bd" chapter="Inside real companies"
+> Now a steady workload. 37signals, the company behind Basecamp and HEY.
+- Saving of **almost $2 million a year** :: It moved compute off AWS onto its own Dell servers. Its CTO puts the saving at almost two million dollars a year.
+- Still almost **10 PB in S3**, well over $1M a year :: Storage came later. It still kept almost ten petabytes in S three, well over a million dollars a year, with its own exit planned.
+- Projected: **well over $10M** saved over five years :: The projected total is well over ten million dollars over five years.
+
+== bars kicker="37signals, by the numbers" icon="chart-column" title="Rent versus *own*" pre="$" unit="M" note="The CTO's own projections, not audited figures." notepos="tr" chapter="Inside real companies"
+> Here's the shape of it.
+- Cloud run rate, before | value=3.2 icon=cloud :: The old cloud run rate, three point two million a year.
+- Cloud bill, 2024 | value=1.3 icon=cloud :: The 2024 cloud bill, one point three million.
+- Dell hardware, one time | value=0.7 show="$700K" icon=server :: And the hardware, about seven hundred thousand, paid once.
+> Steady, predictable load is where owning can win.
+
+== check q="A GPU workload runs 24 hours a day for three years. What's the best candidate?" think="4" chapter="Quick check"
+o Pure On Demand
+* Committed capacity or owned hardware, after a TCO check
+o Spot only
+o Turning it off at night
+> Quick check. A GPU workload runs twenty four hours a day, for three years. What's the best candidate?
+! Steady, predictable use is where commitments or ownership win, subject to a TCO check. :: Committed capacity, or owned hardware, after a TCO check.
+
+== recap chapter="Recap"
+- Most lifetime cost is decided *before* a workload runs :: To recap. Most lifetime cost is decided before a workload runs.
+- Watch every arrow that crosses a region or zone :: Watch every arrow that crosses a region or zone.
+- Match storage tier and model size to the real need :: Match the storage tier and the model size to the real need.
+- Steady loads: commit or own. Spiky loads: consumption :: Steady loads, commit or own. Spiky loads, pay for consumption.
+- Prime Video and 37signals: architecture moved the bill :: And as Prime Video and 37signals show, architecture moves the bill.
+
+== outro

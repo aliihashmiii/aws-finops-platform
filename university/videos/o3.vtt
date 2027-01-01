@@ -1,141 +1,209 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:02.868
-Welcome to Fin three oh one, lesson three.
+00:00:00.650 --> 00:00:05.093
+In 2023, a Prime Video team rebuilt one video monitoring tool.
 
 2
-00:00:03.118 --> 00:00:06.880
-When you build a house, the floor plan decides most of your heating bill
+00:00:05.373 --> 00:00:08.650
+It moved from Step Functions orchestrating Lambda functions,
 
 3
-00:00:06.880 --> 00:00:07.769
-for thirty years.
+00:00:08.850 --> 00:00:12.082
+to a single process running on E C S and E C two.
 
 4
-00:00:08.019 --> 00:00:09.448
-Insulation later helps,
+00:00:12.362 --> 00:00:16.464
+As reported by Info Q, that service's cost fell ninety percent.
 
 5
-00:00:09.698 --> 00:00:14.379
-but the big choices were made on paper. Cloud architecture is the same.
+00:00:16.464 --> 00:00:18.742
+Same cloud. Different architecture.
 
 6
-00:00:14.629 --> 00:00:15.525
-The region,
+00:00:19.872 --> 00:00:23.862
+Fin three oh one, lesson three. Architecting and workload placement.
 
 7
-00:00:15.775 --> 00:00:16.821
-the data flow,
+00:00:24.992 --> 00:00:29.014
+Most of a workload's lifetime cost is decided before it ever runs.
 
 8
-00:00:17.071 --> 00:00:18.244
-the storage class,
+00:00:29.294 --> 00:00:33.515
+The region. The data flow. The storage class. Managed, or self run.
 
 9
-00:00:18.494 --> 00:00:23.140
-and managed versus self run. These choices lock in most of the cost before
+00:00:33.795 --> 00:00:38.552
+That's why the FinOps Framework puts Architecting and Workload Placement inside
 
 10
-00:00:23.140 --> 00:00:24.019
-anything runs.
+00:00:38.552 --> 00:00:41.803
+Optimize. Cost is a first class metric from the start.
 
 11
-00:00:24.269 --> 00:00:28.789
-That's why the Framework puts Architecting and Workload Placement inside
+00:00:42.933 --> 00:00:47.619
+The first design question. Where does data cross a region or availability zone
 
 12
-00:00:28.789 --> 00:00:32.556
-Optimize, and why cost is a first class metric from day one.
+00:00:47.619 --> 00:00:49.001
+boundary, and how much?
 
 13
-00:00:32.806 --> 00:00:36.761
-Where does data cross a region or zone boundary, and how much? Data
+00:00:49.281 --> 00:00:50.485
+Picture two regions.
 
 14
-00:00:36.761 --> 00:00:38.886
-transfer is often the surprise line.
+00:00:51.515 --> 00:00:56.356
+Every arrow between them is data transfer. It's often the surprise line on the bill.
 
 15
-00:00:39.136 --> 00:00:42.848
-Does it need to be always on, or can it run only when events arrive?
+00:00:57.486 --> 00:01:00.961
+Does the workload need to be always on, or can it be event driven?
 
 16
-00:00:43.098 --> 00:00:47.931
-Which storage tier matches how often data is read? Lifecycle policies move
+00:01:01.241 --> 00:01:06.366
+Which storage tier matches the access pattern? Lifecycle policies move cold data for
 
 17
-00:00:47.931 --> 00:00:49.498
-cold data automatically.
+00:01:06.366 --> 00:01:07.525
+you, automatically.
 
 18
-00:00:49.748 --> 00:00:54.560
-And for AI, does this task need a frontier model, a small model, or no
+00:01:07.805 --> 00:01:12.791
+And for AI. Does this task need a frontier model, a small model, or no model at all?
 
 19
-00:00:54.560 --> 00:00:55.453
-model at all?
+00:01:13.921 --> 00:01:16.705
+Back to Prime Video, as Info Q reported it.
 
 20
-00:00:55.703 --> 00:01:00.550
-A steady, predictable GPU workload might be cheaper on reserved capacity
+00:01:16.985 --> 00:01:21.623
+The first design used Step Functions to run several Lambda functions, with a high
 
 21
-00:01:00.550 --> 00:01:01.762
-or owned hardware.
+00:01:21.623 --> 00:01:23.799
+volume of reads and writes to S three.
 
 22
-00:01:02.012 --> 00:01:04.892
-A spiky one belongs on pay as you go pricing.
+00:01:24.079 --> 00:01:27.336
+It supported only about five percent of the expected load.
 
 23
-00:01:05.142 --> 00:01:07.382
-Steady work can safely commit for the term.
+00:01:27.616 --> 00:01:31.589
+So the team rebuilt it as one process on E C S and E C two.
 
 24
-00:01:07.632 --> 00:01:09.979
-Spiky work should pay only for what runs.
+00:01:31.869 --> 00:01:35.207
+Serverless isn't always cheaper at high, steady throughput.
 
 25
-00:01:10.229 --> 00:01:15.808
-Placement now spans public cloud, private cloud, data center, SaaS and AI
+00:01:35.207 --> 00:01:38.433
+And remember, the ninety percent is for this one service.
 
 26
-00:01:15.808 --> 00:01:18.942
-APIs. Decide by cost model, not by habit.
+00:01:39.563 --> 00:01:44.915
+Placement now spans public cloud, private cloud, data center, SaaS and AI APIs.
 
 27
-00:01:19.192 --> 00:01:21.688
-Quick check. Pause the video if you need more time.
+00:01:45.195 --> 00:01:47.634
+A steady, predictable GPU workload
 
 28
-00:01:24.938 --> 00:01:29.907
-Because design choices set most of a workload's lifetime cost, long before
+00:01:47.834 --> 00:01:50.962
+might be cheaper on reserved capacity or owned hardware,
 
 29
-00:01:29.907 --> 00:01:31.518
-any savings work starts.
+00:01:51.162 --> 00:01:53.266
+once you've run a TCO comparison.
 
 30
-00:01:31.768 --> 00:01:34.456
-To recap. Design decides most of the cost.
+00:01:53.546 --> 00:01:54.420
+A spiky one
 
 31
-00:01:34.706 --> 00:01:38.077
-Watch data transfer, and always on versus event driven.
+00:01:54.620 --> 00:01:56.349
+belongs on consumption pricing,
 
 32
-00:01:38.327 --> 00:01:41.228
-Ask whether an AI task needs a big model at all.
+00:01:56.549 --> 00:01:58.149
+so you pay only while it runs.
 
 33
-00:01:41.478 --> 00:01:44.623
-And place workloads by cost model, not habit.
+00:01:58.429 --> 00:02:03.117
+The variable cost principle says it plainly. Decide by cost model, not habit.
 
 34
-00:01:44.873 --> 00:01:48.912
-That's it for this video, and for this course. Now try the quiz to lock it
+00:02:04.247 --> 00:02:09.436
+Now a steady workload. 37signals, the company behind Basecamp and HEY.
 
 35
-00:01:48.912 --> 00:01:49.076
-in.
+00:02:09.716 --> 00:02:13.355
+It moved compute off AWS onto its own Dell servers.
+
+36
+00:02:13.355 --> 00:02:17.708
+Its CTO puts the saving at almost two million dollars a year.
+
+37
+00:02:17.988 --> 00:02:22.674
+Storage came later. It still kept almost ten petabytes in S three, well over a
+
+38
+00:02:22.674 --> 00:02:25.678
+million dollars a year, with its own exit planned.
+
+39
+00:02:25.958 --> 00:02:30.026
+The projected total is well over ten million dollars over five years.
+
+40
+00:02:31.156 --> 00:02:32.278
+Here's the shape of it.
+
+41
+00:02:32.558 --> 00:02:35.523
+The old cloud run rate, three point two million a year.
+
+42
+00:02:35.803 --> 00:02:38.972
+The 2024 cloud bill, one point three million.
+
+43
+00:02:39.252 --> 00:02:42.363
+And the hardware, about seven hundred thousand, paid once.
+
+44
+00:02:42.643 --> 00:02:45.400
+Steady, predictable load is where owning can win.
+
+45
+00:02:46.530 --> 00:02:50.885
+Quick check. A GPU workload runs twenty four hours a day, for three years.
+
+46
+00:02:50.885 --> 00:02:52.414
+What's the best candidate?
+
+47
+00:02:57.194 --> 00:03:00.725
+Committed capacity, or owned hardware, after a TCO check.
+
+48
+00:03:01.855 --> 00:03:06.170
+To recap. Most lifetime cost is decided before a workload runs.
+
+49
+00:03:06.450 --> 00:03:09.021
+Watch every arrow that crosses a region or zone.
+
+50
+00:03:09.301 --> 00:03:12.491
+Match the storage tier and the model size to the real need.
+
+51
+00:03:12.771 --> 00:03:16.684
+Steady loads, commit or own. Spiky loads, pay for consumption.
+
+52
+00:03:16.964 --> 00:03:21.196
+And as Prime Video and 37signals show, architecture moves the bill.

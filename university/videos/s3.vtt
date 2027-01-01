@@ -1,185 +1,217 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:04.949
-Welcome to A I S six oh one, lesson three. Domain three is worth twenty
+00:00:00.650 --> 00:00:07.117
+In February 2024, a Canadian tribunal ordered Air Canada to pay a customer just over
 
 2
-00:00:04.949 --> 00:00:05.855
-four percent.
+00:00:07.117 --> 00:00:10.582
+812 Canadian dollars. Because of its chatbot.
 
 3
-00:00:06.105 --> 00:00:07.214
-Cars have brakes,
+00:00:10.862 --> 00:00:14.809
+The website chatbot said a bereavement fare could be claimed after travel.
 
 4
-00:00:07.464 --> 00:00:09.064
-so they can go fast safely.
+00:00:14.809 --> 00:00:17.050
+The airline's own policy said it couldn't.
 
 5
-00:00:09.314 --> 00:00:14.355
-Governance is the brakes for AI. Done well, it lets a company move faster,
+00:00:17.330 --> 00:00:22.166
+And in the tribunal's words, Air Canada suggested, in effect, that the chatbot was
 
 6
-00:00:14.355 --> 00:00:15.105
-not slower.
+00:00:22.166 --> 00:00:24.053
+responsible for its own actions.
 
 7
-00:00:15.355 --> 00:00:19.984
-AWS describes responsible AI through core dimensions. Fairness,
+00:00:24.333 --> 00:00:27.124
+The tribunal called that a remarkable submission.
 
 8
-00:00:20.234 --> 00:00:21.365
-explainability,
+00:00:27.124 --> 00:00:28.833
+So who owns what your AI says?
 
 9
-00:00:21.615 --> 00:00:23.108
-privacy and security,
+00:00:29.963 --> 00:00:34.077
+A I S six oh one, lesson three. Governance and responsible AI.
 
 10
-00:00:23.358 --> 00:00:24.190
-safety,
+00:00:35.207 --> 00:00:39.332
+AWS describes responsible AI through eight core dimensions.
 
 11
-00:00:24.440 --> 00:00:25.528
-controllability,
+00:00:39.332 --> 00:00:43.178
+Fairness, explainability, privacy and security, safety,
 
 12
-00:00:25.778 --> 00:00:27.314
-veracity and robustness,
+00:00:43.378 --> 00:00:47.644
+controllability, veracity and robustness, governance, and transparency.
 
 13
-00:00:27.564 --> 00:00:28.396
-governance,
+00:00:48.774 --> 00:00:52.348
+The exam tests how you apply them when they pull against each other.
 
 14
-00:00:28.646 --> 00:00:29.798
-and transparency.
+00:00:52.348 --> 00:00:53.557
+Take a credit decision.
 
 15
-00:00:30.048 --> 00:00:34.499
-The exam asks you to apply them when they trade off. For example, choosing
+00:00:53.837 --> 00:00:58.169
+One model is slightly more accurate, but can't explain why someone was turned down.
 
 16
-00:00:34.499 --> 00:00:38.889
-a slightly less accurate but more explainable model for credit decisions.
+00:00:59.949 --> 00:01:03.120
+The other is slightly less accurate, but it can explain itself.
 
 17
-00:00:39.139 --> 00:00:43.619
-A clear owner for every AI system, and an approval path before production.
+00:01:04.150 --> 00:01:07.112
+For lending, the exam expects you to accept that trade.
 
 18
-00:00:43.869 --> 00:00:48.506
-Risk classification. Higher risk uses like hiring, lending and health get
+00:01:08.242 --> 00:01:12.605
+Governance starts with an owner for each AI system, and an approval path before
 
 19
-00:00:48.506 --> 00:00:49.523
-stricter review.
+00:01:12.605 --> 00:01:13.212
+production.
 
 20
-00:00:49.773 --> 00:00:55.170
-Regulatory awareness. Laws like the EU AI Act classify systems by risk.
+00:01:13.492 --> 00:01:17.480
+Then classify risk. Hiring, lending and health get stricter review.
 
 21
-00:00:55.420 --> 00:01:00.485
-Human oversight. Know when a person must review or approve an AI output.
+00:01:17.760 --> 00:01:23.244
+Know the law. The EU AI Act classifies systems by risk, and sets obligations by
 
 22
-00:01:00.735 --> 00:01:05.388
-The shared responsibility model applies to AI too. AWS secures the
+00:01:23.244 --> 00:01:23.661
+class.
 
 23
-00:01:05.388 --> 00:01:08.138
-underlying infrastructure and services.
+00:01:23.941 --> 00:01:26.897
+Decide when a human must review or approve an output.
 
 24
-00:01:08.388 --> 00:01:10.671
-You're responsible for your data and access,
+00:01:27.177 --> 00:01:32.741
+And keep a risk register. Data leakage, prompt injection, wrong outputs, bias, IP
 
 25
-00:01:10.921 --> 00:01:13.502
-your configuration, and how you use outputs.
+00:01:32.741 --> 00:01:38.167
+exposure, vendor concentration. And as a FinOps practitioner, add runaway cost.
 
 26
-00:01:13.752 --> 00:01:18.874
-Amazon Bedrock Guardrails can filter harmful content, block denied topics,
+00:01:39.297 --> 00:01:42.708
+Amazon Bedrock Guardrails can filter harmful content,
 
 27
-00:01:18.874 --> 00:01:23.719
-redact sensitive data and check answers against sources. You configure
+00:01:42.908 --> 00:01:44.255
+block topics you've denied,
 
 28
-00:01:23.719 --> 00:01:24.065
-them.
+00:01:44.455 --> 00:01:45.993
+redact sensitive information,
 
 29
-00:01:24.315 --> 00:01:25.361
-Data leakage,
+00:01:46.194 --> 00:01:48.493
+and check responses against source material.
 
 30
-00:01:25.611 --> 00:01:26.720
-prompt injection,
+00:01:48.773 --> 00:01:53.383
+For the wider set of best practices, there's the Well-Architected Responsible AI
 
 31
-00:01:26.970 --> 00:01:28.186
-inaccurate outputs,
+00:01:53.383 --> 00:01:53.671
+Lens.
 
 32
-00:01:28.436 --> 00:01:29.225
-bias,
+00:01:54.801 --> 00:01:58.282
+The shared responsibility model applies to AI too.
 
 33
-00:01:29.475 --> 00:01:31.267
-intellectual property exposure,
+00:01:58.282 --> 00:02:02.111
+AWS secures the underlying infrastructure and services.
 
 34
-00:01:31.517 --> 00:01:32.883
-vendor concentration,
+00:02:02.391 --> 00:02:06.396
+You're responsible for your data, who can access it, and your configuration.
 
 35
-00:01:33.133 --> 00:01:38.235
-and runaway cost. As a FinOps practitioner, you add that last one to every
+00:02:06.676 --> 00:02:09.030
+And for how the outputs are used in your business.
 
 36
-00:01:38.235 --> 00:01:39.201
-risk register.
+00:02:10.160 --> 00:02:13.965
+Back to Air Canada. The decision is Moffatt versus Air Canada.
 
 37
-00:01:39.451 --> 00:01:41.947
-Quick check. Pause the video if you need more time.
+00:02:14.245 --> 00:02:18.747
+The chatbot said the fare could be claimed within ninety days of the ticket being
 
 38
-00:01:45.197 --> 00:01:50.557
-The customer. AWS secures the infrastructure. You own your data, access,
+00:02:18.747 --> 00:02:22.860
+issued. The airline's own page said the policy doesn't apply after travel.
 
 39
-00:01:50.557 --> 00:01:53.014
-configuration and use of outputs.
+00:02:23.140 --> 00:02:25.980
+The tribunal found negligent misrepresentation.
 
 40
-00:01:53.264 --> 00:01:57.389
-To recap. Know the responsible AI dimensions, and apply them when they
+00:02:26.260 --> 00:02:30.943
+And it ordered just over six hundred and fifty Canadian dollars in damages, plus
 
 41
-00:01:57.389 --> 00:01:57.979
-trade off.
+00:02:30.943 --> 00:02:31.997
+interest and fees.
 
 42
-00:01:58.229 --> 00:02:02.026
-Govern with owners, risk classes, regulation and human oversight.
+00:02:33.127 --> 00:02:37.271
+The tribunal put it plainly. It should be obvious to Air Canada that it is
 
 43
-00:02:02.276 --> 00:02:04.623
-Shared responsibility applies to AI.
+00:02:37.271 --> 00:02:40.128
+responsible for all the information on its website.
 
 44
-00:02:04.873 --> 00:02:08.594
-And runaway cost belongs on every AI risk register.
+00:02:40.408 --> 00:02:44.978
+A bot's answer is your answer. Ground it in official policy, test it against that
 
 45
-00:02:08.844 --> 00:02:13.474
-That's it for this video. Now try the quiz to lock it in. Up next: Domain
+00:02:44.978 --> 00:02:46.614
+policy, and give it an owner.
 
 46
-00:02:13.474 --> 00:02:15.820
-4: Readiness, leadership and scaling.
+00:02:47.744 --> 00:02:52.355
+Quick check. Under the shared responsibility model, who is responsible for how model
+
+47
+00:02:52.355 --> 00:02:54.221
+outputs are used in your business?
+
+48
+00:02:59.001 --> 00:03:03.807
+The customer. You own the data, the access, the configuration, and how outputs are
+
+49
+00:03:03.807 --> 00:03:04.100
+used.
+
+50
+00:03:05.230 --> 00:03:09.361
+To recap. Weigh the eight responsible AI dimensions in every trade off.
+
+51
+00:03:09.641 --> 00:03:12.223
+Give every AI system an owner and a risk class.
+
+52
+00:03:12.503 --> 00:03:14.938
+Guardrails filter, block, redact and check.
+
+53
+00:03:15.218 --> 00:03:19.410
+AWS secures the platform. You own the data, access and use.
+
+54
+00:03:19.690 --> 00:03:23.153
+And as Air Canada learned, your chatbot's answer is your answer.

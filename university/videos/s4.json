@@ -1,57 +1,89 @@
 {
  "transcript": [
-  "Welcome to A I S six oh one, lesson four, the last exam domain, worth twenty four percent.",
-  "You don't run a marathon after one good jog. You check your fitness and add distance step by step, and only then race. Scaling AI works the same way.",
-  "The exam asks you to assess readiness across people, process, technology and governance. The AWS Cloud Adoption Framework organizes it into six perspectives. Business, People, Governance, Platform, Security, and Operations. AWS also publishes a version for AI, machine learning and generative AI.",
-  "Before you promise an AI outcome, check the data foundations. Quality, availability, access and governance. Most failed pilots fail on data, not on the model.",
-  "Build an AI center of excellence, with members from across the business. Train people for the new way of working. Communicate what changes for each role. Adoption is a people problem first.",
-  "Prove value in one process. Harden it, with security, cost controls and monitoring. Then expand, step by step. Track the unit metric at every step. If cost per outcome rises as you scale, stop and fix it first.",
-  "Quick check. Pause the video if you need more time. Marketing. The six are Business, People, Governance, Platform, Security and Operations.",
-  "To recap. Assess readiness with the six CAF perspectives. Data foundations decide most pilots. A center of excellence and training lead the change. Prove, harden, expand, and watch unit cost all the way."
+  "In late 2021, Zillow wrote down about 304 million dollars of homes it had bought for more than it now expected to sell them for. Its home buying business depended on forecasting prices three to six months ahead. Prices proved far less predictable than Zillow expected, and it shut the business down. Readiness means knowing when you're ready to scale, and when to stop.",
+  "A I S six oh one, lesson four. Readiness, leadership and scaling.",
+  "The exam asks you to assess readiness across people, process, technology and governance. The AWS Cloud Adoption Framework sorts it into six perspectives. Business, People, Governance, Platform, Security, and Operations. And AWS publishes a version of CAF just for AI, ML and generative AI.",
+  "The wrong order is, pick a model, promise an outcome, then discover the data isn't ready. The right order is to check the data first. Its quality, its availability and access, and its governance. Most failed pilots fail on data, not on the model.",
+  "Build an AI center of excellence, with cross functional members. Train people for the new way of working. And tell each role what changes for them.",
+  "Scale iteratively. First, prove value in one process. Then harden it. Security, cost controls, monitoring. Then expand. And track the unit metric at every step. If cost per outcome rises as you scale, stop and fix it before you expand again.",
+  "Back to Zillow. Its November 2021 documents tell the story. The business needed accurate home price forecasts, three to six months out. It had bought homes above what it could now expect to sell them for. The third quarter write-down came to about $304 million. It expected 240 to 265 million dollars more in losses. And winding down meant cutting about a quarter of its workforce.",
+  "Zillow had set public guardrails. Unit economics within two hundred basis points of breakeven, either way. In one quarter, they swung about twelve hundred basis points. Far outside the limit. So Zillow stopped.",
+  "Now the opposite approach. In OpenAI's own case study, Morgan Stanley scaled only after testing. Its assistant answers from a hundred thousand documents. Every use case was tested with evals before deployment. Advisors and prompt engineers graded the answers. And sample questions ran as regression tests every day. Over ninety eight percent of advisor teams now use it.",
+  "Quick check. Cost per outcome rises as a pilot spreads to more teams. What do you do? Pause the expansion, and fix the cost driver first.",
+  "To recap. Assess readiness across the six CAF perspectives. Check the data before you promise an outcome. Adoption is a people problem first. Prove, harden, expand, and track cost per outcome. Zillow broke its guardrails. Morgan Stanley tested first."
  ],
- "seconds": 106.4,
+ "seconds": 193.0,
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.35,
+   "title": "Cold open"
+  },
+  {
+   "t": 23.65,
    "title": "Introduction"
   },
   {
-   "t": 6.5,
-   "title": "Train before the marathon"
+   "t": 28.88,
+   "title": "Readiness"
   },
   {
-   "t": 16.2,
-   "title": "Cloud Adoption Framework perspectives"
-  },
-  {
-   "t": 40.3,
-   "title": "is where most failed pilots fail, not the model"
-  },
-  {
-   "t": 51.2,
+   "t": 65.87,
    "title": "Leading the change"
   },
   {
-   "t": 63.0,
-   "title": "From pilot to scale"
+   "t": 74.98,
+   "title": "Pilot to scale"
   },
   {
-   "t": 77.2,
+   "t": 91.74,
+   "title": "Inside real companies"
+  },
+  {
+   "t": 156.85,
    "title": "Quick check"
   },
   {
-   "t": 88.8,
+   "t": 170.54,
    "title": "Recap"
-  },
-  {
-   "t": 102.0,
-   "title": "Wrap up"
   }
  ],
  "takeaways": [
-  "Six CAF perspectives",
-  "Data decides most pilots",
-  "Lead with a CoE and training",
-  "Prove, harden, expand"
- ]
+  "Assess readiness across the six CAF perspectives",
+  "Check the data before you promise an AI outcome",
+  "Adoption is a people problem: CoE, training, communication",
+  "Prove, harden, expand, and track cost per outcome",
+  "Zillow broke its guardrails. Morgan Stanley tested first."
+ ],
+ "cases": [
+  {
+   "company": "Zillow",
+   "year": "2021",
+   "kind": "Investor documents",
+   "headline": "Zillow scaled a home buying business on price forecasting, then wound it down.",
+   "facts": [
+    "Had to forecast home prices 3 to 6 months ahead",
+    "Q3 2021 inventory write-down: about $304 million",
+    "Wind down included cutting about 25% of the workforce"
+   ],
+   "source": "Zillow Group Q3 2021 results press release and Q3 2021 Shareholder Letter, November 2, 2021",
+   "url": "https://investors.zillowgroup.com/news-and-events/news/news-details/2021/Zillow-Group-Reports-Third-Quarter-2021-Financial-Results--Shares-Plan-to-Wind-Down-Zillow-Offers-Operations/default.aspx",
+   "t": 91.74
+  },
+  {
+   "company": "Morgan Stanley",
+   "year": "2024",
+   "kind": "Customer case study",
+   "headline": "Before each rollout, Morgan Stanley tested every AI use case with evals.",
+   "facts": [
+    "Answers drawn from 100,000 documents",
+    "Advisors and prompt engineers graded answers for accuracy",
+    "Daily regression tests with sample questions"
+   ],
+   "source": "Morgan Stanley (OpenAI customer story), OpenAI",
+   "url": "https://openai.com/index/morgan-stanley/",
+   "t": 131.82
+  }
+ ],
+ "voice": "Kokoro af_heart",
+ "engine": "premium-v3"
 }

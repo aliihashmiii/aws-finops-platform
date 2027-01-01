@@ -1,57 +1,71 @@
 {
  "transcript": [
-  "Welcome to the Master Studio, M S T seven oh one, lesson one.",
-  "A good doctor doesn't jump to a prescription. They ask questions and run tests, then recommend one treatment. You'll work every FinOps case the same way.",
-  "Frame. What decision is needed, by whom, and by when. Measure. Current spend, the unit metric and the trend, using the right cost column. Diagnose. Which driver moved. Options. Two or three choices, with savings combined correctly, risk and effort. Recommend. One choice, the owner, the date, and the metric that proves it worked.",
-  "Volume. More of the same thing, like more users. Mix. A different blend, like more traffic on an expensive model. Rate. A different price, like a discount that expired. Efficiency. More or less resource per unit, like a prompt that doubled in length.",
-  "Here's a real diagnosis. The AI bill rose by four thousand dollars this month. Break it into drivers. More users added a thousand. Traffic shifting to a pricier model added twenty five hundred. That's the big one. Rates didn't change. And longer prompts added five hundred. Now you know where to act first: routing, not user growth.",
-  "Here's the rule. If your recommendation doesn't fit on one page with one chart, you haven't finished diagnosing.",
-  "Quick check. Pause the video if you need more time. Mix. The volume can be the same, but the blend got pricier.",
-  "To recap. Frame, measure, diagnose, options, recommend. Diagnose volume, mix, rate or efficiency. Recommend one choice with an owner, a date and a proof metric. One page, one chart."
+  "In 2023, Canva's engineers shared a storage decision that saves about 3.6 million dollars a year. It started with more than 230 petabytes in Amazon S3. And to get that saving, they first had to spend over 1.6 million dollars. Would you have signed off? This lesson gives you a method to decide, and to defend it.",
+  "M S T seven oh one, lesson one. How to work a FinOps case.",
+  "Every case follows the same five steps. Frame. What decision is needed, by whom, by when. Measure. Current spend, the unit metric and its trend, from the right cost column. Diagnose. Which driver moved. Options. Two or three choices, each with savings, risk and effort. And recommend. One choice, the owner, the date, and the metric that will prove it worked.",
+  "When spend moves, one of four drivers moved. Volume, more usage. Mix, a shift in what you use. Rate, the price per unit changed, like an expiring commitment. Or efficiency, how much resource each unit of work takes. Name the driver before you pick a fix.",
+  "When you stack two options, don't add their savings. Imagine rightsizing saves thirty percent, and a commitment saves twenty. The commitment discounts what's left after rightsizing. One minus point seven times point eight. So the combined saving is forty four percent, not fifty.",
+  "A list of ideas isn't a recommendation. Give one choice, one owner, one date, and the metric that will prove it worked. And the one page rule. If it doesn't fit on one page with one chart, you haven't finished diagnosing.",
+  "Back to Canva. Its engineering blog reads like a worked case. The baseline. More than 230 petabytes in S3, with the largest bucket alone at 45 petabytes. The option had a real price. Over 1.6 million dollars, one off, to move about 80 billion objects. And the result. Roughly 300 thousand dollars a month, with positive ROI after only a few months.",
+  "Here's how it maps to the five steps. Measure, bucket by bucket. Diagnose. They turned on S3 Storage Class Analysis for each bucket, and found user content is mostly accessed soon after it's created. Decide, with a rule. Transition fees are charged per object, so buckets with an average object size of 400 kilobytes or more went first. Act. Lifecycle policies moved about 130 petabytes to S3 Glacier Instant Retrieval.",
+  "Spend once, over 1.6 million dollars. Save about 3.6 million, every year. That's a case you can put on one page, with one chart.",
+  "Quick check. Spend rose twenty percent. Usage volume is flat, with no new services. Which driver moved? Rate or mix. Think price changes, an expiring commitment, or a shift in mix.",
+  "To recap. Frame, measure, diagnose, options, recommend. Name the driver. Volume, mix, rate or efficiency. Stack savings by multiplying, never by adding. Recommend one choice, with one owner, one date and one metric. And like Canva, show the decision rule and the payback."
  ],
- "seconds": 109.7,
+ "seconds": 205.1,
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.35,
+   "title": "Cold open"
+  },
+  {
+   "t": 22.03,
    "title": "Introduction"
   },
   {
-   "t": 4.8,
-   "title": "Think like a doctor"
-  },
-  {
-   "t": 14.6,
+   "t": 27.11,
    "title": "The five steps"
   },
   {
-   "t": 35.3,
-   "title": "The four drivers to diagnose"
+   "t": 66.43,
+   "title": "Options and the answer"
   },
   {
-   "t": 50.5,
-   "title": "Why did the AI bill rise 4,000 dollars?"
+   "t": 99.18,
+   "title": "Inside real companies"
   },
   {
-   "t": 71.7,
-   "title": "One page, one chart"
-  },
-  {
-   "t": 79.1,
+   "t": 164.45,
    "title": "Quick check"
   },
   {
-   "t": 89.2,
+   "t": 181.67,
    "title": "Recap"
-  },
-  {
-   "t": 102.1,
-   "title": "Wrap up"
   }
  ],
  "takeaways": [
   "Frame, measure, diagnose, options, recommend",
-  "Volume, mix, rate, efficiency",
-  "One choice, an owner, a date",
-  "One page, one chart"
- ]
+  "Name the driver: volume, mix, rate or efficiency",
+  "Stack savings by multiplying, never by adding",
+  "One choice, one owner, one date, one metric",
+  "Canva: a decision rule and a payback, on one page"
+ ],
+ "cases": [
+  {
+   "company": "Canva",
+   "year": "2023",
+   "kind": "Engineering blog",
+   "headline": "Canva spent money to save money, with a decision rule and a payback it could show.",
+   "facts": [
+    "Baseline: more than 230 PB in Amazon S3",
+    "One off cost: over $1.6 million to move about 80 billion objects",
+    "Positive ROI after only a few months"
+   ],
+   "source": "How Canva saves millions annually in Amazon S3 costs, Canva Engineering Blog",
+   "url": "https://www.canva.dev/blog/engineering/optimising-s3-savings/",
+   "t": 99.18
+  }
+ ],
+ "voice": "Kokoro af_heart",
+ "engine": "premium-v3"
 }

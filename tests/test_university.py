@@ -185,6 +185,7 @@ def test_posters_captions_and_chapters_are_private(client, tmp_path, monkeypatch
     (folder / "f1.json").write_text(json.dumps({
         "transcript": ["Hello"], "seconds": 90,
         "chapters": [{"t": 0, "title": "Start"}], "takeaways": ["One idea"],
+        "cases": [{"company": "Example Co", "year": "2024", "facts": ["A fact"], "source": "Example filing", "url": "https://example.com/filing", "t": 30}],
     }), "utf-8")
     monkeypatch.setattr(routes, "VIDEO_DIR", folder)
     routes._content.cache_clear()
@@ -199,6 +200,7 @@ def test_posters_captions_and_chapters_are_private(client, tmp_path, monkeypatch
     assert lesson["video"] is True and lesson["video_minutes"] == 1.5
     assert lesson["chapters"] == [{"t": 0, "title": "Start"}]
     assert lesson["takeaways"] == ["One idea"]
+    assert lesson["cases"][0]["company"] == "Example Co"
     routes._content.cache_clear()
 
 
@@ -228,3 +230,20 @@ def test_sign_in_with_a_code(client):
     client.post("/api/university/logout")
     assert client.post("/api/university/login-code", json={"email": OWNER, "code": code}).status_code == 400  # works once
     assert client.post("/api/university/login", json={"email": OWNER, "password": PASSWORD}).status_code == 200  # password unchanged
+
+
+def test_every_lesson_video_cites_a_real_company_case():
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    data = json.loads((root / "university" / "content" / "university.json").read_text("utf-8"))
+    for track in data["tracks"]:
+        for lesson in track["lessons"]:
+            meta = root / "university" / "videos" / f"{lesson['id']}.json"
+            assert meta.is_file(), lesson["id"]
+            info = json.loads(meta.read_text("utf-8"))
+            assert info["cases"], f"{lesson['id']} has no company case"
+            for case in info["cases"]:
+                assert case["company"] and case["source"], lesson["id"]
+                assert case["url"].startswith("https://"), lesson["id"]

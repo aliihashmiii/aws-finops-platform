@@ -1,32 +1,70 @@
-# title | Guardrails that keep experiments cheap, not slow | 🛡️ 💳 🧪
-> Welcome to A I F four oh one, lesson six.
-# scene | 🧑 💳 🛍️ | A prepaid card, not a blank check
-> Good parents give a teenager a prepaid card.
-> Not a blank check,
-> and not a locked wallet. AI governance in FinOps works the same way. Keep experiments cheap and fast, and stop runaway production cost.
-# cards | Guardrails that work
-- 🧱 Caps in sandbox and dev :: Spend caps or quotas per key in sandbox and development.
-- 📋 Approved model list :: An approved model list, with a small model as the default, and a light review for a frontier model in production.
-- 🏷️ Metadata on every call :: Required metadata on every request, like application, team and environment, through the gateway.
-- 🧮 Cost in design reviews :: A cost estimate in the design review for any feature that calls a model on every user action.
-# compare | Who owns what | 🏛️ Central team | 📦 Product teams
-- L: 📝 Contracts and commitments :: Following the central enablement principle, the central team owns provider contracts and committed spend,
-- L: 🏭 Capacity and the gateway :: provisioned capacity, and the gateway itself.
-- R: ✍️ Prompts and caching :: Product teams own prompt design and caching,
-- R: 🔀 Model choice within the list :: and model choice within the approved list, with their unit metric on a dashboard they check weekly.
-# flow | The AI review rhythm
-- 🚀 Launch / weekly cost review :: Run a weekly AI cost review per product for the first months after launch.
-- 📉 Stable / unit cost settles :: Watch the unit cost until it settles.
-- 🗓️ Monthly / normal cadence :: Then move to the normal monthly rhythm.
-# check | Who should own committed spend agreements with AI providers?
-o Each product team
-* The central FinOps or procurement team
-o Whoever uses the most tokens
-o Nobody, avoid commitments
-> Quick check. Who should own committed spend agreements with AI providers?
-! The central team. Commitments are a rate decision, and rate is best centralized for scale.
-# recap
-- 🧱 Caps in dev, approved models in prod :: To recap. Caps in dev, and an approved model list in production.
-- 🏷️ Metadata on every request :: Require metadata on every request.
-- 🏛️ Centralize contracts, not prompts :: Centralize contracts and capacity. Leave prompts and model choice to teams.
-- 🗓️ Weekly after launch, then monthly :: Review weekly after launch, then monthly.
+// AIF 401, lesson 6: AI policy, governance and the practice
+== hook kicker="Uber · 2024" icon="network" stat="16,000,000" label="LLM queries a month, all through one internal gateway" chapter="Cold open" art="platform@0,0 w=6 d=5; person@0.6,0.8 c=amber; person@0.6,1.9 c=sky; person@0.6,3 c=teal; person@0.6,4.1 c=coral; server@2.6,2 h=2.4; lock@3.9,2.9; cloud@5,1 z=2.6; gpu@4.6,3.7"
+> At Uber, large language model calls go through one place. A gen AI gateway.
+- Close to **30** customer teams :: It serves close to thirty teams,
+- Over **60** distinct use cases :: and over sixty distinct use cases.
+> That gateway is where governance actually happens. Not in a policy document nobody reads.
+
+== title title="AI policy, governance and *the practice*" sub="Guardrails that keep experiments cheap, what to centralize, and the right review cadence" chapter="Introduction" art="platform@0,0 w=5 d=4; server@1.8,1.2 h=2.2; lock@3.2,2.2; person@0.6,2.8 c=sky; person@1.2,3.3 c=teal; coins@3.9,0.8 n=4"
+> A I F four oh one, lesson six. AI policy, governance and the practice.
+
+== cards kicker="Guardrails that work" icon="shield-check" title="Four guardrails that *don't block* innovation" chapter="Guardrails"
+> In FinOps terms, AI governance is about spending decisions. The goal is to keep experiments cheap and fast, and stop runaway production cost.
+- Spend caps per key | Caps or quotas in sandbox and development | icon=key :: Spend caps or quotas per key, in sandbox and development.
+- Approved model list | A small model by default. Light review for a frontier model in production | icon=list-checks :: An approved model list, with a small model as the default, and a light review to use a frontier model in production.
+- Required metadata | Application, team and environment on every request | icon=tags :: Required metadata on every request: application, team, environment.
+- Cost in design review | For any feature that calls a model on every user action | icon=file-check :: And a cost estimate in the design review, for any feature that calls a model on every user action.
+
+== iso kicker="The paved road" icon="route" title="One gateway *enforces* the guardrails" art="platform@0,0 w=8 d=5; person@0.6,1 c=amber; person@0.6,2.5 c=sky; person@0.6,4 c=teal; server@3.4,2 h=2.2; lock@4.6,3.6; gpu@6.3,0.7; chip@6.3,3.3" links='[[1,4],[2,4],[3,4],[4,6],[4,7]]' chapter="Guardrails"
+> Guardrails work best when they're built in, not written down.
+- Product teams | prompts, features, experiments | at=3 dx=-170 dy=60 icon=users :: Product teams don't call providers directly.
+- Gateway | metadata, caps, logs | at=4 dy=-90 icon=server-cog :: They call one gateway, which stamps the metadata, enforces the caps, and keeps the logs.
+- Model providers | frontier and small models | at=6 dx=70 dy=-40 icon=cloud :: The gateway talks to the model providers.
+> So the easiest way to build is also the governed way.
+
+== case company="Uber" year="2024" kind="Engineering blog" kindicon="file-text" headline="Uber's GenAI Gateway *centralizes usage and budgeting* for every team that uses LLMs." stat="16,000,000" statlabel="queries a month through the gateway, with a peak of 25 per second" source="Navigating the LLM Landscape: Uber's Innovation with GenAI Gateway, Uber Engineering blog, July 11, 2024" url="https://www.uber.com/blog/genai-gateway/" art="platform@0,0 w=5 d=3; person@0.4,0.5 c=amber; person@0.4,1.5 c=sky; server@2.2,0.8 h=2; cloud@4,1.2 z=1.6" chapter="Inside real companies"
+> Back to Uber. Its engineering blog describes how the gateway works.
+- Audit logs support **cost attribution** and security audits :: Audit logs support cost attribution, security audits and quality evaluation.
+- Usage and **budgeting centralized** across teams :: Usage and budgeting are centralized across teams, for OpenAI, Vertex AI and Uber's own hosted models.
+- A **security review** of each use case before access :: And before a team gets access, the engineering security team reviews its use case.
+> One place that enforces the rules for every team.
+
+== split kicker="Central enablement" icon="split" title="Centralize the rates, leave *usage* to teams" left="Central team owns" right="Product teams own" ltone="good" rtone="good" licon="landmark" ricon="users" chapter="What to centralize"
+> So what belongs in the center? Follow the central enablement principle.
+- L: Provider contracts and committed spend agreements :: The central team owns provider contracts and committed spend,
+- L: Provisioned capacity purchases :: provisioned capacity purchases,
+- L: The gateway itself :: and the gateway itself.
+- R: Prompt design :: Product teams keep prompt design,
+- R: Model choice within the approved list :: model choice within the approved list,
+- R: Caching decisions, with their unit metric on a weekly dashboard :: and caching, with their unit metric on a dashboard they check every week.
+
+== case company="Grab" year="2025" kind="Engineering blog" kindicon="file-text" headline="Grab's AI Gateway prices every request and *alerts when a service crosses its cost threshold*." stat="300+" statlabel="unique use cases onboarded to one AI gateway" source="Grab AI Gateway: Connecting Grabbers to multiple GenAI providers, Grab Engineering blog, 19 Feb 2025" url="https://engineering.grab.com/grab-ai-gateway" art="platform@0,0 w=5 d=3; person@0.4,0.6 c=teal; person@1,1.3 c=coral; server@2.4,0.6 h=2; coins@4,2.1 n=5" chapter="Inside real companies"
+> Grab built the same pattern. Over three hundred use cases run through its AI gateway.
+- **3,000+** Grabbers requested exploration keys :: More than three thousand employees requested exploration keys.
+- Cost priced per **request**, rolled up per service for showback :: The gateway prices each request, rolls cost up per service for showback, and alerts when a service crosses its cost threshold.
+- New use cases need a **mini RFC** and a checklist :: And every new use case needs a mini R F C and a checklist, reviewed by the platform team.
+> Easy to start. Visible as it grows.
+
+== flow kicker="Cadence" icon="calendar-clock" title="Review weekly at launch, *monthly once stable*" chapter="Cadence"
+> Last, the rhythm.
+- Launch | The AI feature goes live | icon=rocket :: When an AI feature launches,
+- Weekly review | Per product, for the first months | icon=calendar :: review its cost weekly, per product, for the first months.
+- Unit cost settles | The unit metric stops moving week to week | icon=activity :: Once its unit cost is stable,
+- Monthly cadence | It joins the normal FinOps rhythm | icon=calendar-range :: move it to the normal monthly cadence.
+
+== check q="Which decision should usually stay with the product team?" think="4" chapter="Quick check"
+o Committed spend agreement with the model provider
+o Buying provisioned capacity
+* Prompt design and model choice within the approved list
+o Choosing the company gateway
+> Quick check. Which decision should usually stay with the product team?
+! Usage decisions sit at the edge. Rate and platform decisions sit centrally. :: Prompt design and model choice. Usage decisions sit at the edge. Rate and platform decisions sit in the center.
+
+== recap chapter="Recap"
+- AI governance here means spending decisions :: To recap. AI governance, in FinOps terms, means spending decisions.
+- Caps per key, an approved model list, metadata, design review :: Cap keys, approve models, require metadata, and price features in design review.
+- Put the guardrails in one gateway :: Put the guardrails in one gateway.
+- Centralize contracts and capacity. Teams own prompts and models :: Centralize contracts and capacity. Teams own prompts and model choice.
+- Weekly reviews after launch, monthly once unit cost is stable :: Review weekly after launch, then monthly once unit cost is stable.
+
+== outro
