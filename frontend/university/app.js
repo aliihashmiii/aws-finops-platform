@@ -247,6 +247,24 @@ ${U.labs.filter((x) => x.track === id).map((x) => `<a class="card lablink" href=
   }
 
   function fmtTime(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  const MM_COLORS = ["#2f6fed", "#0f9f8c", "#c98a1e", "#6d5ce8", "#d2543f", "#1f9d55"];
+  function mapSection(l) {
+    const rm = l.roadmap || [], mm = l.mindmap;
+    if (!mm && !rm.length) return "";
+    const road = rm.length ? `<div class="road">${rm.map((s, i) => `<div class="stop"><span class="dot">${lu(s.icon || "flag")}</span><b>${i + 1}. ${esc(s.label)}</b><small>${esc(s.detail || "")}</small></div>`).join("")}</div>` : "";
+    let map = "";
+    if (mm && (mm.branches || []).length) {
+      const br = mm.branches.map((b, i) => `<div class="br" style="--c:${MM_COLORS[i % MM_COLORS.length]}"><div class="t"><i>${lu(b.icon || "circle-dot")}</i>${esc(b.label)}</div>${b.detail ? `<p>${esc(b.detail)}</p>` : ""}</div>`);
+      const half = Math.ceil(br.length / 2);
+      map = `<div class="mmap"><div class="col l">${br.slice(0, half).join("")}</div><div class="hub">${esc(mm.center || l.title)}</div><div class="col r">${br.slice(half).join("")}</div></div>`;
+    }
+    return `<section id="s-map" class="card lmap"><div class="sec-title"><span class="iconbox">${lu("network")}</span><h2>Lesson <em class="serif">map</em></h2></div><p class="sub">The path through this lesson, then the whole idea on one page.</p>${road}${map}</section>`;
+  }
+  function wordsSection(l) {
+    const terms = l.terms || [];
+    if (!terms.length) return "";
+    return `<section id="s-words" class="card words"><div class="sec-title"><span class="iconbox">${lu("book-a")}</span><h2>New <em class="serif">words</em></h2></div><p class="sub">Every term from the video, in plain words with an everyday example. Tap Watch to hear it explained.</p><div class="words-grid">${terms.map((w) => `<article class="word-card"><div class="wh"><div><h3>${esc(w.term)}</h3>${w.sub ? `<div class="wsub">${esc(w.sub)}</div>` : ""}</div>${l.video && w.t != null ? `<button class="jump" data-seek="${w.t}">${lu("circle-play")}Watch</button>` : ""}</div><dl>${(w.rows || []).map((r) => `<div><dt>${esc(r.label)}</dt><dd>${esc(r.text)}</dd></div>`).join("")}</dl></article>`).join("")}</div></section>`;
+  }
   function viewLesson(id) {
     const l = byId[id]; if (!l) return notFound();
     const t = l.track, prev = t.lessons[l.index - 1], next = t.lessons[l.index + 1];
@@ -254,7 +272,7 @@ ${U.labs.filter((x) => x.track === id).map((x) => `<a class="card lablink" href=
     const done = !!state.completed[id];
     const terms = Object.fromEntries((U.glossary || []).map(([k, v]) => [k.toLowerCase(), v]));
     const cases = l.cases || [];
-    const steps = [["watch", "circle-play", "Watch"], ["takeaways", "lightbulb", "Key ideas"], ["cases", "building-2", "Real companies"], ["read", "book-open", "Read"], ["practice", "wrench", "Practice"], ["quiz", "list-checks", "Quiz"], ["notes", "notebook-pen", "Notes"]]
+    const steps = [["watch", "circle-play", "Watch"], ...(l.mindmap || (l.roadmap || []).length ? [["map", "network", "Lesson map"]] : []), ...((l.terms || []).length ? [["words", "book-a", "New words"]] : []), ["takeaways", "lightbulb", "Key ideas"], ["cases", "building-2", "Real companies"], ["read", "book-open", "Read"], ["practice", "wrench", "Practice"], ["quiz", "list-checks", "Quiz"], ["notes", "notebook-pen", "Notes"]]
       .filter(([k]) => (k !== "watch" || l.video) && (k !== "takeaways" || (l.takeaways && l.takeaways.length)) && (k !== "cases" || cases.length));
     const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
     const allSources = [...cases.filter((c) => c.url).map((c) => [c.source || c.company, c.url]), ...l.sources].filter(([, u], i, arr) => arr.findIndex(([, v]) => v === u) === i);
@@ -272,7 +290,7 @@ ${l.video ? `<section id="s-watch" class="l-watch">
   ${l.chapters && l.chapters.length ? `<aside class="chapters card"><h3>Chapters</h3><ol>${l.chapters.map((c, i) => `<li><button class="chap" data-t="${c.t}" data-i="${i}"><span class="ct">${fmtTime(c.t)}</span><span>${esc(c.title)}</span></button></li>`).join("")}</ol>
   ${l.transcript ? `<details class="tx"><summary>Transcript</summary>${l.transcript.map((p) => `<p>${esc(p)}</p>`).join("")}</details>` : ""}</aside>` : ""}
 </section>` : ""}
-${l.takeaways && l.takeaways.length ? `<section id="s-takeaways" class="card takeaways"><div class="sec-title"><span class="iconbox">${lu("lightbulb")}</span><h2>Key ideas</h2></div><div class="tk-grid">${l.takeaways.map((x, i) => `<div class="tk"><b>${String(i + 1).padStart(2, "0")}</b><span>${esc(x)}</span></div>`).join("")}</div></section>` : ""}
+${mapSection(l)}${wordsSection(l)}${l.takeaways && l.takeaways.length ? `<section id="s-takeaways" class="card takeaways"><div class="sec-title"><span class="iconbox">${lu("lightbulb")}</span><h2>Key ideas</h2></div><div class="tk-grid">${l.takeaways.map((x, i) => `<div class="tk"><b>${String(i + 1).padStart(2, "0")}</b><span>${esc(x)}</span></div>`).join("")}</div></section>` : ""}
 ${cases.length ? `<section id="s-cases" class="card cases"><div class="sec-title"><span class="iconbox">${lu("building-2")}</span><h2>Inside real <em class="serif">companies</em></h2></div><p class="sub">What these companies shared publicly, in their own filings, blogs and reports. Every fact links to its source.</p><div class="case-grid">${cases.map((c) => `<article class="casecard"><div class="co"><div><p class="eyebrow">${esc(c.kind || "Public source")} · ${esc(c.year || "")}</p><h3>${esc(c.company)}</h3></div>${l.video && c.t != null ? `<button class="jump" data-seek="${c.t}">${lu("circle-play")}Watch</button>` : ""}</div>${c.headline ? `<p class="hl">${esc(c.headline)}</p>` : ""}<ul>${(c.facts || []).map((f) => `<li>${lu("check")}<span>${esc(f)}</span></li>`).join("")}</ul><div class="srcline">${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${lu("external-link")}${esc(host(c.url))}</a>` : ""}<small>${esc(c.source || "")}</small></div></article>`).join("")}</div></section>` : ""}
 <section class="card goals"><div class="sec-title"><span class="iconbox">${lu("target")}</span><h3 style="margin:0">By the end you can</h3></div><ul class="ticks">${l.objectives.map((o) => `<li>${esc(o)}</li>`).join("")}</ul></section>
 <section id="s-read" class="card prose"><div class="sec-h"><div class="sec-title"><span class="iconbox">${lu("book-open")}</span><h2>Read</h2></div><span class="muted small">${l.minutes} min</span></div>${l.body}</section>

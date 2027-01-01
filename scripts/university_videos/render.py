@@ -61,6 +61,12 @@ W, H, FPS = 1280, 720, 30
 VOICE, SPEED = "af_heart", 1.06
 SR = 24000
 LEAD, GAP, TAIL, THINK = 0.45, 0.2, 0.4, 4.0
+# "// pace: slow" in a script: a calmer voice and longer pauses so each picture can sink in
+SLOW = {"speed": 0.95, "lead": 0.7, "gap": 0.55, "tail": 1.3}
+
+
+def is_slow(text: str) -> bool:
+    return bool(re.search(r"^//\s*pace:\s*slow", text, re.M))
 
 # ---------------------------------------------------------------- script parsing
 
@@ -228,10 +234,11 @@ def spoken(text: str) -> str:
 _tts = None
 
 
-def tts(text: str, models: Path) -> np.ndarray:
+def tts(text: str, models: Path, speed: float | None = None) -> np.ndarray:
+    speed = speed or SPEED
     global _tts
     say = spoken(text)
-    key = hashlib.sha1(f"{VOICE}|{SPEED}|{say}".encode()).hexdigest()
+    key = hashlib.sha1(f"{VOICE}|{speed}|{say}".encode()).hexdigest()
     CACHE.mkdir(parents=True, exist_ok=True)
     path = CACHE / f"{key}.npy"
     if path.exists():
@@ -239,7 +246,7 @@ def tts(text: str, models: Path) -> np.ndarray:
     if _tts is None:
         from kokoro_onnx import Kokoro
         _tts = Kokoro(str(models / "kokoro-v1.0.onnx"), str(models / "voices-v1.0.bin"))
-    audio, sr = _tts.create(say, voice=VOICE, speed=SPEED, lang="en-us")
+    audio, sr = _tts.create(say, voice=VOICE, speed=speed, lang="en-us")
     audio = np.asarray(audio, dtype=np.float32)
     env = np.abs(audio) > 0.01
     if env.any():
@@ -264,21 +271,24 @@ def lesson_meta(lesson_id: str) -> dict:
 
 
 def build_timeline(lesson_id: str, models: Path, silent: bool = False) -> tuple[dict, list[Scene]]:
-    scenes = parse((SCRIPTS / f"{lesson_id}.txt").read_text("utf-8"))
+    text = (SCRIPTS / f"{lesson_id}.txt").read_text("utf-8")
+    scenes = parse(text)
     meta = lesson_meta(lesson_id)
+    slow = is_slow(text)
+    lead, gap, tail, speed = (SLOW["lead"], SLOW["gap"], SLOW["tail"], SLOW["speed"]) if slow else (LEAD, GAP, TAIL, SPEED)
     t = 0.35
     for sc in scenes:
         sc.start = t
-        t += 0.3 if sc.type == "hook" else LEAD
+        t += 0.3 if sc.type == "hook" else lead
         last_beat = t
         for ln in sc.lines:
             if ln.role == "explain":
-                sc.marks["ask"] = t - GAP + 0.1
+                sc.marks["ask"] = t - gap + 0.1
                 t += float(sc.data.get("think", THINK))
                 sc.marks["reveal"] = t
                 t += 0.5
             if ln.text:
-                ln.wav = np.zeros(int(SR * 0.6 * max(1, len(ln.text) / 18)), np.float32) if silent else tts(ln.text, models)
+                ln.wav = np.zeros(int(SR * 0.6 * max(1, len(ln.text) / 18)), np.float32) if silent else tts(ln.text, models, speed)
                 ln.dur = len(ln.wav) / SR
             ln.t = t
             if ln.item is not None:
@@ -286,14 +296,14 @@ def build_timeline(lesson_id: str, models: Path, silent: bool = False) -> tuple[
                 last_beat = t
             if ln.role == "after" and "after" not in sc.marks:
                 sc.marks["after"] = t
-            t += ln.dur + (GAP if ln.text else 0.75)
+            t += ln.dur + (gap if ln.text else 0.75)
             if ln.text and ln.text.rstrip()[-1:] in ".?!":
                 t += 0.08
         if sc.type == "title":
             t = max(t, sc.start + 4.2)
         if sc.type == "outro":
             t = max(t, sc.start + 4.5)
-        sc.end = t + TAIL
+        sc.end = t + (tail if sc.type in ("term", "mindmap", "roadmap", "iso", "formula", "case") else (tail + lead) / 2 if slow else tail)
         t = sc.end
     duration = scenes[-1].end + 0.5
     chapters, last = [], None
@@ -573,13 +583,21 @@ def write_meta(tl: dict, scenes: list[Scene], path: Path):
             d = sc.data
             cases.append({"company": d.get("company", ""), "year": d.get("year", ""), "kind": d.get("kind", ""), "headline": d.get("headline", "").replace("*", ""),
                           "facts": [it["label"].replace("*", "") for it in sc.items], "source": d.get("source", ""), "url": d.get("url", ""), "t": round(sc.start, 2)})
+    clean = lambda x: (x or "").replace("*", "")
+    terms = [{"term": clean(sc.data.get("term")), "sub": clean(sc.data.get("sub")), "icon": sc.data.get("icon", "book-open"),
+              "rows": [{"label": it["label"], "text": clean(it.get("detail"))} for it in sc.items], "t": round(sc.start, 2)} for sc in scenes if sc.type == "term"]
+    mm = next((sc for sc in scenes if sc.type == "mindmap"), None)
+    mindmap = {"center": clean(mm.data.get("center")), "title": clean(mm.data.get("title")),
+               "branches": [{"label": clean(it["label"]), "detail": clean(it.get("detail")), "icon": it.get("icon", "circle-dot")} for it in mm.items]} if mm else None
+    rm = next((sc for sc in scenes if sc.type == "roadmap"), None)
+    roadmap = [{"label": clean(it["label"]), "detail": clean(it.get("detail")), "icon": it.get("icon", "flag")} for it in rm.items] if rm else []
     info = {"transcript": [x for x in transcript if x], "seconds": round(tl["duration"], 1), "chapters": tl["chapters"], "takeaways": takeaways, "cases": cases,
-            "voice": f"Kokoro {VOICE}", "engine": "premium-v3"}
+            "terms": terms, "mindmap": mindmap, "roadmap": roadmap, "voice": f"Kokoro {VOICE}", "engine": "premium-v4" if terms or mm else "premium-v3"}
     path.write_text(json.dumps(info, indent=1, ensure_ascii=False), "utf-8")
 
 
 
-TYPES = {"hook", "title", "case", "iso", "flow", "bars", "line", "layers", "donut", "split", "formula", "stat", "cards", "quote", "check", "recap", "outro"}
+TYPES = {"hook", "title", "case", "term", "mindmap", "roadmap", "iso", "flow", "bars", "line", "layers", "donut", "split", "formula", "stat", "cards", "quote", "check", "recap", "outro"}
 ART = {"platform", "box", "server", "db", "gpu", "coins", "building", "cloud", "person", "monitor", "tokens", "invoice", "turbine", "tree", "bucket", "lock", "chip"}
 
 
@@ -648,8 +666,12 @@ def lint(lesson_id: str) -> list[str]:
             if "\u2014" in ln.text or "\u2013" in ln.text:
                 out.append(f"{where}: no dashes in narration")
     words = sum(len(l.text.split()) for s in scenes for l in s.lines)
-    if not 340 <= words <= 560:
-        out.append(f"narration is {words} words, aim for 400 to 530")
+    slow = is_slow((SCRIPTS / f"{lesson_id}.txt").read_text("utf-8"))
+    lo, hi = (600, 1400) if slow else (340, 560)
+    if not lo <= words <= hi:
+        out.append(f"narration is {words} words, aim for {lo} to {hi}")
+    if slow and not {"term", "mindmap", "roadmap"} <= set(types):
+        out.append("a slow lesson needs term, mindmap and roadmap scenes")
     return out
 
 

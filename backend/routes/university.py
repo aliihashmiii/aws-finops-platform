@@ -137,6 +137,9 @@ def _content() -> dict[str, Any]:
                 lesson["chapters"] = info.get("chapters", [])
                 lesson["takeaways"] = info.get("takeaways", [])
                 lesson["cases"] = info.get("cases", [])
+                lesson["terms"] = info.get("terms", [])
+                lesson["mindmap"] = info.get("mindmap")
+                lesson["roadmap"] = info.get("roadmap", [])
     return data
 
 

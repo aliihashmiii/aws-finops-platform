@@ -232,7 +232,7 @@
         lx = Math.max(bw / 2 - 100, Math.min(AW + 100 - bw / 2, lx)); ly = Math.max(bh - 10, Math.min(AH + 40, ly));
         lab.style.left = lx + "px"; lab.style.top = ly + "px"; lab.dataset.base = "translate(-50%, -100%)";
         const len = Math.hypot(lx - a[0], ly - a[1]);
-        ov.insertAdjacentHTML("beforeend", `<line x1="${a[0]}" y1="${a[1]}" x2="${lx}" y2="${ly - 2}" stroke="#f6b94a" stroke-width="1.6" stroke-dasharray="${len} ${len}" stroke-dashoffset="${len}" opacity=".85"/><circle cx="${a[0]}" cy="${a[1]}" r="5" fill="#f6b94a" opacity="0"/>`);
+        ov.insertAdjacentHTML("beforeend", `<line x1="${a[0]}" y1="${a[1]}" x2="${lx}" y2="${ly - 2}" stroke="#d99a2b" stroke-width="1.6" stroke-dasharray="${len} ${len}" stroke-dashoffset="${len}" opacity=".85"/><circle cx="${a[0]}" cy="${a[1]}" r="5" fill="#d99a2b" opacity="0"/>`);
         const lines = ov.querySelectorAll("line"), dots = ov.querySelectorAll("circle");
         return { lab, ln: lines[lines.length - 1], dot: dots[dots.length - 1], len };
       });
@@ -279,11 +279,11 @@
     },
   };
 
-  const SERIES = ["#5ab0ff", "#2dd4bf", "#9b8cff", "#f472b6", "#4ade80", "#ff7a6b"];
+  const SERIES = ["#2f7fe0", "#0f9f8c", "#6d5ce8", "#d63f86", "#1f9d55", "#d2543f"];
   function barColor(it, i, n, d) {
     if (it.c) return window.IsoKit.PAL[it.c] || it.c;
-    if (d.hl != null) return (+d.hl === i) ? "#f6b94a" : "#5b78c9";
-    return i === n - 1 ? "#f6b94a" : "#5b78c9";
+    if (d.hl != null) return (+d.hl === i) ? "#d99a2b" : "#5b78c9";
+    return i === n - 1 ? "#d99a2b" : "#5b78c9";
   }
 
   S.bars = {
@@ -350,16 +350,16 @@
       const X = i => x0 + (x1 - x0) * i / (pts.length - 1), Y = v => y0 - (y0 - y1) * (v - mn) / (mx - mn);
       const path = pts.map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ");
       const ch = h("div", "chart", null, pad);
-      ch.innerHTML = `<svg width="${W}" height="${H}"><defs><linearGradient id="la${s.idx}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b94a" stop-opacity=".35"/><stop offset="1" stop-color="#f6b94a" stop-opacity="0"/></linearGradient>` +
+      ch.innerHTML = `<svg width="${W}" height="${H}"><defs><linearGradient id="la${s.idx}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d99a2b" stop-opacity=".35"/><stop offset="1" stop-color="#d99a2b" stop-opacity="0"/></linearGradient>` +
         `<clipPath id="lc${s.idx}"><rect x="0" y="0" width="0" height="${H}"/></clipPath></defs>` +
         [0, .25, .5, .75, 1].map(f => `<line class="grid" x1="${x0}" x2="${x1}" y1="${y0 - (y0 - y1) * f}" y2="${y0 - (y0 - y1) * f}" stroke-dasharray="3 7"/>`).join("") +
         `<line class="axis" x1="${x0}" x2="${x1}" y1="${y0}" y2="${y0}"/>` +
         xl.map((l, i) => l ? `<text x="${X(i)}" y="${y0 + 30}" text-anchor="middle" font-size="15">${esc(l)}</text>` : "").join("") +
-        `<g clip-path="url(#lc${s.idx})"><path d="${path} L${X(pts.length - 1)},${y0} L${x0},${y0} Z" fill="url(#la${s.idx})"/><path d="${path}" fill="none" stroke="#f6b94a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g></svg>`;
+        `<g clip-path="url(#lc${s.idx})"><path d="${path} L${X(pts.length - 1)},${y0} L${x0},${y0} Z" fill="url(#la${s.idx})"/><path d="${path}" fill="none" stroke="#d99a2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g></svg>`;
       s.r.clip = ch.querySelector(`#lc${s.idx} rect`); s.r.W = W;
       s.r.ann = (s.items || []).map(it => {
         const i = +it.at; const dot = h("div", null, null, ch);
-        Object.assign(dot.style, { position: "absolute", left: (X(i) - 9) + "px", top: (Y(pts[i]) - 9) + "px", width: "18px", height: "18px", borderRadius: "50%", background: "#f6b94a", boxShadow: "0 0 0 6px rgba(246,185,74,.2), 0 0 24px rgba(246,185,74,.7)" });
+        Object.assign(dot.style, { position: "absolute", left: (X(i) - 9) + "px", top: (Y(pts[i]) - 9) + "px", width: "18px", height: "18px", borderRadius: "50%", background: "#d99a2b", boxShadow: "0 0 0 6px rgba(246,185,74,.2), 0 0 24px rgba(246,185,74,.7)" });
         const lab = h("div", "note", rich(it.label), ch);
         const right = X(i) > W * 0.62; Object.assign(lab.style, { top: Math.max(0, Y(pts[i]) - 86 + (+it.dy || 0)) + "px", [right ? "right" : "left"]: (right ? W - X(i) + 16 : X(i) + 16) + "px" });
         return { dot, lab };
@@ -381,12 +381,12 @@
       const u = String(d.points).split(",").map(Number), cuts = String(d.cuts || "").split(",").map(Number);
       const W = 760, H = 400, x0 = 40, x1 = W - 10, y0 = 370, y1 = 20, mx = (d.max != null ? +d.max : Math.max(...u) * 1.1);
       const X = i => x0 + (x1 - x0) * i / (u.length - 1), Y = v => y0 - (y0 - y1) * v / mx;
-      const levels = [0, ...cuts, 1e9], cols = (d.colors || "#f6b94a,#2dd4bf,#ff7a6b").split(",");
+      const levels = [0, ...cuts, 1e9], cols = (d.colors || "#d99a2b,#0f9f8c,#ff7a6b").split(",");
       const ch = h("div", null, null, pad); Object.assign(ch.style, { position: "absolute", left: "0", top: "150px", width: W + "px", height: H + "px" });
       let svg = `<svg width="${W}" height="${H}"><defs>`;
       const nb = levels.length - 1;
       for (let k = 0; k < nb; k++) svg += `<clipPath id="lyc${s.idx}_${k}"><rect x="0" y="0" width="0" height="${H}"/></clipPath><linearGradient id="lyg${s.idx}_${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${cols[k]}" stop-opacity=".95"/><stop offset="1" stop-color="${cols[k]}" stop-opacity=".55"/></linearGradient>`;
-      svg += `</defs>` + [.25, .5, .75, 1].map(f => `<line x1="${x0}" x2="${x1}" y1="${y0 - (y0 - y1) * f}" y2="${y0 - (y0 - y1) * f}" stroke="rgba(255,255,255,.06)" stroke-dasharray="3 7"/>`).join("");
+      svg += `</defs>` + [.25, .5, .75, 1].map(f => `<line x1="${x0}" x2="${x1}" y1="${y0 - (y0 - y1) * f}" y2="${y0 - (y0 - y1) * f}" stroke="rgba(70,48,16,.08)" stroke-dasharray="3 7"/>`).join("");
       for (let k = 0; k < nb; k++) {
         const lo = levels[k], hi = levels[k + 1];
         const top = u.map((v, i) => `${X(i).toFixed(1)},${Y(Math.min(v, hi)).toFixed(1)}`), bot = u.map((v, i) => `${X(i).toFixed(1)},${Y(Math.min(v, lo)).toFixed(1)}`).reverse();
@@ -416,14 +416,14 @@
       const R = 150, C = 2 * Math.PI * R, cx = 250, cy = 250;
       const wrap = h("div", null, null, pad); Object.assign(wrap.style, { position: "absolute", left: "40px", top: "150px", width: "500px", height: "500px" });
       let acc = 0;
-      wrap.innerHTML = `<svg width="500" height="500" viewBox="0 0 500 500"><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="44"/>` +
-        items.map((it, i) => { const f = (+it.value || 0) / tot, off = acc; acc += f; const c = it.c ? (window.IsoKit.PAL[it.c] || it.c) : (i === 0 ? "#f6b94a" : SERIES[(i - 1) % SERIES.length]);
+      wrap.innerHTML = `<svg width="500" height="500" viewBox="0 0 500 500"><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="rgba(70,48,16,.08)" stroke-width="44"/>` +
+        items.map((it, i) => { const f = (+it.value || 0) / tot, off = acc; acc += f; const c = it.c ? (window.IsoKit.PAL[it.c] || it.c) : (i === 0 ? "#d99a2b" : SERIES[(i - 1) % SERIES.length]);
           return `<circle class="seg" data-f="${f}" cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${c}" stroke-width="44" stroke-dasharray="0 ${C}" transform="rotate(${-90 + off * 360} ${cx} ${cy})"/>`; }).join("") + `</svg>`;
       s.r.C = C; s.r.segs = [...wrap.querySelectorAll(".seg")];
       const mid = h("div", null, `<div class="num" style="font-size:44px">${esc(d.center || "")}</div><div style="font-size:16px;color:var(--muted);margin-top:4px">${esc(d.centerlabel || "")}</div>`, wrap);
       Object.assign(mid.style, { position: "absolute", left: 0, right: 0, top: "212px", textAlign: "center" }); s.r.mid = mid;
       const lg = h("div", "legend", null, pad); if (items.length > 4) { lg.style.gap = "8px"; lg.style.top = "165px"; lg.classList.add("tight"); }
-      s.r.li = items.map((it, i) => { const c = it.c ? (window.IsoKit.PAL[it.c] || it.c) : (i === 0 ? "#f6b94a" : SERIES[(i - 1) % SERIES.length]); return h("div", "li", `<span class="sw" style="background:${c}"></span><span class="t">${rich(it.label)}</span><span class="v">${esc(it.show || (it.value + (d.unit || "")))}</span>`, lg); });
+      s.r.li = items.map((it, i) => { const c = it.c ? (window.IsoKit.PAL[it.c] || it.c) : (i === 0 ? "#d99a2b" : SERIES[(i - 1) % SERIES.length]); return h("div", "li", `<span class="sw" style="background:${c}"></span><span class="t">${rich(it.label)}</span><span class="v">${esc(it.show || (it.value + (d.unit || "")))}</span>`, lg); });
     },
     update(s, lt) {
       const r = s.r; pop(r.eb, lt, 0.05); pop(r.h, lt, 0.15); pop(r.mid, lt, 0.4, { y: 8 });
@@ -530,7 +530,7 @@
       s.r.q = h("div", "q", rich(d.q || ""), pad); if ((d.q || "").length > 90) s.r.q.style.fontSize = "32px";
       const o = h("div", "opts", null, pad); if ((d.q || "").length > 60) o.style.top = "220px";
       s.r.opts = (d.options || []).map((t, i) => h("div", "opt", `<span class="L">${"ABCD"[i]}</span><span class="x">${rich(t)}</span>`, o));
-      const tm = h("div", "timer", `<svg viewBox="0 0 84 84" width="84" height="84"><circle cx="42" cy="42" r="36" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="6"/><circle class="arc" cx="42" cy="42" r="36" fill="none" stroke="#f6b94a" stroke-width="6" stroke-linecap="round" transform="rotate(-90 42 42)" stroke-dasharray="226.2 226.2"/></svg><div class="n"></div>`, pad);
+      const tm = h("div", "timer", `<svg viewBox="0 0 84 84" width="84" height="84"><circle cx="42" cy="42" r="36" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="6"/><circle class="arc" cx="42" cy="42" r="36" fill="none" stroke="#d99a2b" stroke-width="6" stroke-linecap="round" transform="rotate(-90 42 42)" stroke-dasharray="226.2 226.2"/></svg><div class="n"></div>`, pad);
       s.r.tm = tm; s.r.arc = tm.querySelector(".arc"); s.r.tn = tm.querySelector(".n");
       s.r.ex = h("div", "explain", `${icon("lightbulb")}<span class="x">${rich(d.explain || "")}</span>`, pad);
     },
@@ -542,7 +542,7 @@
       pop(r.tm, lt, ask - 0.2, { y: 0, s: .6 }); const p = prog(lt, ask, think);
       r.arc.setAttribute("stroke-dasharray", `${(226.2 * (1 - p)).toFixed(2)} 226.2`);
       r.tn.textContent = lt < ask ? Math.round(think) : (p >= 1 ? "" : String(Math.max(1, Math.ceil(think * (1 - p)))));
-      if (p >= 1) { r.tn.innerHTML = icon("check", 3).replace("<svg", '<svg style="width:30px;height:30px;color:var(--teal)"'); r.arc.setAttribute("stroke", "#2dd4bf"); r.arc.setAttribute("stroke-dasharray", "226.2 226.2"); } else r.arc.setAttribute("stroke", "#f6b94a");
+      if (p >= 1) { r.tn.innerHTML = icon("check", 3).replace("<svg", '<svg style="width:30px;height:30px;color:var(--teal)"'); r.arc.setAttribute("stroke", "#0f9f8c"); r.arc.setAttribute("stroke-dasharray", "226.2 226.2"); } else r.arc.setAttribute("stroke", "#d99a2b");
       const rp = E.outExpo(prog(lt, rev, .6));
       r.opts.forEach((o, i) => { const right = i === +d.answer; o.classList.toggle("right", right && lt >= rev); if (!right) o.style.opacity = (1 - 0.62 * rp) * clamp(E.outExpo(prog(lt, 0.5 + i * 0.12, .75))); });
       pop(r.ex, lt, rev + 0.3, { y: 20 });
@@ -555,7 +555,7 @@
       s.r.eb = h("div", "eyebrow", icon("list-checks") + "Key takeaways", pad);
       s.r.h = h("div", "h2", rich(d.title || "What to remember"), pad);
       const l = h("div", "list", null, pad); if ((s.items || []).length > 4) l.style.gap = "10px";
-      s.r.its = (s.items || []).map((it, i) => h("div", "rc", `<span class="n">${String(i + 1).padStart(2, "0")}</span><span class="x">${rich(it.label)}</span><svg class="ck" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="none" stroke="#2dd4bf" stroke-width="2.4" stroke-dasharray="94.3" stroke-dashoffset="94.3" transform="rotate(-90 17 17)"/><path d="M10.5 17.5l4.2 4.2 8.8-9" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="20" stroke-dashoffset="20"/></svg>`, l));
+      s.r.its = (s.items || []).map((it, i) => h("div", "rc", `<span class="n">${String(i + 1).padStart(2, "0")}</span><span class="x">${rich(it.label)}</span><svg class="ck" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="none" stroke="#0f9f8c" stroke-width="2.4" stroke-dasharray="94.3" stroke-dashoffset="94.3" transform="rotate(-90 17 17)"/><path d="M10.5 17.5l4.2 4.2 8.8-9" fill="none" stroke="#0f9f8c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="20" stroke-dashoffset="20"/></svg>`, l));
     },
     update(s, lt) {
       const r = s.r; pop(r.eb, lt, 0.05); pop(r.h, lt, 0.15);
@@ -573,6 +573,94 @@
       s.r.brand = h("div", "brand", "Ali Hashmi Personal University", c);
     },
     update(s, lt) { const r = s.r; pop(r.chip, lt, 0.1); revealWords(r.nw, lt, 0.3, 0.06); pop(r.foot, lt, 0.9); pop(r.brand, lt, 1.2, { y: 0 }); },
+  };
+
+
+  /* ---------- teaching scenes: a new word, a mind map, a roadmap ---------- */
+  const BR = ["#2f6fed", "#0f9f8c", "#c98a1e", "#6d5ce8", "#d2543f", "#1f9d55"];
+  const DEF_ICONS = ["message-circle", "coffee", "calculator", "lightbulb"];
+  S.term = {
+    build(s, root) {
+      const d = s.data, pad = h("div", "pad term", null, root); s.r = {};
+      s.r.eb = h("div", "eyebrow", icon(d.icon || "book-open") + esc(d.kicker || "New word"), pad);
+      s.r.w = h("div", "word", rich(d.term || ""), pad);
+      s.r.sub = d.sub ? h("div", "wsub", rich(d.sub), pad) : null;
+      const list = h("div", "defs", null, pad);
+      s.r.rows = (s.items || []).map((it, i) => h("div", "def", `<div class="k">${icon(it.icon || DEF_ICONS[i % 4])}<span>${esc(it.label)}</span></div><div class="v">${rich(it.detail || "")}</div>`, list));
+      const top = s.r.sub ? 168 : 146; list.style.top = top + "px";
+      for (const fs of [21, 19, 17]) { if (list.offsetHeight <= 572 - top) break; list.style.gap = "10px"; s.r.rows.forEach(r => { r.querySelector(".v").style.fontSize = fs + "px"; r.style.padding = "11px 18px 13px"; }); }
+      if (d.art) s.r.art = makeArt(pad, d.art, artRect(d, [650, 40, 486, 520, 44]));
+      else s.r.big = h("div", "bigicon", icon(d.icon || "book-open", 1.3), pad);
+    },
+    update(s, lt) {
+      const r = s.r, n = r.rows.length; pop(r.eb, lt, 0.05); pop(r.w, lt, 0.15, { y: 30, s: .96 }); pop(r.sub, lt, 0.4);
+      animArt(r.art, lt, 0.3, 0.07); if (r.big) pop(r.big, lt, 0.3, { s: .85 });
+      r.rows.forEach((e, i) => { const at = itemAt(s, i); pop(e, lt, at, { x: -26, y: 0 }); e.classList.toggle("on", lt >= at && (i === n - 1 || lt < itemAt(s, i + 1))); });
+    },
+  };
+
+  S.mindmap = {
+    build(s, root) {
+      const d = s.data, pad = h("div", "pad mm", null, root); s.r = {};
+      s.r.eb = h("div", "eyebrow", icon(d.icon || "network") + esc(d.kicker || "The big picture"), pad);
+      s.r.h = h("div", "h2", rich(d.title || ""), pad);
+      const W = 1136, H = 572, cx = 568, cy = d.title ? 352 : 300, rx = 418, ry = d.title ? 168 : 200, items = s.items || [], n = items.length;
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "wires"); svg.setAttribute("width", W); svg.setAttribute("height", H); pad.appendChild(svg);
+      s.r.c = h("div", "mcenter", rich(d.center || TL.meta.title || ""), pad);
+      s.r.c.dataset.base = "translate(-50%,-50%)"; Object.assign(s.r.c.style, { left: cx + "px", top: cy + "px" });
+      s.r.br = items.map((it, i) => {
+        const a = (-90 + (i + 0.5) * 360 / n) * Math.PI / 180, x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a), col = BR[i % BR.length];
+        const node = h("div", "mnode", `<div class="t"><i style="background:${col}">${icon(it.icon || "circle-dot", 2.2)}</i><span>${rich(it.label)}</span></div>${it.detail ? `<div class="d">${rich(it.detail)}</div>` : ""}`, pad);
+        node.dataset.base = "translate(-50%,-50%)"; Object.assign(node.style, { left: x + "px", top: y + "px" });
+        const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        p.setAttribute("d", `M${cx},${cy} C${cx + (x - cx) * 0.5},${cy} ${cx + (x - cx) * 0.55},${y} ${x},${y}`);
+        p.setAttribute("fill", "none"); p.setAttribute("stroke", col); p.setAttribute("stroke-width", "3.2"); p.setAttribute("stroke-linecap", "round"); p.setAttribute("opacity", ".75");
+        svg.appendChild(p); const len = p.getTotalLength(); p.setAttribute("stroke-dasharray", len); p.setAttribute("stroke-dashoffset", len);
+        return { node, p, len };
+      });
+    },
+    update(s, lt) {
+      const r = s.r; pop(r.eb, lt, 0.05); pop(r.h, lt, 0.15); pop(r.c, lt, 0.35, { y: 0, s: .7 });
+      r.br.forEach((b, i) => { const at = itemAt(s, i); b.p.setAttribute("stroke-dashoffset", (b.len * (1 - E.outCubic(prog(lt, at - 0.1, .7)))).toFixed(1)); pop(b.node, lt, at + 0.35, { y: 0, s: .86 }); });
+    },
+  };
+
+  S.roadmap = {
+    build(s, root) {
+      const d = s.data, pad = h("div", "pad rm", null, root); s.r = {};
+      s.r.eb = h("div", "eyebrow", icon(d.icon || "map") + esc(d.kicker || "Your path"), pad);
+      s.r.h = h("div", "h2", rich(d.title || ""), pad);
+      const items = s.items || [], n = items.length, x0 = 110, x1 = 1026, mid = 372, amp = 62;
+      const pts = items.map((_, i) => [n > 1 ? x0 + i * (x1 - x0) / (n - 1) : 568, mid + (i % 2 ? amp : -amp)]);
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "road"); svg.setAttribute("width", 1136); svg.setAttribute("height", 572); pad.appendChild(svg);
+      const seg = (a, b) => `M${a[0]},${a[1]} C${(a[0] + b[0]) / 2},${a[1]} ${(a[0] + b[0]) / 2},${b[1]} ${b[0]},${b[1]}`;
+      const lead = `M${pts[0][0] - 90},${pts[0][1]} L${pts[0][0]},${pts[0][1]}`, tail = `M${pts[n - 1][0]},${pts[n - 1][1]} L${pts[n - 1][0] + 90},${pts[n - 1][1]}`;
+      const all = [lead, ...pts.slice(1).map((p, i) => seg(pts[i], p)), tail].join(" ");
+      const mk = (dd, st, w, extra) => { const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", dd); p.setAttribute("fill", "none"); p.setAttribute("stroke", st); p.setAttribute("stroke-width", w); p.setAttribute("stroke-linecap", "round"); if (extra) Object.entries(extra).forEach(([k, v]) => p.setAttribute(k, v)); svg.appendChild(p); return p; };
+      mk(all, "#e7dcc7", 30); mk(all, "#fffdf8", 2.4, { "stroke-dasharray": "10 12" });
+      s.r.segs = pts.slice(1).map((p, i) => { const e = mk(seg(pts[i], p), "var(--amber)", 8); const L = e.getTotalLength(); e.setAttribute("stroke-dasharray", L); e.setAttribute("stroke-dashoffset", L); return { e, L }; });
+      s.r.miles = items.map((it, i) => {
+        const [x, y] = pts[i], m = h("div", "mile", icon(it.icon || "flag", 2.1), pad);
+        m.dataset.base = "translate(-50%,-50%)"; Object.assign(m.style, { left: x + "px", top: y + "px" });
+        const up = i % 2 === 0, lab = h("div", "mlab", `<div class="n">STEP ${String(i + 1).padStart(2, "0")}</div><div class="t">${rich(it.label)}</div>${it.detail ? `<div class="d">${rich(it.detail)}</div>` : ""}`, pad);
+        lab.style.left = (x - 105) + "px";
+        if (up) { lab.style.top = (y - 52) + "px"; lab.dataset.base = "translateY(-100%)"; } else lab.style.top = (y + 52) + "px";
+        return { m, lab, x, y };
+      });
+      s.r.pin = h("div", "pin", `<span>YOU ARE HERE</span>`, pad); s.r.pts = pts;
+    },
+    update(s, lt) {
+      const r = s.r, n = r.miles.length; pop(r.eb, lt, 0.05); pop(r.h, lt, 0.15);
+      let cur = -1;
+      r.miles.forEach((M, i) => { const at = itemAt(s, i); pop(M.m, lt, at, { y: 0, s: .6 }); pop(M.lab, lt, at + 0.15, { y: 10 }); if (lt >= at) cur = i; });
+      r.segs.forEach((g, i) => { const at = itemAt(s, i + 1); g.e.setAttribute("stroke-dashoffset", (g.L * (1 - E.inOut(prog(lt, at - 0.9, 0.9)))).toFixed(1)); });
+      const here = s.data.here != null ? +s.data.here : -1;
+      r.miles.forEach((M, i) => { M.m.classList.toggle("done", i < cur); M.m.classList.toggle("now", i === cur || (cur < 0 && i === here)); });
+      const k = Math.max(0, cur), P = r.pts[k];
+      r.pin.style.left = P[0] + "px"; r.pin.style.top = (P[1] - 0) + "px"; r.pin.style.opacity = cur >= 0 ? clamp(prog(lt, itemAt(s, 0) + 0.3, .4)) : 0;
+    },
   };
 
   /* ---------- timeline ---------- */
