@@ -1,237 +1,553 @@
 WEBVTT
 
 1
-00:00:00.650 --> 00:00:06.261
+00:00:00.650 --> 00:00:06.641
 In 2020, Spotify's infrastructure served more than 299 million listeners.
 
 2
-00:00:06.541 --> 00:00:10.037
+00:00:07.271 --> 00:00:11.044
 You'd expect its cost tool to chase every team that spends more.
 
 3
-00:00:10.037 --> 00:00:10.638
+00:00:11.044 --> 00:00:11.693
 It doesn't.
 
 4
-00:00:10.918 --> 00:00:12.520
+00:00:12.323 --> 00:00:14.027
 A bigger bill is not the alarm.
 
 5
-00:00:12.800 --> 00:00:15.325
+00:00:14.657 --> 00:00:17.420
 The alarm is cost growing faster than the business.
 
 6
-00:00:15.605 --> 00:00:18.731
+00:00:18.050 --> 00:00:21.417
 That one design choice is the whole idea of FinOps.
 
 7
-00:00:19.861 --> 00:00:23.681
+00:00:23.747 --> 00:00:27.840
 Fin one oh one, lesson one. What FinOps is, and what it is not.
 
 8
-00:00:24.811 --> 00:00:30.079
-The FinOps Foundation calls FinOps an operational framework and a cultural practice.
+00:00:28.470 --> 00:00:32.629
+We'll go slowly, and every new word gets explained the moment it shows up.
 
 9
-00:00:30.079 --> 00:00:31.396
-It does three things.
+00:00:34.959 --> 00:00:36.929
+Here's the path we'll walk together today.
 
 10
-00:00:31.676 --> 00:00:34.336
-It maximizes the business value of technology.
+00:00:37.559 --> 00:00:39.785
+First, what FinOps actually means.
 
 11
-00:00:34.616 --> 00:00:37.289
-It enables timely, data driven decisions.
+00:00:40.415 --> 00:00:43.921
+Then the key words you'll hear in every FinOps conversation.
 
 12
-00:00:37.569 --> 00:00:42.373
-And it creates financial accountability, through collaboration between engineering,
+00:00:44.551 --> 00:00:46.023
+Then the six principles.
 
 13
-00:00:42.373 --> 00:00:43.588
-finance and business.
+00:00:46.653 --> 00:00:48.811
+Then who owns which part of the cloud bill.
 
 14
-00:00:43.868 --> 00:00:46.354
-Now notice the word that's missing. Savings.
+00:00:49.441 --> 00:00:52.858
+And finally, how Spotify and Netflix do this for real.
 
 15
-00:00:47.484 --> 00:00:48.967
-Team A doubled its cloud bill,
+00:00:55.488 --> 00:00:58.662
+Before any detail, here's the whole picture on one page.
 
 16
-00:00:49.167 --> 00:00:50.947
-while revenue per customer tripled.
+00:00:59.292 --> 00:01:03.270
+At its heart, FinOps is about value. Getting more out of every dollar.
 
 17
-00:00:51.227 --> 00:00:54.192
-Value grew faster than cost. That's good FinOps.
+00:01:03.900 --> 00:01:07.280
+It's teamwork between engineering, finance and the business.
 
 18
-00:00:54.472 --> 00:00:56.537
-Team B cut its bill by 30%,
+00:01:07.910 --> 00:01:09.941
+Every team owns the cloud it uses.
 
 19
-00:00:56.737 --> 00:00:58.028
-and broke a product launch.
+00:01:10.571 --> 00:01:13.134
+It runs on good data, fast and accurate.
 
 20
-00:00:58.308 --> 00:01:01.392
-A cheaper bill, a worse business. That's not FinOps.
+00:01:13.764 --> 00:01:15.309
+It follows six principles.
 
 21
-00:01:01.672 --> 00:01:05.888
-So when someone says FinOps saved two million dollars, ask two things.
+00:01:15.939 --> 00:01:18.128
+And all of it ends in better decisions.
 
 22
-00:01:05.888 --> 00:01:09.381
-Compared to what baseline? And what happened to unit cost?
+00:01:18.758 --> 00:01:23.918
+Keep this map in mind. Every part of today's lesson hangs off one of these branches.
 
 23
-00:01:10.511 --> 00:01:14.295
-Six principles, in no particular order. You practice them together.
+00:01:26.548 --> 00:01:29.169
+Let's start with the word itself. FinOps.
 
 24
-00:01:14.575 --> 00:01:19.497
-One. Teams need to collaborate. Finance, technology, product and leaders, working
+00:01:29.799 --> 00:01:35.109
+In plain words, FinOps is how a company manages its cloud money, so that every
 
 25
-00:01:19.497 --> 00:01:20.044
-together.
+00:01:35.109 --> 00:01:36.947
+dollar buys the most value.
 
 26
-00:01:20.324 --> 00:01:23.288
-Two. Business value drives technology decisions.
+00:01:37.577 --> 00:01:43.386
+The name joins two words. Finance, and DevOps, which is how engineers build and run
 
 27
-00:01:23.288 --> 00:01:26.314
-Unit metrics show impact better than total spend.
+00:01:43.386 --> 00:01:47.585
+software. Money people and tech people, working as one team.
 
 28
-00:01:26.594 --> 00:01:30.512
-Three. Everyone takes ownership for their technology usage.
+00:01:48.215 --> 00:01:53.010
+Think of a family that shares one budget. Everyone can see the bill, and everyone
 
 29
-00:01:30.512 --> 00:01:33.566
-Engineers own cost, from design to operations.
+00:01:53.010 --> 00:01:55.022
+helps decide where the money goes.
 
 30
-00:01:33.846 --> 00:01:38.913
-Four. FinOps data should be accessible, timely and accurate, and normalized with
+00:01:57.652 --> 00:02:02.231
+The FinOps Foundation is the group that writes the official FinOps framework.
 
 31
-00:01:38.913 --> 00:01:39.293
-FOCUS.
+00:02:02.861 --> 00:02:07.188
+It calls FinOps an operational framework and a cultural practice.
 
 32
-00:01:39.573 --> 00:01:44.525
-Five. FinOps should be enabled centrally. Rates and commitments are best handled in
+00:02:07.188 --> 00:02:10.783
+An operational framework is a set of repeatable steps.
 
 33
-00:01:44.525 --> 00:01:45.122
-one place.
+00:02:10.783 --> 00:02:14.578
+A cultural practice is a set of habits that people share.
 
 34
-00:01:45.402 --> 00:01:48.279
-Six. Take advantage of the variable cost model.
+00:02:15.208 --> 00:02:17.229
+And it says FinOps does three things.
 
 35
-00:01:48.279 --> 00:01:49.870
-Plan and buy just in time.
+00:02:17.859 --> 00:02:20.687
+It maximizes the business value of technology.
 
 36
-00:01:51.000 --> 00:01:53.917
-Principles three and five look like they clash.
+00:02:21.317 --> 00:02:26.598
+It enables timely, data driven decisions. That means choices based on numbers, made
 
 37
-00:01:53.917 --> 00:01:58.572
-They don't. Engineers own usage. How much runs, at what size, for how long.
+00:02:26.598 --> 00:02:28.126
+while they still matter.
 
 38
-00:01:58.852 --> 00:02:03.832
-The central team owns rate. The price you pay, through commitments, negotiation and
+00:02:28.756 --> 00:02:34.049
+And it creates financial accountability. Accountability means each team answers for
 
 39
-00:02:03.832 --> 00:02:04.432
-discounts.
+00:02:34.049 --> 00:02:38.514
+its own spending, together with engineering, finance and the business.
 
 40
-00:02:04.712 --> 00:02:09.339
-Keep this split in your head. It explains how most mature practices are organized.
+00:02:39.144 --> 00:02:43.065
+Now notice the word that's missing. Savings. That's on purpose.
 
 41
-00:02:10.469 --> 00:02:13.036
-Here's how Spotify built that idea into a tool.
+00:02:45.395 --> 00:02:47.463
+The first key word is business value.
 
 42
-00:02:13.316 --> 00:02:18.149
-Cost Insights, a Backstage plugin, shows each team its cost next to business growth.
+00:02:48.093 --> 00:02:52.042
+Business value is what the company gets back for its spending.
 
 43
-00:02:18.429 --> 00:02:22.250
-Only teams growing faster than the business get nudged to investigate.
+00:02:52.042 --> 00:02:55.036
+More sales, happier customers, faster products.
 
 44
-00:02:22.530 --> 00:02:26.723
-And teams decide for themselves if a fix is worth the engineering time.
+00:02:55.666 --> 00:03:00.959
+Picture a bakery that buys a bigger oven. It costs more to run, but now the bakery
 
 45
-00:02:27.853 --> 00:02:30.441
-Netflix describes its own practice the same way.
+00:03:00.959 --> 00:03:04.832
+sells twice the bread. Cost went up, and value went up more.
 
 46
-00:02:30.721 --> 00:02:34.059
-First, one central data layer for all of its platform data.
+00:03:05.462 --> 00:03:09.994
+That's why FinOps judges spending by what it earns, not by how big it is.
 
 47
-00:02:34.339 --> 00:02:37.892
-Then efficiency metrics over time, for each business use case.
+00:03:12.624 --> 00:03:14.249
+Team A doubled its cloud bill,
 
 48
-00:02:38.172 --> 00:02:41.022
-And notice what's missing. No savings figure at all.
+00:03:14.799 --> 00:03:16.694
+while revenue per customer tripled.
 
 49
-00:02:42.152 --> 00:02:47.038
-In Netflix's words, our goal is to enable our engineering organization to make
+00:03:17.324 --> 00:03:20.460
+Value grew faster than cost. That's good FinOps.
 
 50
-00:02:47.038 --> 00:02:48.980
-efficiency conscious decisions.
+00:03:21.090 --> 00:03:23.242
+Team B cut its bill by 30%,
 
 51
-00:02:49.260 --> 00:02:50.541
-Decisions, not cuts.
+00:03:23.792 --> 00:03:25.171
+and broke a product launch.
 
 52
-00:02:51.671 --> 00:02:56.397
-Quick check. The bill grew 40%, but cost per active customer fell 20%.
+00:03:25.801 --> 00:03:29.007
+A cheaper bill, a worse business. That's not FinOps.
 
 53
-00:02:56.397 --> 00:02:57.950
-How should you read it?
+00:03:29.637 --> 00:03:34.717
+So when someone says FinOps saved two million dollars, you need two new words to
 
 54
-00:03:02.730 --> 00:03:07.419
-A likely success. Value per unit improved, and that's what FinOps measures.
+00:03:34.717 --> 00:03:39.352
+check that claim. Unit cost, and baseline. Let's take them one at a time.
 
 55
-00:03:08.549 --> 00:03:13.766
-To recap. FinOps maximizes business value. It is not a cost cutting program.
+00:03:41.682 --> 00:03:44.448
+Here's the first of those two words. Unit cost.
 
 56
-00:03:14.046 --> 00:03:16.778
-There are six principles, and you practice them together.
+00:03:45.078 --> 00:03:48.503
+Unit cost is what it costs to serve one of something.
 
 57
-00:03:17.058 --> 00:03:20.200
-Engineers own usage. The central team owns rate.
+00:03:48.503 --> 00:03:51.152
+One customer. One order. One song played.
 
 58
-00:03:20.480 --> 00:03:24.146
-Behind any savings claim, ask for the baseline and the unit cost.
+00:03:51.782 --> 00:03:56.757
+The formula is simple. Take the total cloud cost, and divide it by the number of
 
 59
-00:03:24.426 --> 00:03:29.003
-And Spotify and Netflix judge cost by growth and decisions, not by the bill.
+00:03:56.757 --> 00:03:57.130
+units.
+
+60
+00:03:57.760 --> 00:04:02.716
+Think of a tea stall. Add up the day's milk, tea and gas, divide by the cups sold,
+
+61
+00:04:02.716 --> 00:04:04.710
+and you have the cost of one cup.
+
+62
+00:04:07.340 --> 00:04:10.730
+Let's work one out together, with round example numbers.
+
+63
+00:04:11.360 --> 00:04:14.218
+Say one month of cloud costs ten thousand dollars.
+
+64
+00:04:14.848 --> 00:04:17.670
+That month, the app served fifty thousand customers.
+
+65
+00:04:18.300 --> 00:04:22.684
+Ten thousand divided by fifty thousand is twenty cents per customer.
+
+66
+00:04:22.684 --> 00:04:24.038
+That's the unit cost.
+
+67
+00:04:26.668 --> 00:04:29.875
+Unit cost has a bigger sibling. Unit economics.
+
+68
+00:04:30.505 --> 00:04:35.180
+Unit economics compares what one unit costs with what that same unit earns.
+
+69
+00:04:35.810 --> 00:04:40.834
+Back at the tea stall. One cup costs thirty rupees to make and sells for fifty.
+
+70
+00:04:40.834 --> 00:04:42.869
+So each cup earns twenty rupees.
+
+71
+00:04:43.499 --> 00:04:48.826
+In the cloud it's the same idea. Twenty cents of cloud per customer, against five
+
+72
+00:04:48.826 --> 00:04:53.100
+dollars of revenue from that customer. Those are example numbers.
+
+73
+00:04:53.730 --> 00:04:58.579
+The healthy sign is cost per unit falling, or rising slower than what each unit
+
+74
+00:04:58.579 --> 00:04:58.948
+earns.
+
+75
+00:05:01.578 --> 00:05:03.470
+And the second word. Baseline.
+
+76
+00:05:04.100 --> 00:05:07.247
+A baseline is what you would have spent if nothing had changed.
+
+77
+00:05:07.877 --> 00:05:12.763
+If a friend says they saved five hundred on groceries, you'd ask, compared to what?
+
+78
+00:05:12.763 --> 00:05:15.118
+What they usually spend is the baseline.
+
+79
+00:05:15.748 --> 00:05:18.953
+So behind every savings claim, ask for two things.
+
+80
+00:05:18.953 --> 00:05:21.004
+The baseline, and the unit cost.
+
+81
+00:05:23.634 --> 00:05:28.925
+Now the six principles. A principle is a basic rule that the whole practice follows.
+
+82
+00:05:29.555 --> 00:05:32.950
+They come in no particular order, and you practice them together.
+
+83
+00:05:33.580 --> 00:05:38.923
+One. Teams need to collaborate. Finance, technology, product and leaders, working
+
+84
+00:05:38.923 --> 00:05:39.517
+together.
+
+85
+00:05:40.147 --> 00:05:43.308
+Two. Business value drives technology decisions.
+
+86
+00:05:43.308 --> 00:05:46.536
+Unit metrics show impact better than total spend.
+
+87
+00:05:47.166 --> 00:05:51.283
+Three. Everyone takes ownership for their technology usage.
+
+88
+00:05:51.283 --> 00:05:54.493
+Engineers own cost, from design to operations.
+
+89
+00:05:55.123 --> 00:06:00.474
+Four. FinOps data should be accessible, timely and accurate, and normalized with
+
+90
+00:06:00.474 --> 00:06:00.876
+FOCUS.
+
+91
+00:06:01.506 --> 00:06:06.708
+Five. FinOps should be enabled centrally. Rates and commitments are best handled in
+
+92
+00:06:06.708 --> 00:06:07.335
+one place.
+
+93
+00:06:07.965 --> 00:06:11.044
+Six. Take advantage of the variable cost model.
+
+94
+00:06:11.044 --> 00:06:12.747
+Plan and buy just in time.
+
+95
+00:06:15.377 --> 00:06:18.492
+Principle four mentioned FOCUS. Here's what that is.
+
+96
+00:06:19.122 --> 00:06:24.249
+FOCUS is one common format for cloud bills, published by the FinOps Foundation.
+
+97
+00:06:24.879 --> 00:06:30.175
+It exists because AWS, Azure and Google Cloud each label their bills differently.
+
+98
+00:06:30.805 --> 00:06:35.355
+It's like turning bills written in three languages into one language, so you can add
+
+99
+00:06:35.355 --> 00:06:35.788
+them up.
+
+100
+00:06:38.418 --> 00:06:41.363
+Principle six talked about the variable cost model.
+
+101
+00:06:41.993 --> 00:06:46.577
+In the cloud, you pay for what you use, when you use it, and you can stop at any
+
+102
+00:06:46.577 --> 00:06:46.863
+time.
+
+103
+00:06:47.493 --> 00:06:52.307
+It's like taking a taxi when you need one, instead of buying a car that sits in the
+
+104
+00:06:52.307 --> 00:06:52.713
+garage.
+
+105
+00:06:53.343 --> 00:06:57.572
+So the principle says, plan and buy just in time, not years ahead.
+
+106
+00:07:00.202 --> 00:07:04.489
+Now the split that explains how most FinOps teams are organized.
+
+107
+00:07:04.489 --> 00:07:05.494
+Usage and rate.
+
+108
+00:07:06.124 --> 00:07:10.605
+Usage is how much you run. How many servers, how big, and for how long.
+
+109
+00:07:11.235 --> 00:07:14.046
+Rate is the price you pay for each unit you use.
+
+110
+00:07:14.676 --> 00:07:19.556
+Your electricity bill works the same way. Units used, times the price per unit.
+
+111
+00:07:22.186 --> 00:07:26.178
+Principles three and five fit together. Engineers own usage.
+
+112
+00:07:26.178 --> 00:07:28.972
+How much runs, at what size, for how long.
+
+113
+00:07:29.602 --> 00:07:34.912
+A central team owns rate. It lowers the price through negotiation, discounts and
+
+114
+00:07:34.912 --> 00:07:40.421
+commitments. A commitment is a promise to spend a set amount, in return for a lower
+
+115
+00:07:40.421 --> 00:07:40.819
+price.
+
+116
+00:07:41.449 --> 00:07:46.224
+Keep this split in your head. It explains how most mature practices are organized.
+
+117
+00:07:48.554 --> 00:07:51.286
+Here's how Spotify built that idea into a tool.
+
+118
+00:07:51.916 --> 00:07:57.502
+Backstage is Spotify's open source portal for its developers, and a plugin is an add
+
+119
+00:07:57.502 --> 00:08:03.088
+on to it. The Cost Insights plugin shows each team its cost next to business growth.
+
+120
+00:08:03.718 --> 00:08:07.777
+Only teams growing faster than the business get nudged to investigate.
+
+121
+00:08:08.407 --> 00:08:12.847
+And teams decide for themselves if a fix is worth the engineering time.
+
+122
+00:08:15.477 --> 00:08:18.296
+Netflix describes its own practice the same way.
+
+123
+00:08:18.926 --> 00:08:22.528
+First, one central data layer for all of its platform data.
+
+124
+00:08:23.158 --> 00:08:26.867
+Then efficiency metrics over time, for each business use case.
+
+125
+00:08:27.497 --> 00:08:30.582
+And notice what's missing. No savings figure at all.
+
+126
+00:08:33.212 --> 00:08:38.397
+In Netflix's words, our goal is to enable our engineering organization to make
+
+127
+00:08:38.397 --> 00:08:40.458
+efficiency conscious decisions.
+
+128
+00:08:41.088 --> 00:08:42.460
+Decisions, not cuts.
+
+129
+00:08:44.790 --> 00:08:49.736
+Quick check. The bill grew 40%, but cost per active customer fell 20%.
+
+130
+00:08:49.736 --> 00:08:51.361
+How should you read it?
+
+131
+00:08:56.491 --> 00:09:01.453
+A likely success. Value per unit improved, and that's what FinOps measures.
+
+132
+00:09:03.783 --> 00:09:07.716
+To recap. FinOps manages cloud money for the most value.
+
+133
+00:09:07.716 --> 00:09:10.034
+It is not a cost cutting program.
+
+134
+00:09:10.664 --> 00:09:16.340
+Unit cost is total cost divided by units. Unit economics compares that cost with
+
+135
+00:09:16.340 --> 00:09:17.830
+what each unit earns.
+
+136
+00:09:18.460 --> 00:09:20.585
+Every savings claim needs a baseline.
+
+137
+00:09:21.215 --> 00:09:24.175
+There are six principles, and you practice them together.
+
+138
+00:09:24.805 --> 00:09:28.296
+And engineers own usage, while a central team owns rate.
