@@ -1,986 +1,733 @@
-"""Render the animated explainer video for each university lesson.
+"""Render the narrated lesson videos for Ali Hashmi Personal University.
 
-Each lesson has a short script in scripts/university_videos/scripts/<id>.txt.
-This tool turns it into a narrated, visual-first video in the spirit of AWS
-training courses and good YouTube explainers: picture scenes, icon cards that
-pop in as the narrator reaches them, animated flow diagrams, bar and donut
-charts that grow, numbers that count up, worked formulas, a knowledge check
-with a countdown, and a recap. On-screen text is kept to short labels; the
-narration carries the detail, and captions come with every video.
+Each lesson has a script in scripts/university_videos/scripts/<id>.txt. This
+tool voices it, lays the scenes out on a timeline, draws every frame with the
+HTML motion engine in scripts/university_videos/engine/ (isometric
+illustrations, kinetic charts, case files with sources) in headless Chromium,
+and mixes voice, an original ambient music bed and light sound design.
 
-Imagery: Noto Color Emoji (Google, SIL Open Font License 1.1) for pictures.
-Voice: Kokoro (open source, Apache 2.0) running offline, so no paid service is
-used. Install with:  pip install kokoro-onnx soundfile pillow numpy
-and download kokoro-v1.0.int8.onnx and voices-v1.0.bin from the kokoro-onnx
-GitHub releases into the folder given by --models.
+Voice: Kokoro (open source, Apache 2.0) running offline, voice af_heart, so no
+paid service is used. Fonts: Inter, Fraunces, JetBrains Mono (SIL OFL).
+Icons: Lucide (ISC). Music and sound effects are synthesized here.
+
+Setup:
+    pip install playwright kokoro-onnx soundfile numpy
+    put kokoro-v1.0.onnx and voices-v1.0.bin (kokoro-onnx releases) in --models
+    point --chrome at a Chromium binary if Playwright's own is not installed
 
 Usage:
-    python scripts/university_videos/render.py --models ~/tts f1 a4
-    python scripts/university_videos/render.py --models ~/tts --all
-    python scripts/university_videos/render.py --preview f1   (frames only, no voice)
+    python scripts/university_videos/render.py o2            render one lesson
+    python scripts/university_videos/render.py --all         render every lesson
+    python scripts/university_videos/render.py --frames o2 12.5 40   stills for review
+    python scripts/university_videos/render.py --check       parse every script
 
-Outputs go to university/videos/: <id>.mp4, <id>.vtt (captions), <id>.jpg
-(poster) and <id>.json (transcript, chapters and takeaways). The API serves
-them to the signed in owner only.
+Outputs go to university/videos/: <id>.mp4, <id>.vtt, <id>.jpg, <id>.json.
 
-Script format: a scene starts with "#", fields are split by "|".
-    # title | subtitle | 🍽️ 🧾 ☁️          hero card, emojis are the picture
-    # scene | 🍽️ 🧾 😱 | short caption     big pictures pop in, one per line of narration
-    # cards | Heading                       "- 🤝 Label :: narration" icon cards
-    # flow | Heading                        "- 📊 Label / detail :: narration" joined by arrows
-    # bars | Heading | $                    "- 🧑 Label = 66 :: narration" growing bar chart
-    # donut | Heading | %                   "- Label = 87 :: narration" donut chart
-    # stat | 98% | label | 📈               a number that counts up
-    # compare | Heading | 😀 Left | 😬 Right   "- L: label :: narration", "- R: ..."
-    # formula | expression | example         "- step :: narration" worked steps
-    # check | Question                      "o" option, "*" right option, ">" asks, "!" explains
-    # recap                                 "- label :: narration" checklist
-Lines starting with ">" are narration said before the items (or after them,
-once items have started). "//" starts a comment.
+Script format (one scene per "==" header, attributes as key="value"):
+    == case company="Snap" year="2017" kind="SEC filing" stat="$2,000,000,000" chapter="Inside real companies"
+    > narration said before the items
+    - item label | optional detail | key=value :: narration said as the item appears
+    o wrong option / * right option / ! explanation :: narration   (check scenes)
+    // comment
 """
 
 from __future__ import annotations
 
 import argparse
+import asyncio
+import base64
+import hashlib
 import json
 import math
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
 from dataclasses import dataclass, field
-from functools import lru_cache
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPTS = Path(__file__).resolve().parent / "scripts"
+HERE = Path(__file__).resolve().parent
+SCRIPTS = HERE / "scripts"
+ENGINE = HERE / "engine" / "engine.html"
 CONTENT = ROOT / "university" / "content" / "university.json"
 OUT = ROOT / "university" / "videos"
+CACHE = Path.home() / ".cache" / "university-tts"
 
-W, H = 1280, 720
-FPS = 24
-NAVY = (22, 33, 58)
-DEEP = (13, 22, 42)
-NAVY2 = (40, 58, 102)
-INK = (22, 33, 58)
-MUTED = (100, 112, 134)
-AMBER = (242, 169, 0)
-PAPER = (245, 247, 251)
-WHITE = (255, 255, 255)
-LINE = (224, 229, 237)
-GREEN = (29, 143, 78)
-SOFT_GREEN = (225, 245, 233)
-SOFT_AMBER = (255, 243, 210)
-PALETTE = [(59, 130, 246), (18, 181, 166), (242, 169, 0), (232, 93, 80), (139, 92, 246), (29, 143, 78), (236, 72, 153)]
-FONT_DIR = Path("/usr/share/fonts/opentype/inter")
-EMOJI_FONT = Path("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf")
-VOICE = "af_heart"
-SPEED = 1.05
-GAP = 0.25
-SCENE_GAP = 0.5
-THINK = 3.0
+W, H, FPS = 1280, 720, 30
+VOICE, SPEED = "af_heart", 1.06
+SR = 24000
+LEAD, GAP, TAIL, THINK = 0.45, 0.2, 0.4, 4.0
+
+# ---------------------------------------------------------------- script parsing
+
+ATTR = re.compile(r"""(\w+)=("([^"]*)"|'([^']*)'|\S+)""")
 
 
-def hexrgb(value: str, default=AMBER):
-    try:
-        value = value.lstrip("#")
-        return tuple(int(value[i : i + 2], 16) for i in (0, 2, 4))
-    except (ValueError, AttributeError):
-        return default
-
-
-@lru_cache(maxsize=64)
-def font(weight: str, size: int) -> ImageFont.FreeTypeFont:
-    names = {"r": "Inter-Regular.otf", "m": "Inter-Medium.otf", "s": "Inter-SemiBold.otf", "b": "Inter-Bold.otf", "d": "InterDisplay-Bold.otf", "x": "InterDisplay-ExtraBold.otf"}
-    path = FONT_DIR / names[weight]
-    if not path.exists():
-        path = FONT_DIR / "Inter-Bold.otf"
-    if not path.exists():
-        path = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
-    return ImageFont.truetype(str(path), size)
-
-
-@lru_cache(maxsize=16)
-def _emoji_base(char: str) -> Image.Image:
-    fnt = ImageFont.truetype(str(EMOJI_FONT), 109)
-    canvas = Image.new("RGBA", (300, 160), (0, 0, 0, 0))
-    ImageDraw.Draw(canvas).text((10, 10), char, font=fnt, embedded_color=True)
-    return canvas.crop(canvas.getbbox() or (0, 0, 1, 1))
-
-
-@lru_cache(maxsize=1024)
-def emoji(char: str, size: int) -> Image.Image:
-    """A colour emoji as an RGBA image whose longer side is `size`."""
-    img = _emoji_base(char)
-    scale = size / max(img.height, img.width, 1)
-    return img.resize((max(1, int(img.width * scale)), max(1, int(img.height * scale))), Image.LANCZOS)
-
-
-def ease_out(t: float) -> float:
-    return 1 - (1 - max(0.0, min(1.0, t))) ** 3
-
-
-def ease_back(t: float) -> float:
-    t = max(0.0, min(1.0, t))
-    c1, c3 = 1.70158, 2.70158
-    return 1 + c3 * (t - 1) ** 3 + c1 * (t - 1) ** 2
-
-
-def wrap(draw, text, fnt, width):
-    words, lines, cur = text.split(), [], ""
-    for word in words:
-        test = f"{cur} {word}".strip()
-        if draw.textlength(test, font=fnt) <= width:
-            cur = test
-        else:
-            if cur:
-                lines.append(cur)
-            cur = word
-    if cur:
-        lines.append(cur)
-    return lines or [""]
-
-
-def fit(draw, text, weight, size, width, max_lines, min_size=16):
-    while size > min_size:
-        fnt = font(weight, size)
-        lines = wrap(draw, text, fnt, width)
-        if len(lines) <= max_lines:
-            return fnt, lines
-        size -= 2
-    fnt = font(weight, min_size)
-    return fnt, wrap(draw, text, fnt, width)
-
-
-EMOJI_RE = re.compile(r"^((?:[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u2300-\u23FF\u2190-\u21FF\u3297\u3299\u00A9\u00AE][\uFE0F\u200D\U0001F3FB-\U0001F3FF\U0001F000-\U0001FAFF\u2600-\u27BF]*)+)\s*")
-
-
-def split_emoji(text: str) -> tuple[str, str]:
-    m = EMOJI_RE.match(text)
-    if m:
-        return m.group(1).strip(), text[m.end():].strip()
-    return "", text.strip()
-
-
-# ---------------------------------------------------------------- parsing
+def _val(raw: str, q1: str, q2: str) -> str:
+    return q1 if raw.startswith('"') else q2 if raw.startswith("'") else raw
 
 
 @dataclass
-class Item:
+class Line:
     text: str
-    say: str = ""
-    side: str = ""
-    correct: bool = False
-    value: float | None = None
-    raw_value: str = ""
+    item: int | None = None
+    role: str = "pre"  # pre, item, after, ask, explain
+    t: float = 0.0
+    dur: float = 0.0
+    wav: np.ndarray | None = None
 
 
 @dataclass
 class Scene:
-    kind: str
-    args: list[str]
-    intro: list[str] = field(default_factory=list)
-    items: list[Item] = field(default_factory=list)
-    outro: list[str] = field(default_factory=list)
-    answer: list[str] = field(default_factory=list)
+    type: str
+    data: dict
+    items: list = field(default_factory=list)
+    lines: list = field(default_factory=list)
+    start: float = 0.0
+    end: float = 0.0
+    marks: dict = field(default_factory=dict)
+
+
+def parse_item(left: str, split: bool = False) -> dict:
+    parts = [p.strip() for p in left.split(" | ")]
+    it: dict = {"label": parts[0]}
+    if split and it["label"][:2] in ("L:", "R:"):
+        it["side"], it["label"] = it["label"][0], it["label"][2:].strip()
+    for p in parts[1:]:
+        kv = ATTR.findall(p)
+        if kv and re.fullmatch(r"""(\s*\w+=("[^"]*"|'[^']*'|\S+))+\s*""", p):
+            for k, raw, q1, q2 in kv:
+                it[k] = _val(raw, q1, q2)
+        elif "detail" not in it:
+            it["detail"] = p
+    return it
 
 
 def parse(text: str) -> list[Scene]:
     scenes: list[Scene] = []
-    for raw in text.splitlines():
-        line = raw.strip()
-        if not line or line.startswith("//"):
+    cur: Scene | None = None
+    for n, raw in enumerate(text.splitlines(), 1):
+        line = raw.rstrip()
+        if not line.strip() or line.lstrip().startswith("//"):
             continue
-        if line.startswith("#"):
-            parts = [p.strip() for p in line[1:].split("|")]
-            scenes.append(Scene(kind=parts[0].lower(), args=parts[1:]))
+        if line.startswith("=="):
+            head = line[2:].strip()
+            typ, _, rest = head.partition(" ")
+            data = {k: _val(v, q1, q2) for k, v, q1, q2 in ATTR.findall(rest)}
+            cur = Scene(typ, data)
+            if typ == "check":
+                cur.data.setdefault("options", [])
+            scenes.append(cur)
             continue
-        if not scenes:
-            raise ValueError(f"text before the first scene: {line}")
-        scene = scenes[-1]
-        tag, rest = line[0], line[1:].strip()
+        if cur is None:
+            raise ValueError(f"line {n}: text before the first scene")
+        tag, body = line[:1], line[1:].strip()
         if tag == ">":
-            (scene.outro if scene.items else scene.intro).append(rest)
-        elif tag == "!":
-            scene.answer.append(rest)
-        elif tag in "-o*":
-            say = ""
-            if "::" in rest:
-                rest, say = [x.strip() for x in rest.split("::", 1)]
-            side = ""
-            if scene.kind == "compare" and rest[:2] in ("L:", "R:"):
-                side, rest = rest[0], rest[2:].strip()
-            item = Item(text=rest, say=say, side=side, correct=tag == "*")
-            if scene.kind in ("bars", "donut") and "=" in rest:
-                label, _, val = rest.rpartition("=")
-                item.text = label.strip()
-                item.raw_value = val.strip()
-                item.value = float(re.sub(r"[^0-9.\-]", "", val) or 0)
-            scene.items.append(item)
+            role = "ask" if cur.type == "check" else ("after" if cur.items else "pre")
+            cur.lines.append(Line(body, None, role))
+        elif tag == "-":
+            left, *rest = re.split(r"\s+::(?:\s+|$)", body, maxsplit=1)
+            narr = rest[0] if rest else ""
+            it = parse_item(left, cur.type == "split")
+            cur.items.append(it)
+            cur.lines.append(Line(narr.strip(), len(cur.items) - 1, "item"))
+        elif tag in ("o", "*") and cur.type == "check":
+            if tag == "*":
+                cur.data["answer"] = len(cur.data["options"])
+            cur.data["options"].append(body)
+        elif tag == "!" and cur.type == "check":
+            shown, *rest = re.split(r"\s+::(?:\s+|$)", body, maxsplit=1)
+            narr = rest[0] if rest else ""
+            cur.data["explain"] = shown.strip()
+            cur.lines.append(Line((narr or shown).strip(), None, "explain"))
         else:
-            raise ValueError(f"unknown line: {line}")
+            raise ValueError(f"line {n}: cannot read {line[:40]!r}")
     return scenes
 
 
-# ---------------------------------------------------------------- canvas
+# ---------------------------------------------------------------- speech text
+
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
 
 
-class Canvas:
-    def __init__(self, meta: dict, dark: bool = False) -> None:
-        self.meta = meta
-        self.accent = meta.get("accent", AMBER)
-        self.img = Image.new("RGB", (W, H), DEEP if dark else PAPER)
-        self.d = ImageDraw.Draw(self.img, "RGBA")
-        self.dark = dark
-        self.backdrop()
-
-    def backdrop(self) -> None:
-        d = self.d
-        if self.dark:
-            for i in range(0, H, 4):
-                c = tuple(int(DEEP[k] + (NAVY2[k] - DEEP[k]) * i / H) for k in range(3))
-                d.rectangle([0, i, W, i + 4], fill=c)
-            d.ellipse([W - 520, -260, W + 260, 520], fill=(255, 255, 255, 10))
-            d.ellipse([-200, H - 260, 300, H + 240], fill=(*self.accent, 26))
-        else:
-            d.ellipse([W - 360, -220, W + 200, 300], fill=(*self.accent, 20))
-            d.ellipse([-180, H - 200, 220, H + 200], fill=(59, 130, 246, 14))
-            chip = f"{self.meta['code']} · Lesson {self.meta['n']}"
-            cw = d.textlength(chip, font=font("s", 15))
-            d.rounded_rectangle([28, 22, 52 + cw, 52], radius=15, fill=NAVY)
-            d.text((40, 37), chip, font=font("s", 15), fill=WHITE, anchor="lm")
-            d.text((W - 30, 37), "Ali Hashmi Personal University", font=font("m", 14), fill=MUTED, anchor="rm")
-
-    def heading(self, text: str, y: int = 74) -> int:
-        if not text:
-            return y
-        fnt, lines = fit(self.d, text, "d", 42, W - 160, 2, 28)
-        for i, ln in enumerate(lines):
-            self.d.text((W // 2, y + i * (fnt.size + 6)), ln, font=fnt, fill=INK, anchor="ma")
-        y2 = y + len(lines) * (fnt.size + 6) + 8
-        self.d.rounded_rectangle([W // 2 - 36, y2, W // 2 + 36, y2 + 6], radius=3, fill=self.accent)
-        return y2 + 30
-
-    def paste_emoji(self, char: str, cx: float, cy: float, size: int, scale: float = 1.0) -> None:
-        if not char or scale <= 0.05:
-            return
-        img = emoji(char, max(4, int(size * scale)))
-        self.img.paste(img, (int(cx - img.width / 2), int(cy - img.height / 2)), img)
-
-    def disk(self, cx, cy, r, fill=WHITE, outline=None, width=0, shadow=True):
-        if r <= 1:
-            return
-        if shadow:
-            self.d.ellipse([cx - r + 4, cy - r + 10, cx + r + 4, cy + r + 10], fill=(22, 33, 58, 24))
-        self.d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=fill, outline=outline, width=width)
-
-    def card(self, box, fill=WHITE, outline=LINE, width=2, radius=22, shadow=True):
-        x0, y0, x1, y1 = box
-        if x1 - x0 < 4 or y1 - y0 < 4:
-            return
-        radius = min(radius, int((x1 - x0) / 2), int((y1 - y0) / 2))
-        if shadow:
-            self.d.rounded_rectangle([x0 + 3, y0 + 8, x1 + 3, y1 + 8], radius=radius, fill=(22, 33, 58, 20))
-        self.d.rounded_rectangle(box, radius=radius, fill=fill, outline=outline, width=width)
-
-    def progress(self, frac: float) -> None:
-        self.d.rectangle([0, H - 6, W, H], fill=(255, 255, 255, 30) if self.dark else (214, 220, 230))
-        self.d.rectangle([0, H - 6, int(W * max(0.0, min(1.0, frac))), H], fill=self.accent)
+def words_int(n: int) -> str:
+    if n < 0:
+        return "minus " + words_int(-n)
+    if n < 20:
+        return ONES[n]
+    if n < 100:
+        return TENS[n // 10] + ("" if n % 10 == 0 else " " + ONES[n % 10])
+    if n < 1000:
+        return ONES[n // 100] + " hundred" + ("" if n % 100 == 0 else " " + words_int(n % 100))
+    for size, name in ((10**12, "trillion"), (10**9, "billion"), (10**6, "million"), (1000, "thousand")):
+        if n >= size:
+            return words_int(n // size) + " " + name + ("" if n % size == 0 else " " + words_int(n % size))
+    return str(n)
 
 
-def label_lines(d, text, cx, y, width, size=26, weight="s", color=INK, max_lines=2):
-    fnt, lines = fit(d, text, weight, size, width, max_lines, 14)
-    for ln in lines:
-        d.text((cx, y), ln, font=fnt, fill=color, anchor="ma")
-        y += fnt.size + 5
-    return y
+def words_num(s: str) -> str:
+    s = s.replace(",", "")
+    if "." in s:
+        a, b = s.split(".", 1)
+        return words_int(int(a or 0)) + " point " + " ".join(ONES[int(c)] for c in b)
+    return words_int(int(s))
 
 
-# ---------------------------------------------------------------- scene drawers
-# Each drawer takes (canvas, scene, shown, current, t): shown is how many items
-# are visible, current is the item being introduced (or -1) and t (0..1) is its
-# entrance animation.
+def year_words(y: int) -> str:
+    if 2000 <= y <= 2009:
+        return words_int(y)
+    return words_int(y // 100) + " " + (("oh " + ONES[y % 100]) if y % 100 < 10 else words_int(y % 100))
 
 
-def draw_title(cv: Canvas, sc: Scene, shown: int, current: int, t: float) -> None:
-    d, meta = cv.d, cv.meta
-    sub = sc.args[0] if sc.args else ""
-    pics = (sc.args[1].split() if len(sc.args) > 1 else [])[:3]
-    d.rounded_rectangle([70, 70, 116, 116], radius=11, fill=NAVY2, outline=AMBER, width=2)
-    d.text((93, 93), "AH", font=font("b", 17), fill=AMBER, anchor="mm")
-    d.text((132, 78), "Ali Hashmi Personal University", font=font("s", 19), fill=WHITE)
-    d.text((132, 102), meta["track"], font=font("r", 15), fill=(176, 188, 212))
-    chip = f"{meta['code']}  ·  LESSON {meta['n']}"
-    cw = d.textlength(chip, font=font("b", 16)) + 28
-    d.rounded_rectangle([70, 196, 70 + cw, 230], radius=17, fill=cv.accent)
-    d.text((84, 213), chip, font=font("b", 16), fill=DEEP, anchor="lm")
-    fnt, lines = fit(d, meta["title"], "x", 58, 640, 3, 36)
-    y = 252
-    for ln in lines:
-        d.text((70, y), ln, font=fnt, fill=WHITE)
-        y += fnt.size + 10
-    if sub:
-        sf, sl = fit(d, sub, "r", 24, 620, 2, 18)
-        y += 8
-        for ln in sl:
-            d.text((70, y), ln, font=sf, fill=(205, 213, 230))
-            y += sf.size + 6
-    objectives = meta.get("objectives", [])[:3]
-    if objectives:
-        y = max(y + 26, 520)
-        for o in objectives:
-            d.ellipse([72, y + 6, 84, y + 18], fill=cv.accent)
-            of, ol = fit(d, o, "m", 19, 600, 1, 14)
-            d.text((98, y), ol[0], font=of, fill=(222, 228, 240))
-            y += 32
-    spots = [(985, 300, 150), (1120, 485, 100), (845, 505, 92)]
-    appear = t if current >= 0 else 1.0
-    for i, ch in enumerate(pics):
-        cx, cy, r = spots[i]
-        k = ease_back(max(0.0, min(1.0, appear * 1.5 - i * 0.25)))
-        if k <= 0.02:
-            continue
-        d.ellipse([cx - r * k, cy - r * k, cx + r * k, cy + r * k], fill=(255, 255, 255, 235 if i == 0 else 210))
-        cv.paste_emoji(ch, cx, cy, int(r * 1.15), k)
+SAY = [
+    (r"\bFinOps\b", "fin ops"), (r"\bGreenOps\b", "green ops"), (r"\bDevOps\b", "dev ops"), (r"\bFOCUS\b", "focus"),
+    (r"\bAWS\b", "A W S"), (r"\bGPUs\b", "G P Us"), (r"\bGPU\b", "G P U"), (r"\bLLMs\b", "L L Ms"), (r"\bLLM\b", "L L M"),
+    (r"\bSaaS\b", "sass"), (r"\bEC2\b", "E C 2"), (r"\bS3\b", "S 3"), (r"\bTCO\b", "T C O"), (r"\bROI\b", "R O I"),
+    (r"\bKPIs?\b", lambda m: "K P I" + ("s" if m.group(0).endswith("s") else "")), (r"\bDAU\b", "daily active user"),
+    (r"\bAPIs\b", "A P Is"), (r"\bAPI\b", "A P I"), (r"\bPII\b", "P I I"), (r"\bCFO\b", "C F O"), (r"\bCTO\b", "C T O"), (r"\bCEO\b", "C E O"),
+    (r"\bSEC\b", "S E C"), (r"\bIPO\b", "I P O"), (r"\bRIs\b", "R Is"), (r"\bCUR\b", "C U R"), (r"\bCPU\b", "C P U"), (r"\bvCPU\b", "v C P U"),
+    (r"\bAI\b", "A I"), (r"\bML\b", "M L"), (r"\bQ([1-4])\b", r"Q \1"), (r"\bPUE\b", "P U E"), (r"\bkWh\b", "kilowatt hours"),
+    (r"\bPB\b", "petabytes"), (r"\bTB\b", "terabytes"), (r"\bGB\b", "gigabytes"), (r"\bNetflix's\b", "Netflix's"), (r"\bp95\b", "P ninety five"),
+    (r"\bGPT-4o\b", "G P T four o"), (r"\bGPT-(\d)", r"G P T \1"), (r"\bGPT\b", "G P T"), (r"\bIPv4\b", "I P v four"), (r"\bbps\b", "basis points"),
+    (r"\bvs\.?\b", "versus"), (r"\be\.g\.", "for example"), (r"\bi\.e\.", "that is"), (r"&", " and "),
+]
 
 
-def draw_scene(cv: Canvas, sc: Scene, shown: int, current: int, t: float) -> None:
-    pics = sc.args[0].split() if sc.args else []
-    caption = sc.args[1] if len(sc.args) > 1 else ""
-    n = max(1, len(pics))
-    r = 150 if n <= 2 else 125 if n == 3 else 100
-    gap = 80 if n <= 3 else 46
-    total = n * 2 * r + (n - 1) * gap
-    x0 = (W - total) // 2 + r
-    cy = 320 if caption else 360
-    for i, ch in enumerate(pics):
-        if i >= shown:
-            break
-        k = ease_back(t) if i == current else 1.0
-        cx = x0 + i * (2 * r + gap)
-        if i > 0:
-            ax = cx - r - gap + 14
-            cv.d.line([ax, cy, ax + gap - 34, cy], fill=cv.accent, width=5)
-            cv.d.polygon([(ax + gap - 34, cy - 11), (ax + gap - 18, cy), (ax + gap - 34, cy + 11)], fill=cv.accent)
-        cv.disk(cx, cy, int(r * k), fill=WHITE, outline=cv.accent if i == current else LINE, width=5 if i == current else 2)
-        cv.paste_emoji(ch, cx, cy, int(r * 1.2), k)
-    if caption:
-        fnt, lines = fit(cv.d, caption, "d", 40, W - 220, 2, 24)
-        y = cy + r + 46
-        for ln in lines:
-            cv.d.text((W // 2, y), ln, font=fnt, fill=INK, anchor="ma")
-            y += fnt.size + 8
+NUM = r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?"
 
 
-def draw_cards(cv: Canvas, sc: Scene, shown: int, current: int, t: float, recap: bool = False) -> None:
-    d = cv.d
-    top = cv.heading("What to remember" if recap else (sc.args[0] if sc.args else ""))
-    items = sc.items
-    n = len(items)
-    if recap:
-        rowh = min(100, (H - 30 - top) // max(1, n))
-        for i, item in enumerate(items):
-            if i >= shown:
-                break
-            k = ease_out(t) if i == current else 1.0
-            y = top + i * rowh
-            x = 190 - int((1 - k) * 60)
-            pic, label = split_emoji(item.text)
-            cv.card([x, y, W - 190, y + rowh - 16], fill=SOFT_GREEN if i == current else WHITE, outline=GREEN if i == current else LINE, radius=18, shadow=False)
-            cv.paste_emoji(pic or "✅", x + 48, y + (rowh - 16) // 2, 48, ease_back(t) if i == current else 1)
-            fnt, lines = fit(d, label, "s", 28, W - 520, 1, 16)
-            d.text((x + 96, y + (rowh - 16) // 2), lines[0], font=fnt, fill=INK, anchor="lm")
-        return
-    cols = {1: 1, 2: 2, 3: 3, 4: 4, 5: 3, 6: 3, 7: 4, 8: 4}.get(n, 4)
-    rows = math.ceil(n / cols)
-    gap = 26
-    cw = min(310, (W - 140 - (cols - 1) * gap) // cols)
-    avail = H - 36 - top
-    ch = min(300 if rows == 1 else 245, (avail - (rows - 1) * gap) // rows)
-    y0 = top + max(0, (avail - (rows * ch + (rows - 1) * gap)) // 2)
-    for i, item in enumerate(items):
-        r_, c_ = divmod(i, cols)
-        row_n = min(cols, n - r_ * cols)
-        x = (W - (row_n * cw + (row_n - 1) * gap)) // 2 + c_ * (cw + gap)
-        y = y0 + r_ * (ch + gap)
-        if i >= shown:
-            d.rounded_rectangle([x, y, x + cw, y + ch], radius=22, outline=LINE, width=2)
-            continue
-        k = ease_back(t) if i == current else 1.0
-        cx, cy = x + cw // 2, y + ch // 2
-        active = i == current
-        cv.card([cx - cw * k / 2, cy - ch * k / 2, cx + cw * k / 2, cy + ch * k / 2], fill=WHITE, outline=cv.accent if active else LINE, width=4 if active else 2)
-        if k < 0.6:
-            continue
-        pic, label = split_emoji(item.text)
-        es = int(min(ch * 0.42, 112))
-        cv.paste_emoji(pic or "⭐", cx, int(y + ch * 0.37), es, k)
-        label_lines(d, label, cx, int(y + ch * 0.66), cw - 30, 24 if cols <= 3 else 21, "b" if active else "s", INK if active or current < 0 else (72, 84, 106))
+def spoken(text: str) -> str:
+    t = text.replace("*", "")
+    for pat, rep in SAY:
+        t = re.sub(pat, rep, t)
+    t = re.sub(r"\b(19|20)(\d\d)\b(?![,.]?\d)", lambda m: year_words(int(m.group(0))), t)
+
+    def money(m):
+        num, scale = m.group(1), (m.group(2) or "").strip()
+        scale = {"K": "thousand", "k": "thousand", "M": "million", "B": "billion", "bn": "billion"}.get(scale, scale)
+        if "." in num and not scale:
+            a, b = num.replace(",", "").split(".")
+            cents = int(b[:2].ljust(2, "0"))
+            return f"{words_int(int(a or 0))} dollars and {words_int(cents)} cents" if int(a or 0) else f"{words_int(cents)} cents"
+        return f"{words_num(num)} {scale + ' ' if scale else ''}dollars"
+    t = re.sub(r"\$(" + NUM + r")(?:\s?(thousand|million|billion|trillion|bn|[KMB])\b)?", money, t)
+    t = re.sub(r"(" + NUM + r")\s?%", lambda m: words_num(m.group(1)) + " percent", t)
+    t = re.sub(r"\b(" + NUM + r")x\b", lambda m: words_num(m.group(1)) + " times", t)
+    t = re.sub(r"(?<![\w.])(" + NUM + r")", lambda m: words_num(m.group(1)), t)
+    t = re.sub(r"(?<=[A-Za-z])(\d+)", lambda m: " " + words_num(m.group(1)), t)
+    return re.sub(r"\s+", " ", t).strip()
 
 
-def draw_flow(cv: Canvas, sc: Scene, shown: int, current: int, t: float) -> None:
-    d = cv.d
-    top = cv.heading(sc.args[0] if sc.args else "")
-    items = sc.items
-    n = len(items)
-    r = 96 if n <= 2 else 86 if n == 3 else 74 if n == 4 else 60
-    slot = (W - 120) // max(1, n)
-    cy = top + max(r + 16, (H - 40 - top) // 2 - 60)
-    for i, item in enumerate(items):
-        cx = 60 + slot * i + slot // 2
-        pic, rest = split_emoji(item.text)
-        title, _, detail = rest.partition("/")
-        if 0 < i < shown:
-            prev = 60 + slot * (i - 1) + slot // 2
-            k = ease_out(t * 1.8) if i == current else 1.0
-            x1, x2 = prev + r + 12, cx - r - 16
-            d.line([x1, cy, x1 + (x2 - x1) * k, cy], fill=cv.accent, width=6)
-            if k > 0.95:
-                d.polygon([(x2 - 6, cy - 12), (x2 + 8, cy), (x2 - 6, cy + 12)], fill=cv.accent)
-        if i >= shown:
-            d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=LINE, width=3)
-            continue
-        k = ease_back(max(0.0, t * 1.4 - 0.35)) if i == current else 1.0
-        if k <= 0.03:
-            continue
-        active = i == current
-        cv.disk(cx, cy, int(r * k), fill=SOFT_AMBER if active else WHITE, outline=cv.accent if active else LINE, width=5 if active else 2)
-        cv.paste_emoji(pic or "⭐", cx, cy, int(r * 1.05), k)
-        if k > 0.7:
-            y = label_lines(d, title.strip(), cx, cy + r + 22, slot - 20, 26 if n <= 4 else 21, "b")
-            if detail.strip():
-                label_lines(d, detail.strip(), cx, y + 2, slot - 28, 19 if n <= 4 else 16, "r", MUTED, 3)
+# ---------------------------------------------------------------- voice
+
+_tts = None
 
 
-def fmt_value(value: float, unit: str) -> str:
-    if unit == "%":
-        return f"{value:,.0f}%"
-    if unit == "$":
-        return f"${value:,.0f}" if abs(value) >= 10 else f"${value:,.2f}"
-    if unit == "x":
-        return f"{value:,.1f}x"
-    return f"{value:,.0f}{(' ' + unit) if unit else ''}"
+def tts(text: str, models: Path) -> np.ndarray:
+    global _tts
+    say = spoken(text)
+    key = hashlib.sha1(f"{VOICE}|{SPEED}|{say}".encode()).hexdigest()
+    CACHE.mkdir(parents=True, exist_ok=True)
+    path = CACHE / f"{key}.npy"
+    if path.exists():
+        return np.load(path)
+    if _tts is None:
+        from kokoro_onnx import Kokoro
+        _tts = Kokoro(str(models / "kokoro-v1.0.onnx"), str(models / "voices-v1.0.bin"))
+    audio, sr = _tts.create(say, voice=VOICE, speed=SPEED, lang="en-us")
+    audio = np.asarray(audio, dtype=np.float32)
+    env = np.abs(audio) > 0.01
+    if env.any():
+        a, b = np.argmax(env), len(env) - np.argmax(env[::-1])
+        audio = audio[max(0, a - int(0.03 * SR)): min(len(audio), b + int(0.06 * SR))]
+    np.save(path, audio)
+    return audio
 
 
-def draw_bars(cv: Canvas, sc: Scene, shown: int, current: int, t: float) -> None:
-    d = cv.d
-    top = cv.heading(sc.args[0] if sc.args else "")
-    unit = sc.args[1] if len(sc.args) > 1 else ""
-    items = sc.items
-    n = len(items)
-    vmax = max([abs(i.value or 0) for i in items] + [1])
-    base = H - 130
-    hmax = base - top - 60
-    slot = min(250, (W - 200) // max(1, n))
-    x0 = (W - slot * n) // 2
-    d.line([x0 - 20, base, x0 + slot * n + 20, base], fill=LINE, width=3)
-    for i, item in enumerate(items):
-        if i >= shown:
-            continue
-        k = ease_out(t) if i == current else 1.0
-        bw = int(slot * 0.56)
-        cx = x0 + slot * i + slot // 2
-        h = max(4, int(hmax * abs(item.value or 0) / vmax * k))
-        color = PALETTE[i % len(PALETTE)]
-        if current >= 0 and i != current:
-            color = tuple(int(c * 0.55 + 255 * 0.45) for c in color)
-        d.rounded_rectangle([cx - bw // 2, base - h, cx + bw // 2, base], radius=min(12, h // 2), fill=color)
-        has_unit = bool(re.search(r"[^0-9.,\s-]", item.raw_value or ""))
-        shown_val = item.raw_value if k >= 0.999 and has_unit else fmt_value((item.value or 0) * k, unit)
-        d.text((cx, base - h - 12), shown_val, font=font("d", 30), fill=INK, anchor="mb")
-        pic, label = split_emoji(item.text)
-        if pic:
-            cv.paste_emoji(pic, cx, base + 34, 40)
-            label_lines(d, label, cx, base + 60, slot - 12, 18, "s", INK, 2)
-        else:
-            label_lines(d, label, cx, base + 16, slot - 12, 20, "s", INK, 2)
+# ---------------------------------------------------------------- timeline
+
+def lesson_meta(lesson_id: str) -> dict:
+    data = json.loads(CONTENT.read_text("utf-8"))
+    flat = [(t, l) for t in data["tracks"] for l in t["lessons"]]
+    for i, (track, lesson) in enumerate(flat):
+        if lesson["id"] == lesson_id:
+            n = track["lessons"].index(lesson) + 1
+            nxt = flat[i + 1][1]["title"] if i + 1 < len(flat) else ""
+            return {"id": lesson_id, "code": track["code"], "course": track["title"], "color": track.get("color", "#2f6fed"),
+                    "title": lesson["title"], "n": n, "of": len(track["lessons"]), "next": nxt}
+    raise KeyError(lesson_id)
 
 
-def show_value(item: Item, unit: str) -> str:
-    if item.raw_value and re.search(r"[^0-9.,\s-]", item.raw_value):
-        return item.raw_value
-    return fmt_value(item.value or 0, unit)
-
-
-def draw_donut(cv: Canvas, sc: Scene, shown: int, current: int, t: float) -> None:
-    d = cv.d
-    top = cv.heading(sc.args[0] if sc.args else "")
-    unit = sc.args[1] if len(sc.args) > 1 else ""
-    items = sc.items
-    total = sum(abs(i.value or 0) for i in items) or 1
-    r = min(195, (H - 60 - top) // 2)
-    cx, cy = 400, top + (H - 40 - top) // 2
-    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=LINE)
-    start = -90.0
-    for i, item in enumerate(items):
-        if i >= shown:
-            break
-        span = 360 * abs(item.value or 0) / total
-        d.pieslice([cx - r, cy - r, cx + r, cy + r], start, start + span * (ease_out(t) if i == current else 1.0), fill=PALETTE[i % len(PALETTE)])
-        start += span
-    d.ellipse([cx - r * 0.58, cy - r * 0.58, cx + r * 0.58, cy + r * 0.58], fill=PAPER)
-    focus = items[current] if 0 <= current < len(items) else None
-    if focus:
-        d.text((cx, cy - 8), show_value(focus, unit), font=font("x", 44), fill=INK, anchor="mm")
-        short = split_emoji(focus.text)[1].split(",")[0]
-        fnt, lines = fit(d, short, "m", 18, int(r * 1.0), 2, 13)
-        if len(lines) > 2:
-            lines = lines[:2]
-            lines[1] = lines[1].rstrip(" .") + "…"
-        for k, line in enumerate(lines):
-            d.text((cx, cy + 30 + k * 20), line, font=fnt, fill=MUTED, anchor="mm")
-    y = cy - min(len(items), 6) * 40
-    for i, item in enumerate(items):
-        if i >= shown:
-            break
-        color = PALETTE[i % len(PALETTE)]
-        active = i == current
-        d.rounded_rectangle([680, y, 1190, y + 64], radius=16, fill=WHITE, outline=color if active else LINE, width=3 if active else 1)
-        pic, label = split_emoji(item.text)
-        if pic:
-            cv.paste_emoji(pic, 718, y + 32, 34)
-        else:
-            d.rounded_rectangle([706, y + 20, 730, y + 44], radius=6, fill=color)
-        fnt, lines = fit(d, label, "s" if active else "m", 22, 300, 1, 14)
-        d.text((750, y + 32), lines[0], font=fnt, fill=INK, anchor="lm")
-        d.text((1170, y + 32), show_value(item, unit), font=font("b", 22), fill=color if active else INK, anchor="rm")
-        y += 80
-
-
-def draw_stat(cv: Canvas, sc: Scene, shown: int, current: int, t: float) -> None:
-    d = cv.d
-    raw = sc.args[0] if sc.args else "0"
-    label = sc.args[1] if len(sc.args) > 1 else ""
-    pic = sc.args[2] if len(sc.args) > 2 else ""
-    m = re.search(r"\d[\d,]*\.?\d*", raw)
-    k = ease_out(t) if current >= 0 else 1.0
-    text = raw
-    if m and k < 0.999:
-        target = float(m.group().replace(",", ""))
-        decimals = len(m.group().split(".")[1]) if "." in m.group() else 0
-        text = raw[: m.start()] + f"{target * k:,.{decimals}f}" + raw[m.end():]
-    fnt = font("x", 150)
-    while d.textlength(raw, font=fnt) > W - (480 if pic else 200) and fnt.size > 60:
-        fnt = font("x", fnt.size - 8)
-    tw = d.textlength(raw, font=fnt)
-    cx = W // 2 + (110 if pic else 0)
-    if pic:
-        px = int(cx - tw / 2 - 150)
-        cv.disk(px, 290, 110, fill=WHITE, outline=cv.accent, width=4)
-        cv.paste_emoji(pic, px, 290, 135, ease_back(t) if current >= 0 else 1)
-    d.text((cx, 290), text, font=fnt, fill=INK, anchor="mm")
-    if label:
-        label_lines(d, label, W // 2, 440, W - 260, 32, "s", MUTED, 3)
-
-
-def draw_compare(cv: Canvas, sc: Scene, shown: int, current: int, t: float) -> None:
-    d = cv.d
-    top = cv.heading(sc.args[0] if sc.args else "")
-    sides = [split_emoji(sc.args[1] if len(sc.args) > 1 else ""), split_emoji(sc.args[2] if len(sc.args) > 2 else "")]
-    colw = (W - 160 - 40) // 2
-    for c, (pic, title) in enumerate(sides):
-        x = 80 + c * (colw + 40)
-        tint = (59, 130, 246) if c == 0 else cv.accent
-        cv.card([x, top, x + colw, H - 36], fill=WHITE, outline=LINE, radius=26)
-        d.rounded_rectangle([x, top, x + colw, top + 92], radius=26, fill=(*tint, 44))
-        d.rectangle([x + 2, top + 60, x + colw - 2, top + 92], fill=(*tint, 44))
-        if pic:
-            cv.paste_emoji(pic, x + 58, top + 46, 58)
-        fnt, lines = fit(d, title, "d", 28, colw - 130, 1, 16)
-        d.text((x + (108 if pic else 28), top + 46), lines[0], font=fnt, fill=INK, anchor="lm")
-        y = top + 116
-        for idx, item in enumerate(sc.items):
-            if item.side != ("L" if c == 0 else "R") or idx >= shown:
-                continue
-            k = ease_out(t) if idx == current else 1.0
-            ipic, label = split_emoji(item.text)
-            xx = x + 22 + int((1 - k) * 40)
-            fnt, lines = fit(d, label, "b" if idx == current else "m", 26, colw - 118, 2, 15)
-            hh = len(lines) * (fnt.size + 6) + 22
-            if idx == current:
-                d.rounded_rectangle([x + 12, y - 8, x + colw - 12, y + hh - 6], radius=14, fill=SOFT_AMBER)
-            if ipic:
-                cv.paste_emoji(ipic, xx + 24, y + hh // 2 - 7, 38)
-            else:
-                d.ellipse([xx + 14, y + hh // 2 - 17, xx + 34, y + hh // 2 + 3], fill=tint)
-            for j, ln in enumerate(lines):
-                d.text((xx + 58, y + 4 + j * (fnt.size + 6)), ln, font=fnt, fill=INK)
-            y += hh + 8
-
-
-def draw_formula(cv: Canvas, sc: Scene, shown: int, current: int, t: float) -> None:
-    d = cv.d
-    expr = sc.args[0] if sc.args else ""
-    sub = sc.args[1] if len(sc.args) > 1 else ""
-    top = 84
-    cv.card([90, top, W - 90, top + 210], fill=DEEP, outline=DEEP, radius=28)
-    cv.paste_emoji("🧮", 150, top + 52, 50)
-    d.text((190, top + 52), "THE FORMULA", font=font("b", 15), fill=AMBER, anchor="lm")
-    fnt, lines = fit(d, expr, "d", 50, W - 300, 2, 24)
-    y = top + 125 - (len(lines) - 1) * (fnt.size // 2 + 4)
-    for ln in lines:
-        d.text((W // 2, y), ln, font=fnt, fill=WHITE, anchor="mm")
-        y += fnt.size + 8
-    if sub:
-        label_lines(d, sub, W // 2, top + 228, W - 260, 24, "m", MUTED, 2)
-    y = top + 300
-    for i, item in enumerate(sc.items):
-        if i >= shown:
-            break
-        k = ease_out(t) if i == current else 1.0
-        active = i == current
-        pic, label = split_emoji(item.text)
-        fnt, lines = fit(d, label, "b" if active else "m", 30, W - 400, 1, 16)
-        x = 180 + int((1 - k) * 50)
-        d.rounded_rectangle([x - 30, y - 8, W - 180, y + 52], radius=14, fill=SOFT_AMBER if active else WHITE, outline=cv.accent if active else LINE, width=2)
-        if pic:
-            cv.paste_emoji(pic, x + 4, y + 22, 34)
-        d.text((x + (42 if pic else 0), y + 22), lines[0], font=fnt, fill=INK, anchor="lm")
-        y += 72
-
-
-def draw_check(cv: Canvas, sc: Scene, shown: int, current: int, t: float, reveal: bool = False, countdown: float | None = None) -> None:
-    d = cv.d
-    q = sc.args[0] if sc.args else ""
-    cv.paste_emoji("🎉" if reveal else "🤔", 150, 170, 116, ease_back(t) if reveal and current >= 0 else 1)
-    d.rounded_rectangle([250, 96, 470, 130], radius=17, fill=NAVY)
-    d.text((360, 113), "QUICK CHECK", font=font("b", 15), fill=AMBER, anchor="mm")
-    qf, ql = fit(d, q, "d", 34, W - 470, 3, 20)
-    y = 146
-    for ln in ql:
-        d.text((250, y), ln, font=qf, fill=INK)
-        y += qf.size + 6
-    y = max(y + 26, 290)
-    for i, item in enumerate(sc.items):
-        good = reveal and item.correct
-        dim = reveal and not item.correct
-        of, ol = fit(d, item.text, "s" if good else "m", 25, W - 340, 2, 15)
-        h = len(ol) * (of.size + 6) + 30
-        d.rounded_rectangle([140, y, W - 140, y + h], radius=16, fill=SOFT_GREEN if good else WHITE, outline=GREEN if good else LINE, width=4 if good else 2)
-        d.ellipse([160, y + h // 2 - 19, 198, y + h // 2 + 19], fill=GREEN if good else NAVY)
-        d.text((179, y + h // 2), "✓" if good else "ABCDE"[i], font=font("b", 18), fill=WHITE if good else AMBER, anchor="mm")
-        for j, ln in enumerate(ol):
-            d.text((220, y + 15 + j * (of.size + 6)), ln, font=of, fill=(165, 172, 186) if dim else INK)
-        y += h + 14
-    if countdown is not None:
-        cx, cy, r = W - 140, 150, 50
-        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=LINE, width=10)
-        d.arc([cx - r, cy - r, cx + r, cy + r], -90, -90 + 360 * max(0.001, 1 - countdown), fill=cv.accent, width=10)
-        d.text((cx, cy), str(max(1, math.ceil(THINK * (1 - countdown) - 1e-6))), font=font("x", 40), fill=INK, anchor="mm")
-        d.text((cx, cy + r + 22), "think", font=font("m", 16), fill=MUTED, anchor="mm")
-
-
-def draw_end(cv: Canvas, nxt: str | None) -> None:
-    d = cv.d
-    cv.paste_emoji("🎓", W - 250, 300, 220)
-    d.text((80, 200), "LESSON COMPLETE", font=font("b", 22), fill=AMBER)
-    d.text((80, 240), "Now try the quiz.", font=font("x", 60), fill=WHITE)
-    d.text((80, 322), "Full marks marks this lesson complete.", font=font("r", 24), fill=(205, 213, 230))
-    if nxt:
-        d.rounded_rectangle([80, 420, 840, 520], radius=20, fill=(255, 255, 255, 26))
-        d.text((110, 446), "UP NEXT", font=font("b", 15), fill=AMBER)
-        nf, nl = fit(d, nxt, "s", 28, 700, 1, 16)
-        d.text((110, 472), nl[0], font=nf, fill=WHITE)
-    d.text((80, H - 56), "Pictures: Noto Color Emoji (OFL 1.1). Voice: Kokoro (Apache 2.0).", font=font("r", 14), fill=(140, 153, 180))
-
-
-# ---------------------------------------------------------------- beats
-
-
-@dataclass
-class Beat:
-    draw: object
-    dark: bool
-    line: str | None
-    pause: float
-    anim: float
-    scene: object
-    chapter: str = ""
-    blip: bool = False
-
-
-def scene_chapter(sc: Scene) -> str:
-    k = sc.kind
-    if k == "title":
-        return "Introduction"
-    if k == "check":
-        return "Quick check"
-    if k == "recap":
-        return "Recap"
-    if k == "stat":
-        return sc.args[1] if len(sc.args) > 1 else "Key number"
-    if k == "scene":
-        return sc.args[1] if len(sc.args) > 1 and sc.args[1] else "The big picture"
-    if k == "formula":
-        return "The formula"
-    return sc.args[0] if sc.args else k.title()
-
-
-def beats_for(scenes: list[Scene], meta: dict, nxt: str | None) -> list[Beat]:
-    out: list[Beat] = []
-    for si, sc in enumerate(scenes):
-        k = sc.kind
-        first = len(out)
-
-        def add(draw, line, anim=0.45, dark=False, pause=0.0, blip=False, si=si):
-            out.append(Beat(draw=draw, dark=dark, line=line, pause=pause, anim=anim, scene=si, blip=blip))
-
-        if k == "title":
-            for i, line in enumerate(sc.intro):
-                add(lambda cv, t, sc=sc, i=i: draw_title(cv, sc, 0, 0 if i == 0 else -1, t), line, 1.1 if i == 0 else 0, True, blip=i == 0)
-        elif k == "scene":
-            pics = sc.args[0].split() if sc.args else []
-            lines = sc.intro + sc.outro
-            n, L, prev = max(1, len(pics)), max(1, len(lines)), 0
-            for li, line in enumerate(lines):
-                cnt = min(n, math.ceil((li + 1) * n / L))
-                new = cnt > prev
-                add(lambda cv, t, sc=sc, cnt=cnt, cur=(cnt - 1 if new else -1): draw_scene(cv, sc, cnt, cur, t), line, 0.55 if new else 0, blip=new)
-                prev = cnt
-        elif k in ("cards", "recap", "flow", "bars", "donut", "compare", "formula"):
-            fn = {"cards": draw_cards, "flow": draw_flow, "bars": draw_bars, "donut": draw_donut, "compare": draw_compare, "formula": draw_formula}.get(k)
-            if k == "recap":
-                fn = lambda cv, sc, s, c, t: draw_cards(cv, sc, s, c, t, recap=True)  # noqa: E731
-            anim = 0.95 if k in ("bars", "donut", "flow") else 0.5
-            for line in sc.intro:
-                add(lambda cv, t, sc=sc, fn=fn: fn(cv, sc, 0, -1, 1.0), line, 0)
-            for i, item in enumerate(sc.items):
-                add(lambda cv, t, sc=sc, fn=fn, i=i: fn(cv, sc, i + 1, i, t), item.say or split_emoji(item.text)[1].replace("/", ","), anim, blip=True)
-            for line in sc.outro:
-                add(lambda cv, t, sc=sc, fn=fn: fn(cv, sc, len(sc.items), -1, 1.0), line, 0)
-        elif k == "stat":
-            for li, line in enumerate(sc.intro + sc.outro):
-                add(lambda cv, t, sc=sc, li=li: draw_stat(cv, sc, 1, 0 if li == 0 else -1, t), line, 1.3 if li == 0 else 0, blip=li == 0)
-        elif k == "check":
-            for line in sc.intro or ["Quick check. Pause the video if you need more time."]:
-                add(lambda cv, t, sc=sc: draw_check(cv, sc, 0, -1, 1.0), line, 0)
-            add(lambda cv, t, sc=sc: draw_check(cv, sc, 0, -1, 1.0, countdown=t), None, THINK, pause=THINK)
-            for ai, line in enumerate(sc.answer):
-                add(lambda cv, t, sc=sc, ai=ai: draw_check(cv, sc, 0, 0 if ai == 0 else -1, t, reveal=True), line, 0.5 if ai == 0 else 0, blip=ai == 0)
-        else:
-            raise SystemExit(f"unknown scene kind {k}")
-        if len(out) > first:
-            out[first].chapter = scene_chapter(sc)
-    end_line = f"That's it for this video. Now try the quiz to lock it in. Up next: {nxt}." if nxt else "That's it for this video, and for this course. Now try the quiz to lock it in."
-    out.append(Beat(draw=lambda cv, t: draw_end(cv, nxt), dark=True, line=end_line, pause=0, anim=0, scene="end", chapter="Wrap up"))
-    return out
-
-
-def render_frame(meta: dict, beat: Beat, t: float, frac: float) -> Image.Image:
-    cv = Canvas(meta, dark=beat.dark)
-    beat.draw(cv, t)
-    cv.progress(frac)
-    return cv.img
+def build_timeline(lesson_id: str, models: Path, silent: bool = False) -> tuple[dict, list[Scene]]:
+    scenes = parse((SCRIPTS / f"{lesson_id}.txt").read_text("utf-8"))
+    meta = lesson_meta(lesson_id)
+    t = 0.35
+    for sc in scenes:
+        sc.start = t
+        t += 0.3 if sc.type == "hook" else LEAD
+        last_beat = t
+        for ln in sc.lines:
+            if ln.role == "explain":
+                sc.marks["ask"] = t - GAP + 0.1
+                t += float(sc.data.get("think", THINK))
+                sc.marks["reveal"] = t
+                t += 0.5
+            if ln.text:
+                ln.wav = np.zeros(int(SR * 0.6 * max(1, len(ln.text) / 18)), np.float32) if silent else tts(ln.text, models)
+                ln.dur = len(ln.wav) / SR
+            ln.t = t
+            if ln.item is not None:
+                sc.items[ln.item]["t"] = round(t, 3)
+                last_beat = t
+            if ln.role == "after" and "after" not in sc.marks:
+                sc.marks["after"] = t
+            t += ln.dur + (GAP if ln.text else 0.75)
+            if ln.text and ln.text.rstrip()[-1:] in ".?!":
+                t += 0.08
+        if sc.type == "title":
+            t = max(t, sc.start + 4.2)
+        if sc.type == "outro":
+            t = max(t, sc.start + 4.5)
+        sc.end = t + TAIL
+        t = sc.end
+    duration = scenes[-1].end + 0.5
+    chapters, last = [], None
+    for sc in scenes:
+        title = sc.data.get("chapter")
+        if title and title != last:
+            chapters.append({"t": round(sc.start, 2), "title": title})
+            last = title
+    tl = {"meta": meta, "duration": round(duration, 3), "fps": FPS, "chapters": chapters, "scenes": []}
+    for sc in scenes:
+        d = dict(sc.data)
+        if sc.type == "case" and d.get("url") and not d.get("domain"):
+            d["domain"] = re.sub(r"^https?://(www\.)?", "", d["url"]).split("/")[0]
+        if sc.type == "outro" and "next" not in d:
+            d["next"] = meta["next"]
+        tl["scenes"].append({"type": sc.type, "start": round(sc.start, 3), "end": round(sc.end, 3), "data": d, "items": sc.items, "marks": sc.marks})
+    return tl, scenes
 
 
 # ---------------------------------------------------------------- audio
 
-
-class Voice:
-    def __init__(self, models: Path) -> None:
-        from kokoro_onnx import Kokoro
-
-        self.k = Kokoro(str(models / "kokoro-v1.0.int8.onnx"), str(models / "voices-v1.0.bin"))
-
-    def say(self, text: str):
-        import numpy as np
-
-        samples, rate = self.k.create(speakable(text), voice=VOICE, speed=SPEED, lang="en-us")
-        return np.asarray(samples, dtype="float32"), rate
-
-
-def speakable(text: str) -> str:
-    """Small fixes so the voice reads terms the way people say them."""
-    fixes = {
-        "FinOps": "Fin Ops", "AIB-C01": "A I B C zero one", "LLM": "L L M", "LLMs": "L L Ms", "RAG": "rag",
-        "TCO": "T C O", "ROI": "R O I", "KPI": "K P I", "KPIs": "K P Is", "CoE": "C O E", "CAF": "caff",
-        "GPU": "G P U", "GPUs": "G P Us", "SaaS": "sass", "ITAM": "I T A M", "ITFM": "I T F M", "ITSM": "I T S M",
-        "PTU": "P T U", "p95": "p ninety five", "EC2": "E C 2", "AWS": "A W S", "API": "A P I", "APIs": "A P Is",
-        "IPv4": "I P v4", "vs": "versus", "SCI": "S C I", "GHG": "G H G", "EU": "E U",
-    }
-    codes = {"FIN": "Fin", "AIF": "A I F", "ECO": "Eco", "AIS": "A I S", "MST": "M S T"}
-    text = re.sub(r"\b(FIN|AIF|ECO|AIS|MST) (\d)0(\d)\b", lambda m: f"{codes[m.group(1)]} {m.group(2)} oh {m.group(3)}", text)
-    text = re.sub(r"\bGRN 351\b", "Green three five one", text)
-    for word, said in fixes.items():
-        text = re.sub(rf"(?<![\w-]){re.escape(word)}(?![\w-])", said, text)
-    return text
-
-
-def blip(rate: int):
-    """A soft, short pop that marks something appearing on screen."""
-    import numpy as np
-
-    n = int(rate * 0.09)
-    tt = np.arange(n) / rate
-    tone = np.sin(2 * np.pi * (660 + 500 * tt / 0.09) * tt) * np.exp(-tt * 45)
-    return (tone * 0.08).astype("float32")
-
-
-# ---------------------------------------------------------------- build one lesson
-
-
-def lesson_meta(content: dict, lesson_id: str) -> tuple[dict, str | None]:
-    for track in content["tracks"]:
-        for i, lesson in enumerate(track["lessons"]):
-            if lesson["id"] == lesson_id:
-                nxt = track["lessons"][i + 1]["title"] if i + 1 < len(track["lessons"]) else None
-                return {
-                    "code": track["code"], "track": track["title"], "n": i + 1, "title": lesson["title"],
-                    "minutes": lesson["minutes"], "objectives": lesson.get("objectives", []),
-                    "accent": hexrgb(track.get("color", "#f2a900")),
-                }, nxt
-    raise SystemExit(f"no lesson {lesson_id}")
+def synth_music(seconds: float, seed: int, sr: int = 48000) -> np.ndarray:
+    """An original, quiet ambient bed: slow pads on a four chord loop, a soft sub and a few bell notes."""
+    rng = np.random.default_rng(seed)
+    n = int(seconds * sr)
+    t = np.arange(n) / sr
+    out = np.zeros((2, n), np.float32)
+    prog = [[50, 57, 62, 65, 69], [46, 53, 58, 62, 65], [43, 50, 55, 58, 62], [45, 52, 57, 60, 64]]  # Dm9, Bb, Gm, Am
+    key_shift = [0, 2, -2, 3][seed % 4]
+    bar = 8.0
+    f = lambda m: 440.0 * 2 ** ((m + key_shift - 69) / 12)
+    for ci in range(int(seconds / bar) + 2):
+        chord = prog[ci % 4]
+        a = int(max(0, (ci * bar - 2.0)) * sr)
+        b = min(n, int((ci * bar + bar + 2.5) * sr))
+        if a >= n:
+            break
+        tt = t[a:b] - (ci * bar - 2.0)
+        env = np.clip(tt / 2.5, 0, 1) * np.clip((bar + 4.5 - tt) / 2.5, 0, 1)
+        env = env * env * (3 - 2 * env)
+        for j, m in enumerate(chord):
+            fr = f(m)
+            for side, det in ((0, -0.18), (1, 0.18)):
+                ph = rng.uniform(0, 2 * np.pi)
+                w = np.sin(2 * np.pi * (fr + det) * tt + ph) + 0.18 * np.sin(2 * np.pi * 2 * (fr + det) * tt + ph) + 0.06 * np.sin(2 * np.pi * 3 * fr * tt)
+                out[side, a:b] += (0.05 if j else 0.07) * env * w
+        sub = f(chord[0] - 12)
+        out[:, a:b] += 0.06 * env * np.sin(2 * np.pi * sub * tt)
+        for k in range(2):
+            st = int((ci * bar + 1.0 + k * 4.0 + rng.uniform(0, 0.6)) * sr)
+            if st >= n:
+                continue
+            L = min(n - st, int(3.2 * sr))
+            bt = np.arange(L) / sr
+            note = f(chord[rng.integers(1, len(chord))] + 12)
+            bell = (np.sin(2 * np.pi * note * bt) + 0.3 * np.sin(2 * np.pi * note * 2.01 * bt)) * np.exp(-bt * 1.6) * 0.045
+            out[k % 2, st:st + L] += bell
+            out[1 - k % 2, st:st + L] += bell * 0.6
+    # gentle low-pass and a long synthetic reverb
+    out = np.stack([_lowpass(out[c], 2600, sr) for c in range(2)])
+    ir_len = int(2.8 * sr)
+    ir = rng.standard_normal((2, ir_len)).astype(np.float32) * np.exp(-np.arange(ir_len) / sr * 2.2)
+    ir[:, : int(0.02 * sr)] *= np.linspace(0, 1, int(0.02 * sr))
+    wet = np.stack([_fftconv(out[c], ir[c])[:n] for c in range(2)])
+    wet /= (np.max(np.abs(wet)) + 1e-9)
+    dry = out / (np.max(np.abs(out)) + 1e-9)
+    mix = 0.55 * dry + 0.45 * wet
+    fade = np.clip(t / 3.0, 0, 1) * np.clip((seconds - t) / 3.5, 0, 1)
+    return (mix * fade * 0.5).astype(np.float32)
 
 
-def vtt_time(t: float) -> str:
-    h, rem = divmod(t, 3600)
-    m, s = divmod(rem, 60)
-    return f"{int(h):02d}:{int(m):02d}:{s:06.3f}"
+def _lowpass(x: np.ndarray, fc: float, sr: int = 48000) -> np.ndarray:
+    n = 1 << int(math.ceil(math.log2(len(x) + 1)))
+    X = np.fft.rfft(x, n)
+    f = np.fft.rfftfreq(n, 1 / sr)
+    X /= np.sqrt(1 + (f / fc) ** 4)
+    return np.fft.irfft(X, n)[: len(x)].astype(np.float32)
 
 
-def caption_chunks(text: str, start: float, dur: float, limit: int = 74):
-    words = text.split()
-    chunks, cur = [], ""
+def _fftconv(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    n = 1 << int(math.ceil(math.log2(len(a) + len(b))))
+    return np.fft.irfft(np.fft.rfft(a, n) * np.fft.rfft(b, n), n)[: len(a) + len(b) - 1].astype(np.float32)
+
+
+def sfx_track(tl: dict, sr: int = 48000) -> np.ndarray:
+    n = int(tl["duration"] * sr)
+    out = np.zeros(n, np.float32)
+    rng = np.random.default_rng(7)
+
+    def put(at, sig):
+        i = int(at * sr)
+        if 0 <= i < n:
+            L = min(len(sig), n - i)
+            out[i:i + L] += sig[:L]
+
+    def whoosh(d=0.55, g=0.12):
+        L = int(d * sr); x = rng.standard_normal(L).astype(np.float32)
+        tt = np.arange(L) / L
+        # sweep a resonant band by mixing differently smoothed noise
+        lo = _lowpass(x, 700, sr); hi = x - _lowpass(x, 2600, sr)
+        sig = (lo * (1 - tt) + hi * tt) * np.sin(np.pi * tt) ** 1.6
+        return g * sig / (np.max(np.abs(sig)) + 1e-9)
+
+    def tick(fr=1250, d=0.06, g=0.08):
+        L = int(d * sr); tt = np.arange(L) / sr
+        return g * np.sin(2 * np.pi * fr * tt) * np.exp(-tt * 70)
+
+    def chime(g=0.12):
+        L = int(1.2 * sr); tt = np.arange(L) / sr
+        s = np.zeros(L, np.float32)
+        for k, fr in enumerate((880.0, 1318.5)):
+            st = int(k * 0.11 * sr)
+            s[st:] += (np.sin(2 * np.pi * fr * tt[: L - st]) * np.exp(-tt[: L - st] * 4.5)).astype(np.float32)
+        return g * s
+
+    wh = whoosh()
+    for i, sc in enumerate(tl["scenes"]):
+        if i:
+            put(sc["start"] - 0.18, wh)
+        if sc["type"] in ("case", "cards", "flow", "recap", "split", "formula"):
+            for it in sc["items"]:
+                if "t" in it:
+                    put(it["t"] - 0.02, tick(1100 + 90 * (hash(it["label"]) % 4), g=0.045))
+        if sc["type"] == "check" and sc["marks"].get("reveal"):
+            a, r = sc["marks"]["ask"], sc["marks"]["reveal"]
+            k = a
+            while k < r - 0.5:
+                put(k, tick(900, 0.05, 0.05)); k += 1.0
+            put(r, chime())
+        if sc["type"] == "hook":
+            L = int(2.5 * sr); tt = np.arange(L) / sr
+            put(sc["start"] + 0.2, (0.16 * np.sin(2 * np.pi * 55 * tt) * np.exp(-tt * 1.8)).astype(np.float32))
+    return out
+
+
+def write_wav(path: Path, x: np.ndarray, sr: int):
+    import soundfile as sf
+    sf.write(str(path), x.T if x.ndim == 2 else x, sr, subtype="PCM_16")
+
+
+def mix_audio(tl: dict, scenes: list[Scene], work: Path, seed: int) -> Path:
+    n = int(tl["duration"] * SR)
+    voice = np.zeros(n, np.float32)
+    for sc in scenes:
+        for ln in sc.lines:
+            if ln.wav is not None:
+                i = int(ln.t * SR)
+                L = min(len(ln.wav), n - i)
+                voice[i:i + L] += ln.wav[:L]
+    write_wav(work / "voice.wav", voice, SR)
+    write_wav(work / "music.wav", synth_music(tl["duration"], seed), 48000)
+    write_wav(work / "sfx.wav", sfx_track(tl), 48000)
+    out = work / "audio.m4a"
+    fc = ("[0:a]aresample=48000,highpass=f=75,equalizer=f=200:t=q:w=1.2:g=1.5,equalizer=f=3600:t=q:w=1.5:g=2.2,"
+          "deesser=i=0.35,acompressor=threshold=-20dB:ratio=2.6:attack=6:release=90:makeup=3dB,pan=stereo|c0=c0|c1=c0,asplit=2[v][vsc];"
+          "[1:a]volume=-17dB[m];[m][vsc]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=600[md];"
+          "[2:a]pan=stereo|c0=c0|c1=c0,volume=-2dB[fx];"
+          "[v][md][fx]amix=inputs=3:normalize=0,pan=mono|c0=0.5*c0+0.5*c1,loudnorm=I=-16:TP=-2.5:LRA=11[a]")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(work / "voice.wav"), "-i", str(work / "music.wav"), "-i", str(work / "sfx.wav"),
+                    "-filter_complex", fc, "-map", "[a]", "-c:a", "aac", "-b:a", "64k", "-ac", "1", "-ar", "48000", str(out)], check=True)
+    return out
+
+
+# ---------------------------------------------------------------- frames
+
+ARGS = ["--no-sandbox", "--disable-setuid-sandbox", "--no-zygote", "--disable-gpu", "--disable-gpu-compositing",
+        "--font-render-hinting=none", "--hide-scrollbars", "--mute-audio", "--allow-file-access-from-files"]
+
+
+def chrome_path(arg: str | None) -> str | None:
+    for p in [arg, "/tmp/chromium", str(Path.home() / "chromium" / "chrome-bin")]:
+        if p and Path(p).exists():
+            return p
+    return None
+
+
+async def _open(pw, tl, chrome):
+    b = await pw.chromium.launch(executable_path=chrome, args=ARGS) if chrome else await pw.chromium.launch(args=ARGS)
+    page = await b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
+    await page.goto(ENGINE.as_uri())
+    await page.evaluate("tl => window.__load(tl)", tl)
+    await page.wait_for_timeout(150)
+    cdp = await page.context.new_cdp_session(page)
+    return b, page, cdp
+
+
+async def _segment(pw, tl, chrome, frames: range, path: Path, q: int):
+    b, page, cdp = await _open(pw, tl, chrome)
+    enc = await asyncio.create_subprocess_exec("ffmpeg", "-loglevel", "error", "-y", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
+                                               "-c:v", "libx264", "-preset", "slow", "-crf", "28", "-tune", "animation", "-pix_fmt", "yuv420p", "-g", str(FPS * 4), str(path),
+                                               stdin=asyncio.subprocess.PIPE)
+    for f in frames:
+        await page.evaluate(f"window.__render({f / FPS:.5f})")
+        r = await cdp.send("Page.captureScreenshot", {"format": "jpeg", "quality": q, "optimizeForSpeed": True})
+        enc.stdin.write(base64.b64decode(r["data"]))
+        await enc.stdin.drain()
+    enc.stdin.close()
+    await enc.wait()
+    await b.close()
+
+
+async def render_frames(tl: dict, work: Path, chrome: str | None, workers: int) -> Path:
+    from playwright.async_api import async_playwright
+    total = int(math.ceil(tl["duration"] * FPS))
+    step = int(math.ceil(total / workers))
+    segs = [work / f"seg{i}.mp4" for i in range(workers)]
+    async with async_playwright() as pw:
+        await asyncio.gather(*[_segment(pw, tl, chrome, range(i * step, min(total, (i + 1) * step)), segs[i], 93) for i in range(workers) if i * step < total])
+    lst = work / "segs.txt"
+    lst.write_text("".join(f"file '{s}'\n" for s in segs if s.exists()))
+    video = work / "video.mp4"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(video)], check=True)
+    return video
+
+
+async def stills(tl: dict, times: list[float], out_dir: Path, chrome: str | None) -> list[Path]:
+    from playwright.async_api import async_playwright
+    out_dir.mkdir(parents=True, exist_ok=True)
+    paths = []
+    async with async_playwright() as pw:
+        b, page, cdp = await _open(pw, tl, chrome)
+        for t in times:
+            await page.evaluate(f"window.__render({t:.4f})")
+            p = out_dir / f"{tl['meta']['id']}_{t:06.2f}.jpg"
+            r = await cdp.send("Page.captureScreenshot", {"format": "jpeg", "quality": 88})
+            p.write_bytes(base64.b64decode(r["data"]))
+            paths.append(p)
+        await b.close()
+    return paths
+
+
+# ---------------------------------------------------------------- captions and metadata
+
+def vtt_time(s: float) -> str:
+    h, rem = divmod(max(0.0, s), 3600)
+    m, sec = divmod(rem, 60)
+    return f"{int(h):02d}:{int(m):02d}:{sec:06.3f}"
+
+
+def chunks(text: str, limit: int = 84) -> list[str]:
+    words, out, cur = text.split(), [], ""
     for w in words:
         if len(cur) + len(w) + 1 > limit and cur:
-            chunks.append(cur)
-            cur = w
+            out.append(cur); cur = w
         else:
-            cur = f"{cur} {w}".strip()
+            cur = (cur + " " + w).strip()
+        if cur.endswith((".", "?", "!")) and len(cur) > limit * 0.55:
+            out.append(cur); cur = ""
     if cur:
-        chunks.append(cur)
-    total = sum(len(c) for c in chunks) or 1
-    t = start
-    for c in chunks:
-        d = dur * len(c) / total
-        yield t, t + d, c
-        t += d
+        out.append(cur)
+    return out
 
 
-def build(lesson_id: str, voice: Voice, content: dict) -> None:
-    import numpy as np
-    import soundfile as sf
+def write_vtt(scenes: list[Scene], path: Path):
+    cues = ["WEBVTT", ""]
+    k = 1
+    for sc in scenes:
+        for ln in sc.lines:
+            if not ln.text:
+                continue
+            parts = chunks(ln.text.replace("*", ""))
+            total = sum(len(p) for p in parts)
+            t = ln.t
+            for p in parts:
+                d = ln.dur * len(p) / total
+                cues += [str(k), f"{vtt_time(t)} --> {vtt_time(t + d)}", p, ""]
+                t += d; k += 1
+    path.write_text("\n".join(cues), "utf-8")
 
-    scenes = parse((SCRIPTS / f"{lesson_id}.txt").read_text("utf-8"))
-    meta, nxt = lesson_meta(content, lesson_id)
-    plan = beats_for(scenes, meta, nxt)
-    OUT.mkdir(parents=True, exist_ok=True)
-    rate = 24000
-    # 1) voice for every beat, so the timeline is known before anything is drawn
-    parts, timeline, t, last_scene = [], [], 0.0, None
-    for beat in plan:
-        if beat.line is None:
-            clip = np.zeros(int(rate * beat.pause), dtype="float32")
-        else:
-            clip, rate = voice.say(beat.line)
-            clip = np.concatenate([clip, np.zeros(int(rate * GAP), dtype="float32")])
-            if last_scene is not None and beat.scene != last_scene and timeline:
-                parts.append(np.zeros(int(rate * SCENE_GAP), dtype="float32"))
-                timeline[-1]["dur"] += SCENE_GAP
-                t += SCENE_GAP
-            last_scene = beat.scene
-        dur = len(clip) / rate
-        timeline.append({"start": t, "dur": dur})
-        parts.append(clip)
-        t += dur
-    total = t
-    track = np.concatenate(parts)
-    for beat, slot in zip(plan, timeline):
-        if beat.blip:
-            s = int(slot["start"] * rate)
-            b = blip(rate)[: max(0, len(track) - s)]
-            track[s : s + len(b)] += b
-    # 2) frames: a short animation at the start of each beat, then one held frame
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp = Path(tmp)
-        wav = tmp / "voice.wav"
-        sf.write(str(wav), np.clip(track, -1, 1), rate, subtype="PCM_16")
-        entries, n = [], 0
-        for beat, slot in zip(plan, timeline):
-            frames = int(min(beat.anim, slot["dur"]) * FPS) if beat.anim else 0
-            for f in range(frames):
-                p = tmp / f"{n:05d}.png"
-                render_frame(meta, beat, (f + 1) / frames, (slot["start"] + f / FPS) / total).save(p, compress_level=1)
-                entries.append((p, 1 / FPS))
-                n += 1
-            hold = slot["dur"] - frames / FPS
-            if hold > 0.005:
-                p = tmp / f"{n:05d}.png"
-                render_frame(meta, beat, 1.0, (slot["start"] + frames / FPS) / total).save(p, compress_level=1)
-                entries.append((p, hold))
-                n += 1
-        render_frame(meta, plan[0], 1.0, 0).resize((960, 540), Image.LANCZOS).save(OUT / f"{lesson_id}.jpg", quality=84)
-        concat = tmp / "frames.txt"
-        with concat.open("w") as fh:
-            for p, dur in entries:
-                fh.write(f"file '{p}'\nduration {dur:.4f}\n")
-            fh.write(f"file '{entries[-1][0]}'\n")
+
+def write_meta(tl: dict, scenes: list[Scene], path: Path):
+    transcript = [" ".join(ln.text.replace("*", "") for ln in sc.lines if ln.text) for sc in scenes]
+    takeaways = [it["label"].replace("*", "") for sc in scenes if sc.type == "recap" for it in sc.items]
+    cases = []
+    for sc in scenes:
+        if sc.type == "case":
+            d = sc.data
+            cases.append({"company": d.get("company", ""), "year": d.get("year", ""), "kind": d.get("kind", ""), "headline": d.get("headline", "").replace("*", ""),
+                          "facts": [it["label"].replace("*", "") for it in sc.items], "source": d.get("source", ""), "url": d.get("url", ""), "t": round(sc.start, 2)})
+    info = {"transcript": [x for x in transcript if x], "seconds": round(tl["duration"], 1), "chapters": tl["chapters"], "takeaways": takeaways, "cases": cases,
+            "voice": f"Kokoro {VOICE}", "engine": "premium-v3"}
+    path.write_text(json.dumps(info, indent=1, ensure_ascii=False), "utf-8")
+
+
+
+TYPES = {"hook", "title", "case", "iso", "flow", "bars", "line", "layers", "donut", "split", "formula", "stat", "cards", "quote", "check", "recap", "outro"}
+ART = {"platform", "box", "server", "db", "gpu", "coins", "building", "cloud", "person", "monitor", "tokens", "invoice", "turbine", "tree", "bucket", "lock", "chip"}
+
+
+def lint(lesson_id: str) -> list[str]:
+    """Catch script mistakes before a render: unknown scenes, icons or art, missing sources, overlong text."""
+    icons_js = (HERE / "engine" / "icons.js").read_text("utf-8")
+    icons = set(json.loads(icons_js[icons_js.index("=") + 1: icons_js.rindex(";")]))
+    out = []
+    try:
+        scenes = parse((SCRIPTS / f"{lesson_id}.txt").read_text("utf-8"))
+    except Exception as e:  # noqa: BLE001
+        return [f"cannot parse: {e}"]
+    types = [s.type for s in scenes]
+    for need in ("hook", "title", "case", "check", "recap", "outro"):
+        if need not in types:
+            out.append(f"missing a {need} scene")
+    if types and types[0] != "hook":
+        out.append("the first scene must be the hook")
+    for i, s in enumerate(scenes, 1):
+        where = f"scene {i} ({s.type})"
+        if s.type not in TYPES:
+            out.append(f"{where}: unknown scene type")
+        for k in ("icon", "kindicon"):
+            if s.data.get(k) and s.data[k] not in icons:
+                out.append(f"{where}: unknown icon {s.data[k]!r}")
+        for it in s.items:
+            if it.get("icon") and it["icon"] not in icons:
+                out.append(f"{where}: unknown icon {it['icon']!r}")
+            if len(it.get("label", "")) > 95:
+                out.append(f"{where}: item label over 95 characters: {it['label'][:40]!r}")
+            if len(it.get("detail", "")) > 110:
+                out.append(f"{where}: item detail over 110 characters")
+        if s.data.get("art"):
+            for obj in s.data["art"].split(";"):
+                name = obj.strip().split("@")[0].split()[0] if obj.strip() else ""
+                if name and name not in ART and name != "none":
+                    out.append(f"{where}: unknown art object {name!r}")
+        if len(s.data.get("title", "").replace("*", "")) > 60:
+            out.append(f"{where}: title over 60 characters")
+        if s.type == "case":
+            for k in ("company", "year", "kind", "headline", "source", "url"):
+                if not s.data.get(k):
+                    out.append(f"{where}: case needs {k}")
+            if not s.data.get("url", "").startswith("https://"):
+                out.append(f"{where}: case url must start with https://")
+            if len(s.items) > 3:
+                out.append(f"{where}: keep case facts to 3")
+        if s.type == "check":
+            if len(s.data.get("options", [])) != 4 or "answer" not in s.data or not s.data.get("explain"):
+                out.append(f"{where}: check needs 4 options, one marked *, and a ! explanation")
+        if s.type in ("cards",) and len(s.items) > 4:
+            out.append(f"{where}: at most 4 cards")
+        if s.type == "flow" and len(s.items) > 5:
+            out.append(f"{where}: at most 5 flow steps")
+        if s.type in ("bars", "donut") and len(s.items) > 6:
+            out.append(f"{where}: at most 6 bars or segments")
+        if s.type in ("bars", "donut") and any("value" not in it for it in s.items):
+            out.append(f"{where}: every bar or segment needs value=")
+        if s.type == "recap" and not (3 <= len(s.items) <= 5):
+            out.append(f"{where}: recap needs 3 to 5 items")
+        if s.type == "line" and not s.data.get("points"):
+            out.append(f"{where}: line needs points=")
+        if s.type == "layers" and not (s.data.get("points") and s.data.get("cuts")):
+            out.append(f"{where}: layers needs points= and cuts=")
+        for ln in s.lines:
+            if "\u2014" in ln.text or "\u2013" in ln.text:
+                out.append(f"{where}: no dashes in narration")
+    words = sum(len(l.text.split()) for s in scenes for l in s.lines)
+    if not 340 <= words <= 560:
+        out.append(f"narration is {words} words, aim for 400 to 530")
+    return out
+
+
+# ---------------------------------------------------------------- main
+
+def render(lesson_id: str, models: Path, chrome: str | None, workers: int):
+    tl, scenes = build_timeline(lesson_id, models)
+    with tempfile.TemporaryDirectory(prefix=f"uv_{lesson_id}_") as tmp:
+        work = Path(tmp)
+        seed = int(hashlib.sha1(lesson_id.encode()).hexdigest(), 16) % 1000
+        audio = mix_audio(tl, scenes, work, seed)
+        video = asyncio.run(render_frames(tl, work, chrome, workers))
+        OUT.mkdir(parents=True, exist_ok=True)
         mp4 = OUT / f"{lesson_id}.mp4"
-        subprocess.run(
-            [
-                "ffmpeg", "-y", "-v", "error",
-                "-f", "concat", "-safe", "0", "-i", str(concat), "-i", str(wav),
-                "-vf", f"fps={FPS},format=yuv420p",
-                "-c:v", "libx264", "-preset", "medium", "-tune", "animation", "-crf", "30", "-g", "120",
-                "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
-                "-c:a", "aac", "-b:a", "64k", "-ac", "1", "-ar", "24000",
-                "-movflags", "+faststart", "-shortest", str(mp4),
-            ],
-            check=True,
-        )
-    # 3) captions, transcript, chapters and takeaways
-    cues, paragraphs, chapters = [], {}, []
-    for beat, slot in zip(plan, timeline):
-        if beat.chapter:
-            chapters.append({"t": round(slot["start"], 1), "title": beat.chapter})
-        if beat.line:
-            cues.extend(caption_chunks(beat.line, slot["start"], slot["dur"] - GAP))
-            if beat.scene != "end":
-                paragraphs.setdefault(beat.scene, []).append(beat.line)
-    vtt = ["WEBVTT", ""]
-    for i, (a, b, text) in enumerate(cues, 1):
-        vtt += [str(i), f"{vtt_time(a)} --> {vtt_time(b)}", text, ""]
-    (OUT / f"{lesson_id}.vtt").write_text("\n".join(vtt), "utf-8")
-    recap = next((s for s in scenes if s.kind == "recap"), None)
-    info = {
-        "transcript": [" ".join(v) for v in paragraphs.values()],
-        "seconds": round(total, 1),
-        "chapters": chapters,
-        "takeaways": [split_emoji(i.text)[1] for i in recap.items] if recap else [],
-    }
-    (OUT / f"{lesson_id}.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), "utf-8")
-    print(f"{lesson_id}: {total / 60:.1f} min, {mp4.stat().st_size / 1e6:.1f} MB", flush=True)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(video), "-i", str(audio), "-map", "0:v", "-map", "1:a", "-c", "copy", "-shortest", "-movflags", "+faststart", str(mp4)], check=True)
+        title = next((s for s in tl["scenes"] if s["type"] == "title"), tl["scenes"][0])
+        poster = asyncio.run(stills(tl, [title["start"] + min(3.2, title["end"] - title["start"] - 0.2)], work, chrome))[0]
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(poster), "-q:v", "3", str(OUT / f"{lesson_id}.jpg")], check=True)
+    write_vtt(scenes, OUT / f"{lesson_id}.vtt")
+    write_meta(tl, scenes, OUT / f"{lesson_id}.json")
+    print(f"{lesson_id}: {tl['duration']:.1f}s, {mp4.stat().st_size / 1e6:.1f} MB")
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("ids", nargs="*")
+def remix(lesson_id: str, models: Path):
+    """Rebuild only the sound track and put it under the existing picture (no frames are drawn)."""
+    mp4 = OUT / f"{lesson_id}.mp4"
+    tl, scenes = build_timeline(lesson_id, models)
+    have = float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "format=duration", "-of", "csv=p=0", str(mp4)],
+                                capture_output=True, text=True, check=True).stdout.strip())
+    if abs(have - tl["duration"]) > 0.25:
+        raise SystemExit(f"{lesson_id}: timeline is {tl['duration']:.2f}s but the video is {have:.2f}s, render it again instead")
+    with tempfile.TemporaryDirectory(prefix=f"uv_{lesson_id}_") as tmp:
+        work = Path(tmp)
+        seed = int(hashlib.sha1(lesson_id.encode()).hexdigest(), 16) % 1000
+        audio = mix_audio(tl, scenes, work, seed)
+        tmp_mp4 = work / "out.mp4"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(mp4), "-i", str(audio), "-map", "0:v", "-map", "1:a", "-c", "copy", "-shortest", "-movflags", "+faststart", str(tmp_mp4)], check=True)
+        tmp_mp4.replace(mp4)
+    print(f"{lesson_id}: new sound, {mp4.stat().st_size / 1e6:.1f} MB")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("lessons", nargs="*")
     ap.add_argument("--all", action="store_true")
-    ap.add_argument("--models", type=Path, help="folder with the Kokoro model files")
-    ap.add_argument("--preview", action="store_true", help="write the end frame of every beat to /tmp/preview")
-    args = ap.parse_args()
-    content = json.loads(CONTENT.read_text("utf-8"))
-    ids = sorted(p.stem for p in SCRIPTS.glob("*.txt")) if args.all else args.ids
-    if args.preview:
-        out = Path("/tmp/preview")
-        out.mkdir(exist_ok=True)
+    ap.add_argument("--models", default=next((p for p in [str(Path.home() / "tts"), "/home/user/tts"] if Path(p, "voices-v1.0.bin").exists()), str(Path.home() / "tts")))
+    ap.add_argument("--chrome", default=None)
+    ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--frames", action="store_true", help="lesson id then times: write stills to /tmp/uv-frames")
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--audio-only", action="store_true", help="rebuild the sound track only and keep the existing picture")
+    a = ap.parse_args()
+    chrome = chrome_path(a.chrome)
+    if a.check:
+        ids = a.lessons or [p.stem for p in sorted(SCRIPTS.glob("*.txt"))]
+        bad = 0
         for lid in ids:
-            meta, nxt = lesson_meta(content, lid)
-            plan = beats_for(parse((SCRIPTS / f"{lid}.txt").read_text("utf-8")), meta, nxt)
-            for i, beat in enumerate(plan):
-                render_frame(meta, beat, 1.0, i / len(plan)).save(out / f"{lid}_{i:03d}.png")
-                if beat.anim:
-                    render_frame(meta, beat, 0.4, i / len(plan)).save(out / f"{lid}_{i:03d}m.png")
-            print(lid, len(plan), "beats")
+            problems = lint(lid)
+            sc = parse((SCRIPTS / f"{lid}.txt").read_text("utf-8"))
+            words = sum(len(l.text.split()) for s in sc for l in s.lines)
+            print(f"{lid}: {len(sc)} scenes, {words} words, about {words / 2.85 + len(sc) * 1.2:.0f}s" + ("" if not problems else "\n  - " + "\n  - ".join(problems)))
+            bad += bool(problems)
+        sys.exit(1 if bad else 0)
+    if a.frames:
+        lid, times = a.lessons[0], [float(x) for x in a.lessons[1:]]
+        tl, _ = build_timeline(lid, Path(a.models))
+        if not times:
+            times = [round(s["start"] + min(2.6, (s["end"] - s["start"]) * 0.85), 2) for s in tl["scenes"]]
+        for p in asyncio.run(stills(tl, times, Path("/tmp/uv-frames"), chrome)):
+            print(p)
         return
-    if not args.models:
-        ap.error("--models is required to render")
-    voice = Voice(args.models)
+    ids = [p.stem for p in sorted(SCRIPTS.glob("*.txt"))] if a.all else a.lessons
     for lid in ids:
-        build(lid, voice, content)
+        if a.audio_only:
+            remix(lid, Path(a.models))
+        else:
+            render(lid, Path(a.models), chrome, a.workers)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

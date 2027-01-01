@@ -175,6 +175,10 @@
     abc: '<path d="M4 19l4-14 4 14M5.5 14h5M15 5h3a2.5 2.5 0 0 1 0 5h-3zM15 10h3.5a2.5 2.5 0 0 1 0 5H15z"/>'
   };
   const icon = (n) => `<svg viewBox="0 0 24 24" class="ic" aria-hidden="true">${ICON[n] || ""}</svg>`;
+  const lu = (n, cls) => `<svg viewBox="0 0 24 24" class="${cls || "ic"}" aria-hidden="true">${(window.ICONS || {})[n] || ""}</svg>`;
+  const TRACK_ICON = { foundations: "graduation-cap", focus: "receipt-text", optimize: "gauge", aifinops: "brain-circuit", aiecon: "chart-line", aistrategy: "target", greenops: "leaf", capstone: "trophy" };
+  const ticon = (t) => `<span class="ticon" style="--c:${t.color}">${lu(TRACK_ICON[t.id] || "book-open")}</span>`;
+  const playBtn = `<span class="play"><i>${lu("play")}</i></span>`;
 
   function shell(inner) {
     const page = route().page;
@@ -212,7 +216,7 @@
   <div class="card stat"><span>Lessons completed</span><b>${lessons.filter((l) => state.completed[l.id]).length} of ${lessons.length}</b><small>${U.tracks.length} tracks, ${U.labs.length} labs, ${U.cases.length} cases</small></div>
   <div class="card stat"><span>Cards due for review</span><b>${reviewDue}</b><small><a href="#review">Start a review</a></small></div>
 </section>
-${nx ? `<section class="card next cont" style="--c:${nx.track.color}">${nx.video ? `<a class="thumb" href="#lesson-${nx.id}" aria-label="Play ${esc(nx.title)}"><img src="${API}/poster/${esc(nx.id)}" alt="" loading="lazy"><span class="play"><i>▶</i></span></a>` : `<span class="ticon">${esc(nx.track.icon || "📘")}</span>`}<div><p class="eyebrow">${state.videos[nx.id] || state.quiz[nx.id] ? "Continue" : "Up next"} · ${esc(nx.track.icon || "")} ${esc(nx.track.code)}</p><h2>${esc(nx.title)}</h2><p>${nx.video ? "🎬 " + (nx.video_minutes || "?") + " min video · " : ""}📖 ${nx.minutes} min read · ✅ ${nx.quiz.length} questions</p><p style="margin-top:12px"><a class="btn" href="#lesson-${nx.id}">${nx.video ? "▶ Watch now" : "Continue learning"}</a></p></div></section>` : `<section class="card next"><div><h2>You finished every lesson.</h2><p>Work the Case Room and the capstone next.</p></div><a class="btn" href="#cases">Open the Case Room</a></section>`}
+${nx ? `<section class="card next cont" style="--c:${nx.track.color}">${nx.video ? `<a class="thumb" href="#lesson-${nx.id}" aria-label="Play ${esc(nx.title)}"><img src="${API}/poster/${esc(nx.id)}" alt="" loading="lazy">${playBtn}</a>` : ticon(nx.track)}<div><p class="eyebrow">${state.videos[nx.id] || state.quiz[nx.id] ? "Continue" : "Up next"} · ${esc(nx.track.code)}</p><h2>${esc(nx.title)}</h2><p class="chips">${nx.video ? `<span class="chip">${lu("circle-play")}${nx.video_minutes || "?"} min video</span>` : ""}<span class="chip">${lu("book-open")}${nx.minutes} min read</span><span class="chip">${lu("list-checks")}${nx.quiz.length} questions</span>${nx.cases && nx.cases.length ? `<span class="chip accent">${lu("building-2")}${nx.cases.map((c) => esc(c.company)).join(", ")}</span>` : ""}</p><p style="margin-top:16px"><a class="btn" href="#lesson-${nx.id}">${nx.video ? lu("play") + " Watch now" : "Continue learning"}</a></p></div></section>` : `<section class="card next"><div><h2>You finished every lesson.</h2><p>Work the Case Room and the capstone next.</p></div><a class="btn" href="#cases">Open the Case Room</a></section>`}
 <section class="cols">
   <div class="card"><h3>Certification readiness</h3>${U.certs.map((c) => { const r = certReadiness(c); return `<div class="cert"><div class="cert-h"><b>${esc(c.name)}</b><span class="pill">${esc(c.status)}</span></div><div class="cert-row"><span>Lessons</span>${bar(r.lessons)}<em>${r.done}/${r.n}</em></div><div class="cert-row"><span>Quiz average</span>${bar(r.quiz, "var(--good)")}<em>${pct(r.quiz)}</em></div></div>`; }).join("")}</div>
   <div class="card"><h3>Tracks</h3>${U.tracks.map((t) => `<a class="trow" href="#track-${t.id}"><span class="dot" style="background:${t.color}"></span><span class="tname"><b>${esc(t.code)}</b> ${esc(t.title)}</span>${bar(trackProgress(t), t.color)}<em>${pct(trackProgress(t))}</em></a>`).join("")}</div>
@@ -232,13 +236,13 @@ ${nx ? `<section class="card next cont" style="--c:${nx.track.color}">${nx.video
 
   function viewTracks() {
     return `<header class="ph"><h1>Courses</h1><p class="lede">${U.tracks.length} tracks and ${lessons.length} lessons, all written from public sources and cited in every lesson.</p></header>
-<div class="tgrid">${U.tracks.map((t) => `<a class="card tcard" href="#track-${t.id}" style="--c:${t.color}"><span class="ticon">${esc(t.icon || "📘")}</span><p class="eyebrow">${esc(t.code)} · ${esc(t.level)}</p><h2>${esc(t.title)}</h2><p>${esc(t.summary)}</p><div class="tc-f">${bar(trackProgress(t), t.color)}<span>${t.lessons.length} lessons · ${t.lessons.reduce((a, l) => a + l.minutes, 0)} min</span></div></a>`).join("")}</div>`;
+<div class="tgrid">${U.tracks.map((t) => `<a class="card tcard" href="#track-${t.id}" style="--c:${t.color}">${ticon(t)}<p class="eyebrow">${esc(t.code)} · ${esc(t.level)}</p><h2>${esc(t.title)}</h2><p>${esc(t.summary)}</p><div class="tc-f">${bar(trackProgress(t), t.color)}<span>${t.lessons.length} lessons · ${t.lessons.reduce((a, l) => a + l.minutes, 0)} min</span></div></a>`).join("")}</div>`;
   }
 
   function viewTrack(id) {
     const t = trackById[id]; if (!t) return notFound();
-    return `<header class="ph" style="--c:${t.color}"><p class="eyebrow"><a href="#tracks">Courses</a> / ${esc(t.code)}</p><div style="display:flex;gap:14px;align-items:center"><span class="ticon">${esc(t.icon || "📘")}</span><h1 style="margin:0">${esc(t.title)}</h1></div><p class="lede">${esc(t.summary)}</p><p class="maps">${t.maps.map((m) => `<span class="pill">${esc(m)}</span>`).join(" ")}</p></header>
-<div class="lgrid">${t.lessons.map((l, i) => `<a class="card lcard ${state.completed[l.id] ? "done" : ""}" href="#lesson-${l.id}" style="--c:${t.color}">${l.video ? `<span class="thumb"><img src="${API}/poster/${esc(l.id)}" alt="" loading="lazy"><span class="play"><i>▶</i></span>${state.completed[l.id] ? `<span class="badge-done">✓ Done</span>` : ""}</span>` : ""}<span class="lc-b"><small>Lesson ${i + 1}${l.video_minutes ? " · 🎬 " + l.video_minutes + " min" : ""} · 📖 ${l.minutes} min${state.quiz[l.id] ? " · quiz " + pct(state.quiz[l.id].best) : ""}</small><b>${esc(l.title)}</b></span></a>`).join("")}</div>
+    return `<header class="ph" style="--c:${t.color}"><p class="eyebrow"><a href="#tracks">Courses</a> / ${esc(t.code)}</p><div style="display:flex;gap:16px;align-items:center">${ticon(t)}<h1 style="margin:0">${esc(t.title)}</h1></div><p class="lede">${esc(t.summary)}</p><p class="maps">${t.maps.map((m) => `<span class="pill">${esc(m)}</span>`).join(" ")}</p></header>
+<div class="lgrid">${t.lessons.map((l, i) => `<a class="card lcard ${state.completed[l.id] ? "done" : ""}" href="#lesson-${l.id}" style="--c:${t.color}">${l.video ? `<span class="thumb"><img src="${API}/poster/${esc(l.id)}" alt="" loading="lazy">${playBtn}${state.completed[l.id] ? `<span class="badge-done chip good">${lu("check")}Done</span>` : ""}</span>` : ""}<span class="lc-b"><small><span>Lesson ${i + 1}</span>${l.video_minutes ? `<span>${l.video_minutes} min video</span>` : ""}<span>${l.minutes} min read</span>${state.quiz[l.id] ? `<span>quiz ${pct(state.quiz[l.id].best)}</span>` : ""}</small><b>${esc(l.title)}</b>${l.cases && l.cases.length ? `<small class="cos">${lu("building-2")}${l.cases.map((c) => esc(c.company)).join(" · ")}</small>` : ""}</span></a>`).join("")}</div>
 ${U.labs.filter((x) => x.track === id).map((x) => `<a class="card lablink" href="#lab-${x.id}"><b>Lab: ${esc(x.title)}</b><span>${esc(x.summary)}</span></a>`).join("")}`;
   }
 
@@ -249,34 +253,38 @@ ${U.labs.filter((x) => x.track === id).map((x) => `<a class="card lablink" href=
     const q = state.quiz[id];
     const done = !!state.completed[id];
     const terms = Object.fromEntries((U.glossary || []).map(([k, v]) => [k.toLowerCase(), v]));
-    const steps = [["watch", "🎬", "Watch"], ["takeaways", "💡", "Key ideas"], ["read", "📖", "Read"], ["practice", "🛠️", "Practice"], ["quiz", "✅", "Quiz"], ["notes", "📝", "Notes"]]
-      .filter(([k]) => (k !== "watch" || l.video) && (k !== "takeaways" || (l.takeaways && l.takeaways.length)));
+    const cases = l.cases || [];
+    const steps = [["watch", "circle-play", "Watch"], ["takeaways", "lightbulb", "Key ideas"], ["cases", "building-2", "Real companies"], ["read", "book-open", "Read"], ["practice", "wrench", "Practice"], ["quiz", "list-checks", "Quiz"], ["notes", "notebook-pen", "Notes"]]
+      .filter(([k]) => (k !== "watch" || l.video) && (k !== "takeaways" || (l.takeaways && l.takeaways.length)) && (k !== "cases" || cases.length));
+    const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
+    const allSources = [...cases.filter((c) => c.url).map((c) => [c.source || c.company, c.url]), ...l.sources].filter(([, u], i, arr) => arr.findIndex(([, v]) => v === u) === i);
     return `<article class="lesson2" style="--c:${t.color}">
 <header class="l-head">
-  <p class="crumbs"><a href="#tracks">Courses</a> <span>›</span> <a href="#track-${t.id}">${esc(t.icon || "")} ${esc(t.code)} ${esc(t.title)}</a> <span>›</span> Lesson ${l.index + 1} of ${t.lessons.length}</p>
+  <p class="crumbs"><a href="#tracks">Courses</a> <span>/</span> <a href="#track-${t.id}">${esc(t.code)} ${esc(t.title)}</a> <span>/</span> Lesson ${l.index + 1} of ${t.lessons.length}</p>
   <h1>${esc(l.title)}</h1>
-  <div class="chips">${l.video ? `<span class="chip">🎬 ${l.video_minutes || "?"} min video</span>` : ""}<span class="chip">📖 ${l.minutes} min read</span><span class="chip">✅ ${l.quiz.length} questions</span>${done ? `<span class="chip good">🎓 Completed</span>` : q ? `<span class="chip">Best quiz ${pct(q.best)}</span>` : ""}</div>
+  <div class="chips">${l.video ? `<span class="chip">${lu("circle-play")}${l.video_minutes || "?"} min video</span>` : ""}<span class="chip">${lu("book-open")}${l.minutes} min read</span><span class="chip">${lu("list-checks")}${l.quiz.length} questions</span>${cases.length ? `<span class="chip accent">${lu("building-2")}${cases.length === 1 ? "1 real company case" : cases.length + " real company cases"}</span>` : ""}${done ? `<span class="chip good">${lu("graduation-cap")}Completed</span>` : q ? `<span class="chip">Best quiz ${pct(q.best)}</span>` : ""}</div>
 </header>
-<nav class="l-steps" aria-label="Lesson sections">${steps.map(([k, ic, label]) => `<a href="#" data-jump="${k}"><span>${ic}</span>${label}</a>`).join("")}</nav>
+<nav class="l-steps" aria-label="Lesson sections">${steps.map(([k, ic, label]) => `<a href="#" data-jump="${k}">${lu(ic)}${label}</a>`).join("")}</nav>
 ${l.video ? `<section id="s-watch" class="l-watch">
   <div class="player"><video id="vid" controls preload="metadata" playsinline poster="${API}/poster/${esc(id)}" src="${API}/video/${esc(id)}"><track kind="captions" srclang="en" label="English" src="${API}/captions/${esc(id)}" default></video>
-    <div class="player-bar"><span class="muted small">${state.videos[id] ? "✅ Watched" : "Captions are on. Use CC in the player to hide them."}</span><span class="speeds">${[1, 1.25, 1.5].map((s) => `<button class="speed" data-s="${s}">${s}x</button>`).join("")}</span></div>
+    <div class="player-bar"><span class="muted small">${state.videos[id] ? lu("circle-check") + " Watched" : lu("captions") + " Captions are on. Use CC in the player to hide them."}</span><span class="speeds">${[1, 1.25, 1.5].map((s) => `<button class="speed" data-s="${s}">${s}x</button>`).join("")}</span></div>
   </div>
   ${l.chapters && l.chapters.length ? `<aside class="chapters card"><h3>Chapters</h3><ol>${l.chapters.map((c, i) => `<li><button class="chap" data-t="${c.t}" data-i="${i}"><span class="ct">${fmtTime(c.t)}</span><span>${esc(c.title)}</span></button></li>`).join("")}</ol>
   ${l.transcript ? `<details class="tx"><summary>Transcript</summary>${l.transcript.map((p) => `<p>${esc(p)}</p>`).join("")}</details>` : ""}</aside>` : ""}
 </section>` : ""}
-${l.takeaways && l.takeaways.length ? `<section id="s-takeaways" class="card takeaways"><h2>💡 Key ideas</h2><div class="tk-grid">${l.takeaways.map((x, i) => `<div class="tk"><b>${i + 1}</b><span>${esc(x)}</span></div>`).join("")}</div></section>` : ""}
-<section class="card goals"><h3>🎯 By the end you can</h3><ul class="ticks">${l.objectives.map((o) => `<li>${esc(o)}</li>`).join("")}</ul></section>
-<section id="s-read" class="card prose"><div class="sec-h"><h2>📖 Read</h2><span class="muted small">${l.minutes} min</span></div>${l.body}</section>
-<section class="card terms"><h3>🔑 Key terms</h3><div class="term-list">${l.terms.map((x) => { const d = terms[String(x).toLowerCase()]; return d ? `<details class="term"><summary>${esc(x)}</summary><p>${esc(d)}</p></details>` : `<span class="term plain">${esc(x)}</span>`; }).join("")}</div></section>
-<section id="s-practice" class="card practice"><h2>🛠️ Practice</h2><p>${esc(l.practice)}</p></section>
-<section id="s-quiz" class="card quiz2"><div class="sec-h"><h2>✅ Quiz</h2><span class="muted small">${q ? `Best ${pct(q.best)} · ${q.attempts} attempt${q.attempts === 1 ? "" : "s"}` : "Full marks completes the lesson"}</span></div>
+${l.takeaways && l.takeaways.length ? `<section id="s-takeaways" class="card takeaways"><div class="sec-title"><span class="iconbox">${lu("lightbulb")}</span><h2>Key ideas</h2></div><div class="tk-grid">${l.takeaways.map((x, i) => `<div class="tk"><b>${String(i + 1).padStart(2, "0")}</b><span>${esc(x)}</span></div>`).join("")}</div></section>` : ""}
+${cases.length ? `<section id="s-cases" class="card cases"><div class="sec-title"><span class="iconbox">${lu("building-2")}</span><h2>Inside real <em class="serif">companies</em></h2></div><p class="sub">What these companies shared publicly, in their own filings, blogs and reports. Every fact links to its source.</p><div class="case-grid">${cases.map((c) => `<article class="casecard"><div class="co"><div><p class="eyebrow">${esc(c.kind || "Public source")} · ${esc(c.year || "")}</p><h3>${esc(c.company)}</h3></div>${l.video && c.t != null ? `<button class="jump" data-seek="${c.t}">${lu("circle-play")}Watch</button>` : ""}</div>${c.headline ? `<p class="hl">${esc(c.headline)}</p>` : ""}<ul>${(c.facts || []).map((f) => `<li>${lu("check")}<span>${esc(f)}</span></li>`).join("")}</ul><div class="srcline">${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${lu("external-link")}${esc(host(c.url))}</a>` : ""}<small>${esc(c.source || "")}</small></div></article>`).join("")}</div></section>` : ""}
+<section class="card goals"><div class="sec-title"><span class="iconbox">${lu("target")}</span><h3 style="margin:0">By the end you can</h3></div><ul class="ticks">${l.objectives.map((o) => `<li>${esc(o)}</li>`).join("")}</ul></section>
+<section id="s-read" class="card prose"><div class="sec-h"><div class="sec-title"><span class="iconbox">${lu("book-open")}</span><h2>Read</h2></div><span class="muted small">${l.minutes} min</span></div>${l.body}</section>
+<section class="card terms"><div class="sec-title"><span class="iconbox">${lu("key-round")}</span><h3 style="margin:0">Key terms</h3></div><div class="term-list">${l.terms.map((x) => { const d = terms[String(x).toLowerCase()]; return d ? `<details class="term"><summary>${esc(x)}</summary><p>${esc(d)}</p></details>` : `<span class="term plain">${esc(x)}</span>`; }).join("")}</div></section>
+<section id="s-practice" class="card practice"><div class="sec-title"><span class="iconbox">${lu("wrench")}</span><h2>Practice</h2></div><p>${esc(l.practice)}</p></section>
+<section id="s-quiz" class="card quiz2"><div class="sec-h"><div class="sec-title"><span class="iconbox">${lu("list-checks")}</span><h2>Quiz</h2></div><span class="muted small">${q ? `Best ${pct(q.best)} · ${q.attempts} attempt${q.attempts === 1 ? "" : "s"}` : "Full marks completes the lesson"}</span></div>
 ${l.quiz.map((qq, i) => `<div class="qcard" data-i="${i}"><p class="qn">Question ${i + 1} of ${l.quiz.length}</p><p class="qq">${esc(qq.q)}</p><div class="opts">${qq.options.map((o, j) => `<button class="opt" data-j="${j}"><span class="ol">${"ABCD"[j]}</span><span>${esc(o)}</span></button>`).join("")}</div><p class="why" hidden></p></div>`).join("")}
 <div class="qres" id="qres" hidden></div><button class="btn ghost" id="retry" hidden>Try again</button></section>
-<section id="s-notes" class="card"><h2>📝 Your notes</h2><textarea id="notes" rows="5" placeholder="Write what you want to remember, in your own words. It saves by itself.">${esc(state.notes[id] || "")}</textarea></section>
-<section class="card src"><h3>📚 Sources</h3><ul>${l.sources.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a></li>`).join("")}</ul><p class="muted small">FinOps Framework content is from the FinOps Foundation under CC BY 4.0. Provider facts are from each provider's public pages; check current pricing before quoting it. Video pictures: Noto Color Emoji (OFL 1.1).</p></section>
+<section id="s-notes" class="card"><div class="sec-title"><span class="iconbox">${lu("notebook-pen")}</span><h2>Your notes</h2></div><textarea id="notes" rows="5" placeholder="Write what you want to remember, in your own words. It saves by itself.">${esc(state.notes[id] || "")}</textarea></section>
+<section class="card src"><div class="sec-title"><span class="iconbox">${lu("library")}</span><h3 style="margin:0">Sources</h3></div><ul>${allSources.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a> <span class="muted small">${esc(host(u))}</span></li>`).join("")}</ul><p class="muted small">FinOps Framework content is from the FinOps Foundation under CC BY 4.0. Company cases use only what each company published itself, and provider facts come from each provider's public pages; check current pricing before quoting it. Video illustrations are drawn for this university. Icons: Lucide (ISC). Fonts: Inter, Fraunces and JetBrains Mono (SIL OFL). Narration: the open source Kokoro voice.</p></section>
 <footer class="l-foot">${prev ? `<a class="navcard" href="#lesson-${prev.id}"><small>← Previous</small><b>${esc(prev.title)}</b></a>` : "<span></span>"}
-<button class="btn big ${done ? "ghost" : ""}" id="done">${done ? "Completed ✓ (undo)" : "Mark lesson complete"}</button>
+<button class="btn big ${done ? "ghost" : ""}" id="done">${done ? lu("circle-check") + " Completed (undo)" : lu("check") + " Mark lesson complete"}</button>
 ${next ? `<a class="navcard r" href="#lesson-${next.id}"><small>Next →</small><b>${esc(next.title)}</b></a>` : `<a class="navcard r" href="#track-${t.id}"><small>Course</small><b>Back to ${esc(t.code)}</b></a>`}</footer>
 </article>`;
   }
@@ -298,6 +306,7 @@ ${next ? `<a class="navcard r" href="#lesson-${next.id}"><small>Next →</small>
         chaps.forEach((b, i) => b.classList.toggle("on", i === cur));
       });
       vid.addEventListener("ended", () => { if (!state.videos[id]) { state.videos[id] = Date.now(); save(); } });
+      document.querySelectorAll("[data-seek]").forEach((b) => b.addEventListener("click", () => { vid.currentTime = Number(b.dataset.seek) + 0.05; vid.scrollIntoView({ behavior: "smooth", block: "center" }); vid.play().catch(() => {}); }));
     }
     const notes = $("#notes");
     notes.addEventListener("input", () => { state.notes[id] = notes.value; save(); });
@@ -312,7 +321,7 @@ ${next ? `<a class="navcard r" href="#lesson-${next.id}"><small>Next →</small>
       if (full && !state.completed[id]) state.completed[id] = Date.now();
       save();
       const r = $("#qres"); r.hidden = false; r.className = "qres " + (full ? "good" : "mid");
-      r.innerHTML = full ? `<span class="big-emoji">🎉</span><div><b>${right} of ${l.quiz.length}. Full marks!</b><br>This lesson is now complete.</div>` : `<span class="big-emoji">💪</span><div><b>${right} of ${l.quiz.length} correct.</b><br>Read the explanations, then try again for full marks.</div>`;
+      r.innerHTML = full ? `<span class="iconbox">${lu("party-popper")}</span><div><b>${right} of ${l.quiz.length}. Full marks!</b><br>This lesson is now complete.</div>` : `<span class="iconbox">${lu("dumbbell")}</span><div><b>${right} of ${l.quiz.length} correct.</b><br>Read the explanations, then try again for full marks.</div>`;
       $("#retry").hidden = full;
     };
     document.querySelectorAll(".qcard").forEach((card) => {
@@ -322,7 +331,7 @@ ${next ? `<a class="navcard r" href="#lesson-${next.id}"><small>Next →</small>
         const j = Number(btn.dataset.j); picks[i] = j;
         card.querySelectorAll(".opt").forEach((b) => { const k = Number(b.dataset.j); b.disabled = true; if (k === qq.answer) b.classList.add("right"); else if (k === j) b.classList.add("wrong"); });
         const why = card.querySelector(".why"); why.hidden = false;
-        why.innerHTML = `<b>${j === qq.answer ? "✅ Correct." : "❌ Not quite. The answer is " + esc(qq.options[qq.answer]) + "."}</b> ${esc(qq.why)}`;
+        why.innerHTML = `<b>${j === qq.answer ? "Correct." : "Not quite. The answer is " + esc(qq.options[qq.answer]) + "."}</b> ${esc(qq.why)}`;
         card.classList.add(j === qq.answer ? "ok" : "bad");
         if (Object.keys(picks).length === l.quiz.length) finish();
       }));

@@ -1,57 +1,83 @@
 {
  "transcript": [
-  "Welcome to Fin three oh one, lesson one.",
-  "Cutting your home electricity bill starts with turning off lights in empty rooms, and unplugging things nobody uses, not buying a new fridge. Cloud usage works the same way.",
-  "First, remove waste. Unattached disks, idle load balancers, old snapshots and unused public IP addresses. On AWS, every public IPv4 address has a charge since February 2024. Second, schedule. Turn off non production environments outside working hours. Third, rightsize. Match machine and container sizes to what they really use. Fourth, modernize. Newer instance types, managed services, serverless, or ARM chips like Graviton. Bigger savings, more work.",
-  "Here's the easiest big win you'll find. A week has one hundred and sixty eight hours. A dev environment left always on runs all hundred and sixty eight. Scheduled to working hours, it runs about fifty. That cuts its compute cost by about seventy percent, with zero code changes.",
-  "Rightsizing to the average is a classic cause of outages. Instead, look at a sustained window, like p95 over at least two weeks. Looking only at CPU is risky too. Check memory as well. Low CPU alone doesn't prove a database is too big. And always keep headroom for peaks.",
-  "And sometimes the right answer is don't optimize. If the engineering time to save two hundred dollars a month costs more than a year of that saving, skip it, or bundle it into a bigger change.",
-  "Quick check. Pause the video if you need more time. Check a sustained p95 over a few weeks, and check memory. Databases are often memory bound.",
-  "To recap. Remove waste, schedule, rightsize, then modernize. Scheduling dev environments can save about seventy percent. Rightsize with p95 and headroom, never the average. And skip fixes that cost more than they save."
+  "Duolingo's engineers went looking for cloud waste. They found a staging environment that cost more than production. Ancient clusters, entire databases, even an entire microservice, all idle. The result: twenty percent off cloud spending, annualized, in just a few months.",
+  "Fin three oh one, lesson one. Usage optimization.",
+  "Usage optimization reduces how much you consume. Work in this order, easiest first. Remove waste, the things nobody uses. Schedule, so idle environments sleep. Rightsize, to match what's really used. And modernize. Newer instance generations, managed services, serverless, Graviton or other ARM chips. Bigger savings, more engineering work.",
+  "Start with waste. It's the easiest money to find. Idle load balancers. Unattached volumes. Old snapshots, kept past their retention. And unused public addresses. Since February 2024, AWS charges for every public I P version four address, attached or not.",
+  "Next, schedule. A week has a hundred and sixty eight hours. A dev environment left always on runs all of them. Scheduled to working hours, it runs about fifty. That cuts its compute cost by about seventy percent.",
+  "Rightsizing matches size to observed use, plus a safety margin for peaks. Sizing to the average is a classic cause of incidents. So is a window that's too short. And so is judging by CPU alone. Use a sustained high percentile instead, like the ninety fifth, over at least two weeks. Longer for monthly cycles. Then add headroom. And check memory. Low CPU alone doesn't prove a database is oversized.",
+  "Engineering time is part of cost too. Say a fix saves two hundred dollars a month, but takes three thousand dollars of engineering time. Fifteen months to pay back. When the time costs more than a year of the saving, skip it, or batch it into a broader change. FinOps is about value, not the smallest possible bill.",
+  "Back to Duolingo. The classic order, in one real story. One service's staging environment cost more than production. Someone scaled it up to test, and forgot to scale it back down. Then the team rightsized memory, cut task counts and sampled logs. And it added S three lifecycle and Dynamo D B time to live rules, so old data cleans itself up.",
+  "In their own words. We unearthed a bunch of such resources. Ancient Elasti Cache clusters, entire databases, and an entire microservice.",
+  "Quick check. A database averages fifteen percent CPU. What should you check before downsizing it? Memory, and a sustained high percentile. Low CPU alone proves nothing.",
+  "To recap. Work easiest first. Waste, schedule, rightsize, then modernize. Scheduling a dev environment to working hours cuts about seventy percent. Rightsize to a high percentile over weeks, plus headroom, and check memory. Skip fixes that take more than a year to pay back. And as Duolingo shows, look first. Forgotten resources add up fast."
  ],
- "seconds": 129.8,
+ "seconds": 202.9,
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.35,
+   "title": "Cold open"
+  },
+  {
+   "t": 17.92,
    "title": "Introduction"
   },
   {
-   "t": 3.1,
-   "title": "Start with the lights"
+   "t": 22.52,
+   "title": "The classic order"
   },
   {
-   "t": 13.9,
-   "title": "The classic order, easiest first"
+   "t": 46.13,
+   "title": "Remove waste"
   },
   {
-   "t": 47.4,
-   "title": "A dev environment, hours per week"
+   "t": 65.52,
+   "title": "Schedule"
   },
   {
-   "t": 64.9,
-   "title": "Rightsizing safely"
+   "t": 79.22,
+   "title": "Rightsize safely"
   },
   {
-   "t": 83.6,
-   "title": "Sometimes, don't optimize"
+   "t": 105.85,
+   "title": "When to stop"
   },
   {
-   "t": 95.3,
+   "t": 125.34,
+   "title": "Inside real companies"
+  },
+  {
+   "t": 158.34,
    "title": "Quick check"
   },
   {
-   "t": 108.2,
+   "t": 174.66,
    "title": "Recap"
-  },
-  {
-   "t": 122.8,
-   "title": "Wrap up"
   }
  ],
  "takeaways": [
-  "Waste, schedule, rightsize, modernize",
-  "Scheduling dev saves about 70%",
-  "Rightsize with p95 and headroom",
-  "Skip fixes that cost more than they save"
- ]
+  "Work easiest first: waste, schedule, rightsize, modernize",
+  "Scheduling dev to 50 of 168 hours cuts about 70%",
+  "Rightsize to p95 over weeks, plus headroom, memory too",
+  "Skip fixes that take over a year to pay back",
+  "Duolingo: look first, the waste is hiding in forgotten resources"
+ ],
+ "cases": [
+  {
+   "company": "Duolingo",
+   "year": "2024",
+   "kind": "Engineering blog",
+   "headline": "Duolingo found forgotten staging, ancient clusters and a whole unused microservice, and cut cloud spend 20%.",
+   "facts": [
+    "Staging cost more than production: scaled up to test, never scaled back",
+    "Rightsized memory, fewer tasks, log sampling",
+    "Added S3 lifecycle and DynamoDB TTL rules"
+   ],
+   "source": "How we reduced our cloud spending by 20%, Duolingo Blog",
+   "url": "https://blog.duolingo.com/reducing-cloud-spending",
+   "t": 125.34
+  }
+ ],
+ "voice": "Kokoro af_heart",
+ "engine": "premium-v3"
 }

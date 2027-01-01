@@ -1,45 +1,73 @@
-# title | Exam domain two: strategy and business value | 💎 📊 🏆
-> Welcome to A I S six oh one, lesson two. Domain two is the biggest on the exam, at twenty eight percent.
-# scene | 📈 📉 ✂️ | Invest like a pro
-> A smart investor doesn't buy every stock.
-> They pick a few and track them,
-> and sell the losers early. AI use cases deserve the same discipline.
-# cards | Score every use case
-- 💎 Business value :: Score each candidate on business value,
-- 🧰 Feasibility :: feasibility, meaning data, skills and integration,
-- ⚠️ Risk :: risk,
-- 🧭 Strategic fit :: strategic fit,
-- 🌱 Sustainability :: and, as the exam guide adds, sustainability.
-> Start with high value, high feasibility cases. Later, use the same scores to decide whether to scale, pause or stop.
-# bars | Three candidate use cases, total score | 
-> Here's a quick scoring example, out of twenty five.
-- 🎧 Support assistant = 21 :: A support assistant scores twenty one. Start here.
-- 📄 Invoice extraction = 18 :: Invoice extraction scores eighteen. Next in line.
-- 🎨 AI ad generator = 9 :: An AI ad generator scores nine. Park it.
-# compare | KPIs that tell the whole story | 💵 Tangible | 😊 Intangible
-- L: 📉 Cost reduction :: Track tangible KPIs, like cost reduction,
-- L: 📈 Revenue growth :: and revenue growth.
-- R: 😊 Customer satisfaction :: And intangible ones, like customer satisfaction,
-- R: 🧑‍💼 Employee experience :: and employee experience. Set a baseline first, and compute ROI with every cost included.
-# compare | Competitive advantage | 🪞 Easy to copy | 🏰 Hard to copy
-- L: ⚙️ Efficiency gains :: Efficiency gains are valuable, but competitors can copy them.
-- R: 🗝️ Unique data :: Unique data,
-- R: ⭐ Better customer experience :: a better customer experience,
-- R: 🧩 New business models :: or a new business model are hard to copy. That's real advantage.
-# cards | Pricing shapes to know
-- 🪙 Consumption :: Know the pricing shapes. Consumption based, per token or request.
-- 🏭 Capacity :: Capacity based, like provisioned throughput or instances.
-- 💺 Seats :: And seat based.
-> Also know that AWS Pricing Calculator and Cost Explorer support planning, Savings Plans reduce rates, and AWS Marketplace supports buy and partner choices.
-# check | A pilot hits its KPIs but cost per outcome keeps rising as it grows. What now?
-o Scale it to every team now
-* Pause scaling and fix the unit cost first
-o Stop measuring cost
-o Replace the KPIs
-> Quick check. A pilot meets its KPIs, but cost per outcome keeps rising as it grows. What do you do?
-! Pause scaling and fix the unit cost first. Scale, pause or stop is a call the exam expects you to make with data.
-# recap
-- 🎯 Score value, feasibility, risk, fit :: To recap. Prioritize on value, feasibility, risk and fit.
-- 📏 Baseline, KPIs and full ROI :: Set a baseline, track KPIs and compute a full ROI.
-- 🏰 Hard to copy beats easy to copy :: Hard to copy advantage beats easy efficiency.
-- 🪙 Consumption, capacity, seats :: Know consumption, capacity and seat pricing.
+// AIS 601, lesson 2: Domain 2, strategy and business value
+== hook kicker="Morgan Stanley · 2024" icon="users" stat="98%" label="of Morgan Stanley's advisor teams adopted its GenAI assistant" chapter="Cold open" art="platform@0,0 w=6 d=5; building@0.5,0.5 h=3.4; monitor@2.7,0.9; tokens@2.6,2.5 n=3; person@3.2,4 c=amber; person@4.3,3.6 c=sky; person@5,4.3 c=teal"
+> By June 2024, 98% of Morgan Stanley's Financial Advisor teams had adopted its generative AI assistant.
+- Fully rolled out in **September 2023** :: It had been fully rolled out in September 2023.
+- Next up: **Debrief**, for meeting notes :: And then the firm launched its next tool, for meeting notes.
+> How do you decide which AI idea goes first, and which one comes next?
+
+== title title="Strategy and *business value*" sub="How to pick AI use cases, prove their value, and decide to scale, pause or stop" chapter="Introduction" art="platform@0,0 w=5 d=4; building@0.5,0.6 h=2.6; coins@2.8,1.2 n=6; coins@3.6,2 n=4; monitor@2.2,2.6"
+> A I S six oh one, lesson two. Strategy and business value.
+
+== donut kicker="AIB-C01 exam weights" icon="chart-pie" title="Domain 2 carries the *most weight*" center="28%" centerlabel="Strategy and value" chapter="The biggest domain"
+- Strategy and business value | value=28 show="28%" :: This domain is the largest part of the exam, at twenty eight percent.
+- AI fundamentals | value=24 show="24%" ::
+- Governance and responsible AI | value=24 show="24%" ::
+- Readiness and transformation | value=24 show="24%" :: The other three are twenty four percent each.
+> It asks three things. Align AI with business goals, measure the value, and use AI for competitive advantage.
+
+== cards kicker="Prioritizing use cases" icon="list-checks" title="Score every idea on *four things*" chapter="Prioritizing"
+- Value | What it is worth to the business | icon=circle-dollar-sign :: Score every candidate on business value,
+- Feasibility | Data, skills and integration | icon=wrench :: feasibility, meaning data, skills and integration,
+- Risk | What could go wrong, and how badly | icon=shield :: risk,
+- Strategic fit | Does it serve where the company is going? | icon=target :: and strategic fit. The exam guide also names sustainability.
+> Start with high value, high feasibility.
+
+== bars kicker="Example scorecard" icon="chart-bar" title="Imagine three ideas, scored *out of 20*" h="1" hl="0" note="Keep the scores. They decide scale, pause or stop later." notepos="br" chapter="Prioritizing"
+> Imagine three ideas, each scored one to five on those four things.
+- Meeting notes assistant | value=17 icon=notebook-pen :: A meeting notes assistant scores seventeen. It goes first.
+- Contract search with RAG | value=14 icon=file-search :: Contract search scores fourteen. It's next.
+- A custom model from scratch | value=7 icon=brain :: A custom model from scratch scores seven. It waits.
+> Keep those scores. Later, they tell you whether to scale, pause, or stop.
+
+== formula kicker="KPIs and ROI" icon="calculator" title="Measure value against a *baseline*" expr="[ROI] = ( [Value gained] − [All costs] ) ÷ [All costs]" chapter="Measuring value"
+> Then define your KPIs, before launch.
+- Tangible KPIs: cost reduction, revenue growth :: Tangible ones, like cost reduction and revenue growth.
+- Intangible KPIs: customer satisfaction :: Intangible ones, like customer satisfaction.
+- Set the baseline **before launch**, and count **all** the costs :: Set the baseline before launch, not after. And count all the costs, not just the model bill.
+
+== split kicker="Competitive advantage" icon="crosshair" title="Easy to copy, or *hard to copy*?" left="Easy to copy" right="Hard to copy" ltone="bad" rtone="good" chapter="Measuring value"
+- L: Efficiency gains | icon=circle-alert :: Ask whether AI improves something competitors can copy easily, like efficiency.
+- L: Tools your rivals can buy too | icon=circle-alert ::
+- R: Unique data :: Or whether it builds something hard to copy. Unique data,
+- R: A better customer experience :: a better customer experience,
+- R: A new business model :: or a new business model.
+> Then match the investment to your industry's maturity and competitive pressure.
+
+== cards kicker="Pricing shapes" icon="receipt" title="Three ways AI is *priced*" chapter="Pricing"
+- Consumption | Per token or per request | icon=coins :: Know the pricing shapes. Consumption based, per token or per request.
+- Capacity | Provisioned throughput or instances | icon=server :: Capacity based, like provisioned throughput. You pay for the capacity every hour, used or not.
+- Seat | A price per user | icon=users :: And seat based, per user.
+> To plan, use AWS Pricing Calculator and Cost Explorer. Savings Plans lower rates, and AWS Marketplace covers buy and partner choices.
+
+== case company="Morgan Stanley" year="2024" kind="Press release" kindicon="newspaper" headline="Its first GenAI assistant reached *98% of advisor teams*. Then came the next tool, Debrief." stat="98%" statlabel="of Financial Advisor teams had adopted the AI @ Morgan Stanley Assistant" source="Morgan Stanley Wealth Management Announces Latest Game-Changing Addition to Suite of GenAI Tools" url="https://www.morganstanley.com/press-releases/ai-at-morgan-stanley-debrief-launch" chapter="Inside real companies" art="platform@0,0 w=5 d=3; building@0.4,0.5 h=3; person@2.6,1.8 c=amber; person@3.4,1.2 c=sky; monitor@3.2,2.1"
+> Back to Morgan Stanley. Its June 2024 press release shows the pattern.
+- Assistant fully rolled out in **September 2023** :: The assistant was fully rolled out in September 2023. Nine months later, the firm reported ninety eight percent adoption.
+- Debrief: notes, summaries and first draft emails, saved to **Salesforce** :: Then came Debrief. With client consent, it takes meeting notes, summarizes them, drafts the follow up email, and saves the notes to Salesforce.
+- One advisor: about **half an hour** saved per meeting :: One advisor quoted in the release says it saves about half an hour per meeting. That's one person's view, not a firm wide figure.
+
+== check q="A pilot shows low value and low feasibility after three months. What does the exam expect?" think="4" chapter="Quick check"
+o Scale it anyway
+* Pause or terminate it
+o Double the budget
+o Rename it
+> Quick check. After three months, a pilot shows low value and low feasibility. What's the expected call?
+! The guide expects you to scale, pause or terminate, based on the scores. :: Pause or terminate it. The scores decide.
+
+== recap chapter="Recap"
+- Domain 2 is the largest: 28% of the exam :: To recap. Domain two is the largest, at twenty eight percent.
+- Score ideas on value, feasibility, risk and fit :: Score ideas on value, feasibility, risk and fit.
+- Set KPIs and a baseline before launch :: Set KPIs and a baseline before launch.
+- Know the pricing shapes: consumption, capacity, seat :: Know the pricing shapes: consumption, capacity and seat.
+- Morgan Stanley: prove adoption, then add the next use case :: And like Morgan Stanley, prove adoption, then add the next use case.
+
+== outro

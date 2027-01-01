@@ -1,161 +1,225 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:05.410
-Welcome to A I F four oh one, lesson one. This course makes you dangerous
+00:00:00.650 --> 00:00:04.316
+Character A I serves about twenty thousand queries every second.
 
 2
-00:00:05.410 --> 00:00:07.263
-in AI cost conversations.
+00:00:04.596 --> 00:00:07.951
+It says it does that for under one cent per hour of conversation.
 
 3
-00:00:07.513 --> 00:00:09.561
-A taxi meter charges for distance,
+00:00:08.231 --> 00:00:13.735
+Since its 2022 launch, it cut serving costs at least thirty three times, by changing
 
 4
-00:00:09.811 --> 00:00:11.069
-and for waiting time.
+00:00:13.735 --> 00:00:16.421
+its model architecture and how it caches.
 
 5
-00:00:11.319 --> 00:00:15.894
-An AI bill has its own meter, and it ticks in ways that surprise people.
+00:00:16.701 --> 00:00:19.703
+So what actually drives an AI bill? More than tokens.
 
 6
-00:00:16.144 --> 00:00:20.645
-The FinOps Foundation cites the State of FinOps 2026.
+00:00:20.833 --> 00:00:24.745
+A I F four oh one, lesson one. What actually drives an AI bill.
 
 7
-00:00:20.895 --> 00:00:24.906
-Two years earlier, thirty one percent of respondents managed AI spend.
+00:00:25.875 --> 00:00:31.290
+AI is now core FinOps work. In the State of FinOps 2026, ninety eight percent of
 
 8
-00:00:25.156 --> 00:00:30.733
-In 2026, ninety eight percent. AI is core FinOps work now.
+00:00:31.290 --> 00:00:36.299
+respondents manage AI spend. Two years earlier, it was thirty one percent.
 
 9
-00:00:30.983 --> 00:00:35.861
-Input tokens. The prompt, instructions, history and retrieved documents.
+00:00:36.579 --> 00:00:41.639
+And AI behaves differently. You pay per token, per request, per hour of reserved
 
 10
-00:00:35.861 --> 00:00:38.706
-Long contexts multiply this on every call.
+00:00:41.639 --> 00:00:43.030
+capacity, or per seat.
 
 11
-00:00:38.956 --> 00:00:43.430
-Output tokens. What the model writes back. Most providers charge several
+00:00:43.310 --> 00:00:47.086
+Change one prompt, and usage can move by an order of magnitude.
 
 12
-00:00:43.430 --> 00:00:47.532
-times more for output, because it's generated one token at a time.
+00:00:48.216 --> 00:00:50.022
+Every model call bills you twice.
 
 13
-00:00:47.782 --> 00:00:52.203
-Model choice. Price per million tokens can differ by more than ten times
+00:00:50.302 --> 00:00:55.325
+First for input tokens. The prompt, system instructions, conversation history and
 
 14
-00:00:52.203 --> 00:00:54.843
-between a small model and a frontier model.
+00:00:55.325 --> 00:00:56.565
+retrieved documents.
 
 15
-00:00:55.093 --> 00:00:59.929
-Calls per task. Agents make many calls to finish one job. Each call looks
+00:00:56.845 --> 00:00:59.591
+The model reads them, priced per million tokens,
 
 16
-00:00:59.929 --> 00:01:01.387
-cheap. The task isn't.
+00:00:59.791 --> 00:01:03.423
+then bills you again for output tokens, everything it generates.
 
 17
-00:01:01.637 --> 00:01:07.005
-And everything around the model. Embeddings, vector databases, guardrails,
+00:01:03.703 --> 00:01:07.911
+Long contexts and verbose system prompts multiply that on every call.
 
 18
-00:01:07.005 --> 00:01:09.689
-logging, evaluation, GPUs and people.
+00:01:09.041 --> 00:01:11.050
+Output is usually the pricier half.
 
 19
-00:01:09.939 --> 00:01:14.419
-Here's an illustrative support bot. Token cost is only part of the story.
+00:01:11.330 --> 00:01:16.644
+At launch, Open A I priced G P T four o mini at fifteen cents per million input
 
 20
-00:01:14.669 --> 00:01:16.567
-Model tokens, a bit over half.
+00:01:16.644 --> 00:01:17.115
+tokens,
 
 21
-00:01:16.817 --> 00:01:18.844
-Retrieval and the vector database.
+00:01:17.315 --> 00:01:19.644
+and sixty cents per million output tokens.
 
 22
-00:01:19.094 --> 00:01:21.654
-Guardrails, logging and evaluation runs.
+00:01:19.924 --> 00:01:24.844
+Most providers price output several times higher, because generation runs one token
 
 23
-00:01:21.904 --> 00:01:25.232
-And the people who maintain prompts, data and integrations.
+00:01:24.844 --> 00:01:25.437
+at a time.
 
 24
-00:01:25.482 --> 00:01:30.675
-Token cost alone usually understates the real cost of an AI product,
+00:01:26.567 --> 00:01:31.708
+Model choice. A small and a frontier model from the same provider can differ by more
 
 25
-00:01:30.675 --> 00:01:32.126
-sometimes by a lot.
+00:01:31.708 --> 00:01:33.789
+than ten times per million tokens.
 
 26
-00:01:32.376 --> 00:01:35.128
-Direct from a model provider, billed by the token.
+00:01:34.069 --> 00:01:38.754
+And calls per task. Agents and chains make many calls to finish one job.
 
 27
-00:01:35.378 --> 00:01:40.525
-Through a cloud platform like Amazon Bedrock, Azure OpenAI or Vertex AI,
+00:01:38.754 --> 00:01:41.227
+Each call looks cheap. The task isn't.
 
 28
-00:01:40.525 --> 00:01:42.098
-on your cloud invoice.
+00:01:42.357 --> 00:01:44.584
+So the number that matters is cost per task.
 
 29
-00:01:42.348 --> 00:01:46.643
-And as seats or add ons inside SaaS tools. You need all three for a
+00:01:44.864 --> 00:01:48.940
+Imagine one call costs one cent. A chat answer makes one call.
 
 30
-00:01:46.643 --> 00:01:47.733
-complete picture.
+00:01:48.940 --> 00:01:50.123
+One cent per task.
 
 31
-00:01:47.983 --> 00:01:50.479
-Quick check. Pause the video if you need more time.
+00:01:50.403 --> 00:01:53.834
+An agent that makes forty calls costs forty cents per task.
 
 32
-00:01:53.729 --> 00:01:58.760
-Cost per completed task. Tokens and calls are steps. The business pays for
+00:01:54.114 --> 00:01:57.341
+Same price per call. Forty times the cost per task.
 
 33
-00:01:58.760 --> 00:01:59.712
-finished work.
+00:01:58.471 --> 00:02:00.295
+Then there's everything around the model.
 
 34
-00:01:59.962 --> 00:02:04.785
-To recap. AI cost is driven by tokens, model choice, calls per task, and
+00:02:00.575 --> 00:02:02.748
+Tokens are the part you see on the invoice.
 
 35
-00:02:04.785 --> 00:02:06.661
-everything around the model.
+00:02:03.028 --> 00:02:06.900
+But add embeddings and vector databases, retrieval and guardrails,
 
 36
-00:02:06.911 --> 00:02:09.577
-Output tokens usually cost more than input.
+00:02:07.100 --> 00:02:10.121
+GPUs for self hosted or fine tuned models,
 
 37
-00:02:09.827 --> 00:02:13.390
-AI arrives through APIs, cloud platforms and SaaS seats.
+00:02:10.321 --> 00:02:12.003
+logging and evaluation runs,
 
 38
-00:02:13.640 --> 00:02:16.423
-Always ask for cost per completed task.
+00:02:12.203 --> 00:02:13.665
+and the people who run it all.
 
 39
-00:02:16.673 --> 00:02:20.972
-That's it for this video. Now try the quiz to lock it in. Up next:
+00:02:13.945 --> 00:02:18.386
+Token cost alone usually understates the true cost, sometimes by a lot.
 
 40
-00:02:20.972 --> 00:02:22.731
-Allocating shared AI costs.
+00:02:19.516 --> 00:02:22.983
+Back to Character A I, and its June 2024 post.
+
+41
+00:02:23.263 --> 00:02:27.571
+Twenty thousand queries a second, which it puts at about twenty percent of Google
+
+42
+00:02:27.571 --> 00:02:28.315
+Search volume.
+
+43
+00:02:28.595 --> 00:02:31.498
+Serving costs down at least thirty three times since launch.
+
+44
+00:02:31.778 --> 00:02:36.743
+The levers were Transformer architecture changes, the attention K V cache, which
+
+45
+00:02:36.743 --> 00:02:39.598
+grows with context, and caching between turns.
+
+46
+00:02:39.878 --> 00:02:45.156
+One caution. These are the company's own 2024 figures, and a low unit cost alone
+
+47
+00:02:45.156 --> 00:02:46.740
+doesn't make a business.
+
+48
+00:02:47.870 --> 00:02:50.678
+Quick check. An AI cost slide shows cost per token.
+
+49
+00:02:50.678 --> 00:02:52.936
+What should it show the business instead?
+
+50
+00:02:57.716 --> 00:03:01.383
+Cost per completed task. That's the number the business understands.
+
+51
+00:03:02.513 --> 00:03:06.969
+To recap. Input, output, model choice and calls per task drive the bill.
+
+52
+00:03:07.249 --> 00:03:10.487
+Output tokens usually cost several times more than input.
+
+53
+00:03:10.767 --> 00:03:14.083
+Cost per task is calls per task, times cost per call.
+
+54
+00:03:14.363 --> 00:03:18.194
+Count embeddings, retrieval, evals, GPUs and people too.
+
+55
+00:03:18.474 --> 00:03:23.536
+And as Character A I shows, architecture and caching can cut unit cost many times
+
+56
+00:03:23.536 --> 00:03:23.849
+over.

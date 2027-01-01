@@ -1,33 +1,70 @@
-# title | Turn what you learned into public proof | 🏆 👨‍🍳 📦
-> Welcome to the capstone, M S T seven oh one, lesson two.
-# scene | 📚 👨‍🍳 🍽️ | Proof you can taste
-> A chef doesn't prove skill with the recipes they've read.
-> They prove it in the kitchen,
-> with a dish people can taste. Your capstone is a method other people can use and check.
-# scene | 🔒 🌐 🧪 | Public sources only
-> One rule before anything else. Nothing in this capstone comes from any employer's confidential material.
-> Use public pricing, public frameworks,
-> and synthetic data.
-# cards | The brief
-- 🎧 Three unit metrics :: Define three AI unit metrics, for support, document processing and coding assistance, including fallback and non token costs.
-- 🗂️ A FOCUS shaped dataset :: Build a small, synthetic dataset in FOCUS shape that shows how to compute them.
-- 💻 Code with tests :: Add the method to your aws finops platform repo, as a new view or notebook, with tests.
-- ✍️ A 1,500 word article :: Write a fifteen hundred word article that explains it, and cites the FinOps Foundation, FOCUS and provider pricing pages.
-# cards | Done means
-- 🔁 Every number recomputes :: Every number can be recomputed from the dataset.
-- ✖️ Savings multiply :: Stacked savings are combined by multiplying, not adding.
-- 🧑‍🤝‍🧑 A stranger gets the same result :: And someone who never met you can follow the README and get the same result.
-# stat | 1 | public, checkable method that proves mastery | 🏆
-> When you finish, you'll have something few practitioners have. Public, checkable proof that you can build an AI unit economics method from scratch.
-# check | How should savings from two overlapping levers be combined?
-o Add them
-* Multiply what remains after each
-o Take the larger one only
-o Average them
-> One last check. How do you combine savings from two overlapping levers?
-! Multiply what remains after each lever. Adding them overstates the saving.
-# recap
-- 🌐 Public sources and synthetic data :: To recap. Use public sources and synthetic data only.
-- 🎧 Metrics, dataset, code, article :: Ship three unit metrics, a FOCUS dataset, code with tests, and an article.
-- 🔁 Everything recomputable :: Make everything recomputable.
-- 🏆 Proof you can show :: And turn it into proof of mastery you can show.
+// MST 701, lesson 2: Capstone, an AI unit economics standard
+== hook kicker="Intercom · 2026" icon="bot" stat="$0.99" label="per outcome: what Intercom charges, and only when its Fin AI agent delivers" chapter="Cold open" art="platform@0,0 w=6 d=5; monitor@0.6,0.7; gpu@3,0.8; tokens@1.2,3.2 n=4; person@4.4,3.4 c=teal; coins@5.2,1.8 n=4"
+> Intercom charges $0.99 for each outcome its Fin AI agent delivers. And only then.
+- No outcome, **no charge** :: Its help center says, you will never be charged for an outcome that didn't happen.
+- A written rule for what **counts** :: That only works because Intercom wrote down exactly what counts as an outcome.
+> That's a unit economics standard. Your capstone builds one.
+
+== title title="Capstone: an AI *unit economics* standard" sub="A public, reusable method that other people can rerun and verify" chapter="Introduction" art="platform@0,0 w=5 d=4; db@1,1; monitor@2.6,0.6; invoice@2.4,2.2; tokens@0.6,3.2 n=3"
+> M S T seven oh one, lesson two. Your capstone.
+
+== split kicker="The ground rule" icon="shield-check" title="Public work, *public data only*" left="Never in a public capstone" right="Safe to use" ltone="bad" rtone="good" chapter="The ground rule"
+- L: An employer's internal cost exports :: Nothing in it should come from any employer's confidential material. No internal cost exports,
+- L: A client's invoices :: no client invoices,
+- L: Screenshots of internal tools :: no screenshots of internal tools.
+- R: Public pricing pages :: Use public pricing,
+- R: Public frameworks: FinOps and FOCUS :: public frameworks,
+- R: Synthetic data :: and synthetic data.
+
+== cards kicker="The brief, part one" icon="target" title="Three use cases, *three unit metrics*" chapter="The brief"
+- Support | For example, cost per resolved conversation | icon=headphones :: First, define three AI unit metrics for three common use cases. Support, say cost per resolved conversation.
+- Document processing | For example, cost per processed document | icon=file-text :: Document processing, cost per processed document.
+- Coding assistance | For example, cost per accepted change | icon=code :: And coding assistance, maybe cost per accepted change.
+> The names are yours. But every formula must include fallback and non token costs.
+
+== formula kicker="The formula" icon="calculator" title="Cost per outcome, *with everything in it*" expr="[Unit cost] = ( [Tokens] + [Fallback] + [Non token] ) ÷ [Outcomes]" chapter="The brief"
+> Imagine one month of a support bot.
+- $1,000 tokens + $400 human fallback + $600 hosting and tools :: A thousand dollars of tokens. Four hundred for human fallback, when the bot hands off. Six hundred for hosting and tools.
+- $2,000 ÷ 2,500 resolved conversations :: Two thousand dollars, over two thousand five hundred resolved conversations.
+- **$0.80** per outcome, not the $0.40 a token only view shows :: That's eighty cents per outcome. Count tokens alone, and you'd report forty.
+
+== flow kicker="The brief, part two" icon="package" title="Four things to *ship*" chapter="The brief"
+- Define | Three metrics, with formulas | icon=sigma :: Then ship four things. The three metrics and their formulas.
+- Dataset | Synthetic, in FOCUS shape | icon=database :: A small open dataset, synthetic, in FOCUS shape.
+- Code | A view or notebook, with tests | icon=code :: The method in your AWS FinOps Platform repo, as a view or notebook, with tests.
+- Article | 1,500 words, fully cited | icon=notebook-pen :: And a fifteen hundred word article, citing the FinOps Foundation, FOCUS and provider pricing pages.
+
+== cards kicker="Done means" icon="list-checks" title="How you know it is *finished*" chapter="Done means"
+- Recomputable | Every number comes from the dataset | icon=calculator :: Done means three things. Every number can be recomputed from the dataset.
+- Multiplied | Stacked savings combine multiplicatively | icon=sigma :: Stacked savings are combined multiplicatively.
+- Reproducible | A stranger follows the README, same result | icon=users :: And someone who never met you can follow the README and get the same result.
+
+== case company="Intercom" year="2026" kind="Official docs" kindicon="book-open" headline="Intercom defines exactly what an outcome is, *before it charges for one*." stat="48 hours" statlabel="after Fin's first answer, an outcome becomes final" source="Fin AI Agent pricing, Intercom Help Center" url="https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-pricing" chapter="Inside real companies" art="platform@0,0 w=5 d=3; monitor@0.4,0.6; person@2.6,1.8 c=teal; coins@3.6,1.2 n=5; tokens@1.2,2.2 n=2"
+> Back to Intercom. Its pricing article, current as of January 2027, is a ready template.
+- **$0.99** per outcome on chat and email, **$1.99** for Fin Voice :: Ninety nine cents per outcome on chat and email, a dollar ninety nine for voice.
+- Resolved: customer **confirms**, or leaves without asking for more :: A resolution counts when the customer confirms the answer helped, or leaves without asking for more.
+- At most **one outcome** charged per conversation :: It becomes final forty eight hours after Fin's first answer. And at most one outcome is charged per conversation.
+
+== case company="Character.AI" year="2024" kind="Company blog" kindicon="newspaper" headline="Character.AI measured serving cost in a unit users feel: *an hour of conversation*." stat="$3.65" statlabel="per daily active user per year, in the company's own illustration" source="Optimizing AI Inference at Character.AI, Character.AI blog, June 20, 2024" url="https://blog.character.ai/optimizing-ai-inference-at-character-ai/" chapter="Inside real companies" art="platform@0,0 w=5 d=3; gpu@0.4,0.6; tokens@2.6,1 n=3; person@2.4,2.3 c=violet; person@3.4,2.5 c=sky"
+> Character.AI, in 2024, shows the roll up.
+- Under **one cent** per hour of conversation :: It said it served its traffic at less than one cent per hour of conversation.
+- Illustration: 100M daily users, 1 hour a day, **$365 million** a year :: Then an illustration. A hundred million daily users, one hour a day, at a cent an hour, is 365 million dollars a year.
+- On leading commercial APIs: at least **$4.75 billion** :: On leading commercial APIs, it says, a competitor would spend at least 4.75 billion.
+> One caveat. These are the company's own 2024 figures, and a low unit cost alone doesn't make a business.
+
+== check q="Two savings stack: 40% from rightsizing, then 50% off the rest. What is the combined saving?" think="4" chapter="Quick check"
+o 90%
+* 70%
+o 45%
+o 20%
+> Quick check. Forty percent from rightsizing, then fifty percent off what's left. What's the combined saving?
+! 1 − (0.6 × 0.5) = 0.70. Stacked savings multiply, they never add. :: Seventy percent. One minus point six times point five.
+
+== recap chapter="Recap"
+- Public work: public pricing, public frameworks, synthetic data :: To recap. Public work uses public pricing, public frameworks and synthetic data.
+- Three unit metrics, with fallback and non token costs :: Define three unit metrics, with fallback and non token costs.
+- Ship a FOCUS shaped dataset, tested code and a cited article :: Ship a FOCUS shaped dataset, tested code, and a cited article.
+- Done means recomputable, multiplied and reproducible :: Done means recomputable, multiplied, and reproducible.
+- Intercom: define the outcome, the window, one charge each :: And like Intercom, define the outcome, the window, and one charge per conversation.
+
+== outro

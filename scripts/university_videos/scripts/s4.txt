@@ -1,37 +1,69 @@
-# title | Exam domain four: readiness and scaling | 🚀 🏃 🧱
-> Welcome to A I S six oh one, lesson four, the last exam domain, worth twenty four percent.
-# scene | 🏃 📏 🏅 | Train before the marathon
-> You don't run a marathon after one good jog.
-> You check your fitness and add distance step by step,
-> and only then race. Scaling AI works the same way.
-# cards | Cloud Adoption Framework perspectives
-> The exam asks you to assess readiness across people, process, technology and governance. The AWS Cloud Adoption Framework organizes it into six perspectives.
-- 💼 Business :: Business,
-- 👥 People :: People,
-- 🏛️ Governance :: Governance,
-- 🧱 Platform :: Platform,
-- 🔒 Security :: Security,
-- ⚙️ Operations :: and Operations. AWS also publishes a version for AI, machine learning and generative AI.
-# stat | Data | is where most failed pilots fail, not the model | 🗄️
-> Before you promise an AI outcome, check the data foundations. Quality, availability, access and governance. Most failed pilots fail on data, not on the model.
-# cards | Leading the change
-- 🏢 Center of excellence :: Build an AI center of excellence, with members from across the business.
-- 🎓 Train people :: Train people for the new way of working.
-- 📣 Explain each role's change :: Communicate what changes for each role. Adoption is a people problem first.
-# flow | From pilot to scale
-- 🧪 Prove / value in one process :: Prove value in one process.
-- 🔩 Harden / security, cost, monitoring :: Harden it, with security, cost controls and monitoring.
-- 📈 Expand / step by step :: Then expand, step by step.
-> Track the unit metric at every step. If cost per outcome rises as you scale, stop and fix it first.
-# check | Which is NOT one of the six AWS CAF perspectives?
-o Business
-o Platform
-* Marketing
-o Operations
-> Quick check. Which of these is not a Cloud Adoption Framework perspective?
-! Marketing. The six are Business, People, Governance, Platform, Security and Operations.
-# recap
-- 🧭 Six CAF perspectives :: To recap. Assess readiness with the six CAF perspectives.
-- 🗄️ Data decides most pilots :: Data foundations decide most pilots.
-- 🏢 Lead with a CoE and training :: A center of excellence and training lead the change.
-- 📈 Prove, harden, expand :: Prove, harden, expand, and watch unit cost all the way.
+// AIS 601, lesson 4: Domain 4, readiness, leadership and scaling
+== hook kicker="Zillow · 2021" icon="building" stat="$304,000,000" label="written down on homes bought above what they could now sell for" chapter="Cold open" art="platform@0,0 w=6 d=5; building@0.5,0.6 h=2; building@2.1,0.6 h=1.6; building@3.7,0.6 h=2.4; invoice@1.3,3; coins@3.4,3.7 n=3; coins@4.6,3.3 n=2"
+> In late 2021, Zillow wrote down about 304 million dollars of homes it had bought for more than it now expected to sell them for.
+- It had to forecast home prices **3 to 6 months** ahead :: Its home buying business depended on forecasting prices three to six months ahead.
+- Then it shut down **Zillow Offers** :: Prices proved far less predictable than Zillow expected, and it shut the business down.
+> Readiness means knowing when you're ready to scale, and when to stop.
+
+== title title="Readiness, leadership and *scaling*" sub="Assess readiness with AWS CAF, lead the change, and move from pilot to scale without losing control" chapter="Introduction" art="platform@0,0 w=5 d=4; person@0.9,1 c=amber; person@1.8,0.8 c=sky; person@1.4,1.9 c=teal; server@3,0.6 h=1.4; server@3.2,2 h=2.2; server@4,1.2 h=3"
+> A I S six oh one, lesson four. Readiness, leadership and scaling.
+
+== stat kicker="AWS Cloud Adoption Framework" icon="layout-dashboard" stat="6" label="perspectives to assess readiness before you scale AI" chapter="Readiness"
+> The exam asks you to assess readiness across people, process, technology and governance. The AWS Cloud Adoption Framework sorts it into six perspectives.
+- **Business** · **People** · **Governance** :: Business, People, Governance,
+- **Platform** · **Security** · **Operations** :: Platform, Security, and Operations.
+> And AWS publishes a version of CAF just for AI, ML and generative AI.
+
+== split kicker="Data and infrastructure" icon="database" title="Most failed pilots fail on *data*, not the model" left="Promise first" right="Check the data first" ltone="bad" rtone="good" chapter="Readiness"
+- L: Pick a model :: The wrong order is, pick a model,
+- L: Promise an outcome :: promise an outcome,
+- L: Discover the data is not ready :: then discover the data isn't ready.
+- R: Data quality :: The right order is to check the data first. Its quality,
+- R: Availability and access :: its availability and access,
+- R: Governance :: and its governance.
+> Most failed pilots fail on data, not on the model.
+
+== cards kicker="Change management" icon="users-round" title="Adoption is a *people problem* first" chapter="Leading the change"
+- Center of excellence | A cross functional AI team | icon=users :: Build an AI center of excellence, with cross functional members.
+- Training | Skills for the new way of working | icon=graduation-cap :: Train people for the new way of working.
+- Communication | What changes, role by role | icon=megaphone :: And tell each role what changes for them.
+
+== flow kicker="From pilot to scale" icon="rocket" title="Scale in steps, and *watch the unit metric*" chapter="Pilot to scale"
+- Prove | Value in one process | icon=target :: Scale iteratively. First, prove value in one process.
+- Harden | Security, cost controls, monitoring | icon=shield-check :: Then harden it. Security, cost controls, monitoring.
+- Expand | One step at a time | icon=trending-up :: Then expand.
+- Track | Cost per outcome, at every step | icon=gauge :: And track the unit metric at every step. If cost per outcome rises as you scale, stop and fix it before you expand again.
+
+== case company="Zillow" year="2021" kind="Investor documents" kindicon="landmark" headline="Zillow scaled a home buying business on *price forecasting*, then wound it down." stat="$240M to $265M" statlabel="more losses Zillow expected in Q4 2021, on top of the write-down" source="Zillow Group Q3 2021 results press release and Q3 2021 Shareholder Letter, November 2, 2021" url="https://investors.zillowgroup.com/news-and-events/news/news-details/2021/Zillow-Group-Reports-Third-Quarter-2021-Financial-Results--Shares-Plan-to-Wind-Down-Zillow-Offers-Operations/default.aspx" chapter="Inside real companies" art="platform@0,0 w=5 d=3; building@0.4,0.5 h=2; building@1.9,0.5 h=1.5; invoice@3.2,1.2; coins@2.6,2.4 n=2"
+> Back to Zillow. Its November 2021 documents tell the story.
+- Had to forecast home prices **3 to 6 months** ahead :: The business needed accurate home price forecasts, three to six months out.
+- Q3 2021 inventory write-down: about **$304 million** :: It had bought homes above what it could now expect to sell them for. The third quarter write-down came to about $304 million.
+- Wind down included cutting about **25%** of the workforce :: It expected 240 to 265 million dollars more in losses. And winding down meant cutting about a quarter of its workforce.
+
+== bars kicker="Zillow Offers unit economics, Q3 2021" icon="chart-column" title="The guardrail versus the *actual swing*" note="Set guardrails before you scale, and act when results break them." notepos="tl" chapter="Inside real companies"
+- Stated guardrail | value=200 show="±200 bps" icon=shield :: Zillow had set public guardrails. Unit economics within two hundred basis points of breakeven, either way.
+- Swing from Q2 | value=1200 show="1,200 bps" icon=trending-down :: In one quarter, they swung about twelve hundred basis points.
+> Far outside the limit. So Zillow stopped.
+
+== case company="Morgan Stanley" year="2024" kind="Customer case study" kindicon="file-text" headline="Before each rollout, Morgan Stanley *tested every AI use case* with evals." stat="80%" statlabel="of documents reachable for advisors, up from 20%, as Morgan Stanley and OpenAI report it" source="Morgan Stanley (OpenAI customer story), OpenAI" url="https://openai.com/index/morgan-stanley/" chapter="Inside real companies" art="platform@0,0 w=5 d=3; building@0.4,0.5 h=3; db@2.8,1.4; person@3.8,2 c=amber; person@4.4,1.2 c=sky"
+> Now the opposite approach. In OpenAI's own case study, Morgan Stanley scaled only after testing.
+- Answers drawn from **100,000** documents :: Its assistant answers from a hundred thousand documents.
+- Advisors and prompt engineers **graded answers** for accuracy :: Every use case was tested with evals before deployment. Advisors and prompt engineers graded the answers.
+- **Daily regression tests** with sample questions :: And sample questions ran as regression tests every day. Over ninety eight percent of advisor teams now use it.
+
+== check q="Cost per outcome rises as a pilot expands to more teams. What is the best move?" think="4" chapter="Quick check"
+o Keep expanding
+* Pause expansion and fix the cost driver first
+o Cancel the program
+o Hide the metric
+> Quick check. Cost per outcome rises as a pilot spreads to more teams. What do you do?
+! Iterative scaling means fixing problems before the next step. :: Pause the expansion, and fix the cost driver first.
+
+== recap chapter="Recap"
+- Assess readiness across the six CAF perspectives :: To recap. Assess readiness across the six CAF perspectives.
+- Check the data before you promise an AI outcome :: Check the data before you promise an outcome.
+- Adoption is a people problem: CoE, training, communication :: Adoption is a people problem first.
+- Prove, harden, expand, and track cost per outcome :: Prove, harden, expand, and track cost per outcome.
+- Zillow broke its guardrails. Morgan Stanley tested first. :: Zillow broke its guardrails. Morgan Stanley tested first.
+
+== outro

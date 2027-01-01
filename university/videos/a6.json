@@ -1,52 +1,92 @@
 {
  "transcript": [
-  "Welcome to A I F four oh one, lesson six.",
-  "Good parents give a teenager a prepaid card. Not a blank check, and not a locked wallet. AI governance in FinOps works the same way. Keep experiments cheap and fast, and stop runaway production cost.",
-  "Spend caps or quotas per key in sandbox and development. An approved model list, with a small model as the default, and a light review for a frontier model in production. Required metadata on every request, like application, team and environment, through the gateway. A cost estimate in the design review for any feature that calls a model on every user action.",
-  "Following the central enablement principle, the central team owns provider contracts and committed spend, provisioned capacity, and the gateway itself. Product teams own prompt design and caching, and model choice within the approved list, with their unit metric on a dashboard they check weekly.",
-  "Run a weekly AI cost review per product for the first months after launch. Watch the unit cost until it settles. Then move to the normal monthly rhythm.",
-  "Quick check. Pause the video if you need more time. The central team. Commitments are a rate decision, and rate is best centralized for scale.",
-  "To recap. Caps in dev, and an approved model list in production. Require metadata on every request. Centralize contracts and capacity. Leave prompts and model choice to teams. Review weekly after launch, then monthly."
+  "At Uber, large language model calls go through one place. A gen AI gateway. It serves close to thirty teams, and over sixty distinct use cases. That gateway is where governance actually happens. Not in a policy document nobody reads.",
+  "A I F four oh one, lesson six. AI policy, governance and the practice.",
+  "In FinOps terms, AI governance is about spending decisions. The goal is to keep experiments cheap and fast, and stop runaway production cost. Spend caps or quotas per key, in sandbox and development. An approved model list, with a small model as the default, and a light review to use a frontier model in production. Required metadata on every request: application, team, environment. And a cost estimate in the design review, for any feature that calls a model on every user action.",
+  "Guardrails work best when they're built in, not written down. Product teams don't call providers directly. They call one gateway, which stamps the metadata, enforces the caps, and keeps the logs. The gateway talks to the model providers. So the easiest way to build is also the governed way.",
+  "Back to Uber. Its engineering blog describes how the gateway works. Audit logs support cost attribution, security audits and quality evaluation. Usage and budgeting are centralized across teams, for OpenAI, Vertex AI and Uber's own hosted models. And before a team gets access, the engineering security team reviews its use case. One place that enforces the rules for every team.",
+  "So what belongs in the center? Follow the central enablement principle. The central team owns provider contracts and committed spend, provisioned capacity purchases, and the gateway itself. Product teams keep prompt design, model choice within the approved list, and caching, with their unit metric on a dashboard they check every week.",
+  "Grab built the same pattern. Over three hundred use cases run through its AI gateway. More than three thousand employees requested exploration keys. The gateway prices each request, rolls cost up per service for showback, and alerts when a service crosses its cost threshold. And every new use case needs a mini R F C and a checklist, reviewed by the platform team. Easy to start. Visible as it grows.",
+  "Last, the rhythm. When an AI feature launches, review its cost weekly, per product, for the first months. Once its unit cost is stable, move it to the normal monthly cadence.",
+  "Quick check. Which decision should usually stay with the product team? Prompt design and model choice. Usage decisions sit at the edge. Rate and platform decisions sit in the center.",
+  "To recap. AI governance, in FinOps terms, means spending decisions. Cap keys, approve models, require metadata, and price features in design review. Put the guardrails in one gateway. Centralize contracts and capacity. Teams own prompts and model choice. Review weekly after launch, then monthly once unit cost is stable."
  ],
- "seconds": 97.5,
+ "seconds": 195.8,
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.35,
+   "title": "Cold open"
+  },
+  {
+   "t": 16.0,
    "title": "Introduction"
   },
   {
-   "t": 3.4,
-   "title": "A prepaid card, not a blank check"
+   "t": 21.74,
+   "title": "Guardrails"
   },
   {
-   "t": 17.0,
-   "title": "Guardrails that work"
+   "t": 70.33,
+   "title": "Inside real companies"
   },
   {
-   "t": 39.6,
-   "title": "Who owns what"
+   "t": 95.88,
+   "title": "What to centralize"
   },
   {
-   "t": 57.0,
-   "title": "The AI review rhythm"
+   "t": 116.3,
+   "title": "Inside real companies"
   },
   {
-   "t": 66.8,
+   "t": 141.9,
+   "title": "Cadence"
+  },
+  {
+   "t": 152.99,
    "title": "Quick check"
   },
   {
-   "t": 78.6,
+   "t": 168.92,
    "title": "Recap"
-  },
-  {
-   "t": 93.1,
-   "title": "Wrap up"
   }
  ],
  "takeaways": [
-  "Caps in dev, approved models in prod",
-  "Metadata on every request",
-  "Centralize contracts, not prompts",
-  "Weekly after launch, then monthly"
- ]
+  "AI governance here means spending decisions",
+  "Caps per key, an approved model list, metadata, design review",
+  "Put the guardrails in one gateway",
+  "Centralize contracts and capacity. Teams own prompts and models",
+  "Weekly reviews after launch, monthly once unit cost is stable"
+ ],
+ "cases": [
+  {
+   "company": "Uber",
+   "year": "2024",
+   "kind": "Engineering blog",
+   "headline": "Uber's GenAI Gateway centralizes usage and budgeting for every team that uses LLMs.",
+   "facts": [
+    "Audit logs support cost attribution and security audits",
+    "Usage and budgeting centralized across teams",
+    "A security review of each use case before access"
+   ],
+   "source": "Navigating the LLM Landscape: Uber's Innovation with GenAI Gateway, Uber Engineering blog, July 11, 2024",
+   "url": "https://www.uber.com/blog/genai-gateway/",
+   "t": 70.33
+  },
+  {
+   "company": "Grab",
+   "year": "2025",
+   "kind": "Engineering blog",
+   "headline": "Grab's AI Gateway prices every request and alerts when a service crosses its cost threshold.",
+   "facts": [
+    "3,000+ Grabbers requested exploration keys",
+    "Cost priced per request, rolled up per service for showback",
+    "New use cases need a mini RFC and a checklist"
+   ],
+   "source": "Grab AI Gateway: Connecting Grabbers to multiple GenAI providers, Grab Engineering blog, 19 Feb 2025",
+   "url": "https://engineering.grab.com/grab-ai-gateway",
+   "t": 116.3
+  }
+ ],
+ "voice": "Kokoro af_heart",
+ "engine": "premium-v3"
 }

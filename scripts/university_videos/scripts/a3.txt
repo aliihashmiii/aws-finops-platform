@@ -1,38 +1,66 @@
-# title | AI spend can jump in hours | 🚨 💧 📈
-> Welcome to A I F four oh one, lesson three.
-# scene | 💧 💥 🌊 | Drip versus burst pipe
-> A dripping tap wastes water slowly.
-> A burst pipe floods the kitchen in an hour.
-> Classic cloud waste is the drip. AI cost spikes are the burst pipe, and monthly reviews find them far too late.
-# cards | What makes AI cost spike
-- 📏 Prompt doubles the context :: A prompt change doubles the context length on every call.
-- 🔁 Retry loop goes wild :: A retry loop goes wild overnight.
-- 🚀 New feature hits every user :: A new feature ships to every user at once.
-# bars | Daily cost of one AI feature | $
-> Here's what that looks like on a daily chart.
-- Mon = 120 :: Monday, a hundred and twenty dollars.
-- Tue = 125 :: Tuesday, about the same.
-- Wed = 130 :: Wednesday too.
-- Thu = 610 :: Thursday, a retry loop starts. Six hundred and ten dollars.
-> A monthly review would see this in four weeks. A daily alert sees it the same morning.
-# cards | Anomaly management for AI
-- ⏰ Watch daily or hourly :: Watch daily or even hourly cost per application, not only the total.
-- 📐 Alert on rates :: Alert on rates: tokens per request, calls per task, cost per user.
-- 🧱 Hard caps in dev :: Set hard spend caps or quotas per key for sandbox and development.
-# formula | Cost = users × tasks × calls × tokens × price | Forecast with drivers, not trend lines
-> A trend line on last year's AI bill is almost useless, because the business keeps changing the drivers. Forecast as a product of drivers instead.
-- 👥 Adoption doubles → cost doubles :: What if adoption doubles? Cost doubles.
-- 🔀 60% to a cheaper model → big drop :: What if sixty percent of traffic moves to a cheaper model? A big drop.
-- 🏷️ Price halves → spend often rises :: What if the provider halves prices? Careful. Total spend often rises, because cheaper calls make new use cases worth building.
-# check | Why is a trend line a poor AI forecast?
-o AI costs never change
-* The business keeps changing the drivers
-o Trend lines are too expensive to build
-o Finance doesn't accept trend lines
-> Quick check. Why is a simple trend line a poor forecast for AI?
-! Because the drivers keep changing. More users, more calls per task, new models. Forecast from the drivers.
-# recap
-- 💥 AI cost can spike in hours :: To recap. AI cost can spike in hours.
-- 📐 Alert on rates per application :: Alert on rates per application, not just totals.
-- 🧮 Forecast from drivers :: Forecast from drivers, then build scenarios.
-- 🏷️ Price cuts can raise total spend :: And remember, price cuts can raise total spend.
+// AIF 401, lesson 3: Anomalies and forecasting for AI
+== hook kicker="Snap Inc. · 2024" icon="crosshair" stat="$0.84" label="infrastructure cost per daily active user, Q3 2024, right inside Snap's own forecast" chapter="Cold open" art="platform@0,0 w=6 d=5; server@0.6,0.6; server@1.8,0.6 h=2.8; gpu@3.3,0.9; person@1,3.3 c=sky; person@1.8,3.8 c=teal; person@2.6,3.3 c=coral; monitor@4,3.4"
+> Every quarter, Snap forecasts its infrastructure cost for each daily user. Then it reports the real number.
+- Forecast: **$0.83 to $0.85** per daily user :: For the third quarter of 2024, it expected eighty three to eighty five cents.
+- Actual: **$0.84**, as ML and AI investment ramped up :: It landed at eighty four cents, while ML and AI investment ramped up.
+> Here's how to catch AI spend moving, and predict where it goes.
+
+== title title="Anomalies and *forecasting* for AI" sub="Catch a spike in hours, not at month end, and forecast from drivers, not trend lines" chapter="Introduction" art="platform@0,0 w=5 d=4; monitor@0.5,0.7; tokens@2.5,0.9 n=4; server@1.1,2.3; coins@3.6,2.7 n=6"
+> A I F four oh one, lesson three. Anomalies and forecasting for AI.
+
+== cards kicker="Why monthly reviews are too slow" icon="siren" title="AI spend can *jump in hours*" chapter="Anomalies"
+> Cloud waste usually leaks slowly. AI spend can jump overnight.
+- A prompt change | One edit doubles the context length on every call | icon=text-cursor-input :: A prompt change doubles the context on every single call.
+- A retry loop | A client or agent keeps calling after each failure | icon=repeat :: A retry loop goes wild.
+- A feature launch | The new AI feature ships to every user at once | icon=rocket :: Or a new feature ships to every user at once.
+> By the monthly review, that money is already spent.
+
+== line kicker="Example: one app, hour by hour" icon="activity" title="Alert on *rates*, not just totals" points="1020,980,1000,1010,990,1005,1000,1015,995,1010,2010,2040,1990,2030,2000,2020,2050,1995,2010,2030,2000,2015,1990,2020" xlabels="00:00,,,,,,06:00,,,,,,12:00,,,,,,18:00,,,,,23:00" min="0" max="2400" drawat="0.4" drawdur="2.4" chapter="Anomalies"
+> So watch the right signal. Picture one app's tokens per request, across a day.
+- Prompt change ships | at=10 dy=-14 :: At ten in the morning, a prompt change ships.
+- Tokens per request **double**. The rate alert fires | at=11 dy=150 :: Tokens per request double, and a rate alert fires within the hour.
+> The company total barely moves. This app hides among the others. So watch cost per application, hourly, and alert on rates: tokens per request, calls per task, cost per user.
+
+== case company="Cursor" year="2025" kind="Company blog" kindicon="newspaper" headline="When usage based pricing surprised its users, Cursor *refunded the surprise* and pointed them to spend limits." stat="$20" statlabel="of frontier model usage included each month on Pro, at API pricing" source="Clarifying our pricing, Cursor blog, July 4, 2025" url="https://cursor.com/blog/june-2025-pricing" art="platform@0,0 w=5 d=3; monitor@0.4,0.5; tokens@2.4,0.6 n=4; coins@3.6,2.2 n=6; person@1.4,2.3 c=coral" chapter="Cursor's surprise bills"
+> In 2025, Cursor moved its Pro plan from request limits to usage based pricing.
+- Refunds for unexpected usage between **June 16 and July 4** :: Users hit charges they didn't expect. Cursor apologized, and offered refunds for unexpected usage between June sixteenth and July fourth.
+- A **spend limit** sets how much you pay beyond the included usage :: It pointed users to a spend limit, for anything beyond the included amount.
+- Dashboard **visibility** as users approach their limits :: And it made usage visible on the dashboard.
+> Visibility and hard caps must ship with the pricing, not after. So set spend caps or quotas per key, at least outside production.
+
+== formula kicker="Driver based forecasting" icon="sigma" title="Forecast the *drivers*, not the trend line" expr="[Monthly cost] = [Users] × [Tasks] × [Calls] × [Tokens] × [Price]" chapter="Forecasting"
+> A trend line on last year's AI bill is almost useless. The business keeps changing the drivers. So forecast the drivers.
+- Users × tasks per user × calls per task × tokens per call × price per token :: Users, times tasks per user, times calls per task, times tokens per call, times the price per token.
+- Example: 10,000 users × 20 tasks × 3 calls × 2,000 tokens, at $2 per million tokens :: Imagine ten thousand users, twenty tasks each a month, three calls per task, two thousand tokens per call, at two dollars per million tokens.
+- = **$2,400 a month**, and you know which lever moves it :: That's two thousand four hundred dollars a month. And you know exactly which lever moves it.
+
+== bars kicker="Same example, four scenarios" icon="chart-column" title="Plan for the *price cut* too" pre="$" hl="3" note="A lower price can raise total spend." notepos="tr" chapter="Forecasting"
+> Now build scenarios.
+- Base case | value=2400 show="$2,400" icon=circle-dollar-sign :: The base case, $2,400.
+- Adoption doubles | value=4800 show="$4,800" icon=users :: Adoption doubles, and so does the bill.
+- 60% of traffic on a model at a quarter of the price | value=1320 show="$1,320" icon=route :: Move sixty percent of traffic to a model a quarter of the price: $1,320.
+- Price halves, usage triples | value=3600 show="$3,600" icon=trending-up :: And if the provider halves its price? Cheaper calls make new uses worth building. If usage triples, you spend more, not less.
+
+== case company="Snap Inc." year="2024" kind="SEC filing" kindicon="landmark" headline="Snap forecasts infrastructure cost *per daily user, as a range*, then reports against it." stat="$637,000,000" statlabel="Adjusted Cost of Revenue in Q3 2024, up 16% year over year" source="Snap Inc. Q3 2024 Investor Letter (Exhibit 99.2 to Form 8-K), via SEC EDGAR" url="https://sec.gov/Archives/edgar/data/0001564408/000156440824000058/investorletter_q3-24.htm" art="platform@0,0 w=5 d=3; server@0.4,0.4; server@1.5,0.4 h=2.6; gpu@2.9,0.6; person@3.8,2.2 c=sky" chapter="Snap's forecast"
+> Back to Snap. This is a mature forecast.
+- **$0.84** per daily user, up from **$0.81** the quarter before :: Eighty four cents per daily user, up from eighty one the quarter before.
+- Infrastructure was the **largest driver**, largely the ML and AI ramp :: Cost of revenue rose sixteen percent, led by infrastructure, in large part the ML and AI ramp.
+- For Q4: nearer the **top end** of its range :: And for the next quarter, it expected to land nearer the top of its range.
+> A unit rate, a range, and a named driver. That's the shape to copy.
+
+== check q="A provider halves its token price. What should your forecast assume?" think="4" chapter="Quick check"
+o Spend halves
+* Spend may stay flat or rise as usage grows
+o Spend doubles for sure
+o Nothing changes
+> Quick check. A provider halves its token price. What should your forecast assume?
+! Cheaper calls unlock more usage. Model it as a scenario, not a clean saving. :: Spend may stay flat, or even rise. Model it as a scenario, not a clean saving.
+
+== recap chapter="Recap"
+- AI spend can jump in hours: review cost per app daily or hourly :: To recap. AI spend can jump in hours, so watch each app hourly.
+- Alert on rates: tokens per request, calls per task, cost per user :: Alert on rates, not just totals.
+- Cap spend per key, at least outside production :: Cap spend per key, at least outside production.
+- Forecast = users × tasks × calls × tokens × price :: Forecast from drivers, not trend lines.
+- Plan scenarios, including a price cut that raises spend :: And plan scenarios, including a price cut that raises spend.
+
+== outro

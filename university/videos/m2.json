@@ -1,57 +1,89 @@
 {
  "transcript": [
-  "Welcome to the capstone, M S T seven oh one, lesson two.",
-  "A chef doesn't prove skill with the recipes they've read. They prove it in the kitchen, with a dish people can taste. Your capstone is a method other people can use and check.",
-  "One rule before anything else. Nothing in this capstone comes from any employer's confidential material. Use public pricing, public frameworks, and synthetic data.",
-  "Define three AI unit metrics, for support, document processing and coding assistance, including fallback and non token costs. Build a small, synthetic dataset in FOCUS shape that shows how to compute them. Add the method to your aws finops platform repo, as a new view or notebook, with tests. Write a fifteen hundred word article that explains it, and cites the FinOps Foundation, FOCUS and provider pricing pages.",
-  "Every number can be recomputed from the dataset. Stacked savings are combined by multiplying, not adding. And someone who never met you can follow the README and get the same result.",
-  "When you finish, you'll have something few practitioners have. Public, checkable proof that you can build an AI unit economics method from scratch.",
-  "Quick check. Pause the video if you need more time. Multiply what remains after each lever. Adding them overstates the saving.",
-  "To recap. Use public sources and synthetic data only. Ship three unit metrics, a FOCUS dataset, code with tests, and an article. Make everything recomputable. And turn it into proof of mastery you can show."
+  "Intercom charges $0.99 for each outcome its Fin AI agent delivers. And only then. Its help center says, you will never be charged for an outcome that didn't happen. That only works because Intercom wrote down exactly what counts as an outcome. That's a unit economics standard. Your capstone builds one.",
+  "M S T seven oh one, lesson two. Your capstone.",
+  "Nothing in it should come from any employer's confidential material. No internal cost exports, no client invoices, no screenshots of internal tools. Use public pricing, public frameworks, and synthetic data.",
+  "First, define three AI unit metrics for three common use cases. Support, say cost per resolved conversation. Document processing, cost per processed document. And coding assistance, maybe cost per accepted change. The names are yours. But every formula must include fallback and non token costs.",
+  "Imagine one month of a support bot. A thousand dollars of tokens. Four hundred for human fallback, when the bot hands off. Six hundred for hosting and tools. Two thousand dollars, over two thousand five hundred resolved conversations. That's eighty cents per outcome. Count tokens alone, and you'd report forty.",
+  "Then ship four things. The three metrics and their formulas. A small open dataset, synthetic, in FOCUS shape. The method in your AWS FinOps Platform repo, as a view or notebook, with tests. And a fifteen hundred word article, citing the FinOps Foundation, FOCUS and provider pricing pages.",
+  "Done means three things. Every number can be recomputed from the dataset. Stacked savings are combined multiplicatively. And someone who never met you can follow the README and get the same result.",
+  "Back to Intercom. Its pricing article, current as of January 2027, is a ready template. Ninety nine cents per outcome on chat and email, a dollar ninety nine for voice. A resolution counts when the customer confirms the answer helped, or leaves without asking for more. It becomes final forty eight hours after Fin's first answer. And at most one outcome is charged per conversation.",
+  "Character.AI, in 2024, shows the roll up. It said it served its traffic at less than one cent per hour of conversation. Then an illustration. A hundred million daily users, one hour a day, at a cent an hour, is 365 million dollars a year. On leading commercial APIs, it says, a competitor would spend at least 4.75 billion. One caveat. These are the company's own 2024 figures, and a low unit cost alone doesn't make a business.",
+  "Quick check. Forty percent from rightsizing, then fifty percent off what's left. What's the combined saving? Seventy percent. One minus point six times point five.",
+  "To recap. Public work uses public pricing, public frameworks and synthetic data. Define three unit metrics, with fallback and non token costs. Ship a FOCUS shaped dataset, tested code, and a cited article. Done means recomputable, multiplied, and reproducible. And like Intercom, define the outcome, the window, and one charge per conversation."
  ],
- "seconds": 101.4,
+ "seconds": 210.0,
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.35,
+   "title": "Cold open"
+  },
+  {
+   "t": 19.98,
    "title": "Introduction"
   },
   {
-   "t": 4.3,
-   "title": "Proof you can taste"
+   "t": 24.58,
+   "title": "The ground rule"
   },
   {
-   "t": 15.0,
-   "title": "Public sources only"
-  },
-  {
-   "t": 25.7,
+   "t": 38.98,
    "title": "The brief"
   },
   {
-   "t": 52.3,
+   "t": 98.5,
    "title": "Done means"
   },
   {
-   "t": 63.4,
-   "title": "public, checkable method that proves mastery"
+   "t": 110.79,
+   "title": "Inside real companies"
   },
   {
-   "t": 72.5,
+   "t": 166.45,
    "title": "Quick check"
   },
   {
-   "t": 83.4,
+   "t": 181.83,
    "title": "Recap"
-  },
-  {
-   "t": 96.9,
-   "title": "Wrap up"
   }
  ],
  "takeaways": [
-  "Public sources and synthetic data",
-  "Metrics, dataset, code, article",
-  "Everything recomputable",
-  "Proof you can show"
- ]
+  "Public work: public pricing, public frameworks, synthetic data",
+  "Three unit metrics, with fallback and non token costs",
+  "Ship a FOCUS shaped dataset, tested code and a cited article",
+  "Done means recomputable, multiplied and reproducible",
+  "Intercom: define the outcome, the window, one charge each"
+ ],
+ "cases": [
+  {
+   "company": "Intercom",
+   "year": "2026",
+   "kind": "Official docs",
+   "headline": "Intercom defines exactly what an outcome is, before it charges for one.",
+   "facts": [
+    "$0.99 per outcome on chat and email, $1.99 for Fin Voice",
+    "Resolved: customer confirms, or leaves without asking for more",
+    "At most one outcome charged per conversation"
+   ],
+   "source": "Fin AI Agent pricing, Intercom Help Center",
+   "url": "https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-pricing",
+   "t": 110.79
+  },
+  {
+   "company": "Character.AI",
+   "year": "2024",
+   "kind": "Company blog",
+   "headline": "Character.AI measured serving cost in a unit users feel: an hour of conversation.",
+   "facts": [
+    "Under one cent per hour of conversation",
+    "Illustration: 100M daily users, 1 hour a day, $365 million a year",
+    "On leading commercial APIs: at least $4.75 billion"
+   ],
+   "source": "Optimizing AI Inference at Character.AI, Character.AI blog, June 20, 2024",
+   "url": "https://blog.character.ai/optimizing-ai-inference-at-character-ai/",
+   "t": 136.08
+  }
+ ],
+ "voice": "Kokoro af_heart",
+ "engine": "premium-v3"
 }

@@ -1,57 +1,88 @@
 {
  "transcript": [
-  "Welcome to A I F four oh one, lesson three.",
-  "A dripping tap wastes water slowly. A burst pipe floods the kitchen in an hour. Classic cloud waste is the drip. AI cost spikes are the burst pipe, and monthly reviews find them far too late.",
-  "A prompt change doubles the context length on every call. A retry loop goes wild overnight. A new feature ships to every user at once.",
-  "Here's what that looks like on a daily chart. Monday, a hundred and twenty dollars. Tuesday, about the same. Wednesday too. Thursday, a retry loop starts. Six hundred and ten dollars. A monthly review would see this in four weeks. A daily alert sees it the same morning.",
-  "Watch daily or even hourly cost per application, not only the total. Alert on rates: tokens per request, calls per task, cost per user. Set hard spend caps or quotas per key for sandbox and development.",
-  "A trend line on last year's AI bill is almost useless, because the business keeps changing the drivers. Forecast as a product of drivers instead. What if adoption doubles? Cost doubles. What if sixty percent of traffic moves to a cheaper model? A big drop. What if the provider halves prices? Careful. Total spend often rises, because cheaper calls make new use cases worth building.",
-  "Quick check. Pause the video if you need more time. Because the drivers keep changing. More users, more calls per task, new models. Forecast from the drivers.",
-  "To recap. AI cost can spike in hours. Alert on rates per application, not just totals. Forecast from drivers, then build scenarios. And remember, price cuts can raise total spend."
+  "Every quarter, Snap forecasts its infrastructure cost for each daily user. Then it reports the real number. For the third quarter of 2024, it expected eighty three to eighty five cents. It landed at eighty four cents, while ML and AI investment ramped up. Here's how to catch AI spend moving, and predict where it goes.",
+  "A I F four oh one, lesson three. Anomalies and forecasting for AI.",
+  "Cloud waste usually leaks slowly. AI spend can jump overnight. A prompt change doubles the context on every single call. A retry loop goes wild. Or a new feature ships to every user at once. By the monthly review, that money is already spent.",
+  "So watch the right signal. Picture one app's tokens per request, across a day. At ten in the morning, a prompt change ships. Tokens per request double, and a rate alert fires within the hour. The company total barely moves. This app hides among the others. So watch cost per application, hourly, and alert on rates: tokens per request, calls per task, cost per user.",
+  "In 2025, Cursor moved its Pro plan from request limits to usage based pricing. Users hit charges they didn't expect. Cursor apologized, and offered refunds for unexpected usage between June sixteenth and July fourth. It pointed users to a spend limit, for anything beyond the included amount. And it made usage visible on the dashboard. Visibility and hard caps must ship with the pricing, not after. So set spend caps or quotas per key, at least outside production.",
+  "A trend line on last year's AI bill is almost useless. The business keeps changing the drivers. So forecast the drivers. Users, times tasks per user, times calls per task, times tokens per call, times the price per token. Imagine ten thousand users, twenty tasks each a month, three calls per task, two thousand tokens per call, at two dollars per million tokens. That's two thousand four hundred dollars a month. And you know exactly which lever moves it.",
+  "Now build scenarios. The base case, $2,400. Adoption doubles, and so does the bill. Move sixty percent of traffic to a model a quarter of the price: $1,320. And if the provider halves its price? Cheaper calls make new uses worth building. If usage triples, you spend more, not less.",
+  "Back to Snap. This is a mature forecast. Eighty four cents per daily user, up from eighty one the quarter before. Cost of revenue rose sixteen percent, led by infrastructure, in large part the ML and AI ramp. And for the next quarter, it expected to land nearer the top of its range. A unit rate, a range, and a named driver. That's the shape to copy.",
+  "Quick check. A provider halves its token price. What should your forecast assume? Spend may stay flat, or even rise. Model it as a scenario, not a clean saving.",
+  "To recap. AI spend can jump in hours, so watch each app hourly. Alert on rates, not just totals. Cap spend per key, at least outside production. Forecast from drivers, not trend lines. And plan scenarios, including a price cut that raises spend."
  ],
- "seconds": 111.3,
+ "seconds": 205.2,
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.35,
+   "title": "Cold open"
+  },
+  {
+   "t": 20.61,
    "title": "Introduction"
   },
   {
-   "t": 3.4,
-   "title": "Drip versus burst pipe"
+   "t": 26.05,
+   "title": "Anomalies"
   },
   {
-   "t": 15.7,
-   "title": "What makes AI cost spike"
+   "t": 65.25,
+   "title": "Cursor's surprise bills"
   },
   {
-   "t": 24.5,
-   "title": "Daily cost of one AI feature"
+   "t": 95.99,
+   "title": "Forecasting"
   },
   {
-   "t": 41.5,
-   "title": "Anomaly management for AI"
+   "t": 145.91,
+   "title": "Snap's forecast"
   },
   {
-   "t": 55.2,
-   "title": "The formula"
-  },
-  {
-   "t": 79.6,
+   "t": 168.61,
    "title": "Quick check"
   },
   {
-   "t": 92.4,
+   "t": 183.68,
    "title": "Recap"
-  },
-  {
-   "t": 104.5,
-   "title": "Wrap up"
   }
  ],
  "takeaways": [
-  "AI cost can spike in hours",
-  "Alert on rates per application",
-  "Forecast from drivers",
-  "Price cuts can raise total spend"
- ]
+  "AI spend can jump in hours: review cost per app daily or hourly",
+  "Alert on rates: tokens per request, calls per task, cost per user",
+  "Cap spend per key, at least outside production",
+  "Forecast = users × tasks × calls × tokens × price",
+  "Plan scenarios, including a price cut that raises spend"
+ ],
+ "cases": [
+  {
+   "company": "Cursor",
+   "year": "2025",
+   "kind": "Company blog",
+   "headline": "When usage based pricing surprised its users, Cursor refunded the surprise and pointed them to spend limits.",
+   "facts": [
+    "Refunds for unexpected usage between June 16 and July 4",
+    "A spend limit sets how much you pay beyond the included usage",
+    "Dashboard visibility as users approach their limits"
+   ],
+   "source": "Clarifying our pricing, Cursor blog, July 4, 2025",
+   "url": "https://cursor.com/blog/june-2025-pricing",
+   "t": 65.25
+  },
+  {
+   "company": "Snap Inc.",
+   "year": "2024",
+   "kind": "SEC filing",
+   "headline": "Snap forecasts infrastructure cost per daily user, as a range, then reports against it.",
+   "facts": [
+    "$0.84 per daily user, up from $0.81 the quarter before",
+    "Infrastructure was the largest driver, largely the ML and AI ramp",
+    "For Q4: nearer the top end of its range"
+   ],
+   "source": "Snap Inc. Q3 2024 Investor Letter (Exhibit 99.2 to Form 8-K), via SEC EDGAR",
+   "url": "https://sec.gov/Archives/edgar/data/0001564408/000156440824000058/investorletter_q3-24.htm",
+   "t": 145.91
+  }
+ ],
+ "voice": "Kokoro af_heart",
+ "engine": "premium-v3"
 }

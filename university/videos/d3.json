@@ -1,62 +1,75 @@
 {
  "transcript": [
-  "Welcome to Fin two oh one, lesson three.",
-  "Splitting a restaurant bill sounds easy, until someone ordered the lobster, and someone else only had water. Allocation is how you split the cloud bill fairly, in a way finance will sign.",
-  "First, hierarchy. Accounts, subscriptions or projects map to owners. Simple and complete, but coarse. Second, tags or labels on each resource, like owner, environment and cost center. Precise, but never a hundred percent. Third, rules for shared costs, like support plans, platform clusters, data transfer or a shared AI gateway.",
-  "Here's a real choice. A shared Kubernetes cluster costs thirty thousand dollars a month, used by three teams. First, an even split. The checkout team pays ten thousand, search pays ten thousand, and a tiny lab team also pays ten thousand. That punishes the small team.",
-  "Now split it in proportion to a driver, like CPU hours. Checkout used sixty percent, so it pays eighteen thousand. Search used thirty five percent, ten thousand five hundred. And the lab pays fifteen hundred. A proportional split is usually fairest, because it moves when behavior moves.",
-  "Unallocated cost is a number, not a failure. A practice that shows ninety two percent allocated, eight percent unallocated and falling, earns more trust than one that claims a fake hundred percent.",
-  "Showback reports cost to the owners. Then you fix the data until people trust it. Only then do you charge back, moving money between internal budgets. Charging back on data people don't trust creates arguments, not accountability.",
-  "Quick check. Pause the video if you need more time. Proportional to a driver, like tokens or CPU hours, because it changes when behavior changes.",
-  "To recap. Allocation uses hierarchy, tags and shared cost rules. A proportional split is usually fairest. Show unallocated cost honestly. And do showback before chargeback."
+  "Every day, Uber's shared big data platform runs about two million Hive queries. Plus half a million Presto queries, and four hundred thousand Spark apps. One platform. Many owners. So who pays for each query? That question is allocation.",
+  "Fin two oh one, lesson three. Allocation that finance will sign.",
+  "Allocation answers one question. Who owns this dollar? You have three building blocks. Hierarchy. Accounts, subscriptions or projects map to owners. Simple and complete, but coarse. Tags and labels. Precise, but coverage is never 100%, and some costs can't be tagged at all. And shared cost splits. Rules for support plans, platform clusters, data transfer, or a shared LLM gateway.",
+  "A proportional split charges each team its share of a driver, like CPU hours, requests or tokens. Imagine a nine thousand dollar shared cluster. Team A ran six hundred of a thousand CPU hours. Sixty percent. So it pays five thousand four hundred dollars. If its usage drops next month, its share drops with it. That's why it's usually the fairest.",
+  "Now watch one small team under all three methods. It uses ten percent of the driver. An even split charges it three thousand dollars. A third of the bill, for a tenth of the use. A fixed twenty percent, set last year, charges eighteen hundred. It has drifted out of date. Proportional charges nine hundred. Exactly its share.",
+  "Some cost you can't attribute yet. Report it as its own line, with a target to shrink it. A practice that shows ninety two percent allocated, and eight percent unallocated and falling, earns more trust than one that claims a hundred percent. Never spread it silently.",
+  "Start with showback. Report cost to owners. Then fix the data, until people trust it. Only then, charge back, and move real money between internal accounts. Charge back on data people don't trust, and you get arguments, not accountability.",
+  "Here's how Uber does it, with a platform called Data Central. It tracks usage and cost for each owner, broken down by user, pipeline, application, schedule and queue. Instead of hard limits and budgets on teams, Uber chose high transparency. And a tool called H D F S Red opens Jira tickets, asking owners to delete tables or add time to live rules.",
+  "In Uber's own words. Attribution is critical in driving conservation, identification of anti patterns, and driving critical cost reduction initiatives.",
+  "Quick check. A nine thousand dollar shared cost. Team B ran thirty percent of the CPU hours. What does a proportional split charge it? Two thousand seven hundred dollars. Thirty percent of nine thousand.",
+  "To recap. Allocation answers one question. Who owns this dollar? Combine hierarchy, tags and rules for shared cost. Proportional splits are usually the fairest, because they move with behavior. Show unallocated cost as its own line, and shrink it. And like Uber, lead with transparency. Charge back once the data is trusted."
  ],
- "seconds": 128.2,
+ "seconds": 200.7,
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.35,
+   "title": "Cold open"
+  },
+  {
+   "t": 15.85,
    "title": "Introduction"
   },
   {
-   "t": 3.1,
-   "title": "Splitting the dinner bill"
+   "t": 20.9,
+   "title": "Building blocks"
   },
   {
-   "t": 14.8,
-   "title": "Three building blocks"
+   "t": 47.02,
+   "title": "Splitting shared cost"
   },
   {
-   "t": 36.7,
-   "title": "A 30,000 dollar shared cluster, split three ways"
+   "t": 90.44,
+   "title": "Honest reporting"
   },
   {
-   "t": 54.2,
-   "title": "The same cluster, split by CPU hours"
+   "t": 121.53,
+   "title": "Inside real companies"
   },
   {
-   "t": 72.0,
-   "title": "allocated, with 8% unallocated and falling"
-  },
-  {
-   "t": 84.8,
-   "title": "Showback first, chargeback later"
-  },
-  {
-   "t": 99.0,
+   "t": 156.36,
    "title": "Quick check"
   },
   {
-   "t": 111.6,
+   "t": 174.17,
    "title": "Recap"
-  },
-  {
-   "t": 123.8,
-   "title": "Wrap up"
   }
  ],
  "takeaways": [
-  "Hierarchy, tags and shared cost rules",
-  "Proportional split is usually fairest",
-  "Show unallocated honestly",
-  "Showback before chargeback"
- ]
+  "Allocation answers one question: who owns this dollar?",
+  "Combine hierarchy, tags and shared cost rules",
+  "Proportional splits are fairest: they move with behavior",
+  "Show unallocated cost as its own line, and shrink it",
+  "Showback first. Charge back once the data is trusted"
+ ],
+ "cases": [
+  {
+   "company": "Uber",
+   "year": "2024",
+   "kind": "Engineering blog",
+   "headline": "Uber charges back its shared big data platform to owners, choosing transparency over hard budgets.",
+   "facts": [
+    "Cost by user, pipeline, app, schedule and queue",
+    "Transparency instead of hard limits and budgets",
+    "HDFSRed files Jira tickets: delete tables or add TTLs"
+   ],
+   "source": "DataCentral: Uber’s Big Data Observability and Chargeback Platform, Uber Engineering Blog",
+   "url": "https://uber.com/blog/datacentral-ubers-observability-and-chargeback-platform",
+   "t": 121.53
+  }
+ ],
+ "voice": "Kokoro af_heart",
+ "engine": "premium-v3"
 }

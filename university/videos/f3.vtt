@@ -1,129 +1,201 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:02.804
-Welcome to Fin one oh one, lesson three.
+00:00:00.650 --> 00:00:07.038
+Airbnb's engineering blog reported a $63.5 million drop in hosting costs, year over
 
 2
-00:00:03.054 --> 00:00:04.910
-Getting fit isn't one workout.
+00:00:07.038 --> 00:00:08.808
+year, over nine months.
 
 3
-00:00:05.160 --> 00:00:07.059
-You check your weight, change your habits,
+00:00:09.088 --> 00:00:12.849
+It contributed to a 26% decline in cost of revenue.
 
 4
-00:00:07.309 --> 00:00:12.054
-and keep the routine going, again and again. FinOps has the same shape.
+00:00:13.129 --> 00:00:15.982
+And it didn't begin with cutting. It began with measuring.
 
 5
-00:00:12.304 --> 00:00:16.604
-Inform is visibility and allocation. You learn what you spend, on what,
+00:00:16.262 --> 00:00:19.457
+Measure, act, then make it stick. That's the loop in this lesson.
 
 6
-00:00:16.604 --> 00:00:17.573
-and who owns it.
+00:00:20.587 --> 00:00:24.076
+Fin one oh one, lesson three. Phases and the maturity model.
 
 7
-00:00:17.823 --> 00:00:22.090
-Optimize is finding savings and acting on them, in usage and in rate.
+00:00:25.206 --> 00:00:26.736
+FinOps has three phases.
 
 8
-00:00:22.340 --> 00:00:26.308
-Operate builds the processes, governance and culture that keep it running.
+00:00:27.016 --> 00:00:31.668
+Inform is visibility and allocation. What you spend, on what, and who owns it.
 
 9
-00:00:26.558 --> 00:00:31.303
-These phases are a loop, not a one time sequence. You go round and round.
+00:00:31.948 --> 00:00:36.441
+Optimize is finding and acting on opportunities, in usage and in rate.
 
 10
-00:00:31.553 --> 00:00:35.363
-Here's the subtle part. Your public cloud practice might already be in
+00:00:36.721 --> 00:00:40.465
+Operate is the processes, governance and culture that keep it running.
 
 11
-00:00:35.363 --> 00:00:35.799
-Operate,
+00:00:40.745 --> 00:00:45.031
+It's a loop, not a one time sequence. And each scope moves at its own pace.
 
 12
-00:00:36.049 --> 00:00:40.346
-while your AI spending is still in Inform. That's completely normal.
+00:00:45.031 --> 00:00:49.832
+Your public cloud practice can be in Operate while your AI spend is still in Inform.
 
 13
-00:00:40.596 --> 00:00:45.211
-The maturity model has three levels. Crawl is usually manual, partial and
+00:00:50.962 --> 00:00:54.948
+The maturity model rates each capability, not the whole organization.
 
 14
-00:00:45.211 --> 00:00:45.780
-reactive.
+00:00:54.948 --> 00:00:56.104
+Here's a rough rule.
 
 15
-00:00:46.030 --> 00:00:49.273
-Walk is repeatable, with clear owners and some automation.
+00:00:56.384 --> 00:00:59.269
+Crawl is usually manual, partial, and reactive.
 
 16
-00:00:49.523 --> 00:00:54.055
-Run is automated, widely adopted and measured against KPIs.
+00:00:59.549 --> 00:01:02.990
+Walk is repeatable, with defined owners and some automation.
 
 17
-00:00:54.305 --> 00:00:58.856
-Maturity is rated per capability, not for the whole company. Look at one
+00:01:03.270 --> 00:01:07.402
+Run is automated, broadly adopted, and measured against KPIs.
 
 18
-00:00:58.856 --> 00:00:59.489
-real team.
+00:01:07.682 --> 00:01:11.050
+For the specific measures, use the official capability pages.
 
 19
-00:00:59.739 --> 00:01:02.789
-Their allocation is at Run, ninety percent automated.
+00:01:12.180 --> 00:01:13.810
+So one team can look like this.
 
 20
-00:01:03.039 --> 00:01:04.746
-Their forecasting is still Crawl.
+00:01:14.090 --> 00:01:15.168
+Run on allocation,
 
 21
-00:01:04.996 --> 00:01:06.980
-And anomaly management is at Walk.
+00:01:15.368 --> 00:01:16.957
+Walk on anomaly management,
 
 22
-00:01:07.230 --> 00:01:11.926
-That's fine. You only grow a capability as far as its business value
+00:01:17.157 --> 00:01:18.415
+and Crawl on forecasting.
 
 23
-00:01:11.926 --> 00:01:14.343
-justifies. Run everywhere is waste.
+00:01:18.695 --> 00:01:23.552
+That's normal. The model says start small, and grow a capability only as far as
 
 24
-00:01:14.593 --> 00:01:17.089
-Quick check. Pause the video if you need more time.
+00:01:23.552 --> 00:01:25.089
+business value justifies.
 
 25
-00:01:20.339 --> 00:01:24.695
-Each capability is rated on its own, and you mature it only where the
+00:01:26.219 --> 00:01:28.880
+The common trap is saying, we should be Run everywhere.
 
 26
-00:01:24.695 --> 00:01:25.831
-business value is.
+00:01:29.160 --> 00:01:32.498
+But Run on a capability that barely matters to your business
 
 27
-00:01:26.081 --> 00:01:29.473
-To recap. Inform, Optimize and Operate is a loop.
+00:01:32.698 --> 00:01:35.363
+is effort spent where there's little value. That's waste.
 
 28
-00:01:29.723 --> 00:01:31.750
-Different scopes can be in different phases.
+00:01:35.643 --> 00:01:38.032
+Instead, rate each capability on its own.
 
 29
-00:01:32.000 --> 00:01:34.240
-Maturity is rated per capability.
+00:01:38.312 --> 00:01:41.416
+Find the one where moving up a level creates the most value.
 
 30
-00:01:34.490 --> 00:01:36.590
-And Run everywhere is waste.
+00:01:41.696 --> 00:01:44.925
+The Framework is explicit. You mature where the value is.
 
 31
-00:01:36.840 --> 00:01:42.192
-That's it for this video. Now try the quiz to lock it in. Up next: Domains
+00:01:46.055 --> 00:01:49.185
+Airbnb's own write up follows the loop almost exactly.
 
 32
-00:01:42.192 --> 00:01:44.435
-and capabilities, the 2026 map.
+00:01:49.465 --> 00:01:53.978
+It started by tracking a monthly Cost of Infrastructure, and attributing spend to
+
+33
+00:01:53.978 --> 00:01:54.313
+teams.
+
+34
+00:01:54.593 --> 00:01:59.882
+Then it optimized. Three year convertible Savings Plans, storage and compute waste
+
+35
+00:01:59.882 --> 00:02:02.204
+removal, and Kubernetes autoscaling.
+
+36
+00:02:02.484 --> 00:02:07.977
+And the next step, AWS Cost champions across all product development organizations.
+
+37
+00:02:09.107 --> 00:02:11.278
+Now look at the names of its three workstreams.
+
+38
+00:02:11.558 --> 00:02:14.121
+Measurement and Accountability. That's Inform.
+
+39
+00:02:14.401 --> 00:02:16.609
+Cost Efficiency. That's Optimize.
+
+40
+00:02:16.889 --> 00:02:19.214
+And Process and Governance. That's Operate.
+
+41
+00:02:20.344 --> 00:02:23.747
+In the team's own words. You cannot improve what you do not measure.
+
+42
+00:02:24.877 --> 00:02:29.367
+Quick check. Your public cloud practice is in Operate, and AI spend just started.
+
+43
+00:02:29.367 --> 00:02:30.033
+What's true?
+
+44
+00:02:34.813 --> 00:02:37.674
+AI can sit in Inform while cloud is in Operate.
+
+45
+00:02:37.674 --> 00:02:39.439
+Each scope runs its own loop.
+
+46
+00:02:40.569 --> 00:02:45.533
+To recap. Inform, Optimize and Operate is a loop, not a one time sequence.
+
+47
+00:02:45.813 --> 00:02:48.077
+Each scope can sit in a different phase at once.
+
+48
+00:02:48.357 --> 00:02:51.733
+Maturity is rated per capability. Crawl, Walk, Run.
+
+49
+00:02:52.013 --> 00:02:54.224
+Mature where the value is, not everywhere.
+
+50
+00:02:54.504 --> 00:02:57.123
+And like Airbnb, measure first, then act, then govern.

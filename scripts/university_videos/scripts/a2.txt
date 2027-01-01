@@ -1,34 +1,67 @@
-# title | When one AI gateway serves every team | 🔀 🏠 ⚡
-> Welcome to A I F four oh one, lesson two.
-# scene | 🏠 ⚡ 🧾 😩 | One meter, a whole flat
-> In a shared flat, one electricity meter serves everyone.
-> The bill arrives in one person's name.
-> Without a fair rule, that person pays for the whole flat.
-> Shared AI infrastructure has the same problem, and the platform team usually gets stuck with the bill.
-# cards | Allocation hooks
-- 🔑 Keys or projects per team :: Use separate API keys or projects for each application or team, where the provider reports usage per key.
-- 🏷️ Cloud tags :: Use cloud tagging. On Amazon Bedrock, application inference profiles can carry cost allocation tags.
-- 📡 Gateway telemetry :: Use gateway telemetry. A model gateway logs tokens per request, with application, team and environment. Often the most precise source.
-# donut | Provisioned capacity: 10,000 dollars a month, shared | $
-> Provisioned throughput, like Azure OpenAI provisioned throughput units or Bedrock Provisioned Throughput, is a fixed hourly cost. Treat it like a commitment.
-- 💬 Support bot, 50% of tokens = 5000 :: Split the used part by each team's share of tokens. The support bot used half, so five thousand.
-- 📄 Document AI, 30% = 3000 :: Document AI used thirty percent, three thousand.
-- 🧑‍💻 Code assistant, 5% = 500 :: The code assistant, five hundred.
-- 🏛️ Unused, central = 1500 :: And the fifteen percent nobody used shows separately, as a central cost.
-# bars | Telemetry versus invoice | $
-> Telemetry gives the split. The invoice gives the truth.
-- 📡 Gateway logs = 8500 :: Say the gateway logs explain eighty five hundred dollars,
-- 🧾 Invoice = 10000 :: but the invoice says ten thousand.
-> Scale the shares to the invoice every month, and show the gap. A gap of fifteen percent means some calls bypass your gateway. Find them before you trust the split.
-# check | Your gateway logs explain 85 percent of the invoice. What does that tell you?
-o Your invoice is wrong
-* Your telemetry is missing some traffic
-o You should split the bill evenly
-o Nothing, that is normal
-> Quick check. Your gateway logs only explain eighty five percent of the invoice. What does that tell you?
-! Your telemetry is missing traffic. Find the calls that bypass the gateway.
-# recap
-- 🔑 Keys, projects, tags and gateway logs :: To recap. Use keys, projects, tags and gateway logs to allocate AI cost.
-- 📦 Provisioned capacity is a commitment :: Treat provisioned capacity like a commitment.
-- 🏛️ Unused capacity is central cost :: Show unused capacity as a central cost.
-- 🧾 Reconcile to the invoice monthly :: And reconcile telemetry to the invoice every month.
+// AIF 401, lesson 2: Allocating shared AI costs
+== hook kicker="Grab · 2025" icon="route" stat="300+" label="AI use cases, all flowing through one internal gateway" chapter="Cold open" art="platform@0,0 w=6 d=5; person@0.6,0.8 c=sky; person@0.6,2.4 c=teal; person@0.6,4 c=coral; server@2.6,1.9 h=2.6 c=violet; cloud@4.7,1 z=2.6 r=0.8; gpu@4,3.4"
+> At Grab, more than three hundred AI use cases run through one internal gateway.
+- **3,000+** Grabbers asked for exploration keys :: More than three thousand Grabbers asked for keys to explore.
+- Every request **priced** as it returns :: And the gateway prices every request the moment the provider responds.
+> That's how a shared AI bill becomes a bill with owners.
+
+== title title="Allocating *shared AI costs*" sub="Keys and projects, inference profiles, gateway telemetry, shared capacity, and the monthly reconciliation" chapter="Introduction" art="platform@0,0 w=5 d=4; server@1.6,1.2 h=2.2 c=violet; person@0.4,3 c=sky; person@1.6,3.4 c=teal; coins@3.8,2.6 n=5"
+> A I F four oh one, lesson two. Allocating shared AI costs.
+
+== iso kicker="The problem" icon="triangle-alert" title="One account, one gateway, *one surprised team*" chapter="The problem" art="platform@0,0 w=7 d=7; monitor@0.2,4.2; monitor@0.9,5.1; monitor@1.6,6; server@3.1,3.1 h=2.4 c=violet; cloud@5.9,1.1 z=2.2 r=0.8; person@5.2,5.2 c=coral" links='[[1,4],[2,4],[3,4],[4,5]]'
+> Most companies route AI calls through shared infrastructure.
+- Many apps and teams | at=1 dx=-95 dy=-45 icon=users :: Many apps and teams,
+- One gateway | at=4 dy=-50 icon=route :: one gateway,
+- One API account | at=5 dy=-30 icon=cloud :: and one API account or capacity pool.
+- The platform team | gets the whole bill | at=6 dx=190 dy=30 icon=user :: Without design, the whole bill lands on the platform team.
+
+== cards kicker="Allocation hooks" icon="tags" title="Three hooks to *split the bill*" chapter="Allocation hooks"
+- Keys or projects | One API key or project per app or team, where usage is reported per key | icon=key :: One. Separate API keys or projects per application or team, where the provider reports usage per key.
+- Inference profiles | On Amazon Bedrock, application inference profiles carry cost allocation tags | icon=tag :: Two. Cloud native tagging. On Amazon Bedrock, application inference profiles can carry cost allocation tags, so usage shows up per application.
+- Gateway telemetry | Tokens per request, with app, team and environment | icon=activity :: Three. Gateway telemetry. Tokens per request, with app, team and environment attached. Often the most precise source.
+
+== donut kicker="Provisioned capacity" icon="chart-pie" title="A shared pool is *a commitment*" center="70%" centerlabel="of the pool used" chapter="Shared capacity"
+> Provisioned throughput, like Azure Open A I provisioned throughput units or Bedrock Provisioned Throughput, is a fixed hourly cost that everyone shares.
+- App A | value=40 show="40%" :: Treat it like a commitment. Say three apps use seventy percent of it. Allocate by each app's share of tokens or requests served.
+- App B | value=20 show="20%" ::
+- App C | value=10 show="10%" ::
+- Unused, a central cost | value=30 show="30%" c=grey :: And show the unused thirty percent separately, as central cost, owned by whoever buys the capacity.
+
+== formula kicker="Reconcile monthly" icon="scale" title="Telemetry gives the split, *the invoice the truth*" expr="[Team cost] = [Telemetry share] × [Invoice total]" chapter="Reconcile"
+> Each month, reconcile.
+- Gateway logs: **$9,400**. Invoice: **$10,000** :: Say your gateway logs show nine thousand four hundred dollars of usage, but the invoice says ten thousand.
+- Scale every team's share up to **$10,000** :: Scale every team's telemetry share up to the invoiced total.
+- Show the **$600 gap**. Over a few percent? Telemetry misses traffic :: And show the six hundred dollar gap. Above a few percent, your telemetry is missing traffic.
+
+== case company="Grab" year="2025" kind="Engineering blog" kindicon="book-open" headline="Grab prices every GenAI call in one gateway and rolls cost up *per service, for showback*." stat="3,000+" statlabel="Grabbers requested exploration keys" source="Grab AI Gateway: Connecting Grabbers to multiple GenAI providers, Grab Engineering blog" url="https://engineering.grab.com/grab-ai-gateway" chapter="Inside real companies"
+> Back to Grab, and its February 2025 engineering post.
+- Fronts **OpenAI, Azure, Bedrock and Vertex AI** :: One gateway, in front of Open A I, Azure, AWS Bedrock and Google Vertex AI.
+- New use case? A **mini RFC** and a checklist :: Every new use case needs a mini R F C and a checklist, reviewed by the platform team.
+- Alerts when a service **passes its cost threshold** :: And alerts fire when a service goes over its cost threshold.
+
+== flow kicker="How Grab's gateway allocates" icon="workflow" title="From one request to *a service's bill*" chapter="Inside real companies"
+- Request returns | The provider responds | icon=message-square :: Here's the flow. A request comes back from the provider.
+- Priced | Cost calculated for that request | icon=calculator :: The gateway calculates its cost right away.
+- Daily job | Async work, like fine tuning, costed separately | icon=calendar-clock :: Async work, like fine tuning, is costed by a separate daily job.
+- Per service | Rolled up for dashboards and showback | icon=layout-dashboard :: Then a job rolls cost up per service, for dashboards and showback.
+> Note that Grab describes showback, not chargeback. Showing cost comes first.
+
+== quote kicker="In their words" text="Allocating costs to each use case is important to encourage responsible usage." who="Grab Engineering" source="Grab AI Gateway, Grab Engineering blog, February 2025" chapter="Inside real companies"
+> In Grab's words. Allocating costs to each use case is important to encourage responsible usage.
+
+== check q="A provisioned pool is 60% used by three apps. Who owns the unused 40%?" think="4" chapter="Quick check"
+o Spread it evenly, with no label
+* A central line, owned by whoever buys the capacity
+o The largest app
+o Nobody, ignore it
+> Quick check. A provisioned pool is sixty percent used by three apps. Who owns the unused forty percent?
+! Unused committed capacity is a rate decision, owned centrally. Show it as its own line. :: A central line, owned by whoever buys the capacity.
+
+== recap chapter="Recap"
+- Shared AI infrastructure needs allocation *by design* :: To recap. Shared AI infrastructure needs allocation by design.
+- Hooks: keys or projects, inference profile tags, gateway telemetry :: Use keys or projects, inference profile tags, and gateway telemetry.
+- Split provisioned capacity by use. Unused stays central :: Split provisioned capacity by use. The unused share stays central.
+- Telemetry gives the split, the invoice gives the truth :: Telemetry gives the split. The invoice gives the truth.
+- Grab: price every call at the gateway, show back per service :: And like Grab, price every call at the gateway, and show cost back per service.
+
+== outro

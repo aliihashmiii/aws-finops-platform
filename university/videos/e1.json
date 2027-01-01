@@ -1,62 +1,78 @@
 {
  "transcript": [
-  "Welcome to Eco five oh one, lesson one.",
-  "Before a diet, you step on the scale. Then you change what you eat. Without that first number, you can never prove the diet worked. AI business cases fail for the same reason. Nobody measured the before.",
-  "The AWS AI Business Strategist exam guide says it directly: establish baseline metrics before you implement AI. Measure four things. The cost per unit, like handling cost per ticket. The volume. The quality. And the cycle time.",
-  "Two formulas do most of the work. Use the same time horizon for both, usually twelve to thirty six months, and include running costs and people.",
-  "A support assistant costs sixty thousand dollars to build, and eight thousand dollars a month to run. It cuts handling cost from four dollars to three ten per ticket, on twenty thousand tickets. That saves eighteen thousand a month. Net benefit is ten thousand a month, so payback is six months.",
-  "Over twenty four months, the benefit is four hundred and thirty two thousand dollars. The total cost is two hundred and fifty two thousand. The net return is a hundred and eighty thousand. Divide by the cost, and ROI is about seventy one percent.",
-  "Tangible benefits are measured in money, like lower handling cost, revenue lift, or hiring you avoided. Intangible benefits are real but hard to price, like customer satisfaction, and employee experience. Put tangible benefits in the ROI. List intangible ones beside it with the KPI you'll track, instead of inventing a dollar value.",
-  "Quick check. Pause the video if you need more time. Five months. A hundred thousand divided by twenty thousand.",
-  "To recap. Measure the baseline before launch. Compute ROI and payback over the same horizon. Include running costs and people. Tangible benefits go in the ROI, intangible ones beside it with a KPI."
+  "In February 2024, one month after launch, Klarna put numbers on its AI assistant. 2.3 million conversations in its first month. The equivalent work of seven hundred full time agents. And an estimated forty million dollars of profit improvement in 2024. Estimated. Hold on to that word.",
+  "Eco five oh one, lesson one. Building an AI business case.",
+  "You can't prove AI changed anything without a measured before state. AWS's exam guide for AI business strategists says it directly: establish baseline metrics before you implement. Record cost per unit, like handling cost per ticket. Volume. Quality. And cycle time.",
+  "Two formulas carry most business cases. ROI is total benefit minus total cost, over total cost. Payback is the upfront investment, divided by the monthly net benefit. Use the same time horizon for both sides, usually 12 to 36 months. And count every running cost, not just the build.",
+  "Weak business cases count the build and forget the run. Inference. Infrastructure. Evaluation and monitoring. And the people who maintain prompts, data and integrations. All of it goes in the cost.",
+  "Here's a worked example. A support assistant costs sixty thousand dollars to build, and eight thousand a month to run. It cuts handling cost from four dollars to three dollars ten, on twenty thousand tickets a month. That saves eighteen thousand a month. So the net benefit is ten thousand dollars a month. Payback lands at month six. Over 24 months, benefit is four hundred thirty two thousand, and cost is two hundred fifty two thousand. ROI of about seventy one percent.",
+  "Now split the benefits. Tangible benefits are measurable in money. Lower handling cost, revenue from conversion lift, and avoided hiring. Intangible ones are real, but harder to price. Customer satisfaction, employee experience, faster decisions. Put tangible benefits in the ROI. List the intangibles beside it, each with the KPI you'll track. Don't invent a dollar value.",
+  "Back to Klarna. Read its release like a business case. Cycle time. Errands resolved in under two minutes, versus eleven before. Quality. Repeat inquiries down twenty five percent. Customer satisfaction on par with human agents. And the forty million dollars is Klarna's own estimate, made one month in. A strong case labels its dollar figure as an estimate, then checks it against the baseline later.",
+  "Quick check. It costs sixty thousand dollars to build, and nets ten thousand a month. What's the payback period? Six months. Sixty thousand, divided by ten thousand.",
+  "To recap. Measure the baseline before launch. ROI is benefit minus cost, over cost, on one time horizon. Payback is the upfront cost over the monthly net benefit. Count every running cost, people included. And keep intangibles out of the ROI, each with its own KPI."
  ],
- "seconds": 130.4,
+ "seconds": 198.7,
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.35,
+   "title": "Cold open"
+  },
+  {
+   "t": 20.7,
    "title": "Introduction"
   },
   {
-   "t": 3.2,
-   "title": "Step on the scale first"
+   "t": 25.62,
+   "title": "The baseline"
   },
   {
-   "t": 16.1,
-   "title": "Measure the baseline before launch"
+   "t": 44.67,
+   "title": "ROI and payback"
   },
   {
-   "t": 33.2,
-   "title": "The formula"
+   "t": 78.06,
+   "title": "Worked example"
   },
   {
-   "t": 42.6,
-   "title": "A support assistant, worked example"
+   "t": 108.25,
+   "title": "Benefits"
   },
   {
-   "t": 60.5,
-   "title": "Over 24 months"
+   "t": 134.26,
+   "title": "Inside real companies"
   },
   {
-   "t": 76.0,
-   "title": "Two kinds of benefit"
-  },
-  {
-   "t": 98.8,
+   "t": 159.3,
    "title": "Quick check"
   },
   {
-   "t": 108.9,
+   "t": 174.62,
    "title": "Recap"
-  },
-  {
-   "t": 123.1,
-   "title": "Wrap up"
   }
  ],
  "takeaways": [
-  "Baseline before launch",
-  "ROI and payback, same horizon",
-  "Include running and people costs",
-  "Tangible in ROI, intangible beside it"
- ]
+  "Measure the baseline before launch",
+  "ROI = (benefit − cost) ÷ cost, over one horizon",
+  "Payback = upfront investment ÷ monthly net benefit",
+  "Count run costs: inference, evaluation, monitoring, people",
+  "Tangible in the ROI. Intangible tracked with its own KPI"
+ ],
+ "cases": [
+  {
+   "company": "Klarna",
+   "year": "2024",
+   "kind": "Press release",
+   "headline": "One month in, Klarna's OpenAI powered assistant handled two thirds of its customer service chats.",
+   "facts": [
+    "Errands resolved in under 2 minutes, versus 11 before",
+    "25% drop in repeat inquiries",
+    "Customer satisfaction on par with human agents"
+   ],
+   "source": "Klarna AI assistant handles two-thirds of customer service chats in its first month, Klarna press release",
+   "url": "https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/",
+   "t": 134.26
+  }
+ ],
+ "voice": "Kokoro af_heart",
+ "engine": "premium-v3"
 }

@@ -1,52 +1,75 @@
 {
  "transcript": [
-  "Welcome to Fin two oh one, lesson one. This is where reports go right or wrong.",
-  "Think of a flight. There's the price on the website, the price after your company's travel deal, what hit your card today, and the true cost per trip once you spread a yearly pass across all your flights. Cloud billing works exactly like that.",
-  "Here's one hour of a server, in the four FOCUS cost columns. List cost is the public price, before any discount. One dollar. Use it to show what your discounts are worth. Contracted cost is after negotiated rates. Eighty five cents. Use it to measure a contract. Billed cost is what the invoice says this month. Zero, because the commitment was paid upfront in January. Effective cost spreads every upfront fee across the usage it covers. Sixty two cents. That's the true cost, and the one for showback, chargeback and unit economics.",
-  "Here's the classic mistake. A team buys a one year commitment, all upfront, for a hundred and twenty thousand dollars in January. In billed cost, January shows a giant spike. And the rest of the year looks free. In effective cost, January carries about ten thousand dollars, and so does every other month, on the resources that used it. Charge teams on billed cost and the buyer looks reckless while everyone else looks efficient. Charge on effective cost.",
-  "Commitment hours that nothing used still cost money. FOCUS marks used and unused commitment, and the unused part belongs to the central rate owner, not to a random product team.",
-  "Quick check. Pause the video if you need more time. Effective cost. It spreads upfront fees fairly over the usage they cover.",
-  "To recap. There are four costs: list, contracted, billed and effective. Billed cost is for the invoice. Effective cost is for analysis and chargeback. Upfront purchases distort billed cost. And unused commitment is waste that belongs to the central team."
+  "In 2022, Instacart paid Snowflake about 51 million dollars. That's the cash out the door. But the expense for what it actually used that year was 28 million. Same vendor, same year, two numbers. So which one is the cost?",
+  "Fin two oh one, lesson one. Four ways to say what something cost.",
+  "One line of usage can have four different costs. FOCUS gives each one a column, and using the wrong one is the most common reporting mistake in FinOps. List cost is the public price times quantity, before any discount. Compare it with effective cost, and the gap is the value of your discounts. Contracted cost applies negotiated rates, but not commitment discounts. It measures a contract. Billed cost is what's invoiced in that period, upfront fees included. It reconciles the bill. And effective cost is amortized, with commitment fees spread across the usage they cover. Use it for showback, chargeback, unit economics and trends.",
+  "Here's the trap. A team buys a one year, all upfront commitment for $120,000 in January. In billed cost, January shows a $120,000 spike. And for the rest of the year, the covered usage looks free.",
+  "Effective cost spreads that fee across the usage it covers. Each month carries roughly $10,000, against the resources that used the commitment. So charge teams on effective cost.",
+  "Charge on billed cost, and the January buyer looks reckless. Everyone else looks efficient. Unit costs swing with payment timing. Charge on effective cost, and each month carries its share. Cost lands on the teams that used the commitment. And trends stay comparable.",
+  "Now the real thing. Instacart's 2023 IPO prospectus spells it out. Payments to Snowflake climbed from about 13 million dollars in 2020 to 51 million in 2022. The filing says those payments generally represent prepayments for future services, spanning multiple fiscal periods. But the expense for actual usage was 28 million dollars, in each of 2021 and 2022.",
+  "Side by side, it looks like this. In 2021, payments and usage were both about 28 million. In 2022, Instacart paid 51 million, but used 28 million. And it expected to pay only about 15 million in 2023. Billed and effective, almost two times apart in the same year.",
+  "One more trap. Imagine a fifth of that commitment's hours go unused. The used part is charged to the teams that used it. The unused part still costs money. FOCUS marks it in the commitment discount columns, with a status for used versus unused. That's real waste, and it belongs to the central rate optimization owner, not to a random product team.",
+  "Quick check. One huge spike, then near zero compute for eleven months. What's the most likely cause? Reporting on billed cost, with an all upfront commitment. The whole fee lands in one month.",
+  "To recap. List, contracted, billed and effective. Four costs, four jobs. Billed cost reconciles the invoice. Effective cost drives chargeback. List cost minus effective cost is the value of your discounts. Unused commitment cost is real waste, owned centrally. And remember Instacart. $51 million paid, $28 million used. Always say which one you mean."
  ],
- "seconds": 128.1,
+ "seconds": 221.8,
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.35,
+   "title": "Cold open"
+  },
+  {
+   "t": 15.23,
    "title": "Introduction"
   },
   {
-   "t": 5.7,
-   "title": "One seat, four prices"
+   "t": 20.28,
+   "title": "The four costs"
   },
   {
-   "t": 20.3,
-   "title": "One hour of compute, four costs"
+   "t": 60.72,
+   "title": "The amortization trap"
   },
   {
-   "t": 53.8,
-   "title": "The amortization trap: a 120,000 dollar upfront commitment"
+   "t": 104.04,
+   "title": "Inside real companies"
   },
   {
-   "t": 81.8,
-   "title": "Unused commitment is central waste"
+   "t": 152.35,
+   "title": "Unused commitments"
   },
   {
-   "t": 93.1,
+   "t": 174.56,
    "title": "Quick check"
   },
   {
-   "t": 104.0,
+   "t": 191.13,
    "title": "Recap"
-  },
-  {
-   "t": 120.7,
-   "title": "Wrap up"
   }
  ],
  "takeaways": [
-  "List, contracted, billed, effective",
-  "Billed for the invoice, effective for analysis",
-  "Upfront purchases distort billed cost",
-  "Unused commitment is central waste"
- ]
+  "List, contracted, billed, effective: four costs, four jobs",
+  "BilledCost pays the invoice, EffectiveCost drives chargeback",
+  "ListCost minus EffectiveCost is the value of your discounts",
+  "Unused commitment cost is real waste, owned centrally",
+  "Instacart: $51M paid, $28M used. Say which one you mean"
+ ],
+ "cases": [
+  {
+   "company": "Instacart (Maplebear)",
+   "year": "2023",
+   "kind": "SEC filing",
+   "headline": "Instacart's cash payments to Snowflake ran far ahead of its usage.",
+   "facts": [
+    "Paid about $13M, $28M, then $51M (2020 to 2022)",
+    "Mostly prepayments for future services",
+    "Usage expense: $28M in both 2021 and 2022"
+   ],
+   "source": "Maplebear Inc. (Instacart) Prospectus, Form 424B4 (2023), Relationship with Snowflake Inc.",
+   "url": "https://sec.gov/Archives/edgar/data/1579091/000119312523237900/d55348d424b4.htm",
+   "t": 104.04
+  }
+ ],
+ "voice": "Kokoro af_heart",
+ "engine": "premium-v3"
 }

@@ -1,62 +1,83 @@
 {
  "transcript": [
-  "Welcome to Green three five one, lesson one. This course is for the GreenOps side of you.",
-  "When you order a parcel, the van's fuel isn't on your receipt, but it was still burned for you. Cloud carbon is like that. It's real, and it hides behind the bill.",
-  "GreenOps takes the FinOps habits, visibility, ownership, optimization, and a steady rhythm, and applies them to carbon. The FinOps Framework already lists Sustainability as a capability in the Optimize domain.",
-  "The Greenhouse Gas Protocol has three scopes. Scope one is direct emissions you own, like your own boilers and vehicles. Scope two is electricity you buy for your own buildings and data centers. Scope three is everything else in your value chain. Public cloud emissions are the provider's scope one and two, but your scope three. Moving to the cloud moves emissions from your scope two to your scope three. It doesn't make them disappear.",
-  "There are two ways to count electricity, and they can tell very different stories. Location based uses the average carbon of the local grid. Say a hundred and twenty tonnes. Market based reflects the renewable contracts and certificates the buyer holds. The same workload might show just thirty. Always ask which method a report uses before you compare numbers.",
-  "Each big provider has a carbon tool. The AWS Customer Carbon Footprint Tool, the Microsoft Emissions Impact Dashboard, and Google Cloud Carbon Footprint. They differ in scopes, methods, detail and delay. Treat them like early billing data.",
-  "Cost and carbon usually move together, because both follow usage. Delete a zombie resource and you save both. They split on location. A cheap region can sit on a dirty grid, and a clean region can cost more. That trade off is where GreenOps judgment matters.",
-  "Quick check. Pause the video if you need more time. Scope three. They're the provider's scope one and two, and part of your value chain.",
-  "To recap. GreenOps brings FinOps habits to carbon. Cloud emissions are your scope three. Check whether a report is location based or market based. Cost and carbon usually move together, and split on location."
+  "In 2020, Etsy's engineers wanted to know how much energy their cloud used. But cloud providers generally didn't disclose how much energy their services consumed. So Etsy built its own estimates, and called them Cloud Jewels. About 2.1 watt hours per virtual CPU hour. So where do numbers like that come from?",
+  "G R N three fifty one, lesson one. Cloud carbon.",
+  "Every cloud bill has a shadow. The carbon emitted to power and build the machines behind it. GreenOps applies the FinOps way of working to that carbon. Visibility, ownership, optimization, and a steady cadence. The FinOps Framework already includes Sustainability as a capability, in the Optimize Usage and Cost domain.",
+  "The Greenhouse Gas Protocol sorts emissions into three scopes. Scope 1 is direct emissions you own, like your boilers and vehicles. Scope 2 is purchased electricity, for your own buildings and data centers. Scope 3 is everything else in your value chain. That's where your cloud lands. It's the provider's Scope 1 and 2, but your Scope 3. Move a workload from your own data center to the cloud, and its emissions move from your Scope 2 to your Scope 3. They don't disappear.",
+  "Location based uses the average carbon intensity of the grid, where the electricity is used. Market based reflects the energy contracts and certificates the buyer holds, such as renewable energy purchases. The same workload can show very different numbers under each. Before you compare two figures, always ask which method they use.",
+  "Each major provider offers a carbon footprint tool. AWS has the Customer Carbon Footprint Tool. Microsoft has the Emissions Impact Dashboard. And Google Cloud has Carbon Footprint. They differ in scopes covered, method, granularity and delay. Treat them like early billing data. Good for trends and ownership, not yet precise per resource.",
+  "Back to Etsy. Its Code as Craft blog published the method. For servers, 2.1 watt hours per virtual CPU hour. For storage, 0.89 watt hours per terabyte hour on hard disks, and 1.52 on SSDs. And it was clear about the limits. Networking and memory are left out, and the estimates are rough.",
+  "Here's the idea as a formula. Start with usage. vCPU hours and terabyte hours, from your usage data. Multiply by an energy factor, like Etsy's, to get energy. Then multiply by the carbon intensity of that energy. And say which method you used, and what you left out.",
+  "Cost and carbon usually move together, because both follow usage. Delete a zombie resource, and you save both. They split on location. A cheap region can have a dirty grid, and a clean region can cost more. That trade off is where GreenOps judgment matters.",
+  "Quick check. Your company runs a workload on a public cloud. Which scope are those emissions in, for you? Scope 3. The provider's Scope 1 and 2 are part of your value chain.",
+  "To recap. GreenOps applies the FinOps way of working to carbon. Cloud emissions are the provider's Scope 1 and 2, and your Scope 3. Always ask: location based, or market based? Provider tools show trends, not precise numbers per resource. And like Etsy, estimate from usage, and state your limits."
  ],
- "seconds": 142.2,
+ "seconds": 218.6,
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.35,
+   "title": "Cold open"
+  },
+  {
+   "t": 20.64,
    "title": "Introduction"
   },
   {
-   "t": 6.1,
-   "title": "The hidden fuel"
+   "t": 25.24,
+   "title": "GreenOps"
   },
   {
-   "t": 16.1,
-   "title": "GreenOps in one idea"
+   "t": 46.43,
+   "title": "Where carbon sits"
   },
   {
-   "t": 30.4,
-   "title": "The three emission scopes"
+   "t": 75.49,
+   "title": "Two ways to count"
   },
   {
-   "t": 56.1,
-   "title": "Same workload, two accounting methods"
+   "t": 97.56,
+   "title": "The data you can get"
   },
   {
-   "t": 77.9,
-   "title": "Where the data comes from"
+   "t": 120.13,
+   "title": "Inside real companies"
   },
   {
-   "t": 93.7,
-   "title": "Cost and carbon"
+   "t": 160.53,
+   "title": "Practitioner lens"
   },
   {
-   "t": 110.4,
+   "t": 178.26,
    "title": "Quick check"
   },
   {
-   "t": 121.3,
+   "t": 193.92,
    "title": "Recap"
-  },
-  {
-   "t": 134.7,
-   "title": "Wrap up"
   }
  ],
  "takeaways": [
-  "GreenOps brings FinOps habits to carbon",
-  "Cloud emissions are your Scope 3",
-  "Location or market based?",
-  "Cost and carbon split on location"
- ]
+  "GreenOps applies the FinOps way of working to carbon",
+  "Cloud emissions: the provider's Scope 1 and 2, your Scope 3",
+  "Always ask: location based or market based?",
+  "Provider tools show trends, not precise per resource numbers",
+  "Etsy: usage × energy factor, with the limits stated"
+ ],
+ "cases": [
+  {
+   "company": "Etsy",
+   "year": "2020",
+   "kind": "Engineering blog",
+   "headline": "Etsy turned vCPU hours and terabyte hours into energy estimates, and said what they left out.",
+   "facts": [
+    "Server: 2.10 Wh per vCPU hour",
+    "Hard disk storage: 0.89 Wh per TB hour",
+    "Rough by design: networking and RAM left out"
+   ],
+   "source": "Cloud Jewels: Estimating kWh in the Cloud, Etsy Code as Craft",
+   "url": "https://www.etsy.com/codeascraft/cloud-jewels-estimating-kwh-in-the-cloud",
+   "t": 120.13
+  }
+ ],
+ "voice": "Kokoro af_heart",
+ "engine": "premium-v3"
 }

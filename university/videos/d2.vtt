@@ -1,173 +1,225 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:02.847
-Welcome to Fin two oh one, lesson two.
+00:00:00.650 --> 00:00:04.996
+The European Parliament pulls cost data from four very different providers.
 
 2
-00:00:03.097 --> 00:00:06.233
-Imagine every shop printed receipts in a different language,
+00:00:05.276 --> 00:00:10.851
+AWS, Microsoft Azure, IBM Cloud, and Equinix, which runs data centers.
 
 3
-00:00:06.483 --> 00:00:08.275
-with prices in different places,
+00:00:11.131 --> 00:00:15.801
+Four bill formats. One table. The trick is an open schema called FOCUS.
 
 4
-00:00:08.525 --> 00:00:10.445
-and totals hidden in odd corners.
+00:00:16.081 --> 00:00:19.840
+Learn a handful of its columns, and you can question almost any bill.
 
 5
-00:00:10.695 --> 00:00:15.257
-Adding up your month would be a nightmare. That's what cloud, SaaS and AI
+00:00:20.970 --> 00:00:25.991
+Fin two oh one, lesson two. The FOCUS datasets, and the columns you use every day.
 
 6
-00:00:15.257 --> 00:00:17.381
-bills looked like. FOCUS fixes it.
+00:00:27.121 --> 00:00:32.259
+FOCUS is the FinOps Open Cost and Usage Specification, run under the FinOps
 
 7
-00:00:17.631 --> 00:00:22.579
-FOCUS, the FinOps Open Cost and Usage Specification, is an open standard
+00:00:32.259 --> 00:00:35.067
+Foundation as a Linux Foundation project.
 
 8
-00:00:22.579 --> 00:00:24.778
-run under the FinOps Foundation.
+00:00:35.347 --> 00:00:41.183
+It normalizes billing data from AI, cloud, SaaS, data center and other vendors into
 
 9
-00:00:25.028 --> 00:00:29.927
-It puts billing data from cloud, AI, SaaS and data center vendors into one
+00:00:41.183 --> 00:00:43.855
+one shape. The current version is 1.5.
 
 10
-00:00:29.927 --> 00:00:30.788
-common shape.
+00:00:44.985 --> 00:00:49.960
+Cost and Usage is the primary dataset. Most of your daily analysis runs here.
 
 11
-00:00:31.038 --> 00:00:35.961
-The current version is one point five. At the end of 2026, AWS and
+00:00:50.240 --> 00:00:52.588
+The FOCUS site also lists Billing Period,
 
 12
-00:00:35.961 --> 00:00:41.331
-Microsoft exports were at one point two, and Snowflake and Databricks at
+00:00:52.788 --> 00:00:53.787
+Invoice Detail,
 
 13
-00:00:41.331 --> 00:00:42.525
-one point three.
+00:00:53.987 --> 00:00:55.057
+Contract Commitment,
 
 14
-00:00:42.775 --> 00:00:47.255
-Cost and Usage is the main dataset. Most of your daily work happens here.
+00:00:55.257 --> 00:00:57.495
+and S K U Price, still marked preview.
 
 15
-00:00:47.505 --> 00:00:48.593
-Billing Period,
+00:00:58.625 --> 00:01:03.785
+Charge Category is the kind of charge. It has five values: Usage, Purchase, Tax,
 
 16
-00:00:48.843 --> 00:00:51.403
-and Invoice Detail help you match the invoice.
+00:01:03.785 --> 00:01:05.204
+Credit and Adjustment.
 
 17
-00:00:51.653 --> 00:00:54.533
-Contract Commitment describes what you've committed to.
+00:01:05.484 --> 00:01:08.480
+Skip the filter, and tax and credits leak into the line.
 
 18
-00:00:54.783 --> 00:00:58.483
-And SKU Price, still in preview, describes prices.
+00:01:08.760 --> 00:01:10.881
+A one time purchase looks like a spike.
 
 19
-00:00:58.733 --> 00:01:02.597
-Charge category tells you what kind of charge each row is. Here's a
+00:01:11.161 --> 00:01:13.379
+And a credit can make real growth look flat.
 
 20
-00:01:02.597 --> 00:01:03.405
-typical month.
+00:01:13.659 --> 00:01:16.350
+Filter to Usage, and you see consumption alone.
 
 21
-00:01:03.655 --> 00:01:05.553
-Usage, the consumption itself.
+00:01:16.630 --> 00:01:18.492
+A trend an engineer can explain.
 
 22
-00:01:05.803 --> 00:01:07.787
-Purchases, like upfront commitments.
+00:01:18.772 --> 00:01:20.381
+And it works on every provider.
 
 23
-00:01:08.037 --> 00:01:08.763
-Tax.
+00:01:21.511 --> 00:01:26.960
+Service Category gives every charge a normalized category, like Compute, Storage, or
 
 24
-00:01:09.013 --> 00:01:09.802
-Credits.
+00:01:26.960 --> 00:01:28.517
+AI and Machine Learning.
 
 25
-00:01:10.052 --> 00:01:11.055
-And adjustments.
+00:01:28.797 --> 00:01:33.225
+Consumed Quantity is what you used. Say, two thousand five hundred requests.
 
 26
-00:01:11.305 --> 00:01:15.958
-When you study consumption, filter to Usage, or tax and credits sneak into
+00:01:33.505 --> 00:01:36.324
+Pricing Quantity is what the price was applied to.
 
 27
-00:01:15.958 --> 00:01:16.775
-your numbers.
+00:01:36.324 --> 00:01:39.255
+Priced per thousand requests, that's two point five.
 
 28
-00:01:17.025 --> 00:01:20.974
-Since version one point three, FOCUS splits the provider into three
+00:01:39.535 --> 00:01:43.915
+And Resource I D, Tags and Sub Account I D are your hooks for allocation.
 
 29
-00:01:20.974 --> 00:01:22.977
-columns. Who provides the service,
+00:01:44.195 --> 00:01:48.012
+Divide by the wrong one, and your unit cost is off a thousand times.
 
 30
-00:01:23.227 --> 00:01:24.166
-who hosts it,
+00:01:49.142 --> 00:01:53.450
+FOCUS 1.3 replaced the single provider name with three columns.
 
 31
-00:01:24.416 --> 00:01:25.952
-and who issues the invoice.
+00:01:53.730 --> 00:01:56.371
+Service Provider Name, who provides the service.
 
 32
-00:01:26.202 --> 00:01:31.144
-For AI this matters. One model can reach you through a direct contract, a
+00:01:56.651 --> 00:01:58.431
+Host Provider Name, who hosts it.
 
 33
-00:01:31.144 --> 00:01:36.085
-cloud marketplace or a reseller. These columns show the same model's cost
+00:01:58.711 --> 00:02:01.433
+And Invoice Issuer Name, who sends you the invoice.
 
 34
-00:01:36.085 --> 00:01:37.710
-across all three routes.
+00:02:01.713 --> 00:02:07.066
+AI spend often arrives through a marketplace, a reseller or a direct API contract.
 
 35
-00:01:37.960 --> 00:01:40.456
-Quick check. Pause the video if you need more time.
+00:02:07.066 --> 00:02:10.656
+These columns follow one model's cost across all three.
 
 36
-00:01:43.706 --> 00:01:48.937
-Charge category equals Usage. Otherwise tax, credits and purchases sneak
+00:02:11.786 --> 00:02:16.040
+Inside real companies, the big clouds now export FOCUS themselves.
 
 37
-00:01:48.937 --> 00:01:49.155
-in.
+00:02:16.320 --> 00:02:23.411
+In November 2024, AWS made Data Exports for FOCUS 1.0 generally available,
 
 38
-00:01:49.405 --> 00:01:52.733
-To recap. FOCUS puts every vendor's bill in one shape.
+00:02:23.611 --> 00:02:26.026
+after a public preview that began that June.
 
 39
-00:01:52.983 --> 00:01:55.309
-Cost and Usage is the main dataset.
+00:02:27.156 --> 00:02:30.306
+Back to the European Parliament, in the FOCUS site's words.
 
 40
-00:01:55.559 --> 00:01:58.609
-Filter charge category to Usage for consumption.
+00:02:30.586 --> 00:02:36.358
+With FOCUS, the European Parliament unifies cost and usage data across AWS,
 
 41
-00:01:58.859 --> 00:02:02.602
-And provider, host and invoice issuer are separate columns.
+00:02:36.358 --> 00:02:39.437
+Microsoft Azure, IBM Cloud, and Equinix.
 
 42
-00:02:02.852 --> 00:02:06.907
-That's it for this video. Now try the quiz to lock it in. Up next:
+00:02:39.717 --> 00:02:43.352
+Other adopters named there include GitLab, Zoom and Heineken.
 
 43
-00:02:06.907 --> 00:02:08.996
-Allocation that finance will sign.
+00:02:44.482 --> 00:02:46.801
+One catch. Support varies by provider.
+
+44
+00:02:47.081 --> 00:02:49.361
+The specification is at 1.5.
+
+45
+00:02:49.641 --> 00:02:51.500
+Pinecone exports 1.4.
+
+46
+00:02:51.780 --> 00:02:56.623
+Snowflake, Databricks, Mongo D B, Vercel and O V H cloud, 1.3.
+
+47
+00:02:56.903 --> 00:03:03.604
+And AWS and Microsoft, 1.2, as the FOCUS site listed them at the end of 2026.
+
+48
+00:03:03.884 --> 00:03:06.456
+So check the version before you join two exports.
+
+49
+00:03:07.586 --> 00:03:10.656
+Quick check. You buy a model through a cloud marketplace.
+
+50
+00:03:10.656 --> 00:03:12.865
+Which column names who sends the invoice?
+
+51
+00:03:17.645 --> 00:03:21.561
+Invoice Issuer Name. The provider and the host can be different companies.
+
+52
+00:03:22.691 --> 00:03:26.276
+To recap. Cost and Usage is the primary FOCUS dataset.
+
+53
+00:03:26.556 --> 00:03:29.953
+Filter Charge Category to Usage for consumption trends.
+
+54
+00:03:30.233 --> 00:03:34.207
+Consumed and pricing quantities differ when pricing comes in blocks.
+
+55
+00:03:34.487 --> 00:03:39.293
+Since 1.3, three columns name the provider, the host and the invoice issuer.
+
+56
+00:03:39.573 --> 00:03:42.119
+And check each export's version before you join.

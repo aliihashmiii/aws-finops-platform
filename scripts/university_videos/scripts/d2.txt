@@ -1,42 +1,78 @@
-# title | One common language for every bill | 🗣️ 🧾 🌍
-> Welcome to Fin two oh one, lesson two.
-# scene | 🧾 🧾 🧾 😵 | Every vendor, a different receipt
-> Imagine every shop printed receipts in a different language,
-> with prices in different places,
-> and totals hidden in odd corners.
-> Adding up your month would be a nightmare. That's what cloud, SaaS and AI bills looked like. FOCUS fixes it.
-# cards | FOCUS in a nutshell
-- 📖 Open specification :: FOCUS, the FinOps Open Cost and Usage Specification, is an open standard run under the FinOps Foundation.
-- 🌍 Every vendor, one shape :: It puts billing data from cloud, AI, SaaS and data center vendors into one common shape.
-- 🔢 Version 1.5 today :: The current version is one point five. At the end of 2026, AWS and Microsoft exports were at one point two, and Snowflake and Databricks at one point three.
-# cards | The FOCUS datasets
-- 💵 Cost and Usage :: Cost and Usage is the main dataset. Most of your daily work happens here.
-- 🗓️ Billing Period :: Billing Period,
-- 🧾 Invoice Detail :: and Invoice Detail help you match the invoice.
-- 📝 Contract Commitment :: Contract Commitment describes what you've committed to.
-- 🏷️ SKU Price, preview :: And SKU Price, still in preview, describes prices.
-# donut | One month of raw rows by ChargeCategory | %
-> Charge category tells you what kind of charge each row is. Here's a typical month.
-- ⚙️ Usage = 82 :: Usage, the consumption itself.
-- 🛒 Purchase = 9 :: Purchases, like upfront commitments.
-- 🏛️ Tax = 6 :: Tax.
-- 🎁 Credit = 2 :: Credits.
-- 🔧 Adjustment = 1 :: And adjustments.
-> When you study consumption, filter to Usage, or tax and credits sneak into your numbers.
-# flow | Who sold it, who ran it, who billed it
-- 🧠 Service provider / who provides it :: Since version one point three, FOCUS splits the provider into three columns. Who provides the service,
-- 🏢 Host provider / who runs it :: who hosts it,
-- 🧾 Invoice issuer / who bills you :: and who issues the invoice.
-> For AI this matters. One model can reach you through a direct contract, a cloud marketplace or a reseller. These columns show the same model's cost across all three routes.
-# check | You want to analyze consumption only. What should you filter on?
-* ChargeCategory equals Usage
-o ServiceName equals Compute
-o BilledCost greater than zero
-o InvoiceIssuerName equals AWS
-> Quick check. You want to study consumption only. What do you filter on?
-! Charge category equals Usage. Otherwise tax, credits and purchases sneak in.
-# recap
-- 🌍 FOCUS puts every bill in one shape :: To recap. FOCUS puts every vendor's bill in one shape.
-- 💵 Cost and Usage is the main dataset :: Cost and Usage is the main dataset.
-- ⚙️ Filter ChargeCategory to Usage :: Filter charge category to Usage for consumption.
-- 🧾 Provider, host and issuer are separate :: And provider, host and invoice issuer are separate columns.
+// FIN 201, lesson 2: The FOCUS datasets and the columns you use daily
+== hook kicker="European Parliament · FOCUS adopter" icon="files" stat="4 providers" label="four bill formats, read as one table" chapter="Cold open" art="platform@0,0 w=6 d=5; cloud@1.4,1.2 z=2.4 r=0.9; building@0.5,2.8 h=2.6; invoice@2.7,0.6; invoice@3.4,1.9; db@4.7,3.7 c=amber"
+> The European Parliament pulls cost data from four very different providers.
+- AWS, Microsoft Azure, **IBM Cloud** and **Equinix** :: AWS, Microsoft Azure, IBM Cloud, and Equinix, which runs data centers.
+- Four formats, one schema: **FOCUS** :: Four bill formats. One table. The trick is an open schema called FOCUS.
+> Learn a handful of its columns, and you can question almost any bill.
+
+== title title="The FOCUS datasets and the *columns you use daily*" sub="Cost and Usage, ChargeCategory, ServiceCategory, the two quantities and the new provider columns" chapter="Introduction" art="platform@0,0 w=5 d=4; invoice@0.5,0.5; invoice@1.3,1.9; db@3.6,2.3 c=amber"
+> Fin two oh one, lesson two. The FOCUS datasets, and the columns you use every day.
+
+== stat kicker="The open standard" icon="book-open" stat="v1.5" label="the current FOCUS specification" sub="FinOps Open Cost and Usage Specification, run under the FinOps Foundation as a Linux Foundation project" chapter="What FOCUS is" art="platform@0,0 w=10 d=6; server@1.2,1; building@4,0.6 h=2.4; gpu@6.6,1.3; monitor@1.8,4; db@7.6,4.3 c=amber"
+> FOCUS is the FinOps Open Cost and Usage Specification, run under the FinOps Foundation as a Linux Foundation project.
+- AI, cloud, SaaS and data center bills, in one shape :: It normalizes billing data from AI, cloud, SaaS, data center and other vendors into one shape. The current version is 1.5.
+
+== iso kicker="Datasets" icon="database" title="Five datasets, *one primary*" chapter="Datasets" art="platform@0,0 w=7 d=7; db@1,6; db@2.25,4.75; db@3.5,3.5 c=amber; db@4.75,2.25; db@6,1"
+- Cost and Usage | Primary dataset | at=3 dy=-115 icon=database :: Cost and Usage is the primary dataset. Most of your daily analysis runs here.
+- Billing Period | New dataset | at=1 dx=-110 dy=-10 icon=calendar :: The FOCUS site also lists Billing Period,
+- Invoice Detail | at=2 dx=-70 dy=-70 icon=receipt-text :: Invoice Detail,
+- Contract Commitment | at=4 dx=80 dy=-70 icon=lock :: Contract Commitment,
+- SKU Price | Preview | at=5 dx=100 dy=-10 icon=tag :: and S K U Price, still marked preview.
+
+== split kicker="ChargeCategory" icon="filter" title="Analyzing consumption? Filter to *Usage*" left="Every charge category" ltone="bad" right="ChargeCategory = Usage" rtone="good" chapter="Daily columns"
+> Charge Category is the kind of charge. It has five values: Usage, Purchase, Tax, Credit and Adjustment.
+- L: Tax and credits leak into the trend :: Skip the filter, and tax and credits leak into the line.
+- L: A one time purchase looks like a spike :: A one time purchase looks like a spike.
+- L: A credit can make real growth look flat :: And a credit can make real growth look flat.
+- R: Consumption, and nothing else :: Filter to Usage, and you see consumption alone.
+- R: A trend an engineer can explain :: A trend an engineer can explain.
+- R: The same filter on every provider :: And it works on every provider.
+
+== cards kicker="The columns you use daily" icon="layers" title="Category, quantity, *and the hooks*" chapter="Daily columns"
+- ServiceCategory | Compute, Storage, AI and Machine Learning: one set of labels for every vendor | icon=boxes :: Service Category gives every charge a normalized category, like Compute, Storage, or AI and Machine Learning.
+- ConsumedQuantity | What you used. Say, 2,500 Requests | icon=activity big=2,500 :: Consumed Quantity is what you used. Say, two thousand five hundred requests.
+- PricingQuantity | What the price applied to. Priced per 1,000 Requests, that's 2.5 | icon=receipt big=2.5 :: Pricing Quantity is what the price was applied to. Priced per thousand requests, that's two point five.
+- ResourceId, Tags, SubAccountId | The hooks for allocation. That's the next lesson | icon=tags :: And Resource I D, Tags and Sub Account I D are your hooks for allocation.
+> Divide by the wrong one, and your unit cost is off a thousand times.
+
+== flow kicker="New in FOCUS 1.3" icon="split" title="Three companies can sit *behind one charge*" chapter="Provider columns"
+> FOCUS 1.3 replaced the single provider name with three columns.
+- ServiceProviderName | Who provides the service | icon=sparkles :: Service Provider Name, who provides the service.
+- HostProviderName | Who hosts it | icon=server :: Host Provider Name, who hosts it.
+- InvoiceIssuerName | Who sends you the invoice | icon=receipt-text :: And Invoice Issuer Name, who sends you the invoice.
+> AI spend often arrives through a marketplace, a reseller or a direct API contract. These columns follow one model's cost across all three.
+
+== case company="AWS" year="2024" kind="Official announcement" kindicon="newspaper" headline="AWS made FOCUS a native export, so the *standard schema comes straight from the bill*." stat="FOCUS 1.0" statlabel="Data Exports for FOCUS 1.0, generally available November 25, 2024" source="AWS Billing and Cost Management Data Exports for FOCUS 1.0 is now generally available, AWS What's New" url="https://aws.amazon.com/about-aws/whats-new/2024/11/aws-billing-cost-management-data-exports-focus-1-0" chapter="Inside real companies"
+> Inside real companies, the big clouds now export FOCUS themselves.
+- Generally available on **November 25, 2024** :: In November 2024, AWS made Data Exports for FOCUS 1.0 generally available,
+- After a public preview that began in **June 2024** :: after a public preview that began that June.
+
+== quote kicker="A FOCUS adopter" text="With FOCUS, the European Parliament unifies cost and usage data across AWS, Microsoft Azure, IBM Cloud, and Equinix." who="European Parliament" source="FOCUS Adoption by FinOps Practitioners, focus.finops.org" chapter="Inside real companies"
+> Back to the European Parliament, in the FOCUS site's words.
+> With FOCUS, the European Parliament unifies cost and usage data across AWS, Microsoft Azure, IBM Cloud, and Equinix.
+> Other adopters named there include GitLab, Zoom and Heineken.
+
+== bars kicker="FOCUS support, end of 2026" icon="chart-bar" title="Support *varies* by provider" h="1" hl="0" note="A version 1.2 export predates the 1.3 provider columns." chapter="Inside real companies"
+> One catch. Support varies by provider.
+- The FOCUS specification | value=1.5 show="v1.5" icon=book-open :: The specification is at 1.5.
+- Pinecone | value=1.4 show="v1.4" icon=database :: Pinecone exports 1.4.
+- Snowflake, Databricks, MongoDB, Vercel, OVHcloud | value=1.3 show="v1.3" icon=cloud :: Snowflake, Databricks, Mongo D B, Vercel and O V H cloud, 1.3.
+- AWS and Microsoft | value=1.2 show="v1.2" icon=cloud :: And AWS and Microsoft, 1.2, as the FOCUS site listed them at the end of 2026.
+> So check the version before you join two exports.
+
+== check q="A model is bought through a cloud marketplace. Which column names who sends the invoice?" think="4" chapter="Quick check"
+o ServiceProviderName
+o HostProviderName
+* InvoiceIssuerName
+o ServiceCategory
+> Quick check. You buy a model through a cloud marketplace. Which column names who sends the invoice?
+! InvoiceIssuerName. ServiceProviderName is who provides it, HostProviderName is who hosts it. :: Invoice Issuer Name. The provider and the host can be different companies.
+
+== recap chapter="Recap"
+- Cost and Usage is the primary FOCUS dataset :: To recap. Cost and Usage is the primary FOCUS dataset.
+- Filter ChargeCategory to *Usage* for consumption trends :: Filter Charge Category to Usage for consumption trends.
+- Consumed and pricing quantities differ when pricing comes in blocks :: Consumed and pricing quantities differ when pricing comes in blocks.
+- Since 1.3: provider, host and invoice issuer columns :: Since 1.3, three columns name the provider, the host and the invoice issuer.
+- Check each export's FOCUS version before you join :: And check each export's version before you join.
+
+== outro

@@ -1,36 +1,67 @@
-# title | The price tag is never the whole cost | 🖨️ 💧 🧾
-> Welcome to Eco five oh one, lesson two.
-# scene | 🖨️ 💧 💸 | The printer and the ink
-> A cheap printer looks like a bargain,
-> until you buy the ink.
-> Over a year, it costs more than a pricier printer with cheap ink. That's total cost of ownership, and AI hides a lot of ink.
-# donut | Illustrative first year TCO of an AI assistant | %
-- 🪙 Model costs = 30 :: Model costs. Tokens or GPU hours, plus fine tuning and evaluation runs.
-- 🗄️ Data = 20 :: Data. Preparation, labeling, storage, vector databases and pipelines.
-- 🧱 Platform = 15 :: Platform. Gateways, observability, guardrails and security reviews.
-- 👩‍💻 People = 25 :: People. Engineers, product owners and human reviewers.
-- 🎓 Change = 7 :: Change. Training staff and redesigning processes.
-- 🚪 Exit = 3 :: And exit. The cost of switching models or platforms later.
-> In this example, tokens are under a third of the real cost.
-# compare | Buy, build or partner | ✅ When it fits | ⚠️ Hidden cost
-- L: 🛒 Buy: common use case, need speed :: Buy, as SaaS or embedded AI, when the use case is common and speed matters.
-- R: 💺 Seats grow with headcount, lock in :: The hidden cost: seat prices that grow with headcount, and lock in.
-- L: 🏗️ Build: core to your product :: Build on a managed platform when it's core to your product and needs your data.
-- R: 🔧 Maintenance, evaluation, talent :: The hidden cost: ongoing maintenance, evaluation and talent.
-- L: 🤝 Partner: expertise you lack :: Partner when you need expertise you don't have yet.
-- R: 🔗 Dependency, revenue share :: The hidden cost: dependency and revenue share.
-# scene | ⚖️ 🎯 | Compare on cost per successful outcome
-> The AI Business Strategist exam frames this as weighing budget, timelines, capabilities and vendor factors.
-> In FinOps terms, compare the options on cost per successful outcome, over the same horizon, including people.
-# check | Which hidden cost is typical of buying a SaaS AI tool?
-* Per seat costs that grow with headcount
-o GPU maintenance
-o Training your own model
-o Revenue share
-> Quick check. Which hidden cost comes with buying a SaaS AI tool?
-! Per seat costs that grow with headcount, plus lock in.
-# recap
-- 🧾 TCO is far more than tokens :: To recap. TCO is far more than tokens.
-- 🗄️ Data, platform, people, change, exit :: Data, platform, people, change and exit all count.
-- ⚠️ Each option hides a different cost :: Build, buy and partner each hide a different cost.
-- 🎯 Compare on cost per success :: Compare them on cost per successful outcome.
+// AIE 501, lesson 2: Total cost of ownership and build, buy, partner
+== hook kicker="Bloomberg · 2023" icon="cpu" stat="1,300,000" label="A100 GPU hours: the compute budget Bloomberg set to build its own finance LLM" chapter="Cold open" art="platform@0,0 w=6 d=5; gpu@0.5,0.5; gpu@2.4,0.5; gpu@4.2,0.5; gpu@0.5,2; gpu@2.4,2; gpu@4.2,2; building@1.6,3.5 h=2.4; db@4.7,4"
+> In 2023, Bloomberg chose to build its own large language model for finance.
+- **BloombergGPT**: 50 billion parameters :: BloombergGPT. Fifty billion parameters.
+- About **53 days** on **512** A100 GPUs :: Trained for about fifty three days, on five hundred and twelve GPUs.
+> Build, buy or partner is one of the biggest cost decisions in AI. And the invoice never shows the whole cost.
+
+== title title="Total cost of ownership and *build, buy, partner*" sub="Every line of AI TCO, and the hidden cost inside each option" chapter="Introduction" art="platform@0,0 w=5 d=4; building@0.5,0.5 h=2.6; gpu@2.6,0.6; person@1,3 c=amber; coins@3.8,2.6 n=6; lock@2.9,3"
+> Eco five oh one, lesson two. Total cost of ownership, and build, buy or partner.
+
+== iso kicker="AI TCO" icon="layers" title="Six lines of *total cost*" art="platform@0,0 w=9 d=5; gpu@0.5,0.6; db@3.6,1.1; server@6.2,0.5 h=2; person@1.6,3.9 c=amber; person@4.6,3.9 c=teal; lock@7.6,3.2" chapter="Total cost of ownership"
+> AI TCO has six lines. The provider invoice shows one.
+- Model | tokens or GPU hours, tuning, evals | at=1 dx=-210 dy=-10 icon=cpu :: Model costs. API tokens, or GPU hours if you self host, plus fine tuning and evaluation runs.
+- Data | prep, labeling, vector databases | at=2 dx=40 dy=-80 icon=database :: Data. Preparation, labeling, storage, vector databases, pipelines.
+- Platform | gateway, observability, security | at=3 dx=150 dy=-40 icon=shield-check :: Platform. Gateways, observability, guardrails, security reviews.
+- People | engineers, owners, reviewers | at=4 dx=-190 dy=140 icon=users :: People. Engineers, product owners, and reviewers for human in the loop work.
+- Change | training, process redesign | at=5 dx=-40 dy=150 icon=graduation-cap :: Change. Training staff, redesigning processes, supporting the rollout.
+- Exit | the cost of switching later | at=6 dx=160 dy=40 icon=unplug :: And exit. What it costs to move to another model or platform later.
+
+== cards kicker="Three options" icon="git-branch" title="Build, buy or *partner*" chapter="Build, buy, partner"
+- Buy | Common use case, speed matters. Hides: seats that grow with headcount, lock in | icon=shopping-cart :: Buy, SaaS or embedded AI, when the use case is common and speed matters. The hidden cost: per seat fees that grow with headcount, lock in, and limited control of your data.
+- Build | Core to your product, needs your data. Hides: maintenance, evaluation, talent | icon=hammer :: Build, on a managed platform, when it's core to your product and needs your data and control. The hidden cost: ongoing maintenance, evaluation, and talent.
+- Partner | Expertise you don't have yet, or a joint offer. Hides: dependency, revenue share | icon=handshake :: Partner, when you need expertise you don't have yet, or a joint offering. The hidden cost: dependency, revenue share, and coordination.
+
+== flow kicker="Compare like for like" icon="scale" title="One yardstick for *all three*" chapter="Build, buy, partner"
+> How do you compare them fairly?
+- Same horizon | For example, 24 months for every option | icon=calendar-range :: Use the same horizon for every option.
+- Include people | Time and salaries, not just licenses and GPUs | icon=users :: Include the people.
+- Cost per success | Divide by successful outcomes | icon=calculator :: Compare cost per successful outcome.
+- Weigh the rest | Budget, timelines, capabilities, vendor factors | icon=scale :: Then weigh budget, timelines, capabilities and vendor factors, the way AWS's exam guide frames the choice.
+
+== case company="Bloomberg" year="2023" kind="Research paper" kindicon="book-open" headline="Bloomberg chose to *build*, arguing that finance's complexity and terminology warrant a domain specific model." stat="1.3M GPU hours" statlabel="total compute budget, on 40GB A100 GPUs" source="BloombergGPT: A Large Language Model for Finance (arXiv:2303.17564v3), Bloomberg researchers, 2023" url="https://arxiv.org/pdf/2303.17564v3.pdf" art="platform@0,0 w=5 d=3; gpu@0.3,0.4; gpu@2,0.4; db@3.9,1.2; building@1.2,1.6 h=1.6" chapter="Inside real companies"
+> Bloomberg's paper shows what build really means.
+- **363 billion** financial tokens, plus **345 billion** public ones :: The data line. Three hundred sixty three billion tokens of financial data, plus three hundred forty five billion public ones.
+- **64** AWS p4d.24xlarge instances, about **53 days** :: The model line. Sixty four AWS instances, for about fifty three days.
+- Neither source publishes a **dollar cost** for the run :: And notice what's missing. Neither the paper nor the press release gives a dollar cost. If you build, you estimate it yourself.
+> And any model you build ages as general models improve. Budget for the refresh.
+
+== case company="37signals" year="2024" kind="CTO's blog" kindicon="file-text" headline="37signals left the cloud for owned servers, and counts the savings *over five years, not one invoice*." stat="$700,000" statlabel="about what the new Dell hardware cost, in the end" source="Our cloud-exit savings will now top ten million over five years, David Heinemeier Hansson, HEY World" url="https://world.hey.com/dhh/our-cloud-exit-savings-will-now-top-ten-million-over-five-years-c7d9b5bd" art="platform@0,0 w=5 d=3; server@0.4,0.4; server@1.4,0.4; server@2.4,0.4; cloud@4,0.8 z=1.6; coins@3.8,2.2 n=5" chapter="Inside real companies"
+> Here's a build versus buy call from general cloud, not AI. But the TCO logic is the same.
+- Cloud bill: **$3.2 million** a year, down to **$1.3 million** :: 37 Signals, the company behind Basecamp and HEY, says its cloud bill fell from $3.2 million a year to $1.3 million.
+- Projected: **well over $10 million** saved over five years :: Its CTO projects savings of well over ten million dollars over five years.
+- The same team still runs it all, **no added staff** :: And he says the team managing it all is still the same.
+> These are the CTO's own projections, not audited numbers. But the method is right: hardware, run rate and people, over years.
+
+== bars kicker="37signals, in millions of dollars" icon="chart-column" title="Owning beat renting for a *stable* workload" pre="$" unit="M" hl="1" note="The CTO's projection: well over $10M saved in five years." notepos="tr" chapter="Inside real companies"
+> Laid out as bars.
+- Cloud run rate before, per year | value=3.2 icon=cloud :: Three point two million a year before.
+- Cloud bill in 2024 | value=1.3 icon=cloud-off :: One point three million in 2024.
+- Dell hardware, one time | value=0.7 show="$0.7M" icon=server :: For about seven hundred thousand dollars of hardware, paid once.
+
+== check q="Which cost is most often left out of a buy option's TCO?" think="4" chapter="Quick check"
+o The license price
+* Seat growth as headcount grows, and exit cost
+o Taxes
+o Nothing is left out
+> Quick check. Which cost is most often left out when you buy?
+! Seat based costs scale with people, and switching later has a real cost. :: Seat growth and exit cost. Seats scale with people, and switching later costs real money.
+
+== recap chapter="Recap"
+- AI TCO: model, data, platform, people, change, exit :: To recap. AI TCO has six lines: model, data, platform, people, change and exit.
+- Buy hides seat growth and lock in :: Buy hides seat growth and lock in.
+- Build hides maintenance, evaluation and talent :: Build hides maintenance, evaluation and talent.
+- Partner hides dependency and revenue share :: Partner hides dependency and revenue share.
+- Compare on cost per success, same horizon, people included :: Compare all three on cost per success, over the same horizon.
+
+== outro

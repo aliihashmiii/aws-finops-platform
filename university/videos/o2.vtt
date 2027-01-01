@@ -1,141 +1,217 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:04.982
-Welcome to Fin three oh one, lesson two. This one has the most useful
+00:00:00.650 --> 00:00:05.530
+In 2017, just before it went public, Snap signed two enormous promises.
 
 2
-00:00:04.982 --> 00:00:06.281
-formula in FinOps.
+00:00:05.810 --> 00:00:07.801
+Two billion dollars to Google Cloud.
 
 3
-00:00:06.531 --> 00:00:09.774
-A gym membership is cheaper per visit than paying at the door,
+00:00:08.082 --> 00:00:09.879
+And one billion to AWS.
 
 4
-00:00:10.024 --> 00:00:11.624
-but only if you actually go.
+00:00:10.159 --> 00:00:13.622
+Use the capacity or not, the money was owed. So why sign?
 
 5
-00:00:11.874 --> 00:00:16.314
-If you stay on the sofa, you paid for nothing. Cloud commitments work
+00:00:13.622 --> 00:00:15.809
+Because of one simple piece of math.
 
 6
-00:00:16.314 --> 00:00:17.473
-exactly like that.
+00:00:16.939 --> 00:00:19.991
+Fin three oh one, lesson two. Rate optimization.
 
 7
-00:00:17.723 --> 00:00:22.096
-AWS says Compute Savings Plans save up to sixty six percent.
+00:00:21.539 --> 00:00:26.574
+Usage optimization asks, do we need this? Rate optimization asks, for what we do
 
 8
-00:00:22.346 --> 00:00:27.003
-EC2 Instance Savings Plans and Reserved Instances, up to seventy two
+00:00:26.574 --> 00:00:28.776
+need, are we paying the best price?
 
 9
-00:00:27.003 --> 00:00:27.551
-percent.
+00:00:29.056 --> 00:00:33.198
+Savings Plans. You commit to a dollar amount of compute per hour.
 
 10
-00:00:27.801 --> 00:00:31.364
-And Spot, for work that can be interrupted, up to ninety percent.
+00:00:33.198 --> 00:00:38.231
+AWS says up to sixty six percent off, and it follows you across instance types.
 
 11
-00:00:31.614 --> 00:00:36.210
-Azure and Google Cloud have their own versions: reservations, savings
+00:00:38.511 --> 00:00:42.575
+Reserved Instances. You commit to one machine family in one region.
 
 12
-00:00:36.210 --> 00:00:39.474
-plans, committed use discounts and spot machines.
+00:00:42.575 --> 00:00:45.486
+Less flexible, so up to seventy two percent off.
 
 13
-00:00:39.724 --> 00:00:43.607
-Coverage is the share of eligible usage that ran at a discount.
+00:00:45.766 --> 00:00:50.488
+And Spot. Spare capacity at up to ninety percent off, but it can be taken back with
 
 14
-00:00:43.857 --> 00:00:47.505
-Utilization is the share of what you bought that you actually used.
+00:00:50.488 --> 00:00:51.682
+a two minute warning.
 
 15
-00:00:47.755 --> 00:00:50.720
-Low coverage means you're leaving savings on the table.
+00:00:52.812 --> 00:00:56.421
+Mature teams stack all three. Picture your usage across a week.
 
 16
-00:00:50.970 --> 00:00:55.182
-Low utilization means you bought too much. Always report both.
+00:00:56.701 --> 00:01:00.527
+The floor, the capacity you run every single hour, gets a commitment.
 
 17
-00:00:55.432 --> 00:00:59.886
-Here's the rule. With a discount d, you pay one minus d of the on demand
+00:01:00.807 --> 00:01:03.961
+The middle layer, work that can be interrupted, goes to Spot.
 
 18
-00:00:59.886 --> 00:01:04.341
-price for every committed hour, used or not. So the commitment wins when
+00:01:04.241 --> 00:01:08.858
+And the peaks stay On Demand. Paying full price for a short spike beats committing
 
 19
-00:01:04.341 --> 00:01:06.568
-you use more than one minus d of it.
+00:01:08.858 --> 00:01:11.166
+to capacity you'll only use twice a year.
 
 20
-00:01:06.818 --> 00:01:10.786
-A thirty percent discount breaks even at seventy percent utilization.
+00:01:12.296 --> 00:01:16.442
+Here's the rule. With a commitment, you pay for every hour, used or not.
 
 21
-00:01:11.036 --> 00:01:14.556
-A sixty percent discount breaks even at only forty percent.
+00:01:16.442 --> 00:01:19.090
+So what matters is how much you'll really use.
 
 22
-00:01:14.806 --> 00:01:19.198
-That's why deep discounts are attractive, and why the term length matters
+00:01:19.370 --> 00:01:22.773
+With thirty percent off, you pay seventy percent every hour.
 
 23
-00:01:19.198 --> 00:01:19.679
-so much.
+00:01:22.773 --> 00:01:24.872
+So it wins above seventy percent use.
 
 24
-00:01:19.929 --> 00:01:24.004
-Mature teams layer it. A flexible commitment covers the steady floor.
+00:01:25.152 --> 00:01:28.228
+With sixty percent off, it wins at just forty percent.
 
 25
-00:01:24.254 --> 00:01:26.345
-Spot takes work that can be interrupted.
+00:01:28.228 --> 00:01:30.449
+That's why deep discounts tempt people.
 
 26
-00:01:26.595 --> 00:01:28.899
-And on demand handles the spiky top.
+00:01:30.729 --> 00:01:35.215
+But the term matters more than the discount. Three years is a long time to be sure.
 
 27
-00:01:29.149 --> 00:01:31.633
-Commit to the floor, not the average.
+00:01:36.345 --> 00:01:40.756
+Once you commit, watch two numbers. Coverage: how much of your usage ran at a
 
 28
-00:01:31.883 --> 00:01:34.379
-Quick check. Pause the video if you need more time.
+00:01:40.756 --> 00:01:41.271
+discount.
 
 29
-00:01:37.629 --> 00:01:41.371
-Sixty percent. One minus point four is point six.
+00:01:41.551 --> 00:01:45.112
+And utilization: how much of what you bought was actually used.
 
 30
-00:01:41.621 --> 00:01:46.592
-To recap. On AWS you have Savings Plans, Reserved Instances and Spot.
+00:01:45.392 --> 00:01:48.801
+Ninety five percent coverage with sixty percent utilization?
 
 31
-00:01:46.842 --> 00:01:49.445
-Report coverage and utilization together.
+00:01:48.801 --> 00:01:51.756
+You bought too much. One number alone will fool you.
 
 32
-00:01:49.695 --> 00:01:52.895
-Break even utilization is one minus the discount.
+00:01:52.886 --> 00:01:56.568
+Back to Snap. Its filings show exactly how these deals are built.
 
 33
-00:01:53.145 --> 00:01:55.778
-And commit to the floor, not the average.
+00:01:56.848 --> 00:02:01.091
+With Google Cloud, at least four hundred million dollars a year, for five years.
 
 34
-00:01:56.028 --> 00:02:00.073
-That's it for this video. Now try the quiz to lock it in. Up next:
+00:02:01.371 --> 00:02:04.775
+With AWS, one billion dollars over the same stretch.
 
 35
-00:02:00.073 --> 00:02:02.279
-Architecting and workload placement.
+00:02:05.055 --> 00:02:08.196
+And miss a year's minimum, and Snap pays the difference.
+
+36
+00:02:08.196 --> 00:02:10.945
+That's utilization risk, written into a contract.
+
+37
+00:02:12.075 --> 00:02:14.517
+And look at the shape of the AWS promise.
+
+38
+00:02:14.797 --> 00:02:16.231
+Fifty million in year one,
+
+39
+00:02:18.681 --> 00:02:21.857
+rising to three hundred and fifty million by year five.
+
+40
+00:02:22.137 --> 00:02:25.818
+Commit to what you're sure you'll need, and let the floor grow with the business.
+
+41
+00:02:26.948 --> 00:02:29.893
+Lyft's 2019 filing tells the same story.
+
+42
+00:02:30.173 --> 00:02:34.650
+Three hundred million dollars with AWS over three years, at least eighty million
+
+43
+00:02:34.650 --> 00:02:35.209
+each year.
+
+44
+00:02:35.489 --> 00:02:38.629
+Up from a hundred and fifty million just a year earlier.
+
+45
+00:02:38.629 --> 00:02:40.984
+As confidence grew, so did the commitment.
+
+46
+00:02:41.264 --> 00:02:44.373
+And again, fall short, and it may have to pay the difference.
+
+47
+00:02:45.503 --> 00:02:48.264
+Quick check. A commitment gives forty percent off.
+
+48
+00:02:48.264 --> 00:02:50.196
+Above what utilization does it win?
+
+49
+00:02:54.976 --> 00:02:57.415
+Sixty percent. One minus the discount.
+
+50
+00:02:58.545 --> 00:03:02.232
+To recap. Commitments and Spot lower the price, not the usage.
+
+51
+00:03:02.512 --> 00:03:06.872
+Commit to the floor, use Spot for interruptible work, and keep peaks On Demand.
+
+52
+00:03:07.152 --> 00:03:11.026
+A commitment wins once utilization beats one minus the discount.
+
+53
+00:03:11.306 --> 00:03:13.857
+Report coverage and utilization together.
+
+54
+00:03:14.137 --> 00:03:17.305
+And as Snap and Lyft show, a missed minimum still gets paid.

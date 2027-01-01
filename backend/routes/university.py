@@ -136,6 +136,7 @@ def _content() -> dict[str, Any]:
                 lesson["video_minutes"] = round(info.get("seconds", 0) / 60, 1)
                 lesson["chapters"] = info.get("chapters", [])
                 lesson["takeaways"] = info.get("takeaways", [])
+                lesson["cases"] = info.get("cases", [])
     return data
 
 

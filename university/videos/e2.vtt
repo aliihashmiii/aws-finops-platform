@@ -1,129 +1,221 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:03.017
-Welcome to Eco five oh one, lesson two.
+00:00:00.650 --> 00:00:05.724
+In 2023, Bloomberg chose to build its own large language model for finance.
 
 2
-00:00:03.267 --> 00:00:05.273
-A cheap printer looks like a bargain,
+00:00:06.004 --> 00:00:08.919
+BloombergGPT. Fifty billion parameters.
 
 3
-00:00:05.523 --> 00:00:06.845
-until you buy the ink.
+00:00:09.199 --> 00:00:13.359
+Trained for about fifty three days, on five hundred and twelve GPUs.
 
 4
-00:00:07.095 --> 00:00:11.709
-Over a year, it costs more than a pricier printer with cheap ink. That's
+00:00:13.639 --> 00:00:17.589
+Build, buy or partner is one of the biggest cost decisions in AI.
 
 5
-00:00:11.709 --> 00:00:14.977
-total cost of ownership, and AI hides a lot of ink.
+00:00:17.589 --> 00:00:20.203
+And the invoice never shows the whole cost.
 
 6
-00:00:15.227 --> 00:00:20.688
-Model costs. Tokens or GPU hours, plus fine tuning and evaluation runs.
+00:00:21.333 --> 00:00:26.283
+Eco five oh one, lesson two. Total cost of ownership, and build, buy or partner.
 
 7
-00:00:20.938 --> 00:00:25.589
-Data. Preparation, labeling, storage, vector databases and pipelines.
+00:00:27.413 --> 00:00:31.295
+AI TCO has six lines. The provider invoice shows one.
 
 8
-00:00:25.839 --> 00:00:30.233
-Platform. Gateways, observability, guardrails and security reviews.
+00:00:31.575 --> 00:00:37.531
+Model costs. API tokens, or GPU hours if you self host, plus fine tuning and
 
 9
-00:00:30.483 --> 00:00:33.726
-People. Engineers, product owners and human reviewers.
+00:00:37.531 --> 00:00:38.785
+evaluation runs.
 
 10
-00:00:33.976 --> 00:00:36.920
-Change. Training staff and redesigning processes.
+00:00:39.065 --> 00:00:43.525
+Data. Preparation, labeling, storage, vector databases, pipelines.
 
 11
-00:00:37.170 --> 00:00:40.434
-And exit. The cost of switching models or platforms later.
+00:00:43.805 --> 00:00:47.966
+Platform. Gateways, observability, guardrails, security reviews.
 
 12
-00:00:40.684 --> 00:00:44.597
-In this example, tokens are under a third of the real cost.
+00:00:48.246 --> 00:00:52.629
+People. Engineers, product owners, and reviewers for human in the loop work.
 
 13
-00:00:44.847 --> 00:00:48.938
-Buy, as SaaS or embedded AI, when the use case is common and speed
+00:00:52.909 --> 00:00:56.932
+Change. Training staff, redesigning processes, supporting the rollout.
 
 14
-00:00:48.938 --> 00:00:49.434
-matters.
+00:00:57.212 --> 00:01:01.098
+And exit. What it costs to move to another model or platform later.
 
 15
-00:00:49.684 --> 00:00:53.503
-The hidden cost: seat prices that grow with headcount, and lock in.
+00:01:02.228 --> 00:01:06.644
+Buy, SaaS or embedded AI, when the use case is common and speed matters.
 
 16
-00:00:53.753 --> 00:00:57.786
-Build on a managed platform when it's core to your product and needs your
+00:01:06.644 --> 00:01:11.367
+The hidden cost: per seat fees that grow with headcount, lock in, and limited
 
 17
-00:00:57.786 --> 00:00:58.062
-data.
+00:01:11.367 --> 00:01:12.655
+control of your data.
 
 18
-00:00:58.312 --> 00:01:01.853
-The hidden cost: ongoing maintenance, evaluation and talent.
+00:01:12.935 --> 00:01:17.965
+Build, on a managed platform, when it's core to your product and needs your data and
 
 19
-00:01:02.103 --> 00:01:04.621
-Partner when you need expertise you don't have yet.
+00:01:17.965 --> 00:01:22.156
+control. The hidden cost: ongoing maintenance, evaluation, and talent.
 
 20
-00:01:04.871 --> 00:01:07.973
-The hidden cost: dependency and revenue share.
+00:01:22.436 --> 00:01:26.685
+Partner, when you need expertise you don't have yet, or a joint offering.
 
 21
-00:01:08.223 --> 00:01:12.900
-The AI Business Strategist exam frames this as weighing budget, timelines,
+00:01:26.685 --> 00:01:30.235
+The hidden cost: dependency, revenue share, and coordination.
 
 22
-00:01:12.900 --> 00:01:14.922
-capabilities and vendor factors.
+00:01:31.365 --> 00:01:32.771
+How do you compare them fairly?
 
 23
-00:01:15.172 --> 00:01:20.168
-In FinOps terms, compare the options on cost per successful outcome, over
+00:01:33.051 --> 00:01:35.293
+Use the same horizon for every option.
 
 24
-00:01:20.168 --> 00:01:22.563
-the same horizon, including people.
+00:01:35.573 --> 00:01:36.526
+Include the people.
 
 25
-00:01:22.813 --> 00:01:25.309
-Quick check. Pause the video if you need more time.
+00:01:36.806 --> 00:01:38.810
+Compare cost per successful outcome.
 
 26
-00:01:28.559 --> 00:01:31.917
-Per seat costs that grow with headcount, plus lock in.
+00:01:39.090 --> 00:01:44.613
+Then weigh budget, timelines, capabilities and vendor factors, the way AWS's exam
 
 27
-00:01:32.167 --> 00:01:34.919
-To recap. TCO is far more than tokens.
+00:01:44.613 --> 00:01:46.250
+guide frames the choice.
 
 28
-00:01:35.169 --> 00:01:38.497
-Data, platform, people, change and exit all count.
+00:01:47.380 --> 00:01:49.894
+Bloomberg's paper shows what build really means.
 
 29
-00:01:38.747 --> 00:01:41.435
-Build, buy and partner each hide a different cost.
+00:01:50.174 --> 00:01:54.894
+The data line. Three hundred sixty three billion tokens of financial data, plus
 
 30
-00:01:41.685 --> 00:01:44.511
-Compare them on cost per successful outcome.
+00:01:54.894 --> 00:01:57.582
+three hundred forty five billion public ones.
 
 31
-00:01:44.761 --> 00:01:49.275
-That's it for this video. Now try the quiz to lock it in. Up next: Where
+00:01:57.862 --> 00:02:02.684
+The model line. Sixty four AWS instances, for about fifty three days.
 
 32
-00:01:49.275 --> 00:01:50.905
-AI unit costs are heading.
+00:02:02.964 --> 00:02:07.408
+And notice what's missing. Neither the paper nor the press release gives a dollar
+
+33
+00:02:07.408 --> 00:02:09.876
+cost. If you build, you estimate it yourself.
+
+34
+00:02:10.156 --> 00:02:13.557
+And any model you build ages as general models improve.
+
+35
+00:02:13.557 --> 00:02:14.979
+Budget for the refresh.
+
+36
+00:02:16.109 --> 00:02:20.094
+Here's a build versus buy call from general cloud, not AI.
+
+37
+00:02:20.094 --> 00:02:22.156
+But the TCO logic is the same.
+
+38
+00:02:22.436 --> 00:02:29.724
+37 Signals, the company behind Basecamp and HEY, says its cloud bill fell from $3.2
+
+39
+00:02:29.724 --> 00:02:32.447
+million a year to $1.3 million.
+
+40
+00:02:32.727 --> 00:02:37.591
+Its CTO projects savings of well over ten million dollars over five years.
+
+41
+00:02:37.871 --> 00:02:40.615
+And he says the team managing it all is still the same.
+
+42
+00:02:40.895 --> 00:02:44.610
+These are the CTO's own projections, not audited numbers.
+
+43
+00:02:44.610 --> 00:02:48.977
+But the method is right: hardware, run rate and people, over years.
+
+44
+00:02:50.107 --> 00:02:51.222
+Laid out as bars.
+
+45
+00:02:51.502 --> 00:02:53.405
+Three point two million a year before.
+
+46
+00:02:53.685 --> 00:02:56.128
+One point three million in 2024.
+
+47
+00:02:56.408 --> 00:02:59.824
+For about seven hundred thousand dollars of hardware, paid once.
+
+48
+00:03:00.954 --> 00:03:03.973
+Quick check. Which cost is most often left out when you buy?
+
+49
+00:03:08.753 --> 00:03:13.661
+Seat growth and exit cost. Seats scale with people, and switching later costs real
+
+50
+00:03:13.661 --> 00:03:14.021
+money.
+
+51
+00:03:15.151 --> 00:03:21.169
+To recap. AI TCO has six lines: model, data, platform, people, change and exit.
+
+52
+00:03:21.449 --> 00:03:23.177
+Buy hides seat growth and lock in.
+
+53
+00:03:23.457 --> 00:03:26.233
+Build hides maintenance, evaluation and talent.
+
+54
+00:03:26.513 --> 00:03:28.951
+Partner hides dependency and revenue share.
+
+55
+00:03:29.231 --> 00:03:32.798
+Compare all three on cost per success, over the same horizon.

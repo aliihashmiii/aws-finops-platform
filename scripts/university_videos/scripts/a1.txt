@@ -1,39 +1,70 @@
-# title | Where the money in an AI product really goes | 🤖 🪙 🚕
-> Welcome to A I F four oh one, lesson one. This course makes you dangerous in AI cost conversations.
-# scene | 🚕 ⏱️ 🛣️ | Every bill has a meter
-> A taxi meter charges for distance,
-> and for waiting time.
-> An AI bill has its own meter, and it ticks in ways that surprise people.
-# bars | Teams that manage AI spend, State of FinOps | %
-> The FinOps Foundation cites the State of FinOps 2026.
-- 📅 Two years earlier = 31 :: Two years earlier, thirty one percent of respondents managed AI spend.
-- 📅 2026 = 98 :: In 2026, ninety eight percent. AI is core FinOps work now.
-# cards | What drives the bill
-- 📥 Input tokens :: Input tokens. The prompt, instructions, history and retrieved documents. Long contexts multiply this on every call.
-- 📤 Output tokens :: Output tokens. What the model writes back. Most providers charge several times more for output, because it's generated one token at a time.
-- 🧠 Model choice :: Model choice. Price per million tokens can differ by more than ten times between a small model and a frontier model.
-- 🔁 Calls per task :: Calls per task. Agents make many calls to finish one job. Each call looks cheap. The task isn't.
-- 🧰 Everything around it :: And everything around the model. Embeddings, vector databases, guardrails, logging, evaluation, GPUs and people.
-# donut | Where one support bot's AI cost really goes | %
-> Here's an illustrative support bot. Token cost is only part of the story.
-- 🪙 Model tokens = 55 :: Model tokens, a bit over half.
-- 🗄️ Vector database and retrieval = 15 :: Retrieval and the vector database.
-- 🛡️ Guardrails, logging, evaluation = 12 :: Guardrails, logging and evaluation runs.
-- 👩‍💻 People who run it = 18 :: And the people who maintain prompts, data and integrations.
-> Token cost alone usually understates the real cost of an AI product, sometimes by a lot.
-# flow | Three ways AI shows up on the bill
-- 🔌 Direct API / billed by token :: Direct from a model provider, billed by the token.
-- ☁️ Cloud platform / Bedrock, Azure, Vertex :: Through a cloud platform like Amazon Bedrock, Azure OpenAI or Vertex AI, on your cloud invoice.
-- 📦 SaaS seats / AI inside tools :: And as seats or add ons inside SaaS tools. You need all three for a complete picture.
-# check | Which number tells the business the most?
-o Cost per token
-o Cost per call
+// AIF 401, lesson 1: What actually drives an AI bill
+== hook kicker="Character.AI · 2024" icon="message-circle" stat="33x" label="lower serving cost since its 2022 launch, at about 20,000 queries a second" chapter="Cold open" art="platform@0,0 w=6 d=5; gpu@0.6,0.8; gpu@2.6,0.8; server@4.5,0.8 h=2.4; tokens@0.8,3.3 n=5; db@4.6,3.6"
+> Character A I serves about twenty thousand queries every second.
+- Less than **one cent** per hour of conversation :: It says it does that for under one cent per hour of conversation.
+- Levers: **model architecture** and **caching** :: Since its 2022 launch, it cut serving costs at least thirty three times, by changing its model architecture and how it caches.
+> So what actually drives an AI bill? More than tokens.
+
+== title title="What actually *drives an AI bill*" sub="Input and output tokens, model choice, calls per task, and everything around the model" chapter="Introduction" art="platform@0,0 w=5 d=4; gpu@0.5,0.6; tokens@0.6,2.9 n=4; invoice@3.2,1.2"
+> A I F four oh one, lesson one. What actually drives an AI bill.
+
+== stat kicker="State of FinOps 2026" icon="chart-line" stat="98%" label="of respondents now manage AI spend" sub="Up from 31% two years earlier, as cited in the FinOps Foundation's FinOps for AI overview" chapter="Why it's different" art="platform@0,0 w=10 d=6; gpu@1,1; gpu@3.4,1; tokens@6,1.2 n=5; server@8,3.6 h=2.2; coins@2,4.4 n=6; coins@4,4.6 n=4"
+> AI is now core FinOps work. In the State of FinOps 2026, ninety eight percent of respondents manage AI spend. Two years earlier, it was thirty one percent.
+> And AI behaves differently. You pay per token, per request, per hour of reserved capacity, or per seat.
+- Change one prompt, and usage can move **an order of magnitude** :: Change one prompt, and usage can move by an order of magnitude.
+
+== flow kicker="Anatomy of one call" icon="workflow" title="Every call bills you *twice*" chapter="The drivers"
+> Every model call bills you twice.
+- Input tokens | Prompt, system instructions, history, retrieved documents | icon=text-cursor-input :: First for input tokens. The prompt, system instructions, conversation history and retrieved documents.
+- The model | Priced per million tokens | icon=brain-circuit :: The model reads them, priced per million tokens,
+- Output tokens | Everything it generates, one token at a time | icon=message-square :: then bills you again for output tokens, everything it generates.
+> Long contexts and verbose system prompts multiply that on every call.
+
+== bars kicker="Output costs more" icon="chart-column" title="Output tokens cost *4x* input here" note="GPT-4o mini launch prices, per million tokens. OpenAI, July 2024." chapter="The drivers"
+> Output is usually the pricier half.
+- Input tokens | value=0.15 show="$0.15" icon=text-cursor-input :: At launch, Open A I priced G P T four o mini at fifteen cents per million input tokens,
+- Output tokens | value=0.60 show="$0.60" icon=message-square :: and sixty cents per million output tokens.
+> Most providers price output several times higher, because generation runs one token at a time.
+
+== cards kicker="The multipliers" icon="layers" title="Two *multipliers* on top of tokens" chapter="The drivers"
+- Model choice | A small versus a frontier model from the same provider, per million tokens | icon=brain big=10x+ :: Model choice. A small and a frontier model from the same provider can differ by more than ten times per million tokens.
+- Calls per task | Agents and chains make many model calls to finish one user task | icon=repeat big="1 → many" :: And calls per task. Agents and chains make many calls to finish one job. Each call looks cheap. The task isn't.
+
+== formula kicker="The number that matters" icon="calculator" title="Cost per *task*, not per call" expr="[Cost per task] = [Calls per task] × [Cost per call]" chapter="Cost per task"
+> So the number that matters is cost per task.
+- A chat answer: **1 call** at 1 cent = 1 cent per task :: Imagine one call costs one cent. A chat answer makes one call. One cent per task.
+- An agent: **40 calls** at 1 cent = **40 cents** per task :: An agent that makes forty calls costs forty cents per task.
+- Same price per call. **40x** the cost per task :: Same price per call. Forty times the cost per task.
+
+== iso kicker="Beyond tokens" icon="boxes" title="Tokens are *only part* of the total" chapter="Beyond tokens" art="platform@0,0 w=7 d=7; tokens@0.3,6.1 n=3; db@2.1,4.9; gpu@2.9,2.9; monitor@4.2,1.8; person@6.1,0.9 c=amber"
+> Then there's everything around the model.
+- Tokens | the part on the invoice | at=1 dx=-70 dy=-20 icon=coins :: Tokens are the part you see on the invoice.
+- Vector databases | and embeddings | at=2 dx=-40 dy=-90 icon=database :: But add embeddings and vector databases, retrieval and guardrails,
+- GPUs | for self hosted models | at=3 dy=-70 icon=cpu :: GPUs for self hosted or fine tuned models,
+- Logging and evals | at=4 dx=70 dy=-80 icon=monitor :: logging and evaluation runs,
+- People | who run it all | at=5 dx=70 dy=-20 icon=users :: and the people who run it all.
+> Token cost alone usually understates the true cost, sometimes by a lot.
+
+== case company="Character.AI" year="2024" kind="Company blog" kindicon="book-open" headline="Character.AI says its serving bill is driven by the *attention KV cache and caching design*." stat="13.5x" statlabel="cheaper than a competitor on leading commercial APIs, per the post" source="Optimizing AI Inference at Character.AI, Character.AI blog, June 20, 2024" url="https://blog.character.ai/optimizing-ai-inference-at-character-ai/" chapter="Inside real companies"
+> Back to Character A I, and its June 2024 post.
+- About **20,000 queries** every second :: Twenty thousand queries a second, which it puts at about twenty percent of Google Search volume.
+- Serving cost down **33x or more** since 2022 :: Serving costs down at least thirty three times since launch.
+- Levers: **KV cache** and caching between turns :: The levers were Transformer architecture changes, the attention K V cache, which grows with context, and caching between turns.
+> One caution. These are the company's own 2024 figures, and a low unit cost alone doesn't make a business.
+
+== check q="Your AI cost slide shows cost per token. What should it show the business?" think="4" chapter="Quick check"
+o Cost per input token
+o Cost per model call
 * Cost per completed task
-o Total monthly AI bill
-> Quick check. Someone shows you an AI cost slide. Which number tells the business the most?
-! Cost per completed task. Tokens and calls are steps. The business pays for finished work.
-# recap
-- 🪙 Tokens, model, calls, and everything around :: To recap. AI cost is driven by tokens, model choice, calls per task, and everything around the model.
-- 📤 Output tokens usually cost more :: Output tokens usually cost more than input.
-- 🔌 Three routes: API, cloud, SaaS :: AI arrives through APIs, cloud platforms and SaaS seats.
-- ✅ Ask for cost per completed task :: Always ask for cost per completed task.
+o Cost per GPU hour
+> Quick check. An AI cost slide shows cost per token. What should it show the business instead?
+! Cost per task = calls per task × cost per call. Only that tells the business anything. :: Cost per completed task. That's the number the business understands.
+
+== recap chapter="Recap"
+- Input, output, model choice and calls per task drive the bill :: To recap. Input, output, model choice and calls per task drive the bill.
+- Output tokens usually cost several times more than input :: Output tokens usually cost several times more than input.
+- Cost per task = calls per task × cost per call :: Cost per task is calls per task, times cost per call.
+- Count embeddings, retrieval, evals, GPUs and people too :: Count embeddings, retrieval, evals, GPUs and people too.
+- Character.AI: architecture and caching cut serving cost 33x :: And as Character A I shows, architecture and caching can cut unit cost many times over.
+
+== outro

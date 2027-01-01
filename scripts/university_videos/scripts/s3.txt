@@ -1,46 +1,68 @@
-# title | Exam domain three: governance and responsible AI | 🛡️ 🚗 ⚖️
-> Welcome to A I S six oh one, lesson three. Domain three is worth twenty four percent.
-# scene | 🏎️ 🛑 🏁 | Brakes let you go fast
-> Cars have brakes,
-> so they can go fast safely.
-> Governance is the brakes for AI. Done well, it lets a company move faster, not slower.
-# cards | AWS responsible AI dimensions
-- ⚖️ Fairness :: AWS describes responsible AI through core dimensions. Fairness,
-- 🔍 Explainability :: explainability,
-- 🔒 Privacy and security :: privacy and security,
-- 🦺 Safety :: safety,
-- 🎛️ Controllability :: controllability,
-- ✅ Veracity and robustness :: veracity and robustness,
-- 🏛️ Governance :: governance,
-- 🪟 Transparency :: and transparency.
-> The exam asks you to apply them when they trade off. For example, choosing a slightly less accurate but more explainable model for credit decisions.
-# cards | Governance structures
-- 👤 Clear owner and approval :: A clear owner for every AI system, and an approval path before production.
-- 🚦 Risk classes :: Risk classification. Higher risk uses like hiring, lending and health get stricter review.
-- 📜 Regulation :: Regulatory awareness. Laws like the EU AI Act classify systems by risk.
-- 🧑‍⚖️ Human oversight :: Human oversight. Know when a person must review or approve an AI output.
-# compare | Shared responsibility for AI | ☁️ AWS handles | 🏢 You handle
-- L: 🏗️ Infrastructure and services :: The shared responsibility model applies to AI too. AWS secures the underlying infrastructure and services.
-- R: 🗄️ Your data and access :: You're responsible for your data and access,
-- R: ⚙️ Configuration and outputs :: your configuration, and how you use outputs.
-- R: 🛡️ The guardrails you set :: Amazon Bedrock Guardrails can filter harmful content, block denied topics, redact sensitive data and check answers against sources. You configure them.
-# cards | Enterprise AI risks
-- 💧 Data leakage :: Data leakage,
-- 💉 Prompt injection :: prompt injection,
-- ❌ Wrong outputs :: inaccurate outputs,
-- ⚖️ Bias :: bias,
-- ©️ IP exposure :: intellectual property exposure,
-- 🔗 Vendor concentration :: vendor concentration,
-- 💸 Runaway cost :: and runaway cost. As a FinOps practitioner, you add that last one to every risk register.
-# check | Under shared responsibility, who is responsible for how AI outputs are used?
+// AIS 601, lesson 3: Domain 3, governance and responsible AI
+== hook kicker="Air Canada · 2024" icon="gavel" stat="CA$812.02" label="ordered by a tribunal, because of what a chatbot told a customer" chapter="Cold open" art="platform@0,0 w=6 d=5; building@0.5,0.5 h=3; monitor@2.7,0.8; invoice@4.2,1.6; person@3.4,3.7 c=sky; coins@1.6,3.9 n=4"
+> In February 2024, a Canadian tribunal ordered Air Canada to pay a customer just over 812 Canadian dollars. Because of its chatbot.
+- Its chatbot said a bereavement fare could be claimed **after travel** :: The website chatbot said a bereavement fare could be claimed after travel. The airline's own policy said it couldn't.
+- Air Canada, in effect, said the bot was **responsible for itself** :: And in the tribunal's words, Air Canada suggested, in effect, that the chatbot was responsible for its own actions.
+> The tribunal called that a remarkable submission. So who owns what your AI says?
+
+== title title="Governance and *responsible AI*" sub="The dimensions AWS names, the structures that govern AI, and the controls that keep it honest" chapter="Introduction" art="platform@0,0 w=5 d=4; lock@0.7,0.8; server@2.4,0.6 h=2.2; person@1.4,2.9 c=amber; invoice@3,2.2"
+> A I S six oh one, lesson three. Governance and responsible AI.
+
+== stat kicker="Responsible AI, as AWS describes it" icon="shield-check" stat="8" label="core dimensions to weigh in every AI decision" chapter="Responsible AI"
+- **Fairness** · **Explainability** · **Privacy and security** · **Safety** :: AWS describes responsible AI through eight core dimensions. Fairness, explainability, privacy and security, safety,
+- **Controllability** · **Veracity and robustness** · **Governance** · **Transparency** :: controllability, veracity and robustness, governance, and transparency.
+
+== split kicker="Trade offs" icon="scale" title="When accuracy and *explainability* pull apart" left="A bit more accurate" right="A bit less accurate, explainable" ltone="bad" rtone="good" chapter="Responsible AI"
+> The exam tests how you apply them when they pull against each other. Take a credit decision.
+- L: Cannot say why an applicant was turned down :: One model is slightly more accurate, but can't explain why someone was turned down.
+- L: Hard to check for fairness ::
+- L: Hard to defend in a high risk use ::
+- R: Every decision comes with a reason :: The other is slightly less accurate, but it can explain itself.
+- R: Easier to check for fairness ::
+- R: Fits the stricter review lending needs :: For lending, the exam expects you to accept that trade.
+
+== flow kicker="Governance structures" icon="workflow" title="Five pieces of *AI governance*" chapter="Governance"
+- Owner | One per AI system, plus an approval path | icon=user-cog :: Governance starts with an owner for each AI system, and an approval path before production.
+- Classify risk | Hiring, lending and health get stricter review | icon=gauge :: Then classify risk. Hiring, lending and health get stricter review.
+- Know the law | The EU AI Act sets duties by risk class | icon=landmark :: Know the law. The EU AI Act classifies systems by risk, and sets obligations by class.
+- Human oversight | Know when a person must approve | icon=users :: Decide when a human must review or approve an output.
+- Risk register | Leakage, injection, bias, IP, vendors, cost | icon=clipboard-check :: And keep a risk register. Data leakage, prompt injection, wrong outputs, bias, IP exposure, vendor concentration. And as a FinOps practitioner, add runaway cost.
+
+== cards kicker="Controls on AWS" icon="shield" title="What Bedrock Guardrails *can do*" chapter="Controls on AWS"
+- Filter | Harmful content | icon=filter :: Amazon Bedrock Guardrails can filter harmful content,
+- Block | Topics you have denied | icon=octagon-alert :: block topics you've denied,
+- Redact | Sensitive information | icon=eye :: redact sensitive information,
+- Check | Responses against source material | icon=file-check :: and check responses against source material.
+> For the wider set of best practices, there's the Well-Architected Responsible AI Lens.
+
+== iso kicker="Shared responsibility" icon="handshake" title="AWS secures the platform. *You own the use.*" chapter="Controls on AWS" art="platform@0,0 w=8 d=4; server@0.3,2.6 h=1.8; server@1.2,3.1 h=1.5; db@3.4,1; lock@4.4,1.9; person@7.2,0.7 c=amber"
+- AWS | infrastructure and services | at=1 dx=-150 dy=0 icon=cloud :: The shared responsibility model applies to AI too. AWS secures the underlying infrastructure and services.
+- Your data and setup | data, access, configuration | at=3 dx=0 dy=-70 icon=database :: You're responsible for your data, who can access it, and your configuration.
+- Your use of outputs | in your own process | at=5 dx=20 dy=-60 icon=user :: And for how the outputs are used in your business.
+
+== case company="Air Canada" year="2024" kind="Tribunal decision" kindicon="gavel" headline="The tribunal rejected the idea that a chatbot is *responsible for its own actions*." stat="CA$812.02" statlabel="ordered in total: damages, interest and tribunal fees, in Canadian dollars" source="Moffatt v. Air Canada, 2024 BCCRT 149, Civil Resolution Tribunal of British Columbia" url="https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do" chapter="Inside real companies" art="platform@0,0 w=5 d=3; building@0.4,0.5 h=2.8; monitor@2.5,0.7; invoice@3.3,1.5; person@2.4,2.4 c=sky"
+> Back to Air Canada. The decision is Moffatt versus Air Canada.
+- Bot: claim within **90 days** of ticket issue. Policy: not after travel :: The chatbot said the fare could be claimed within ninety days of the ticket being issued. The airline's own page said the policy doesn't apply after travel.
+- Finding: **negligent misrepresentation** :: The tribunal found negligent misrepresentation.
+- **CA$650.88** damages, **CA$36.14** interest, **CA$125** fees :: And it ordered just over six hundred and fifty Canadian dollars in damages, plus interest and fees.
+
+== quote kicker="The tribunal's words" text="It should be obvious to Air Canada that it is responsible for all the information on its website." who="Tribunal Member Christopher C. Rivers" source="Moffatt v. Air Canada, 2024 BCCRT 149" chapter="Inside real companies"
+> The tribunal put it plainly. It should be obvious to Air Canada that it is responsible for all the information on its website.
+> A bot's answer is your answer. Ground it in official policy, test it against that policy, and give it an owner.
+
+== check q="Under shared responsibility for AI on AWS, who owns how model outputs are used in your business?" think="4" chapter="Quick check"
 o AWS
 * The customer
-o The model provider
+o The model provider only
 o Nobody
-> Quick check. Under the shared responsibility model, who's responsible for how AI outputs get used?
-! The customer. AWS secures the infrastructure. You own your data, access, configuration and use of outputs.
-# recap
-- ⚖️ Know the responsible AI dimensions :: To recap. Know the responsible AI dimensions, and apply them when they trade off.
-- 🚦 Owners, risk classes, oversight :: Govern with owners, risk classes, regulation and human oversight.
-- 🤝 Shared responsibility applies to AI :: Shared responsibility applies to AI.
-- 💸 Runaway cost is a real AI risk :: And runaway cost belongs on every AI risk register.
+> Quick check. Under the shared responsibility model, who is responsible for how model outputs are used in your business?
+! AWS secures the infrastructure and services. You own data, access, configuration and the use of outputs. :: The customer. You own the data, the access, the configuration, and how outputs are used.
+
+== recap chapter="Recap"
+- Weigh AWS's 8 responsible AI dimensions in every trade off :: To recap. Weigh the eight responsible AI dimensions in every trade off.
+- Give every AI system an owner and a risk class :: Give every AI system an owner and a risk class.
+- Guardrails filter, block, redact and check :: Guardrails filter, block, redact and check.
+- AWS secures the platform. You own data, access and use :: AWS secures the platform. You own the data, access and use.
+- Air Canada: your chatbot's answer is your answer :: And as Air Canada learned, your chatbot's answer is your answer.
+
+== outro

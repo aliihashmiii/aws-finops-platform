@@ -1,41 +1,65 @@
-# title | Who owns this dollar? | 🏷️ 🍕 ⚖️
-> Welcome to Fin two oh one, lesson three.
-# scene | 🦞 💧 🧾 😤 | Splitting the dinner bill
-> Splitting a restaurant bill sounds easy,
-> until someone ordered the lobster,
-> and someone else only had water.
-> Allocation is how you split the cloud bill fairly, in a way finance will sign.
-# cards | Three building blocks
-- 🏢 Accounts and projects :: First, hierarchy. Accounts, subscriptions or projects map to owners. Simple and complete, but coarse.
-- 🏷️ Tags and labels :: Second, tags or labels on each resource, like owner, environment and cost center. Precise, but never a hundred percent.
-- 🔀 Shared cost rules :: Third, rules for shared costs, like support plans, platform clusters, data transfer or a shared AI gateway.
-# bars | A 30,000 dollar shared cluster, split three ways | $
-> Here's a real choice. A shared Kubernetes cluster costs thirty thousand dollars a month, used by three teams. First, an even split.
-- 🛒 Checkout team, even split = 10000 :: The checkout team pays ten thousand,
-- 🔍 Search team, even split = 10000 :: search pays ten thousand,
-- 🧪 Lab team, even split = 10000 :: and a tiny lab team also pays ten thousand. That punishes the small team.
-# bars | The same cluster, split by CPU hours | $
-> Now split it in proportion to a driver, like CPU hours.
-- 🛒 Checkout team, 60% of CPU = 18000 :: Checkout used sixty percent, so it pays eighteen thousand.
-- 🔍 Search team, 35% of CPU = 10500 :: Search used thirty five percent, ten thousand five hundred.
-- 🧪 Lab team, 5% of CPU = 1500 :: And the lab pays fifteen hundred.
-> A proportional split is usually fairest, because it moves when behavior moves.
-# stat | 92% | allocated, with 8% unallocated and falling | 📊
-> Unallocated cost is a number, not a failure. A practice that shows ninety two percent allocated, eight percent unallocated and falling, earns more trust than one that claims a fake hundred percent.
-# flow | Showback first, chargeback later
-- 👀 Showback / report cost to owners :: Showback reports cost to the owners.
-- 🔧 Fix the data / until people trust it :: Then you fix the data until people trust it.
-- 💸 Chargeback / move money internally :: Only then do you charge back, moving money between internal budgets.
-> Charging back on data people don't trust creates arguments, not accountability.
-# check | Which shared cost split is usually the fairest?
-o Even split
-o Fixed percentage
-* Proportional to a usage driver
-o Whoever has the biggest budget
-> Quick check. Which way of splitting shared cost is usually fairest?
-! Proportional to a driver, like tokens or CPU hours, because it changes when behavior changes.
-# recap
-- 🏷️ Hierarchy, tags and shared cost rules :: To recap. Allocation uses hierarchy, tags and shared cost rules.
-- ⚖️ Proportional split is usually fairest :: A proportional split is usually fairest.
-- 📊 Show unallocated honestly :: Show unallocated cost honestly.
-- 👀 Showback before chargeback :: And do showback before chargeback.
+// FIN 201, lesson 3: Allocation that finance will sign
+== hook kicker="Uber · 2024" icon="database" stat="2,000,000" label="Hive queries a day on one shared data platform. Who pays for each?" chapter="Cold open" art="platform@0,0 w=6 d=5; server@0.6,0.6 h=2.6; server@1.8,0.6 h=2.2; server@3,0.6 h=2.6; coins@4.7,1.6 n=6; person@1.2,3.8 c=sky; person@2.6,4 c=teal; person@4,3.8 c=coral"
+> Every day, Uber's shared big data platform runs about two million Hive queries.
+- Plus **500K** Presto queries and **400K** Spark apps :: Plus half a million Presto queries, and four hundred thousand Spark apps.
+- One platform, **many owners** :: One platform. Many owners.
+> So who pays for each query? That question is allocation.
+
+== title title="Allocation that *finance will sign*" sub="Hierarchy, tags, fair shared cost splits, an honest unallocated line, and showback before chargeback" chapter="Introduction" art="platform@0,0 w=5 d=4; invoice@0.5,0.5; coins@1.7,3 n=5; person@3.2,1.2 c=amber; person@3.9,2.4 c=sky"
+> Fin two oh one, lesson three. Allocation that finance will sign.
+
+== cards kicker="Who owns this dollar?" icon="users" title="Three *building blocks*" chapter="Building blocks"
+> Allocation answers one question. Who owns this dollar? You have three building blocks.
+- Hierarchy | Accounts, subscriptions or projects map to owners. Complete, but coarse. | icon=building-2 :: Hierarchy. Accounts, subscriptions or projects map to owners. Simple and complete, but coarse.
+- Tags and labels | Owner, environment and cost center on each resource. Precise, never 100%. | icon=tags :: Tags and labels. Precise, but coverage is never 100%, and some costs can't be tagged at all.
+- Shared cost splits | Rules for costs that serve many teams | icon=split :: And shared cost splits. Rules for support plans, platform clusters, data transfer, or a shared LLM gateway.
+
+== formula kicker="The fairest default" icon="calculator" title="Proportional split *moves with behavior*" expr="[Team share] = [Team's driver] ÷ [Total driver] × [Shared cost]" chapter="Splitting shared cost"
+> A proportional split charges each team its share of a driver, like CPU hours, requests or tokens.
+- Team A ran 600 of 1,000 CPU hours → **60%** :: Imagine a nine thousand dollar shared cluster. Team A ran six hundred of a thousand CPU hours. Sixty percent.
+- 60% × $9,000 = **$5,400** :: So it pays five thousand four hundred dollars.
+- Next month usage shifts, and the split *shifts with it* :: If its usage drops next month, its share drops with it. That's why it's usually the fairest.
+
+== bars kicker="One small team, three methods" icon="chart-column" title="What the *smallest team* pays" pre="$" hl="2" note="Example: a $9,000 shared cost. The small team uses 10% of the driver." notepos="tr" chapter="Splitting shared cost"
+> Now watch one small team under all three methods. It uses ten percent of the driver.
+- Even split | value=3000 show="$3,000" icon=equal :: An even split charges it three thousand dollars. A third of the bill, for a tenth of the use.
+- Fixed percentage | value=1800 show="$1,800" icon=percent :: A fixed twenty percent, set last year, charges eighteen hundred. It has drifted out of date.
+- Proportional | value=900 show="$900" icon=scale :: Proportional charges nine hundred. Exactly its share.
+
+== donut kicker="Honest reporting" icon="chart-pie" title="Unallocated is *a number*, not a failure" center="92%" centerlabel="allocated" chapter="Honest reporting"
+> Some cost you can't attribute yet. Report it as its own line, with a target to shrink it.
+- Allocated to owners | value=92 show="92%" :: A practice that shows ninety two percent allocated,
+- Unallocated, and falling | value=8 show="8%" c=coral :: and eight percent unallocated and falling,
+> earns more trust than one that claims a hundred percent. Never spread it silently.
+
+== flow kicker="Showback before chargeback" icon="workflow" title="Earn trust, *then* move money" chapter="Honest reporting"
+- Showback | Report cost to each owner | icon=eye :: Start with showback. Report cost to owners.
+- Fix the data | Tags, coverage and splits people trust | icon=wrench :: Then fix the data, until people trust it.
+- Chargeback | Move the money in internal accounts | icon=banknote :: Only then, charge back, and move real money between internal accounts.
+> Charge back on data people don't trust, and you get arguments, not accountability.
+
+== case company="Uber" year="2024" kind="Engineering blog" kindicon="book-open" headline="Uber charges back its shared big data platform to owners, choosing *transparency over hard budgets*." stat="500,000" statlabel="Presto queries a day, plus 400K Spark apps and 2M Hive queries" source="DataCentral: Uber’s Big Data Observability and Chargeback Platform, Uber Engineering Blog" url="https://uber.com/blog/datacentral-ubers-observability-and-chargeback-platform" chapter="Inside real companies"
+> Here's how Uber does it, with a platform called Data Central.
+- Cost by **user, pipeline, app, schedule and queue** :: It tracks usage and cost for each owner, broken down by user, pipeline, application, schedule and queue.
+- **Transparency** instead of hard limits and budgets :: Instead of hard limits and budgets on teams, Uber chose high transparency.
+- HDFSRed files **Jira tickets**: delete tables or add TTLs :: And a tool called H D F S Red opens Jira tickets, asking owners to delete tables or add time to live rules.
+
+== quote kicker="In their words" text="Attribution is critical in driving conservation, identification of anti-patterns, and driving critical cost-reduction initiatives." who="Uber Engineering" source="DataCentral, Uber Engineering Blog, 2024" chapter="Inside real companies"
+> In Uber's own words. Attribution is critical in driving conservation, identification of anti patterns, and driving critical cost reduction initiatives.
+
+== check q="A $9,000 shared cost. Team B ran 30% of the CPU hours. What does a proportional split charge it?" think="4" chapter="Quick check"
+o $900
+* $2,700
+o $3,000
+o $5,400
+> Quick check. A nine thousand dollar shared cost. Team B ran thirty percent of the CPU hours. What does a proportional split charge it?
+! 30% × $9,000 = $2,700. An even split would charge $3,000. :: Two thousand seven hundred dollars. Thirty percent of nine thousand.
+
+== recap chapter="Recap"
+- Allocation answers one question: who owns this dollar? :: To recap. Allocation answers one question. Who owns this dollar?
+- Combine hierarchy, tags and shared cost rules :: Combine hierarchy, tags and rules for shared cost.
+- Proportional splits are fairest: they move with behavior :: Proportional splits are usually the fairest, because they move with behavior.
+- Show unallocated cost as its own line, and shrink it :: Show unallocated cost as its own line, and shrink it.
+- Showback first. Charge back once the data is trusted :: And like Uber, lead with transparency. Charge back once the data is trusted.
+
+== outro

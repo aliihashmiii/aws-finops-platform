@@ -1,149 +1,229 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:03.039
-Welcome to Eco five oh one, lesson three.
+00:00:00.650 --> 00:00:06.041
+Stanford's AI Index tracked what it costs to get G P T 3.5 level answers.
 
 2
-00:00:03.289 --> 00:00:05.187
-When cars got more fuel efficient,
+00:00:06.321 --> 00:00:10.062
+In November 2022, twenty dollars per million tokens.
 
 3
-00:00:05.437 --> 00:00:07.016
-people didn't use less fuel.
+00:00:10.342 --> 00:00:12.844
+By October 2024, seven cents.
 
 4
-00:00:07.266 --> 00:00:08.333
-They drove more,
+00:00:13.124 --> 00:00:17.038
+More than 280 times cheaper. So why do AI bills keep going up?
 
 5
-00:00:08.583 --> 00:00:12.752
-and moved further from work. AI is doing the same thing right now.
+00:00:18.167 --> 00:00:21.954
+Eco five oh one, lesson three. Where AI unit costs are heading.
 
 6
-00:00:13.002 --> 00:00:16.159
-The price per unit of model capability has fallen fast,
+00:00:23.084 --> 00:00:24.810
+Two trends run at the same time.
 
 7
-00:00:16.409 --> 00:00:19.503
-thanks to better models, better hardware and competition.
+00:00:25.090 --> 00:00:29.116
+Price per unit of capability falls, as models and hardware improve,
 
 8
-00:00:19.753 --> 00:00:21.801
-But total AI spend keeps rising,
+00:00:29.316 --> 00:00:30.663
+and providers compete.
 
 9
-00:00:22.051 --> 00:00:26.357
-because cheaper calls make new uses worth building, reasoning models use
+00:00:30.943 --> 00:00:34.921
+But total spend rises. Cheaper calls make new uses worth building.
 
 10
-00:00:26.357 --> 00:00:29.048
-far more tokens, and agents chain many calls.
+00:00:35.201 --> 00:00:37.931
+Reasoning models use far more tokens per task.
 
 11
-00:00:29.298 --> 00:00:34.444
-Economists call this the Jevons paradox. Efficiency gains increase total
+00:00:38.211 --> 00:00:40.133
+And agents chain many calls together.
 
 12
-00:00:34.444 --> 00:00:35.302
-consumption.
+00:00:40.413 --> 00:00:45.096
+Economists call this the Jevons paradox. Efficiency gains increase total
 
 13
-00:00:35.552 --> 00:00:39.608
-Don't promise next year's AI budget will shrink. Promise that cost per
+00:00:45.096 --> 00:00:45.877
+consumption.
 
 14
-00:00:39.608 --> 00:00:40.651
-outcome will fall.
+00:00:47.007 --> 00:00:51.150
+Stanford's AI Index holds the capability fixed, and watches the price.
 
 15
-00:00:40.901 --> 00:00:45.105
-Expect inference to dominate. Training is a project. Inference is a
+00:00:51.430 --> 00:00:57.310
+The bar is a score of 64.8% on the M M L U benchmark.
 
 16
-00:00:45.105 --> 00:00:47.301
-running cost that grows with users.
+00:00:57.310 --> 00:00:59.085
+G P T 3.5 level.
 
 17
-00:00:47.551 --> 00:00:51.968
-Re evaluate model choice every quarter. Today's cheapest good model may be
+00:00:59.365 --> 00:01:03.033
+Twenty dollars per million tokens in November 2022.
 
 18
-00:00:51.968 --> 00:00:53.161
-beaten next quarter.
+00:01:03.313 --> 00:01:09.635
+Seven cents by October 2024. More than 280 times cheaper, in about eighteen months.
 
 19
-00:00:53.411 --> 00:00:57.431
-Commit to spend with a provider, and keep the model choice flexible.
+00:01:10.765 --> 00:01:13.770
+Side by side, the second bar almost disappears.
 
 20
-00:00:57.681 --> 00:01:03.065
-The FinOps Foundation draws a line here. AI FinOps manages AI cost and
+00:01:14.050 --> 00:01:14.982
+Twenty dollars.
 
 21
-00:01:03.065 --> 00:01:03.527
-usage.
+00:01:15.262 --> 00:01:16.130
+Seven cents.
 
 22
-00:01:03.777 --> 00:01:08.438
-AI Economics asks what AI is worth to the business. The Foundation calls
+00:01:16.410 --> 00:01:19.555
+Same capability, same test. Only the price moved.
 
 23
-00:01:08.438 --> 00:01:13.229
-it a shared executive job, and the Tokenomics Foundation, a sister project
+00:01:20.685 --> 00:01:27.227
+Vendors report the same direction. In July 2024, OpenAI launched G P T four oh mini
 
 24
-00:01:13.229 --> 00:01:16.790
-under the Linux Foundation, builds open methods for it.
+00:01:27.227 --> 00:01:30.538
+at fifteen cents per million input tokens.
 
 25
-00:01:17.040 --> 00:01:20.015
-FinOps supplies the cost side of that answer.
+00:01:30.818 --> 00:01:35.795
+OpenAI called it an order of magnitude more affordable than previous frontier
 
 26
-00:01:20.265 --> 00:01:25.077
-Here's the sentence that keeps an AI program funded. Our AI bill will grow
+00:01:35.795 --> 00:01:36.248
+models.
 
 27
-00:01:25.077 --> 00:01:29.889
-as the product grows. What we control is the cost of each resolved ticket,
+00:01:36.528 --> 00:01:40.709
+More than sixty percent cheaper than G P T 3.5 Turbo.
 
 28
-00:01:29.889 --> 00:01:33.010
-and that's down thirty five percent since March.
+00:01:40.989 --> 00:01:45.907
+And it said cost per token had dropped ninety nine percent since text davinci zero
 
 29
-00:01:33.260 --> 00:01:35.756
-Quick check. Pause the video if you need more time.
+00:01:45.907 --> 00:01:46.567
+zero three.
 
 30
-00:01:39.006 --> 00:01:44.109
-It often rises. Cheaper calls make new uses worth building. That's the
+00:01:46.847 --> 00:01:51.329
+Those are the vendor's own claims. But the direction is clear, and routing to the
 
 31
-00:01:44.109 --> 00:01:45.202
-Jevons paradox.
+00:01:51.329 --> 00:01:54.317
+newest cheap tier is a lever you pull again and again.
 
 32
-00:01:45.452 --> 00:01:48.673
-To recap. Unit prices fall while total spend rises.
+00:01:55.447 --> 00:01:59.702
+Don't promise that next year's AI budget will shrink because prices fall.
 
 33
-00:01:48.923 --> 00:01:52.081
-Promise a lower cost per outcome, not a smaller budget.
+00:01:59.702 --> 00:02:02.034
+Promise that cost per outcome will fall.
 
 34
-00:01:52.331 --> 00:01:54.635
-Inference is the running cost to plan for.
+00:02:02.314 --> 00:02:05.506
+Expect inference to dominate. Training is a project.
 
 35
-00:01:54.885 --> 00:01:58.478
-FinOps supplies the cost side of AI Economics.
+00:02:05.506 --> 00:02:08.637
+Inference is a running cost that scales with users.
 
 36
-00:01:58.728 --> 00:02:02.767
-That's it for this video, and for this course. Now try the quiz to lock it
+00:02:08.917 --> 00:02:11.056
+Re evaluate model choice every quarter.
 
 37
-00:02:02.767 --> 00:02:02.931
-in.
+00:02:11.336 --> 00:02:14.932
+And commit spend to a provider or platform, not to a single model.
+
+38
+00:02:16.062 --> 00:02:18.333
+The FinOps Foundation draws a line here.
+
+39
+00:02:18.613 --> 00:02:21.191
+AI FinOps manages AI cost and usage.
+
+40
+00:02:21.471 --> 00:02:23.308
+It supplies the cost side of the answer.
+
+41
+00:02:23.588 --> 00:02:27.812
+AI Economics asks the wider question. What is AI worth to the business?
+
+42
+00:02:28.092 --> 00:02:31.292
+The Foundation calls it a shared executive responsibility,
+
+43
+00:02:31.492 --> 00:02:36.353
+and the Tokenomics Foundation, a sister project under the Linux Foundation, develops
+
+44
+00:02:36.353 --> 00:02:37.511
+open methods for it.
+
+45
+00:02:38.641 --> 00:02:41.686
+So what do you tell a CFO who asks why the bill went up?
+
+46
+00:02:41.686 --> 00:02:44.024
+Something like this, with your own numbers.
+
+47
+00:02:44.304 --> 00:02:49.556
+Our AI bill will grow as the product grows. What we control is the cost of each
+
+48
+00:02:49.556 --> 00:02:52.880
+resolved ticket, and that is down 35% since March.
+
+49
+00:02:53.160 --> 00:02:55.920
+That's the sentence that keeps an AI program funded.
+
+50
+00:02:57.050 --> 00:03:01.028
+Quick check. Token prices fall by half, and total AI spend rises.
+
+51
+00:03:01.028 --> 00:03:02.741
+What's the best explanation?
+
+52
+00:03:07.521 --> 00:03:11.028
+Cheaper calls expand usage. That's the Jevons paradox.
+
+53
+00:03:12.158 --> 00:03:15.755
+To recap. The price of a fixed level of capability falls fast.
+
+54
+00:03:16.035 --> 00:03:20.402
+Total spend still rises, with new uses, reasoning tokens and agents.
+
+55
+00:03:20.682 --> 00:03:23.701
+Promise a falling cost per outcome, not a smaller bill.
+
+56
+00:03:23.981 --> 00:03:27.558
+Expect inference to dominate, and recheck models every quarter.
+
+57
+00:03:27.838 --> 00:03:30.261
+Commit to spend, and keep the model flexible.

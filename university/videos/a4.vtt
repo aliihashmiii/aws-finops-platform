@@ -1,161 +1,237 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:04.505
-Welcome to A I F four oh one, lesson four. These are the levers you'll
+00:00:00.650 --> 00:00:04.212
+In 2024, Anthropic launched prompt caching for Claude.
 
 2
-00:00:04.505 --> 00:00:05.535
-pull most often.
+00:00:04.212 --> 00:00:08.895
+It said caching can cut costs by up to ninety percent for long prompts.
 
 3
-00:00:05.785 --> 00:00:07.897
-Saving on a road trip means two things.
+00:00:09.175 --> 00:00:11.495
+And latency by up to eighty five percent.
 
 4
-00:00:08.147 --> 00:00:09.405
-Drive fewer miles,
+00:00:11.775 --> 00:00:15.174
+Notion adopted it, to make Notion AI faster and cheaper.
 
 5
-00:00:09.655 --> 00:00:14.463
-and pay less per mile. AI is the same. Workload levers use less. Rate
+00:00:15.454 --> 00:00:18.955
+Same model, a much smaller bill. That's what the right lever does.
 
 6
-00:00:14.463 --> 00:00:16.833
-levers pay less for the same work.
+00:00:20.085 --> 00:00:24.471
+A I F four oh one, lesson four. AI rate and workload optimization.
 
 7
-00:00:17.083 --> 00:00:21.736
-Model routing. Send easy tasks, like classification or extraction, to a
+00:00:25.601 --> 00:00:28.099
+Every AI saving comes from one of two families.
 
 8
-00:00:21.736 --> 00:00:26.128
-small model, and hard ones to a frontier model. Test quality first.
+00:00:28.379 --> 00:00:32.881
+Workload levers make you use less. Routing sends simple tasks to a small model.
 
 9
-00:00:26.378 --> 00:00:31.014
-Context discipline. Trim system prompts, summarize history, retrieve fewer
+00:00:33.161 --> 00:00:37.990
+Context discipline trims prompts, summarizes history, and retrieves fewer, better
 
 10
-00:00:31.014 --> 00:00:32.330
-and better documents.
+00:00:37.990 --> 00:00:38.586
+documents.
 
 11
-00:00:32.580 --> 00:00:35.780
-Output control. Structured output and length limits.
+00:00:38.866 --> 00:00:41.406
+Output control sets structure and length limits.
 
 12
-00:00:36.030 --> 00:00:41.135
-Fewer calls. Combine steps, stop agent loops early, and cache full answers
+00:00:41.686 --> 00:00:45.406
+And fewer calls: combine steps, and stop agent loops early.
 
 13
-00:00:41.135 --> 00:00:42.653
-to repeated questions.
+00:00:45.686 --> 00:00:48.411
+Rate levers make you pay less for the same work.
 
 14
-00:00:42.903 --> 00:00:47.649
-Batch processing. OpenAI's Batch API and Anthropic's Message Batches API
+00:00:48.411 --> 00:00:48.752
+Batch.
 
 15
-00:00:47.649 --> 00:00:51.671
-are priced at half the standard rate, for work that can wait.
+00:00:49.032 --> 00:00:49.644
+Caching.
 
 16
-00:00:51.921 --> 00:00:56.436
-Prompt caching. Anthropic prices cache reads at ten percent of the base
+00:00:49.924 --> 00:00:51.168
+Provisioned capacity.
 
 17
-00:00:56.436 --> 00:01:01.143
-input price, with a premium to write the cache. It pays when a long prefix
+00:00:51.448 --> 00:00:52.956
+And negotiated discounts.
 
 18
-00:01:01.143 --> 00:01:02.161
-is reused often.
+00:00:54.086 --> 00:00:56.364
+Routing is often the biggest workload lever.
 
 19
-00:01:02.411 --> 00:01:06.504
-Provisioned capacity pays off when traffic is steady and high. Use the
+00:00:56.644 --> 00:00:57.669
+Requests come in.
 
 20
-00:01:06.504 --> 00:01:08.725
-break even rule from Fin three oh one.
+00:00:57.949 --> 00:01:00.298
+A router checks what kind of task each one is.
 
 21
-00:01:08.975 --> 00:01:12.099
-And negotiated discounts, handled centrally.
+00:01:00.578 --> 00:01:05.068
+Simple work, like classification or extraction, goes to a small, cheap model.
 
 22
-00:01:12.349 --> 00:01:14.717
-Here's the trap. Levers stack, they don't add.
+00:01:05.348 --> 00:01:07.846
+Only the hard tasks reach the frontier model.
 
 23
-00:01:14.967 --> 00:01:16.930
-Start with a thousand dollar workload.
+00:01:08.126 --> 00:01:13.036
+But validate quality on a test set first. A cheap wrong answer is not a saving.
 
 24
-00:01:17.180 --> 00:01:19.868
-Routing cuts forty percent, leaving six hundred.
+00:01:14.166 --> 00:01:19.060
+Here's how Anthropic prices it. Tokens read from the cache cost ten percent of the
 
 25
-00:01:20.118 --> 00:01:23.677
-Caching cuts thirty percent of what's left, leaving four hundred and
+00:01:19.060 --> 00:01:20.194
+normal input price.
 
 26
-00:01:23.677 --> 00:01:24.043
-twenty.
+00:01:20.474 --> 00:01:23.492
+Writing them into the cache costs twenty five percent more.
 
 27
-00:01:24.293 --> 00:01:28.484
-So the saving is five hundred and eighty dollars, not seven hundred.
+00:01:23.772 --> 00:01:29.755
+In its chat with a book example, a hundred thousand token prompt got its first token
 
 28
-00:01:28.734 --> 00:01:31.785
-Adding the percentages gives seven hundred. That's wrong.
+00:01:29.755 --> 00:01:32.035
+in 2.4 seconds, instead of 11.5.
 
 29
-00:01:32.035 --> 00:01:36.353
-Multiplying what remains gives five hundred and eighty. That's right.
+00:01:32.315 --> 00:01:36.441
+And Notion says it uses caching to make Notion AI faster and cheaper.
 
 30
-00:01:36.603 --> 00:01:39.099
-Quick check. Pause the video if you need more time.
+00:01:37.571 --> 00:01:38.957
+Picture the three prices.
 
 31
-00:01:42.349 --> 00:01:47.085
-Six hundred dollars. What's left is point five times point eight, forty
+00:01:39.237 --> 00:01:40.805
+Standard input, a hundred.
 
 32
-00:01:47.085 --> 00:01:49.420
-percent. So you save sixty percent.
+00:01:41.085 --> 00:01:43.269
+A cache write, a hundred and twenty five.
 
 33
-00:01:49.670 --> 00:01:54.563
-To recap. Workload levers use less: routing, context, output and fewer
+00:01:43.549 --> 00:01:44.735
+A cache read, just ten.
 
 34
-00:01:54.563 --> 00:01:54.982
-calls.
+00:01:45.015 --> 00:01:47.754
+Write a long prefix once, then read it ten times.
 
 35
-00:01:55.232 --> 00:01:59.563
-Rate levers pay less: batch, caching, provisioned capacity and discounts.
+00:01:47.754 --> 00:01:51.276
+You pay two hundred and twenty five, instead of eleven hundred.
 
 36
-00:01:59.813 --> 00:02:02.501
-Combine savings by multiplying what remains.
+00:01:52.406 --> 00:01:58.067
+The batch lever is even simpler. OpenAI's Batch API gives a fifty percent discount
 
 37
-00:02:02.751 --> 00:02:06.846
-And always check the provider's current pricing page before quoting a
+00:01:58.067 --> 00:01:59.586
+against its live APIs.
 
 38
-00:02:06.846 --> 00:02:07.261
-number.
+00:01:59.866 --> 00:02:02.011
+You wait up to twenty four hours for results.
 
 39
-00:02:07.511 --> 00:02:12.179
-That's it for this video. Now try the quiz to lock it in. Up next: Unit
+00:02:02.291 --> 00:02:05.322
+And batch jobs don't count toward your standard rate limits.
 
 40
-00:02:12.179 --> 00:02:13.954
-economics for AI workloads.
+00:02:05.602 --> 00:02:10.977
+Anthropic's Message Batches are also priced at half, and Bedrock prices batch below
+
+41
+00:02:10.977 --> 00:02:15.574
+on demand for supported models. Evals, backfills, last night's tickets.
+
+42
+00:02:15.574 --> 00:02:17.193
+If it can wait, batch it.
+
+43
+00:02:18.323 --> 00:02:23.108
+Provisioned capacity pays when traffic is steady, and high enough to keep it busy.
+
+44
+00:02:23.108 --> 00:02:25.791
+Use the break even rule from Fin three oh one.
+
+45
+00:02:26.071 --> 00:02:28.937
+Committed spend agreements are negotiated centrally.
+
+46
+00:02:29.217 --> 00:02:33.183
+And always check the provider's current pricing page before you quote a number.
+
+47
+00:02:34.313 --> 00:02:36.846
+One last trap. Levers stack. They don't add.
+
+48
+00:02:37.126 --> 00:02:42.123
+Say routing cuts a thousand dollar workload by forty percent, and caching cuts it by
+
+49
+00:02:42.123 --> 00:02:42.540
+thirty.
+
+50
+00:02:42.820 --> 00:02:49.591
+Caching only discounts what routing left. A thousand, times 0.6, times 0.7, is four
+
+51
+00:02:49.591 --> 00:02:51.142
+hundred and twenty.
+
+52
+00:02:51.422 --> 00:02:55.083
+So the saving is five hundred and eighty dollars, not seven hundred.
+
+53
+00:02:56.213 --> 00:02:58.763
+Quick check. Which of these suits batch pricing best?
+
+54
+00:03:03.543 --> 00:03:07.445
+Nightly classification. It can wait, so it can run at half price.
+
+55
+00:03:08.575 --> 00:03:13.169
+To recap. Workload levers use less. Rate levers pay less for the same work.
+
+56
+00:03:13.449 --> 00:03:16.726
+Route simple tasks to a small model, after a quality test.
+
+57
+00:03:17.006 --> 00:03:20.102
+Batch what can wait, and cache long prefixes that repeat.
+
+58
+00:03:20.382 --> 00:03:23.057
+Buy capacity only for steady, high traffic.
+
+59
+00:03:23.337 --> 00:03:26.435
+And remember, savings multiply. They never simply add.

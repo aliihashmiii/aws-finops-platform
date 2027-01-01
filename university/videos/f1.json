@@ -1,57 +1,85 @@
 {
  "transcript": [
-  "Hi Ali, welcome to Fin one oh one, lesson one. In the next few minutes you'll see what FinOps really is, the six principles behind it, and the one question that separates good FinOps from bad.",
-  "Picture your company's cloud bill as a restaurant tab that never closes. Everyone keeps ordering, and nobody sees the total. Then the bill lands at the end of the month, and everyone is shocked. FinOps is how a company stops being surprised, and starts deciding what that spending is worth.",
-  "The FinOps Foundation describes FinOps as an operating framework and a culture. Three ideas sit inside it. It gets the most business value from cloud and technology. It helps people make decisions quickly, with good data. And it makes engineering, finance and business teams accountable together. Notice one word that's missing. Savings. FinOps is not a cost cutting program.",
-  "Let's test that with two teams. Team A doubled its cloud bill. But revenue per customer tripled. That's good FinOps. Team B cut its bill by thirty percent. But it broke a product launch, and revenue per customer fell. That's bad FinOps. The question is never just how much did we spend. It's what did we get for it.",
-  "One. Teams need to collaborate. Finance, engineering, product and leaders work together. Two. Business value drives technology decisions. Look at cost per customer, not only the total. Three. Everyone takes ownership for their own technology usage. Engineers own cost, just like speed and quality. Four. FinOps data should be accessible, timely and accurate. Share it as soon as it exists. Five. FinOps should be enabled centrally. A small central team sets things up and buys discounts for everyone. Six. Take advantage of the variable cost model. Buy just in time, and plan in short loops.",
-  "Principles three and five look like they fight each other. They don't. Engineers own usage. How much they run, how big, and for how long. The central team owns rate. That's the price you pay, through commitments, negotiation and discounts. Keep that split in your head. Exam questions love it, and real teams are organized around it.",
-  "Quick check. Pause the video if you need more time. The baseline and the unit cost. A savings number with no baseline and no unit metric is a receipt, not a result.",
-  "To recap. FinOps is about business value, not cost cutting. There are six principles, and you use them together. Engineers own usage, and the central team owns rate. And always ask: compared to what, and per what unit?"
+  "In 2020, Spotify's infrastructure served more than 299 million listeners. You'd expect its cost tool to chase every team that spends more. It doesn't. A bigger bill is not the alarm. The alarm is cost growing faster than the business. That one design choice is the whole idea of FinOps.",
+  "Fin one oh one, lesson one. What FinOps is, and what it is not.",
+  "The FinOps Foundation calls FinOps an operational framework and a cultural practice. It does three things. It maximizes the business value of technology. It enables timely, data driven decisions. And it creates financial accountability, through collaboration between engineering, finance and business. Now notice the word that's missing. Savings.",
+  "Team A doubled its cloud bill, while revenue per customer tripled. Value grew faster than cost. That's good FinOps. Team B cut its bill by 30%, and broke a product launch. A cheaper bill, a worse business. That's not FinOps. So when someone says FinOps saved two million dollars, ask two things. Compared to what baseline? And what happened to unit cost?",
+  "Six principles, in no particular order. You practice them together. One. Teams need to collaborate. Finance, technology, product and leaders, working together. Two. Business value drives technology decisions. Unit metrics show impact better than total spend. Three. Everyone takes ownership for their technology usage. Engineers own cost, from design to operations. Four. FinOps data should be accessible, timely and accurate, and normalized with FOCUS. Five. FinOps should be enabled centrally. Rates and commitments are best handled in one place. Six. Take advantage of the variable cost model. Plan and buy just in time.",
+  "Principles three and five look like they clash. They don't. Engineers own usage. How much runs, at what size, for how long. The central team owns rate. The price you pay, through commitments, negotiation and discounts. Keep this split in your head. It explains how most mature practices are organized.",
+  "Here's how Spotify built that idea into a tool. Cost Insights, a Backstage plugin, shows each team its cost next to business growth. Only teams growing faster than the business get nudged to investigate. And teams decide for themselves if a fix is worth the engineering time.",
+  "Netflix describes its own practice the same way. First, one central data layer for all of its platform data. Then efficiency metrics over time, for each business use case. And notice what's missing. No savings figure at all.",
+  "In Netflix's words, our goal is to enable our engineering organization to make efficiency conscious decisions. Decisions, not cuts.",
+  "Quick check. The bill grew 40%, but cost per active customer fell 20%. How should you read it? A likely success. Value per unit improved, and that's what FinOps measures.",
+  "To recap. FinOps maximizes business value. It is not a cost cutting program. There are six principles, and you practice them together. Engineers own usage. The central team owns rate. Behind any savings claim, ask for the baseline and the unit cost. And Spotify and Netflix judge cost by growth and decisions, not by the bill."
  ],
- "seconds": 165.6,
+ "seconds": 215.1,
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.35,
+   "title": "Cold open"
+  },
+  {
+   "t": 19.41,
    "title": "Introduction"
   },
   {
-   "t": 12.2,
-   "title": "The cloud bill nobody saw coming"
+   "t": 24.36,
+   "title": "The definition"
   },
   {
-   "t": 29.6,
-   "title": "FinOps in one sentence"
-  },
-  {
-   "t": 53.6,
-   "title": "Which team did better?"
-  },
-  {
-   "t": 73.0,
+   "t": 70.06,
    "title": "The six principles"
   },
   {
-   "t": 111.2,
-   "title": "The split behind most FinOps teams"
+   "t": 130.02,
+   "title": "Inside real companies"
   },
   {
-   "t": 131.8,
+   "t": 171.22,
    "title": "Quick check"
   },
   {
-   "t": 145.3,
+   "t": 188.1,
    "title": "Recap"
-  },
-  {
-   "t": 159.3,
-   "title": "Wrap up"
   }
  ],
  "takeaways": [
-  "FinOps is about value, not cost cutting",
-  "Six principles, used together",
-  "Engineers own usage, the center owns rate",
-  "Ask: compared to what, per what unit?"
- ]
+  "FinOps maximizes value, it is not a cost cutting program",
+  "Six principles, practiced together",
+  "Engineers own usage, the central team owns rate",
+  "Behind any savings claim, ask for the baseline and the unit cost",
+  "Spotify and Netflix judge cost by growth and decisions, not the bill"
+ ],
+ "cases": [
+  {
+   "company": "Spotify",
+   "year": "2020",
+   "kind": "Engineering blog",
+   "headline": "Spotify's cost tool compares each team's cloud cost with the growth of the business.",
+   "facts": [
+    "Cost Insights, a Backstage plugin, shows cost vs business growth",
+    "Only teams growing faster than the business get nudged",
+    "Teams decide if a fix is worth the engineering time"
+   ],
+   "source": "Managing Clouds from the Ground Up: Cost Engineering at Spotify, Spotify Engineering",
+   "url": "https://engineering.atspotify.com/2020/9/managing-clouds-from-the-ground-up-cost-engineering-at-spotify",
+   "t": 130.02
+  },
+  {
+   "company": "Netflix",
+   "year": "2024",
+   "kind": "Engineering blog",
+   "headline": "Netflix built a data team to help its engineers make efficiency conscious decisions.",
+   "facts": [
+    "Foundational Platform Data: one central layer for platform data",
+    "Cloud Efficiency Analytics: efficiency metrics per business use case",
+    "The post names no savings figure at all"
+   ],
+   "source": "Cloud Efficiency at Netflix, Netflix TechBlog",
+   "url": "https://netflixtechblog.com/cloud-efficiency-at-netflix-f2a142955f83",
+   "t": 147.4
+  }
+ ],
+ "voice": "Kokoro af_heart",
+ "engine": "premium-v3"
 }

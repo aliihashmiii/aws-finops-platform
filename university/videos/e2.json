@@ -1,52 +1,84 @@
 {
  "transcript": [
-  "Welcome to Eco five oh one, lesson two.",
-  "A cheap printer looks like a bargain, until you buy the ink. Over a year, it costs more than a pricier printer with cheap ink. That's total cost of ownership, and AI hides a lot of ink.",
-  "Model costs. Tokens or GPU hours, plus fine tuning and evaluation runs. Data. Preparation, labeling, storage, vector databases and pipelines. Platform. Gateways, observability, guardrails and security reviews. People. Engineers, product owners and human reviewers. Change. Training staff and redesigning processes. And exit. The cost of switching models or platforms later. In this example, tokens are under a third of the real cost.",
-  "Buy, as SaaS or embedded AI, when the use case is common and speed matters. The hidden cost: seat prices that grow with headcount, and lock in. Build on a managed platform when it's core to your product and needs your data. The hidden cost: ongoing maintenance, evaluation and talent. Partner when you need expertise you don't have yet. The hidden cost: dependency and revenue share.",
-  "The AI Business Strategist exam frames this as weighing budget, timelines, capabilities and vendor factors. In FinOps terms, compare the options on cost per successful outcome, over the same horizon, including people.",
-  "Quick check. Pause the video if you need more time. Per seat costs that grow with headcount, plus lock in.",
-  "To recap. TCO is far more than tokens. Data, platform, people, change and exit all count. Build, buy and partner each hide a different cost. Compare them on cost per successful outcome."
+  "In 2023, Bloomberg chose to build its own large language model for finance. BloombergGPT. Fifty billion parameters. Trained for about fifty three days, on five hundred and twelve GPUs. Build, buy or partner is one of the biggest cost decisions in AI. And the invoice never shows the whole cost.",
+  "Eco five oh one, lesson two. Total cost of ownership, and build, buy or partner.",
+  "AI TCO has six lines. The provider invoice shows one. Model costs. API tokens, or GPU hours if you self host, plus fine tuning and evaluation runs. Data. Preparation, labeling, storage, vector databases, pipelines. Platform. Gateways, observability, guardrails, security reviews. People. Engineers, product owners, and reviewers for human in the loop work. Change. Training staff, redesigning processes, supporting the rollout. And exit. What it costs to move to another model or platform later.",
+  "Buy, SaaS or embedded AI, when the use case is common and speed matters. The hidden cost: per seat fees that grow with headcount, lock in, and limited control of your data. Build, on a managed platform, when it's core to your product and needs your data and control. The hidden cost: ongoing maintenance, evaluation, and talent. Partner, when you need expertise you don't have yet, or a joint offering. The hidden cost: dependency, revenue share, and coordination.",
+  "How do you compare them fairly? Use the same horizon for every option. Include the people. Compare cost per successful outcome. Then weigh budget, timelines, capabilities and vendor factors, the way AWS's exam guide frames the choice.",
+  "Bloomberg's paper shows what build really means. The data line. Three hundred sixty three billion tokens of financial data, plus three hundred forty five billion public ones. The model line. Sixty four AWS instances, for about fifty three days. And notice what's missing. Neither the paper nor the press release gives a dollar cost. If you build, you estimate it yourself. And any model you build ages as general models improve. Budget for the refresh.",
+  "Here's a build versus buy call from general cloud, not AI. But the TCO logic is the same. 37 Signals, the company behind Basecamp and HEY, says its cloud bill fell from $3.2 million a year to $1.3 million. Its CTO projects savings of well over ten million dollars over five years. And he says the team managing it all is still the same. These are the CTO's own projections, not audited numbers. But the method is right: hardware, run rate and people, over years.",
+  "Laid out as bars. Three point two million a year before. One point three million in 2024. For about seven hundred thousand dollars of hardware, paid once.",
+  "Quick check. Which cost is most often left out when you buy? Seat growth and exit cost. Seats scale with people, and switching later costs real money.",
+  "To recap. AI TCO has six lines: model, data, platform, people, change and exit. Buy hides seat growth and lock in. Build hides maintenance, evaluation and talent. Partner hides dependency and revenue share. Compare all three on cost per success, over the same horizon."
  ],
- "seconds": 111.2,
+ "seconds": 218.9,
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.35,
+   "title": "Cold open"
+  },
+  {
+   "t": 20.88,
    "title": "Introduction"
   },
   {
-   "t": 3.3,
-   "title": "The printer and the ink"
+   "t": 26.96,
+   "title": "Total cost of ownership"
   },
   {
-   "t": 15.2,
-   "title": "Illustrative first year TCO of an AI assistant"
+   "t": 61.78,
+   "title": "Build, buy, partner"
   },
   {
-   "t": 44.8,
-   "title": "Buy, build or partner"
+   "t": 106.93,
+   "title": "Inside real companies"
   },
   {
-   "t": 68.2,
-   "title": "Compare on cost per successful outcome"
-  },
-  {
-   "t": 82.8,
+   "t": 180.5,
    "title": "Quick check"
   },
   {
-   "t": 92.2,
+   "t": 194.7,
    "title": "Recap"
-  },
-  {
-   "t": 104.8,
-   "title": "Wrap up"
   }
  ],
  "takeaways": [
-  "TCO is far more than tokens",
-  "Data, platform, people, change, exit",
-  "Each option hides a different cost",
-  "Compare on cost per success"
- ]
+  "AI TCO: model, data, platform, people, change, exit",
+  "Buy hides seat growth and lock in",
+  "Build hides maintenance, evaluation and talent",
+  "Partner hides dependency and revenue share",
+  "Compare on cost per success, same horizon, people included"
+ ],
+ "cases": [
+  {
+   "company": "Bloomberg",
+   "year": "2023",
+   "kind": "Research paper",
+   "headline": "Bloomberg chose to build, arguing that finance's complexity and terminology warrant a domain specific model.",
+   "facts": [
+    "363 billion financial tokens, plus 345 billion public ones",
+    "64 AWS p4d.24xlarge instances, about 53 days",
+    "Neither source publishes a dollar cost for the run"
+   ],
+   "source": "BloombergGPT: A Large Language Model for Finance (arXiv:2303.17564v3), Bloomberg researchers, 2023",
+   "url": "https://arxiv.org/pdf/2303.17564v3.pdf",
+   "t": 106.93
+  },
+  {
+   "company": "37signals",
+   "year": "2024",
+   "kind": "CTO's blog",
+   "headline": "37signals left the cloud for owned servers, and counts the savings over five years, not one invoice.",
+   "facts": [
+    "Cloud bill: $3.2 million a year, down to $1.3 million",
+    "Projected: well over $10 million saved over five years",
+    "The same team still runs it all, no added staff"
+   ],
+   "source": "Our cloud-exit savings will now top ten million over five years, David Heinemeier Hansson, HEY World",
+   "url": "https://world.hey.com/dhh/our-cloud-exit-savings-will-now-top-ten-million-over-five-years-c7d9b5bd",
+   "t": 135.66
+  }
+ ],
+ "voice": "Kokoro af_heart",
+ "engine": "premium-v3"
 }

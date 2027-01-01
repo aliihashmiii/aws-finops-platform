@@ -150,15 +150,14 @@ In live mode the settings endpoint is read-only by default, because thresholds c
 
 Run it locally with `UNIVERSITY_EMAIL=you@example.com UNIVERSITY_DEV_CODES=1 python3 -m uvicorn backend.main:app` and open http://127.0.0.1:8000/university/. With `UNIVERSITY_DEV_CODES=1`, codes are printed in the server log instead of emailed.
 
-**Videos.** `scripts/university_videos/render.py` turns each script in `scripts/university_videos/scripts/` into a picture-led explainer in the style of a good training video. Each scene is drawn to match the narration: real-world analogy scenes, icon card grids, flow diagrams whose arrows draw in, bar and donut charts that grow and count up with real cost examples, big number reveals, before and after comparisons, formulas built step by step, a knowledge check with a countdown, and a recap checklist. On-screen text is kept short and captions carry the words. The renderer also writes chapters, key takeaways and a poster image for the lesson page. A script is plain text, for example:
+**Videos.** `scripts/university_videos/render.py` turns each script in `scripts/university_videos/scripts/` into a narrated explainer of about three minutes. Every frame is drawn by a small HTML motion engine in `scripts/university_videos/engine/` and captured in headless Chromium, so the videos share one design system with the lesson pages: isometric illustrations drawn from the same few shapes, kinetic charts (bars, stacked layers, lines, donuts) that count up, formulas that build step by step, a knowledge check with a countdown and a recap. Each lesson opens on a real company fact and has an "Inside real companies" case file (for example Snap's and Lyft's cloud commitments from their SEC filings), built only from what the company published itself, with the source shown on screen and linked under the video. The renderer also writes captions, chapters, key takeaways, the company cases and a poster image. A script is plain text, for example:
 
 ```
-# bars | Same workload, two accounting methods | t
-- 📍 Location based = 120 :: Location based uses the average carbon of the local grid.
-- 📜 Market based = 30 :: Market based reflects the renewable contracts the buyer holds.
+== case company="Lyft" year="2019" kind="SEC filing" stat="$300,000,000" statlabel="minimum AWS spend, 2019 to 2021" source="Lyft, Inc. Form S-1, 2019" url="https://www.sec.gov/..."
+- At least **$80 million** in each of the three years :: Three hundred million dollars over three years, at least eighty million each year.
 ```
 
-The voice is Kokoro (Apache 2.0), an open source text to speech model that runs offline, and the pictures are Noto Color Emoji (SIL Open Font License 1.1), so no paid service is involved. Edit a script and run `python scripts/university_videos/render.py --models <folder with the Kokoro files> <lesson id>`; `--preview` writes still frames to check the layout.
+The voice is Kokoro (Apache 2.0), an open source text to speech model that runs offline. The music bed and sound effects are synthesized by the renderer, the icons are Lucide (ISC) and the fonts are Inter, Fraunces and JetBrains Mono (SIL OFL), so no paid service is involved. Check a script with `python scripts/university_videos/render.py --check <lesson id>`, write stills with `--frames <lesson id>`, and render with `python scripts/university_videos/render.py --models <folder with the Kokoro files> <lesson id>` (it needs Playwright and a Chromium; `--chrome` points at one). `--audio-only <lesson id>` rebuilds just the sound track under an existing video. Videos are x264 with mono AAC at 64 kbps so all 28 stay around 150 MB, inside Vercel's function size limit.
 
 ## Configuration
 

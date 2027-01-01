@@ -1,38 +1,70 @@
-# title | Cut carbon and cost together, AI included | 🌍 ⚡ 🤖
-> Welcome to Green three five one, lesson two.
-# scene | 🚗 🚲 🕗 | Three ways to cut a car's emissions
-> You can cut a car's emissions three ways.
-> Drive less, or switch to a cleaner ride,
-> and avoid rush hour traffic. Cloud and AI carbon has the same levers.
-# cards | Levers that cut carbon
-- 📉 Use less :: Use less. Removing waste, scheduling and rightsizing all cut carbon too.
-- 🌍 Choose where :: Choose where. Grid carbon varies widely by region. If residency and latency allow, a lower carbon region can cut emissions sharply.
-- 🕗 Choose when :: Choose when. The grid gets cleaner and dirtier through the day. Batch jobs can run in cleaner hours. That's carbon aware computing.
-- 🔋 Efficient hardware :: Choose efficient hardware. Newer chips and ARM processors often do more work per watt.
-# formula | SCI = ((E × I) + M) per R | Software Carbon Intensity, ISO/IEC 21031:2024
-> To measure software, not just servers, the Green Software Foundation created the Software Carbon Intensity specification. It's now an ISO standard.
-- ⚡ E = energy used :: E is the energy used.
-- 🏭 I = grid carbon intensity :: I is the carbon intensity of that energy.
-- 🔩 M = embodied hardware emissions :: M is the embodied emissions of the hardware share you used.
-- 🎯 R = functional unit :: And R is a functional unit, like per user or per transaction. Like a FinOps unit metric, it rewards efficiency instead of punishing growth.
-# cards | GreenOps for AI
-> AI is energy hungry, and inference runs every time a user asks something. The cost levers are carbon levers too.
-- 🔀 Smaller models for easy tasks :: Route simple tasks to smaller models.
-- ✂️ Trim context, cache prefixes :: Trim context, and cache repeated prompt prefixes.
-- 📦 Batch what can wait :: Batch work that can wait.
-- 🛑 Stop runaway agent loops :: And stop runaway agent loops.
-> Training is a one off burst. Inference is a running emission that grows with users.
-# stat | −40% | AI emissions per resolved ticket, while volume doubled | 🌱
-> Here's a line for leadership. Our AI emissions per resolved ticket fell forty percent while volume doubled. A carbon rate per outcome, beside cost per outcome, is the honest way to report sustainable growth.
-# check | A nightly batch job just needs to finish by 8 AM. Best carbon lever?
-o Buy a bigger machine
+// GRN 351, lesson 2: Cutting carbon and cost together, including AI
+== hook kicker="Google · 2024" icon="trending-up" stat="13%" label="rise in Google's total emissions in one year, driven by data center energy" chapter="Cold open" art="platform@0,0 w=6 d=5; server@0.6,0.6 h=2.8; server@1.8,0.6 h=2.4; server@3,0.6 h=2; gpu@3.6,2.6; tokens@0.8,3.6 n=3; turbine@5.2,1 h=3"
+> In its 2024 environmental report, Google said its total emissions rose 13% in a single year.
+- Its data centers: about **1.8x** as efficient as a typical one :: The main driver was data center energy. And Google says its data centers are about 1.8 times as energy efficient as a typical enterprise one.
+- Efficient per unit, and **still up** in total :: So efficiency per unit was high, and the total still rose.
+> When demand grows faster than efficiency, you need every lever.
+
+== title title="Cutting carbon and cost *together*" sub="Where, when and how much, the SCI rate, and GreenOps for AI inference" chapter="Introduction" art="platform@0,0 w=5 d=4; gpu@0.6,0.7; coins@3.4,1 n=5; tree@1.6,3; turbine@3.4,2.6 h=2.4"
+> G R N three fifty one, lesson two. Cutting carbon and cost together.
+
+== cards kicker="Four carbon levers" icon="leaf" title="Use less, then choose *where, when and what*" chapter="Four carbon levers"
+- Use less | Remove waste, schedule, rightsize | icon=trash-2 :: Every usage lever from Fin three oh one cuts carbon too. Remove waste, schedule, rightsize.
+- Choose where | Lower carbon regions, if residency and latency allow | icon=map-pin :: Choose where. Grid intensity varies widely by region. Where residency and latency allow, a lower carbon region can cut emissions sharply.
+- Choose when | Shift batch work to cleaner hours | icon=clock :: Choose when. Grid intensity changes through the day.
+- Choose hardware | Newer chips and ARM often do more per watt | icon=cpu :: And choose efficient hardware. Newer chip generations and ARM based processors often do more work per watt.
+
+== line kicker="An example day on one grid" icon="clock" title="Shift work that can wait to *cleaner hours*" points="62,60,58,57,56,57,60,64,62,55,46,38,34,33,36,44,55,66,72,74,71,68,66,64,63" xlabels="12 AM,,,,,,6 AM,,,,,,12 PM,,,,,,6 PM,,,,,,12 AM" min="20" max="85" chapter="Four carbon levers"
+> Picture carbon intensity across one example day. It rises and falls with the grid's mix.
+- Cleaner hours: run the batch job here | at=13 dy=80 :: When the grid is cleaner, run the work that can wait.
+- Dirtiest peak: keep flexible work away | at=19 :: And keep flexible jobs away from the peak.
+> That's carbon aware, or time shifted, computing.
+
+== formula kicker="Software Carbon Intensity" icon="sigma" title="Measure the software, *not just servers*" expr="[SCI] = ( [E] × [I] + [M] ) ÷ [R]" chapter="The SCI rate"
+> The Green Software Foundation's SCI specification, now an ISO standard, gives you a rate instead of a total.
+- E × I: energy used, times its carbon intensity :: E is the energy used. I is the carbon intensity of that energy, location based.
+- M: embodied emissions of your share of the hardware :: M is the embodied emissions of the hardware share you used.
+- R is a functional unit: per user, per API call, per transaction :: And R is a functional unit. Per user, per API call, per transaction.
+- Like a unit metric: it rewards **efficiency**, not smallness :: Like a FinOps unit metric, it rewards efficiency instead of punishing growth.
+
+== split kicker="GreenOps for AI" icon="brain-circuit" title="Training is a burst. *Inference keeps running.*" left="Training" right="Inference" ltone="good" rtone="bad" licon="zap" ricon="repeat" chapter="GreenOps for AI"
+- L: A one off burst of compute | icon=zap :: AI is energy hungry. Training a large model is a one off burst.
+- L: Large, but it ends | icon=hourglass ::
+- R: Runs every time a user asks | icon=repeat :: Inference runs every time a user asks something.
+- R: A running cost, and a running emission | icon=refresh-cw :: It's a running cost, and a running emission,
+- R: Grows with every new user | icon=users :: that grows with users.
+
+== iso kicker="Levers that cut both" icon="gauge" title="Your AI cost levers are *carbon levers too*" chapter="GreenOps for AI" art="platform@0,0 w=8 d=4; gpu@0.6,1.8; tokens@2.8,2.7 n=4; db@4.8,1.3; server@6.6,0.4 h=2"
+- Smaller model | for simple tasks | at=1 dx=-40 dy=-60 icon=brain :: The cost levers from A I F four oh one are carbon levers too. Route simple tasks to a smaller model.
+- Trim context | fewer tokens per call | at=2 dx=-90 dy=160 icon=scissors :: Trim the context.
+- Cache | repeated prefixes | at=3 dx=-10 dy=-70 icon=database-zap :: Cache repeated prefixes.
+- Batch | work that can wait | at=4 dx=40 dy=-60 icon=timer :: Batch work that can wait. And stop runaway agent loops.
+
+== case company="Google" year="2024" kind="Environmental report" kindicon="file-text" headline="Google's data centers got more efficient, yet its *total emissions still rose*." stat="13%" statlabel="rise in total greenhouse gas emissions, year over year" source="Our 2024 Environmental Report, Google Blog (The Keyword)" url="https://blog.google/outreach-initiatives/sustainability/2024-environmental-report/" chapter="Inside real companies" art="platform@0,0 w=5 d=3; server@0.4,0.5 h=2.4; server@1.5,0.5 h=2; gpu@2.9,1.3; turbine@4.3,0.6 h=2.2"
+> Back to Google. Here's what its 2024 report says.
+- Main driver: **increased data center energy consumption** :: Total emissions rose 13% year over year, primarily driven by increased data center energy consumption.
+- Data centers about **1.8x** as efficient as a typical enterprise one :: Even with data centers about 1.8 times as energy efficient as a typical enterprise data center.
+> Per unit efficiency doesn't cap the total. GreenOps needs absolute targets too.
+
+== case company="Google DeepMind" year="2016" kind="Engineering blog" kindicon="newspaper" headline="Machine learning cut the energy Google data centres use *for cooling* by 40%." stat="40%" statlabel="less energy used for cooling, not 40% of total energy" source="DeepMind AI Reduces Google Data Centre Cooling Bill by 40%, Google DeepMind Blog" url="https://deepmind.google/blog/deepmind-ai-reduces-google-data-centre-cooling-bill-by-40/" chapter="Inside real companies" art="platform@0,0 w=5 d=3; server@0.4,0.5 h=2.2; server@1.5,0.5 h=2.2; box@3,1 w=1.2 d=1 h=1 c=sky; coins@4.3,2 n=4"
+> And here's a lever that cut cost and carbon at once.
+- Cooling energy only, **not** total energy :: In 2016, DeepMind said its AI cut the energy Google data centers use for cooling by 40%. That's cooling energy only.
+- Equal to a **15%** cut in overall PUE overhead :: Across the facility, it equalled a 15% reduction in PUE overhead.
+> Less energy means a smaller bill and fewer emissions, at the same time.
+
+== check q="A nightly batch job has no deadline before 8 AM. Which carbon lever fits best?" think="4" chapter="Quick check"
+o Buy a bigger instance
 * Shift it to cleaner grid hours
-o Add more replicas
 o Move it to a SaaS tool
-> Quick check. A nightly batch job only needs to finish by eight in the morning. Which carbon lever fits best?
-! Shift it to cleaner grid hours. That's time shifting, the heart of carbon aware computing.
-# recap
-- 🌍 Use less, choose where and when :: To recap. Use less, choose where, choose when, and pick efficient hardware.
-- 🧮 SCI is carbon per functional unit :: SCI is a carbon rate per functional unit.
-- 🤖 AI cost levers are carbon levers :: AI cost levers are carbon levers too.
-- 🌱 Report carbon per outcome :: Report carbon per outcome next to cost per outcome.
+o Add more replicas
+> Quick check. A nightly batch job has no deadline before eight in the morning. Which carbon lever fits best?
+! Time shifting runs flexible work when grid carbon intensity is lower. :: Shift it to cleaner grid hours. That's time shifting.
+
+== recap chapter="Recap"
+- Use less, then choose where, when and what hardware :: To recap. Use less, then choose where, when, and what hardware.
+- SCI = ((E × I) + M) per R: a rate, not a total :: SCI is a rate, not a total.
+- AI inference is a running cost and a running emission :: AI inference is a running cost, and a running emission.
+- Smaller models, trimmed context, caching and batching cut both :: Smaller models, trimmed context, caching and batching cut both.
+- Google: better efficiency did not stop the total rising :: And as Google shows, better efficiency doesn't stop the total rising.
+
+== outro

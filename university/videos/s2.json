@@ -1,62 +1,79 @@
 {
  "transcript": [
-  "Welcome to A I S six oh one, lesson two. Domain two is the biggest on the exam, at twenty eight percent.",
-  "A smart investor doesn't buy every stock. They pick a few and track them, and sell the losers early. AI use cases deserve the same discipline.",
-  "Score each candidate on business value, feasibility, meaning data, skills and integration, risk, strategic fit, and, as the exam guide adds, sustainability. Start with high value, high feasibility cases. Later, use the same scores to decide whether to scale, pause or stop.",
-  "Here's a quick scoring example, out of twenty five. A support assistant scores twenty one. Start here. Invoice extraction scores eighteen. Next in line. An AI ad generator scores nine. Park it.",
-  "Track tangible KPIs, like cost reduction, and revenue growth. And intangible ones, like customer satisfaction, and employee experience. Set a baseline first, and compute ROI with every cost included.",
-  "Efficiency gains are valuable, but competitors can copy them. Unique data, a better customer experience, or a new business model are hard to copy. That's real advantage.",
-  "Know the pricing shapes. Consumption based, per token or request. Capacity based, like provisioned throughput or instances. And seat based. Also know that AWS Pricing Calculator and Cost Explorer support planning, Savings Plans reduce rates, and AWS Marketplace supports buy and partner choices.",
-  "Quick check. Pause the video if you need more time. Pause scaling and fix the unit cost first. Scale, pause or stop is a call the exam expects you to make with data.",
-  "To recap. Prioritize on value, feasibility, risk and fit. Set a baseline, track KPIs and compute a full ROI. Hard to copy advantage beats easy efficiency. Know consumption, capacity and seat pricing."
+  "By June 2024, 98% of Morgan Stanley's Financial Advisor teams had adopted its generative AI assistant. It had been fully rolled out in September 2023. And then the firm launched its next tool, for meeting notes. How do you decide which AI idea goes first, and which one comes next?",
+  "A I S six oh one, lesson two. Strategy and business value.",
+  "This domain is the largest part of the exam, at twenty eight percent. The other three are twenty four percent each. It asks three things. Align AI with business goals, measure the value, and use AI for competitive advantage.",
+  "Score every candidate on business value, feasibility, meaning data, skills and integration, risk, and strategic fit. The exam guide also names sustainability. Start with high value, high feasibility.",
+  "Imagine three ideas, each scored one to five on those four things. A meeting notes assistant scores seventeen. It goes first. Contract search scores fourteen. It's next. A custom model from scratch scores seven. It waits. Keep those scores. Later, they tell you whether to scale, pause, or stop.",
+  "Then define your KPIs, before launch. Tangible ones, like cost reduction and revenue growth. Intangible ones, like customer satisfaction. Set the baseline before launch, not after. And count all the costs, not just the model bill.",
+  "Ask whether AI improves something competitors can copy easily, like efficiency. Or whether it builds something hard to copy. Unique data, a better customer experience, or a new business model. Then match the investment to your industry's maturity and competitive pressure.",
+  "Know the pricing shapes. Consumption based, per token or per request. Capacity based, like provisioned throughput. You pay for the capacity every hour, used or not. And seat based, per user. To plan, use AWS Pricing Calculator and Cost Explorer. Savings Plans lower rates, and AWS Marketplace covers buy and partner choices.",
+  "Back to Morgan Stanley. Its June 2024 press release shows the pattern. The assistant was fully rolled out in September 2023. Nine months later, the firm reported ninety eight percent adoption. Then came Debrief. With client consent, it takes meeting notes, summarizes them, drafts the follow up email, and saves the notes to Salesforce. One advisor quoted in the release says it saves about half an hour per meeting. That's one person's view, not a firm wide figure.",
+  "Quick check. After three months, a pilot shows low value and low feasibility. What's the expected call? Pause or terminate it. The scores decide.",
+  "To recap. Domain two is the largest, at twenty eight percent. Score ideas on value, feasibility, risk and fit. Set KPIs and a baseline before launch. Know the pricing shapes: consumption, capacity and seat. And like Morgan Stanley, prove adoption, then add the next use case."
  ],
- "seconds": 132.1,
+ "seconds": 198.4,
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.35,
+   "title": "Cold open"
+  },
+  {
+   "t": 20.06,
    "title": "Introduction"
   },
   {
-   "t": 7.5,
-   "title": "Invest like a pro"
+   "t": 24.95,
+   "title": "The biggest domain"
   },
   {
-   "t": 17.0,
-   "title": "Score every use case"
+   "t": 40.66,
+   "title": "Prioritizing"
   },
   {
-   "t": 36.4,
-   "title": "Three candidate use cases, total score"
+   "t": 73.5,
+   "title": "Measuring value"
   },
   {
-   "t": 49.3,
-   "title": "KPIs that tell the whole story"
+   "t": 106.62,
+   "title": "Pricing"
   },
   {
-   "t": 63.7,
-   "title": "Competitive advantage"
+   "t": 129.64,
+   "title": "Inside real companies"
   },
   {
-   "t": 75.4,
-   "title": "Pricing shapes to know"
-  },
-  {
-   "t": 96.2,
+   "t": 160.14,
    "title": "Quick check"
   },
   {
-   "t": 110.3,
+   "t": 174.45,
    "title": "Recap"
-  },
-  {
-   "t": 124.7,
-   "title": "Wrap up"
   }
  ],
  "takeaways": [
-  "Score value, feasibility, risk, fit",
-  "Baseline, KPIs and full ROI",
-  "Hard to copy beats easy to copy",
-  "Consumption, capacity, seats"
- ]
+  "Domain 2 is the largest: 28% of the exam",
+  "Score ideas on value, feasibility, risk and fit",
+  "Set KPIs and a baseline before launch",
+  "Know the pricing shapes: consumption, capacity, seat",
+  "Morgan Stanley: prove adoption, then add the next use case"
+ ],
+ "cases": [
+  {
+   "company": "Morgan Stanley",
+   "year": "2024",
+   "kind": "Press release",
+   "headline": "Its first GenAI assistant reached 98% of advisor teams. Then came the next tool, Debrief.",
+   "facts": [
+    "Assistant fully rolled out in September 2023",
+    "Debrief: notes, summaries and first draft emails, saved to Salesforce",
+    "One advisor: about half an hour saved per meeting"
+   ],
+   "source": "Morgan Stanley Wealth Management Announces Latest Game-Changing Addition to Suite of GenAI Tools",
+   "url": "https://www.morganstanley.com/press-releases/ai-at-morgan-stanley-debrief-launch",
+   "t": 129.64
+  }
+ ],
+ "voice": "Kokoro af_heart",
+ "engine": "premium-v3"
 }
